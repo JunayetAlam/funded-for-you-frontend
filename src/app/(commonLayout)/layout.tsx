@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Junayet",
-  description: "Template",
+  title: "Funded For You",
+  description: "Explore You Want",
 };
 
 export default function RootLayout({
