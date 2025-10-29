@@ -8,7 +8,6 @@ export default function SetTheme() {
     normal: "root",
     yellow: "yellow-theme",
   }), []);
-    console.log(pathName)
     useEffect(() => {
         if (pathName.includes('/features')) {
             document.documentElement.classList.remove(...Object.values(themes));
