@@ -45,7 +45,7 @@ const Navbar = () => {
                 <Container>
                     <div className="flex justify-between items-center py-2 lg:py-0">
                         {/* Logo */}
-                        <Link href="/" className="flex-shrink-0 transition-transform hover:scale-105">
+                        <Link href="/" className="shrink-0 transition-transform hover:scale-105">
                             <Image
                                 src={logo}
                                 placeholder='blur'
@@ -82,7 +82,7 @@ const Navbar = () => {
                         <div className="flex items-center gap-2 lg:gap-3">
                             {isLogIn ? <>
                                 <Link href={'/messages'}>
-                                    <div className='size-9 min-w-9 rounded-full bg-gradient-to-br from-[#21D1F7] to-[#2196F3] text-white flex justify-center items-center'>
+                                    <div className='size-9 min-w-9 rounded-full bg-linear-to-br from-[#21D1F7] to-[#2196F3] text-white flex justify-center items-center'>
                                         <MessageCircle fill='white' className='ml-0.5 mb-0.5' />
                                     </div>
                                 </Link>

@@ -5,6 +5,7 @@ import Navbar from "@/components/Global/Navbar";
 import Footer from "@/components/Global/Footer";
 import { Providers } from "./providers";
 import { ThemeProvider } from "@/components/Global/them-provider";
+import SetTheme from "@/components/Global/SetTheme";
 
 const montserrat = Montserrat({
     variable: "--font-montserrat",
@@ -28,6 +29,7 @@ export default function RootLayout({
                 <ThemeProvider>
                     <Providers>
                         {children}
+                        <SetTheme />
                     </Providers>
                 </ThemeProvider>
 
