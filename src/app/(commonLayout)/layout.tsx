@@ -23,9 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
       {children}
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 }
