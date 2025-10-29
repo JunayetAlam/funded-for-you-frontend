@@ -18,7 +18,7 @@ const footerLinks = [
   },
   {
     title: 'Contact Info',
-    links: ['email: overlandingoutpost@gmail.com'],
+    links: ['email: fundedforyou@gmail.com'],
   },
 ];
 
@@ -85,7 +85,7 @@ const Footer = () => {
         </div>
 
         <div className='border-t border-[#707070]'>
-          <p className='text-white/80 text-sm text-center py-8'>@ 2024 Overlanding Outpost. All rights reserved.</p>
+          <p className='text-white/80 text-sm text-center py-8'>@ 2024 Funded For You. All rights reserved.</p>
         </div>
       </Container>
     </div>

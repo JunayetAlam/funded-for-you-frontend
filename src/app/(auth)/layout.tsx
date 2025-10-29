@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Overlanding outpost",
-  description: "Buy sell explore",
+  title: "Funded For You",
+  description: "Explore You Want",
 };
 import Container from "@/components/Global/Container";
 import Navbar from "@/components/Global/Navbar";
