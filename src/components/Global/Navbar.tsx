@@ -1,7 +1,6 @@
 "use client";
 
 import Image from 'next/image';
-import React from 'react';
 import Link from 'next/link';
 import { FaList, FaPlus, FaEnvelope } from 'react-icons/fa6';
 import { usePathname } from 'next/navigation';
@@ -19,7 +18,7 @@ import { useCurrentUser } from '@/redux/authSlice';
 import NavProfile from './NavProfile';
 
 const Navbar = () => {
-    const userData = useAppSelector(useCurrentUser);
+      const userData = useAppSelector(useCurrentUser);
     const pathname = usePathname();
     const isLogIn = !!userData;
 
@@ -42,7 +41,7 @@ const Navbar = () => {
 
     return (
         <>
-            <nav className="fixed z-50 w-full top-0 bg-white shadow-sm">
+            <nav className="fixed z-50 w-full top-0 bg-background shadow-sm">
                 <Container>
                     <div className="flex justify-between items-center py-2 lg:py-0">
                         {/* Logo */}

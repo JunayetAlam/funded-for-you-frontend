@@ -22,21 +22,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} `}>
-        <Providers>
-          <Navbar />
-          <Container className="w-full md:px-10 pt-24 lg:pt-40 min-h-[70vh] pb-20 flex justify-center items-center">
+      <div>
+        <Navbar />
+        <Container className="w-full md:px-10 pt-24 lg:pt-40 min-h-[70vh] pb-20 flex justify-center items-center">
 
-            <div className="flex justify-center items-center flex-col gap-5  min-h-full w-full">
+          <div className="flex justify-center items-center flex-col gap-5  min-h-full w-full">
 
-              {children}
-            </div>
-            {/* Right Column: Promotional Section */}
-           
-          </Container>
-          <Footer />
-        </Providers>
-      </body>
+            {children}
+          </div>
+          {/* Right Column: Promotional Section */}
+
+        </Container>
+        <Footer />
+      </div>
     </html>
   );
 }
