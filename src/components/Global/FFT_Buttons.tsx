@@ -1,14 +1,14 @@
 'use client'
 import { usePathname } from 'next/navigation';
 import { Button } from '../ui/button';
-import SwitchIcon from './SwitchIcon';
 import Link from 'next/link';
+import SwitchIcon from './Icons/SwitchIcon';
 
 export default function FFT_Buttons() {
     const pathName = usePathname();
     const isFeature = pathName.startsWith('/features')
     return (
-        <div className='border max-w-max p-0.5 flex justify-center items-center gap-2 rounded-full bg-primary/20'>
+        <div className='border max-w-max p-0.5 flex justify-center items-center gap-2 rounded-full bg-primary/10'>
             <Link href={'/'}>
                 <Button
                     variant={isFeature ? 'ghost' : 'default'}

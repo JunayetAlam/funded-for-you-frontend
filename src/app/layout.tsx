@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "../styles/globals.css";
-import Navbar from "@/components/Global/Navbar";
+import Navbar from "@/components/Global/Navbar/Navbar";
 import Footer from "@/components/Global/Footer";
 import { Providers } from "./providers";
 import { ThemeProvider } from "@/components/Global/them-provider";

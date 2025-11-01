@@ -1,14 +1,15 @@
 import BannerLogo from "./BannerLogo";
+import Container from "./Container";
 
 export default function Hero() {
     return (
-        <div className='bg-primary h-screen overflow-hidden'>
+        <div className='bg-primary h-screen overflow-hidden rounded-b-[50px]'>
 
             <div className='pt-8 flex justify-center  bg-background h-[calc(100vh-260px)] md:h-[calc(100vh-420px)] relative'>
 
                 <div className='absolute w-full h-screen top-0 flex justify-center items-center flex-col gap-5 z-10  pt-30'>
-                    <div className="flex justify-between items-center w-full container gap-10">
-                        <h1 className="font-bold text-4xl lg:text-5xl xl:text-6xl max-w-[900px] leading-normal">
+                    <Container className="flex flex-col-reverse lg:flex-row justify-between items-center w-full gap-5 gap-x-10">
+                        <h1 className="font-bold text-3xl lg:text-4xl xl:text-5xl max-w-[900px] lg:leading-normal text-center lg:text-start uppercase">
                             Find the Best Prop Firm For You, Get New & Exclusive Offers, Join the
                             Traders Who <span className="text-primary">Trust Our Platform</span>
                         </h1>
@@ -16,7 +17,7 @@ export default function Hero() {
                         <div className="mx-auto">
                             <BannerLogo />
                         </div>
-                    </div>
+                    </Container>
 
 
                 </div>

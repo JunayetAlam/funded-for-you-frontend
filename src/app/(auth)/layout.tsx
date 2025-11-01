@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Explore You Want",
 };
 import Container from "@/components/Global/Container";
-import Navbar from "@/components/Global/Navbar";
+import Navbar from "@/components/Global/Navbar/Navbar";
 import Footer from "@/components/Global/Footer";
 export default function RootLayout({
   children,

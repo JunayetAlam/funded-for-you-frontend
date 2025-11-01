@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../../styles/globals.css";
 import { Providers } from "../providers";
-import Navbar from "@/components/Global/Navbar";
+import Navbar from "@/components/Global/Navbar/Navbar";
 import Footer from "@/components/Global/Footer";
 import Hero from "@/components/Global/hero";
 
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <div>
-      {/* <Navbar /> */}
+      <Navbar />
       <Hero />
       {children}
       {/* <Footer /> */}

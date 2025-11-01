@@ -35,6 +35,7 @@
   --color-primary: var(--primary);
   --color-primary1: var(--primary1);
   --color-primary2: var(--primary2);
+  --color-primary3: var(--primary3);
   --color-success: var(--success);
   --color-primary-dark: var(--primary-dark);
   --color-popover-foreground: var(--popover-foreground);
@@ -166,6 +167,7 @@ css:root {
   --primary: #059666;
   --primary1: #51A687;
   --primary2: #06402B;
+  --primary3: #15B085;
   --success: #6EE7BF;
   --primary-dark: #087951;
   --primary-foreground: #ffffff;
@@ -305,4 +307,11 @@ button {
 
 .shadow-inset-border {
   box-shadow: inset 0px 0px 0px 2px rgba(0, 0, 0, 1);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
