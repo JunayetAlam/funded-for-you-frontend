@@ -1,5 +1,6 @@
+import BannerLogo from './BannerLogo';
 import ForexFeatureToggle from './ForexFeatureToggle';
-import ComingSoonLogo from './ComingSoonLogo';
+
 export default function ComingSoon() {
   return (
     <div className='bg-primary h-screen overflow-hidden'>
@@ -9,7 +10,7 @@ export default function ComingSoon() {
           <ForexFeatureToggle />
         </div>
         <div className='fixed w-full h-full top-0 flex justify-center items-center flex-col gap-5 z-10 p-5'>
-          <ComingSoonLogo />
+          <BannerLogo />
           <div className='space-y-3.5 text-center'>
             <h1 className='text-4xl md:text-6xl lg:text-7xl font-bold'>Coming Soon</h1>
             <p className='text-sm font-normal text-gray-200'>Be ready for the best platform for comparing prop firms</p>

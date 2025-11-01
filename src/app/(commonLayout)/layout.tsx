@@ -4,6 +4,7 @@ import "../../styles/globals.css";
 import { Providers } from "../providers";
 import Navbar from "@/components/Global/Navbar";
 import Footer from "@/components/Global/Footer";
+import Hero from "@/components/Global/hero";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <div>
       {/* <Navbar /> */}
+      <Hero />
       {children}
       {/* <Footer /> */}
     </div>

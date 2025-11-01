@@ -6,6 +6,7 @@ import Footer from "@/components/Global/Footer";
 import { Providers } from "./providers";
 import { ThemeProvider } from "@/components/Global/them-provider";
 import SetTheme from "@/components/Global/SetTheme";
+import TopGradient from "@/components/Global/TopGradient";
 
 const montserrat = Montserrat({
     variable: "--font-montserrat",
@@ -14,7 +15,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-    title: "Junayet",
+    title: "Funded ",
     description: "Template",
 };
 
@@ -25,9 +26,13 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <body className={`${montserrat.variable} `}>
+            <body className={`${montserrat.variable} relative`}>
+                <TopGradient
+                    className='absolute top-0 left-0 w-full flex justify-center items-center z-10'
+                />
                 <ThemeProvider>
                     <Providers>
+
                         {children}
                         <SetTheme />
                     </Providers>
