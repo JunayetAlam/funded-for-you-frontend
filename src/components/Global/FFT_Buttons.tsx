@@ -8,9 +8,10 @@ export default function FFT_Buttons() {
     const pathName = usePathname();
     const isFeature = pathName.startsWith('/features')
     return (
-        <div className='border max-w-max p-0.5 flex justify-center items-center gap-2 rounded-full bg-primary/10'>
+        <div className='border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10'>
             <Link href={'/'}>
                 <Button
+                    className='px-4! sm:px-6! text-xs sm:text-sm'
                     variant={isFeature ? 'ghost' : 'default'}
                 >
                     Forex
@@ -22,6 +23,7 @@ export default function FFT_Buttons() {
             </div>
             <Link href={'/features'}>
                 <Button
+                    className='px-4! sm:px-6! text-xs sm:text-sm'
                     variant={isFeature ? 'default' : 'ghost'}
                 >Futures</Button>
             </Link>

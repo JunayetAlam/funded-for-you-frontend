@@ -17,7 +17,8 @@ type TInputProps = {
   fieldClassName?: string; // input class
   Icon?: JSX.Element
   RightIcon?: JSX.Element
-  onRightIconClick?: () => void
+  onRightIconClick?: () => void,
+  RightIconWidth?: number
 };
 
 const CustomInput = ({
@@ -30,6 +31,7 @@ const CustomInput = ({
   className,
   labelClassName,
   fieldClassName,
+  RightIconWidth,
   Icon,
   RightIcon,
   onRightIconClick
@@ -71,10 +73,14 @@ const CustomInput = ({
           )}
           <div className={`w-full  relative`}>
             {
-              Icon && <div className="absolute text-sm w-8 h-9 flex justify-center items-center">{Icon}</div>
+              Icon && <div className="absolute text-lg w-8 h-full flex justify-end items-center z-10">{Icon}</div>
             }
             {
-              RightIcon && <div onClick={handleRightClick} className="absolute text-sm w-8 h-9 flex justify-center items-center right-0 cursor-pointer">{RightIcon}</div>
+              RightIcon && <div onClick={handleRightClick} className="absolute z-10 text-sm h-full flex justify-center items-center right-0 cursor-pointer"
+                style={{
+                  width: RightIconWidth || 8
+                }}
+              >{RightIcon}</div>
             }
             <Input
               {...field}
@@ -85,8 +91,11 @@ const CustomInput = ({
               min={type === "number" ? 0 : undefined}
               step={type === "number" ? 0.01 : undefined}
               className={cn("w-full text-sm  disabled:opacity-95",
-                fieldClassName, Icon && 'pl-8', RightIcon && 'pr-8'
+                fieldClassName, Icon && 'pl-9'
               )}
+              style={{
+                ...(RightIcon && { paddingRight: RightIconWidth || 8 })
+              }}
             />
           </div>
           {errors?.[name] && (

@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import LinearBorder from "../Global/LinearBorder"
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive ",
@@ -11,10 +12,12 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-linear-to-b from-primary1 to-primary2 text-primary-foreground shadow-xs hover:bg-primary/90",
+        defaultBH:
+          "bg-foreground text-background shadow-xs hover:bg-foreground/90",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-primary dark:hover:bg-input/50",
+          "shadow-xs hover:text-accent-foreground dark:bg-input/30",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost:
@@ -46,7 +49,15 @@ function Button({
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot : "button"
-
+  if (variant === 'outline') {
+    return <LinearBorder className="max-w-full" >
+      <Comp
+        data-slot="button"
+        className={cn(buttonVariants({ variant, size, className }), 'rounded-full px-6')}
+        {...props}
+      />
+    </LinearBorder>
+  }
   return (
     <Comp
       data-slot="button"

@@ -5,7 +5,7 @@ import LinearBorder from "../Global/LinearBorder"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
-    <LinearBorder>
+    <LinearBorder className="max-w-full!">
       <input
         type={type}
         data-slot="input"

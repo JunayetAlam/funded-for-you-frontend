@@ -12,7 +12,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn("w-full caption-bottom text-sm  border-collapse", className)}
         {...props}
       />
     </div>
@@ -23,19 +23,35 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
+      className={cn("[&_tr]:border-b bg-card", className)}
       {...props}
     />
   )
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+function TableBody({ className, children, emptyMessage = "No data found.", colSpan, ...props }: React.ComponentProps<"tbody"> & { emptyMessage?: string, colSpan: number }) {
+  const newProps = { children, ...props }
+  const hasChildren = React.Children.count(children) > 0;
   return (
     <tbody
       data-slot="table-body"
       className={cn("[&_tr:last-child]:border-0", className)}
-      {...props}
-    />
+      {...newProps}
+    >
+      {hasChildren ? (
+        children
+      ) : (
+        <tr data-slot="table-row" className="border-b">
+          <td
+            data-slot="table-cell"
+            className="p-2 align-middle text-center h-24 text-muted-foreground"
+            colSpan={colSpan}
+          >
+            {emptyMessage}
+          </td>
+        </tr>
+      )}
+    </tbody>
   )
 }
 
@@ -70,7 +86,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "text-foreground text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
         className
       )}
       {...props}
@@ -83,7 +99,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        " align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
         className
       )}
       {...props}

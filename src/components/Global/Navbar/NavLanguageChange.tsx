@@ -20,8 +20,8 @@ export default function NavLanguageChange() {
             <DropdownMenuTrigger asChild>
                 <div>
                     <LinearBorder>
-                        <div className="px-2 py-1 flex items-center gap-1 cursor-pointer">
-                            <Globe />
+                        <div className="px-1 sm:px-2 py-1 flex items-center gap-1 cursor-pointer text-sm sm:text-base">
+                            <Globe className="w-5 sm:w-6" />
                             <span>{language === "en" ? "E" : "أب"}</span>
                             <TiArrowSortedDown />
                         </div>

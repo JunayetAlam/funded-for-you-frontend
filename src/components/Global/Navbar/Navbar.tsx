@@ -12,12 +12,13 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 
 const navItems = [
-    { name: "Home", href: "/" },
-    { name: "Offers", href: "/offers" },
-    { name: "Challenges", href: "/challenges" },
-    { name: "Best Sellers", href: "/best-sellers" },
-    { name: "Spreads", href: "/spreads" },
+    { name: "Home", href: "/", part: 1 },
+    { name: "Offers", href: "/offers", part: 1 },
+    { name: "Challenges", href: "/challenges", part: 2 },
+    { name: "Best Sellers", href: "/best-sellers", part: 3 },
+    { name: "Spreads", href: "/spreads", part: 3 },
 ];
+
 
 import { useAppSelector } from '@/redux/store';
 import { useCurrentUser } from '@/redux/authSlice';
@@ -27,6 +28,7 @@ import { Input } from '../../ui/input';
 import NavbarLogo from './NavbarLogo';
 import NavLanguageChange from './NavLanguageChange';
 import ForexFeatureToggle from '../ForexFeatureToggle';
+import { cn } from '@/lib/utils';
 
 const Navbar = () => {
     const userData = useAppSelector(useCurrentUser);
@@ -113,7 +115,6 @@ const Navbar = () => {
                             </div>
                         </div>
 
-                        {/* Toggler Below Logo (Normal State) - Animated */}
                         <div className={`flex justify-center items-center mt-4 transition-all duration-500 ease-in-out overflow-hidden ${!isScrolled
                             ? 'opacity-100 max-h-20'
                             : 'opacity-0 max-h-0'
@@ -121,17 +122,41 @@ const Navbar = () => {
                             <ForexFeatureToggle />
                         </div>
 
-                        {/* Nav Items (Always at Bottom) */}
                         <div className='grid grid-cols-5 pt-5'>
-                            {navItems.map(item => (
-                                <Link
-                                    className='text-center text-foreground/80 hover:text-foreground transition-colors'
-                                    href={item.href}
-                                    key={item.href}
-                                >
-                                    <div>{item.name}</div>
-                                </Link>
-                            ))}
+
+                            <div className='grid grid-cols-2 col-span-2'>
+                                {navItems.filter(item => item.part === 1).map((item, index) => (
+                                    <Link
+                                        className={cn('text-foreground/80 hover:text-foreground transition-colors')}
+                                        href={item.href}
+                                        key={item.href}
+                                    >
+                                        <div>{item.name}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                            <div className='flex justify-center'>
+                                {navItems.filter(item => item.part === 2).map((item, index) => (
+                                    <Link
+                                        className={cn('text-center text-foreground/80 hover:text-foreground transition-colors')}
+                                        href={item.href}
+                                        key={item.href}
+                                    >
+                                        <div>{item.name}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                            <div className='grid grid-cols-2 col-span-2'>
+                                {navItems.filter(item => item.part === 3).map((item, index) => (
+                                    <Link
+                                        className={cn('text-end text-foreground/80 hover:text-foreground transition-colors')}
+                                        href={item.href}
+                                        key={item.href}
+                                    >
+                                        <div>{item.name}</div>
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
@@ -148,11 +173,11 @@ const Navbar = () => {
                                 </div>
                                 <Sheet>
                                     <SheetTrigger asChild>
-                                        <Button variant="ghost" size="icon">
-                                            <Menu className="h-6 w-6" />
+                                        <Button variant="ghost" size="sm" className=''>
+                                            <Menu className="h-5 w-5" />
                                         </Button>
                                     </SheetTrigger>
-                                    <SheetContent side="left" className="w-[280px]">
+                                    <SheetContent side="left" className="w-[280px] px-5">
                                         <div className="flex flex-col gap-6 mt-8">
                                             {/* Mobile Nav Items */}
                                             {navItems.map(item => (
@@ -225,18 +250,7 @@ const Navbar = () => {
                             <ForexFeatureToggle />
                         </div>
 
-                        {/* Mobile Nav Items (Always at Bottom) */}
-                        <div className='grid grid-cols-3 gap-2 pt-5 text-sm'>
-                            {navItems.map(item => (
-                                <Link
-                                    className='text-center text-foreground/80 hover:text-foreground transition-colors'
-                                    href={item.href}
-                                    key={item.href}
-                                >
-                                    <div>{item.name}</div>
-                                </Link>
-                            ))}
-                        </div>
+                       
                     </div>
                 </Container>
             </nav>
