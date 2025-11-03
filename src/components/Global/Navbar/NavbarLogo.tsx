@@ -1,3 +1,4 @@
+'use client'
 import useLogo from '@/utils/useLogo';
 import Image from 'next/image';
 import React from 'react';

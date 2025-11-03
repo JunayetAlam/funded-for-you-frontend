@@ -50,7 +50,7 @@ const Navbar = () => {
 
     return (
         <>
-            <nav className={`fixed z-50 w-full top-0 shadow-sm transition-all duration-300 ${isScrolled ? 'py-3 bg-background' : 'py-6'}`}>
+            <nav className={`fixed z-50 w-full top-0 shadow-sm transition-all duration-300 ${isScrolled ? 'py-3 bg-background/80 backdrop-blur-sm' : 'py-6'}`}>
                 <Container>
                     {/* Desktop View */}
                     <div className="hidden lg:block">

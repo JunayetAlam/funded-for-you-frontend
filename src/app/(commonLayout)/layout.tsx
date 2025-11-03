@@ -10,11 +10,6 @@ import Container from "@/components/Global/Container";
 import HomeNavItems from "@/components/Home/HomeNavItems";
 import Subscribe from "@/components/Home/Subscribe";
 
-const inter = Inter({
-  variable: "--font-inter",
-  weight: ['100', '300', '200', '400', '500', '600', '700', '800', '900'],
-  subsets: ['latin']
-});
 
 export const metadata: Metadata = {
   title: "Funded For You",

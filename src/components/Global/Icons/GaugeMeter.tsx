@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import React from "react";
 
 const GaugeMeter = ({ maxValue = 10, value }: { maxValue?: number, value: number }) => {
     const maxValueOneThird = maxValue / 3;

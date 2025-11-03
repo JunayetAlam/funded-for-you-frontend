@@ -34,6 +34,7 @@ export default function RootLayout({
                     <Providers>
 
                         {children}
+                        <Footer />
                         <SetTheme />
                     </Providers>
                 </ThemeProvider>
