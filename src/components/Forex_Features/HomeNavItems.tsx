@@ -16,7 +16,7 @@ export default function HomeNavItems() {
                 {
                     pages.map(item => {
                         const isActive = item.value=== '/' ? item.value === pathName : pathName.startsWith(item.value)
-                        return <Link href={item.value}>
+                        return <Link key={item.value} href={item.value}>
                             <Button
                                 variant={isActive ? 'default' : 'outline'}>
                                 {item.name}

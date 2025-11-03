@@ -5,10 +5,10 @@ import { Providers } from "../providers";
 import Navbar from "@/components/Global/Navbar/Navbar";
 import Footer from "@/components/Global/Footer";
 import Hero from "@/components/Global/hero";
-import Features from "@/components/Home/Features/Features";
+import Features from "@/components/Forex_Features/Features/Features";
 import Container from "@/components/Global/Container";
-import HomeNavItems from "@/components/Home/HomeNavItems";
-import Subscribe from "@/components/Home/Subscribe";
+import HomeNavItems from "@/components/Forex_Features/HomeNavItems";
+import Subscribe from "@/components/Forex_Features/Subscribe";
 
 
 export const metadata: Metadata = {

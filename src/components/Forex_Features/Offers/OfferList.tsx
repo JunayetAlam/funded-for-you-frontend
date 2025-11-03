@@ -1,0 +1,13 @@
+import React from 'react';
+import SingleOffer from './SingleOffer';
+import { dummyOffers } from '@/data';
+
+export default function OfferList() {
+    return (
+        <div className='space-y-10'>
+            {
+                dummyOffers.map((item, idx) => <SingleOffer offer={item} key={idx} />)
+            }
+        </div>
+    );
+}

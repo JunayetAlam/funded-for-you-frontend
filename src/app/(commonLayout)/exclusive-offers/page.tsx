@@ -1,9 +1,10 @@
+import Offers from '@/components/Forex_Features/Offers/Offers';
 import React from 'react';
 
 export default function page() {
   return (
-    <>
-      This is the page page.
-    </>
+    <div>
+      <Offers />
+    </div>
   );
 }

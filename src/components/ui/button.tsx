@@ -40,6 +40,7 @@ const buttonVariants = cva(
 
 function Button({
   className,
+  linearClassName,
   variant,
   size,
   asChild = false,
@@ -47,10 +48,11 @@ function Button({
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    linearClassName?: string
   }) {
   const Comp = asChild ? Slot : "button"
   if (variant === 'outline') {
-    return <LinearBorder className="max-w-full" >
+    return <LinearBorder className={cn('max-w-full', linearClassName,)} >
       <Comp
         data-slot="button"
         className={cn(buttonVariants({ variant, size, className }), 'rounded-full px-6')}
