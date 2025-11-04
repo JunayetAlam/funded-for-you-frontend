@@ -1,11 +1,8 @@
 'use client'
-import CustomForm from '@/components/Forms/CustomForm';
-import CustomInput from '@/components/Forms/CustomInput';
+import SearchForm from '@/components/Forms/SearchForm';
 import { Button } from '@/components/ui/button';
 import { cn, handleSetSearchParams } from '@/lib/utils';
-import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { FieldValues } from 'react-hook-form';
 import { FaFire } from 'react-icons/fa';
 import { FaTag } from 'react-icons/fa6';
 import { RiDiscountPercentFill } from "react-icons/ri";
@@ -19,18 +16,13 @@ export default function OfferFilter() {
 
     const router = useRouter();
     const category = searchParams.get('category') || '';
-    const search = searchParams.get('search') || ''
 
-    const defaultValues = {
-        search: search,
-    }
+
+
     const handleSetCategory = (value: string) => {
         handleSetSearchParams({ category: value }, searchParams, router)
     }
-    const handleSubmit = async (data: FieldValues) => {
-        console.log(data)
-        handleSetSearchParams(data, searchParams, router)
-    }
+
     return (
         <div className='flex justify-between md:items-center flex-col lg:flex-row gap-5'>
             <div className='flex items-center gap-2 md:gap-4 overflow-auto'>
@@ -50,22 +42,7 @@ export default function OfferFilter() {
                     })
                 }
             </div>
-            <div className='max-w-sm w-full'>
-                <CustomForm
-                    onSubmit={handleSubmit}
-                    defaultValues={defaultValues}
-                    className=""
-                >
-                    <CustomInput
-                        type='search'
-                        name='search'
-                        fieldClassName='h-11'
-                        placeholder='Search Here'
-                        RightIconWidth={45}
-                        RightIcon={<Button size={'sm'} ><Search /></Button>}
-                    ></CustomInput>
-                </CustomForm>
-            </div>
+            <SearchForm />
         </div>
     );
 }

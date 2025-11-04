@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FaFire } from 'react-icons/fa';
 import { FaThumbsUp } from 'react-icons/fa6';
 import { IconType } from 'react-icons/lib';
-import AllFilters from './AllFilters';
 const categories: { name: string, value: string, icon?: IconType }[] = [
     { name: 'Popular', value: 'POPULAR', icon: FaFire },
     { name: 'New', value: 'NEW', icon: FaThumbsUp },

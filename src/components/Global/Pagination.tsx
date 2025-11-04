@@ -30,7 +30,7 @@ export function Pagination({
   }
 
   return (
-    <div className="flex items-center justify-center py-6">
+    <div className="flex items-center justify-center">
       <button
         className={`group rounded-l-full relative h-10 min-w-8 px-3 flex items-center justify-center border font-medium text-sm transition-all duration-200 ease-out border-primary/40
           ${currentPage === 1

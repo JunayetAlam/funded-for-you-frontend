@@ -9,7 +9,7 @@ export default function FFT_Buttons() {
     const isFeature = pathName.startsWith('/features')
     return (
         <div className='border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10'>
-            <Link href={'/'}>
+            <Link href={'/#top'}>
                 <Button
                     className='px-4! sm:px-6! text-xs sm:text-sm'
                     variant={isFeature ? 'ghost' : 'default'}
@@ -21,7 +21,7 @@ export default function FFT_Buttons() {
                 <SwitchIcon className='text-success' />
                 <SwitchIcon className='rotate-180 -mt-0.5 text-primary-dark' />
             </div>
-            <Link href={'/features'}>
+            <Link href={'/features#top'}>
                 <Button
                     className='px-4! sm:px-6! text-xs sm:text-sm'
                     variant={isFeature ? 'default' : 'ghost'}

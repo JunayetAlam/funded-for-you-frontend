@@ -1,6 +1,7 @@
 import React from 'react';
 import SingleOffer from './SingleOffer';
 import { dummyOffers } from '@/data';
+import { Pagination } from '@/components/Global/Pagination';
 
 export default function OfferList() {
     return (
@@ -8,6 +9,7 @@ export default function OfferList() {
             {
                 dummyOffers.map((item, idx) => <SingleOffer offer={item} key={idx} />)
             }
+            <Pagination totalPages={5} />
         </div>
     );
 }

@@ -1,4 +1,4 @@
-import AllFilters from './AllFilters';
+import FirmAllFilters from './FirmAllFilters';
 import FirmsFilter from './FirmsFilter';
 import FirmTable from './FirmTable';
 
@@ -8,8 +8,8 @@ export default function Firms() {
             <FirmsFilter />
             <div className='flex'>
                 <div className='max-w-sm flex'>
-                    <AllFilters />
-                    
+                    <FirmAllFilters />
+
                 </div>
                 <FirmTable />
             </div>

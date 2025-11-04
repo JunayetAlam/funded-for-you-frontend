@@ -3,7 +3,7 @@ import Container from "./Container";
 
 export default function Hero() {
     return (
-        <div className='bg-primary h-screen overflow-hidden rounded-b-[50px]'>
+        <div id="top" className='bg-primary h-screen overflow-hidden rounded-b-[50px]'>
 
             <div className='pt-8 flex justify-center  bg-background h-[calc(100vh-260px)] md:h-[calc(100vh-420px)] relative'>
 
@@ -19,7 +19,7 @@ export default function Hero() {
                         </div>
                     </Container>
 
-
+ 
                 </div>
                 <div className='w-[calc(100vw+100px)] h-80 md:h-150 absolute -bottom-40 md:-bottom-75 blur-xl bg-shadow-500 bg-background rounded-[50%] shadow-[0_80px_80px_rgba(0,0,0,0.8)]'>
 
