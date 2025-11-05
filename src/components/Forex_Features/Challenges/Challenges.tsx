@@ -5,7 +5,7 @@ import ChallengeTable from "./ChallengeTable";
 
 export default function Challenges() {
     return (
-        <div className='space-y-8'>
+        <div className='space-y-8 pb-20 md:pb-30'>
             <ChallengeFilter />
             <div className='flex'>
                 <div className='max-w-sm flex'>

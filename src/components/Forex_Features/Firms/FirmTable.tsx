@@ -5,7 +5,6 @@ import {
 import { companyDummyData } from "@/data";
 import FirmRow from "./FirmRow";
 import { Pagination } from "@/components/Global/Pagination";
-import FirmTableHeader from "./FirmTableHeader";
 import SortTableHeader from "@/components/Global/SortTableHeader";
 
 export default function FirmTable() {

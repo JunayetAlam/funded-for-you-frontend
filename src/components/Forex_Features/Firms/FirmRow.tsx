@@ -50,7 +50,7 @@ export default function FirmRow({ company }: { company: TDummyCompany }) {
         <p className='text-center font-bold text-base'>{formatCurrencyShort(company.maxAllocation)}</p>
       </TableCell>
       <TableCell>
-        <DiscountCard />
+        <DiscountCard discount={company.discount} />
       </TableCell>
     </TableRow>
   );

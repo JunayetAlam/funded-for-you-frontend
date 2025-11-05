@@ -5,7 +5,8 @@ import Link from 'next/link';
 import SwitchIcon from './Icons/SwitchIcon';
 
 export default function FFT_Buttons() {
-    const pathName = usePathname();
+    const comingPathname = usePathname()
+    const pathName = `/${comingPathname.split('/').slice(2).join('/')}`;
     const isFeature = pathName.startsWith('/features')
     return (
         <div className='border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10'>

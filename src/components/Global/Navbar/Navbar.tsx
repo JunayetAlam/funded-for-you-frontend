@@ -1,19 +1,15 @@
 "use client";
 
 import Link from 'next/link';
-import { FaList, FaPlus, FaEnvelope } from 'react-icons/fa6';
-import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { FaHome, FaTachometerAlt } from 'react-icons/fa';
 import Container from '../Container';
 import { useState, useEffect } from 'react';
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 
 const navItems = [
     { name: "Home", href: "/", part: 1 },
-    { name: "Offers", href: "/offers", part: 1 },
+    { name: "Offers", href: "/exclusive-offers", part: 1 },
     { name: "Challenges", href: "/challenges", part: 2 },
     { name: "Best Sellers", href: "/best-sellers", part: 3 },
     { name: "Spreads", href: "/spreads", part: 3 },

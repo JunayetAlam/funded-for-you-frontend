@@ -5,7 +5,7 @@ import SubscribeForm from './SubscribeForm';
 
 export default function Subscribe() {
     return (
-        <Container>
+        <Container className='pb-20 md:pb-30'>
 
             <div className='w-full rounded-2xl py-20 border-primary border relative flex justify-center items-center px-5 sm:px-10 md:px-20'>
 

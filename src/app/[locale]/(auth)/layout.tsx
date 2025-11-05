@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
-import { Providers } from "../providers";
 const inter = Inter({
   variable: "--font-inter",
   weight: ['100', '300', '200', '400', '500', '600', '700', '800', '900'],

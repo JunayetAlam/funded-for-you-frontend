@@ -1,29 +1,34 @@
+import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
-import "../styles/globals.css";
-import Navbar from "@/components/Global/Navbar/Navbar";
+import "@/styles/globals.css";
 import Footer from "@/components/Global/Footer";
 import { Providers } from "./providers";
 import { ThemeProvider } from "@/components/Global/them-provider";
 import SetTheme from "@/components/Global/SetTheme";
 import TopGradient from "@/components/Global/TopGradient";
-
 const montserrat = Montserrat({
     variable: "--font-montserrat",
     weight: ['100', '300', '200', '400', '500', '600', '700', '800', '900'],
     subsets: ['latin']
 });
-
+type Props = {
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+};
 export const metadata: Metadata = {
     title: "Funded ",
     description: "Template",
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children, params }: Props) {
+    const { locale } = await params;
+    console.log({locale})
+    if (!hasLocale(routing.locales, locale)) {
+        notFound();
+    }
     return (
         <html lang="en">
             <body className={`${montserrat.variable} relative`}>
@@ -33,7 +38,9 @@ export default function RootLayout({
                 <ThemeProvider>
                     <Providers>
 
-                        {children}
+                        <NextIntlClientProvider>
+                            {children}
+                        </NextIntlClientProvider>
                         <Footer />
                         <SetTheme />
                     </Providers>
