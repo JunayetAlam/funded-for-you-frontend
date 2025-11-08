@@ -22,28 +22,33 @@ export default function NavLanguageChange() {
   const currentLocale = pathname.startsWith("/ar") ? "ar" : "en";
   const [language, setLanguage] = useState(currentLocale);
 
+  // Function to remove any locale prefix (/en or /ar)
+  const stripLocalePrefix = (path: string) => {
+    return path.replace(/^\/(en|ar)(?=\/|$)/, "") || "/";
+  };
+
   // Handle language change
   const handleChange = (newLang: string) => {
     setLanguage(newLang);
 
-    // Build new path keeping query parameters
     const params = searchParams.toString();
     const queryString = params ? `?${params}` : "";
 
-    let newPath = pathname;
+    // Remove any locale prefix first
+    const basePath = stripLocalePrefix(pathname);
 
-    if (newLang === "en") {
-      // Remove /ar prefix if present
-      newPath = pathname.replace(/^\/ar/, "") || "/";
-    } else if (newLang === "ar") {
-      // Add /ar prefix if not present
-      newPath = pathname.startsWith("/ar") ? pathname : `/ar${pathname}`;
+    let newPath = basePath;
+
+    if (newLang === "ar") {
+      newPath = `/ar${basePath}`;
+    } else if (newLang === "en") {
+      newPath = `/en${basePath}`;
     }
 
     router.push(`${newPath}${queryString}`);
   };
 
-  // Update language state if route changes externally
+  // Update language state when pathname changes externally
   useEffect(() => {
     setLanguage(pathname.startsWith("/ar") ? "ar" : "en");
   }, [pathname]);
@@ -63,7 +68,11 @@ export default function NavLanguageChange() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-36 p-2">
-        <RadioGroup value={language} onValueChange={handleChange} className="flex flex-col gap-2">
+        <RadioGroup
+          value={language}
+          onValueChange={handleChange}
+          className="flex flex-col gap-2"
+        >
           <DropdownMenuItem asChild>
             <label className="flex items-center gap-2 cursor-pointer">
               <RadioGroupItem value="en" />

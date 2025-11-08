@@ -4,7 +4,7 @@ import logo2 from '@/assets/logo-yellow.png'
 import { usePathname } from 'next/navigation';
 export default function useLogo() {
     const pathName = usePathname();
-    const logo = pathName.includes('/features') ? logo2 : logo1
+    const logo = pathName.includes('/futures') ? logo2 : logo1
     return logo
 
 }

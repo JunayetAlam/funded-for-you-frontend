@@ -9,7 +9,7 @@ export default function SetTheme() {
     yellow: "yellow-theme",
   }), []);
     useEffect(() => {
-        if (pathName.includes('/features')) {
+        if (pathName.includes('/futures')) {
             document.documentElement.classList.remove(...Object.values(themes));
            document.documentElement.classList.add('yellow-theme'); 
         } else {

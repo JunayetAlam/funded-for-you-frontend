@@ -1,5 +1,8 @@
 {
   "HomePage": {
-    "title": "Hello world!"
+    "heroTitle": {
+      "title1": "Find the Best Prop Firm For You, Get New & Exclusive Offers, Join the Traders Who",
+      "title2": "Trust Our Platform"
+    }
   }
 }

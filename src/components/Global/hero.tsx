@@ -14,8 +14,8 @@ export default async function Hero() {
                         <h1 className="font-bold text-3xl lg:text-4xl xl:text-5xl max-w-[900px] lg:leading-normal text-center lg:text-start uppercase">
                             {/* Find the Best Prop Firm For You, Get New & Exclusive Offers, Join the
                             Traders Who */}
-                            {t('title')}
-                            <span className="text-primary">Trust Our Platform</span>
+                            {t('heroTitle.title1')}
+                            <span className="text-primary"> {t('heroTitle.title2')}</span>
                         </h1>
 
                         <div className="mx-auto">

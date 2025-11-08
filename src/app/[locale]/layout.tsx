@@ -25,12 +25,13 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children, params }: Props) {
     const { locale } = await params;
-    console.log({locale})
+    console.log({ locale })
     if (!hasLocale(routing.locales, locale)) {
         notFound();
     }
+    console.log(locale)
     return (
-        <html lang="en">
+        <html dir={locale === 'ar' ? 'rtl' : 'ltr' } lang="en">
             <body className={`${montserrat.variable} relative`}>
                 <TopGradient
                     className='absolute top-0 left-0 w-full flex justify-center items-center z-10'
