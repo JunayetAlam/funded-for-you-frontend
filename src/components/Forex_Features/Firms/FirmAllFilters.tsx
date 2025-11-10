@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { useEffect, useState } from "react"
 import CustomSlider from "@/components/Global/CustomSlider"
+import { useTranslations } from "next-intl"
 
 const handleSetSearchParams = (
     params: Record<string, string>,
@@ -30,17 +31,19 @@ const handleSetSearchParams = (
 }
 
 export default function FirmAllFilters() {
+    const t = useTranslations('Filters')
     const [isMobile, setIsMobile] = useState(false)
     const searchParams = useSearchParams()
     const router = useRouter()
     const filterOpen = searchParams.get('filterOpen') === 'true' ? true : false;
-    // Parse values from searchParams
+    
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth < 1040)
         handleResize()
         window.addEventListener('resize', handleResize)
         return () => window.removeEventListener('resize', handleResize)
     }, [])
+    
     const getYearsInOperation = () => {
         const years = searchParams.get("yearsInOperation")
         return years ? (years.split(',') || []).map((item: string) => Number(item)) : [0, 10]
@@ -50,11 +53,6 @@ export default function FirmAllFilters() {
         const allocation = searchParams.get("maxAllocation")
         return allocation ? (allocation.split(',') || []).map((item: string) => Number(item)) : [100000, 6000000]
     }
-
-    // const getRank = () => {
-    //     const rank = searchParams.get("rank")
-    //     return rank ? (rank.split(',') || []).map((item: string) => Number(item)) : [1, 5]
-    // }
 
     const getArrayParam = (key: string) => {
         const value = searchParams.get(key)
@@ -72,7 +70,6 @@ export default function FirmAllFilters() {
         programType: getArrayParam("programType"),
         maxAllocation: getMaxAllocation(),
         typeOfFirm: getArrayParam("typeOfFirm"),
-        // rank: getRank(),
         countries: getArrayParam("countries"),
     }
 
@@ -105,90 +102,123 @@ export default function FirmAllFilters() {
             {/* type of firm  */}
             <AccordionItem value="typeOfFirm" className="border-gray-800">
                 <AccordionTrigger className="text-base hover:no-underline text-success font-bold">
-                    Type Of Firm
+                    {t('typeOfFirm')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
                     <div className="flex flex-wrap gap-2">
-                        {["CFD", "Crypto Only", "Stocks Only"].map((type) => (
+                        {[
+                            { name: t('cfd'), value: 'cfd' },
+                            { name: t('cryptoOnly'), value: 'cryptoOnly' },
+                            { name: t('stocksOnly'), value: 'stocksOnly' }
+                        ].map((type) => (
                             <Badge
-                                key={type}
+                                key={type.value}
                                 className="cursor-pointer"
-                                variant={filters.typeOfFirm.includes(type) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("typeOfFirm", type)}
-
+                                variant={filters.typeOfFirm.includes(type.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("typeOfFirm", type.value)}
                             >
-                                {type}
+                                {type.name}
                             </Badge>
                         ))}
                     </div>
                 </AccordionContent>
             </AccordionItem>
 
-
-            {/* Rank */}
-            {/* <AccordionItem value="rank" className="border-gray-800">
-                <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Rank
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
-                    <Slider
-                        value={filters.rank}
-                        onValueChange={(value) => updateFilter("rank", value.join(','))}
-                        min={1}
-                        max={5}
-                        step={1}
-                        className="w-full"
-                    />
-                    <div className="flex justify-between text-xs text-gray-400">
-                        <span>{filters.rank[0]}</span>
-                        <span>{filters.rank[1]}</span>
-                    </div>
-                </AccordionContent>
-            </AccordionItem> */}
-
-            {/* Countries */}
             <AccordionItem value="countries" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Countries
+                    {t('countries')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
                     <p className="text-xs text-gray-400 mb-3">
-                        Countries supported by firms (Certain restrictions apply for specific challenges)
+                        {t('countriesDescription')}
                     </p>
                     <div className="flex flex-wrap gap-2">
-                        {["Afghanistan", "Algeria", "Argentina", "Australia", "Brazil", "Canada", "Chad", "China", "France", "Germany", "Ghana", "Hong Kong", "India", "Indonesia", "Iran", "Iraq", "Italy", "Kenya", "Lebanon", "Libya", "Malaysia", "Morocco", "Netherlands", "Nigeria", "Pakistan", "Philippines", "Poland", "Russia", "Singapore", "South Africa", "South Sudan", "Spain", "Sudan", "Syria", "Thailand", "Turkey", "Tunisia", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Vietnam", "Yemen"].map((country) => (
+                        {[
+                            { name: t('afghanistan'), value: 'afghanistan' },
+                            { name: t('algeria'), value: 'algeria' },
+                            { name: t('argentina'), value: 'argentina' },
+                            { name: t('australia'), value: 'australia' },
+                            { name: t('brazil'), value: 'brazil' },
+                            { name: t('canada'), value: 'canada' },
+                            { name: t('chad'), value: 'chad' },
+                            { name: t('china'), value: 'china' },
+                            { name: t('france'), value: 'france' },
+                            { name: t('germany'), value: 'germany' },
+                            { name: t('ghana'), value: 'ghana' },
+                            { name: t('hongKong'), value: 'hongKong' },
+                            { name: t('india'), value: 'india' },
+                            { name: t('indonesia'), value: 'indonesia' },
+                            { name: t('iran'), value: 'iran' },
+                            { name: t('iraq'), value: 'iraq' },
+                            { name: t('italy'), value: 'italy' },
+                            { name: t('kenya'), value: 'kenya' },
+                            { name: t('lebanon'), value: 'lebanon' },
+                            { name: t('libya'), value: 'libya' },
+                            { name: t('malaysia'), value: 'malaysia' },
+                            { name: t('morocco'), value: 'morocco' },
+                            { name: t('netherlands'), value: 'netherlands' },
+                            { name: t('nigeria'), value: 'nigeria' },
+                            { name: t('pakistan'), value: 'pakistan' },
+                            { name: t('philippines'), value: 'philippines' },
+                            { name: t('poland'), value: 'poland' },
+                            { name: t('russia'), value: 'russia' },
+                            { name: t('singapore'), value: 'singapore' },
+                            { name: t('southAfrica'), value: 'southAfrica' },
+                            { name: t('southSudan'), value: 'southSudan' },
+                            { name: t('spain'), value: 'spain' },
+                            { name: t('sudan'), value: 'sudan' },
+                            { name: t('syria'), value: 'syria' },
+                            { name: t('thailand'), value: 'thailand' },
+                            { name: t('turkey'), value: 'turkey' },
+                            { name: t('tunisia'), value: 'tunisia' },
+                            { name: t('ukraine'), value: 'ukraine' },
+                            { name: t('uae'), value: 'uae' },
+                            { name: t('uk'), value: 'uk' },
+                            { name: t('us'), value: 'us' },
+                            { name: t('vietnam'), value: 'vietnam' },
+                            { name: t('yemen'), value: 'yemen' }
+                        ].map((country) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={country}
-                                variant={filters.countries.includes(country) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("countries", country)}
-
+                                key={country.value}
+                                variant={filters.countries.includes(country.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("countries", country.value)}
                             >
-                                {country}
+                                {country.name}
                             </Badge>
                         ))}
                     </div>
                 </AccordionContent>
             </AccordionItem>
+
             {/* Payment methods  */}
             <AccordionItem value="paymentMethods" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Payment Methods
+                    {t('paymentMethods')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
-                    {/* <p className="text-xs text-gray-400 mb-3">
-                        Countries supported by firms (Certain restrictions apply for specific challenges)
-                    </p> */}
                     <div className="flex flex-wrap gap-2">
-                        {["Alipay", "American Express", "Apple Pay", "Bank Transfer", "Credit/Debit Card", "Crypto", "Google Pay", "Neteller", "Paypal", "Skrill", "VISA", "Wise"].map((method) => (
+                        {[
+                            { name: t('alipay'), value: 'alipay' },
+                            { name: t('americanExpress'), value: 'americanExpress' },
+                            { name: t('applePay'), value: 'applePay' },
+                            { name: t('bankTransfer'), value: 'bankTransfer' },
+                            { name: t('creditDebitCard'), value: 'creditDebitCard' },
+                            { name: t('crypto'), value: 'crypto' },
+                            { name: t('googlePay'), value: 'googlePay' },
+                            { name: t('neteller'), value: 'neteller' },
+                            { name: t('paypal'), value: 'paypal' },
+                            { name: t('skrill'), value: 'skrill' },
+                            { name: t('visa'), value: 'visa' },
+                            { name: t('wise'), value: 'wise' }
+                        ].map((method) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={method}
-                                variant={filters.paymentMethods.includes(method) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("paymentMethods", method)}
-
+                                key={method.value}
+                                variant={filters.paymentMethods.includes(method.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("paymentMethods", method.value)}
                             >
-                                {method}
+                                {method.name}
                             </Badge>
                         ))}
                     </div>
@@ -198,22 +228,27 @@ export default function FirmAllFilters() {
             {/* Payout methods  */}
             <AccordionItem value="payoutMethods" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Payout Methods
+                    {t('payoutMethods')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
-                    {/* <p className="text-xs text-gray-400 mb-3">
-                        Countries supported by firms (Certain restrictions apply for specific challenges)
-                    </p> */}
                     <div className="flex flex-wrap gap-2">
-                        {["Bank Transfer","Crypto","Mastercard","Neteller","Paypal","Riseworks","Skrill","Wise"].map((method) => (
+                        {[
+                            { name: t('bankTransfer'), value: 'bankTransfer' },
+                            { name: t('crypto'), value: 'crypto' },
+                            { name: t('mastercard'), value: 'mastercard' },
+                            { name: t('neteller'), value: 'neteller' },
+                            { name: t('paypal'), value: 'paypal' },
+                            { name: t('riseworks'), value: 'riseworks' },
+                            { name: t('skrill'), value: 'skrill' },
+                            { name: t('wise'), value: 'wise' }
+                        ].map((method) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={method}
-                                variant={filters.payoutMethods.includes(method) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("payoutMethods", method)}
-
+                                key={method.value}
+                                variant={filters.payoutMethods.includes(method.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("payoutMethods", method.value)}
                             >
-                                {method}
+                                {method.name}
                             </Badge>
                         ))}
                     </div>
@@ -223,22 +258,24 @@ export default function FirmAllFilters() {
             {/* drawdown  */}
             <AccordionItem value="drawdown" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Drawdown
+                    {t('drawdown')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
-                    {/* <p className="text-xs text-gray-400 mb-3">
-                        Countries supported by firms (Certain restrictions apply for specific challenges)
-                    </p> */}
                     <div className="flex flex-wrap gap-2">
-                        {["Balance Based","Equity Based","Trailing EOD","Trailing Intraday","Smart DD"].map((method) => (
+                        {[
+                            { name: t('balanceBased'), value: 'balanceBased' },
+                            { name: t('equityBased'), value: 'equityBased' },
+                            { name: t('trailingEod'), value: 'trailingEod' },
+                            { name: t('trailingIntraday'), value: 'trailingIntraday' },
+                            { name: t('smartDd'), value: 'smartDd' }
+                        ].map((method) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={method}
-                                variant={filters.drawdown.includes(method) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("drawdown", method)}
-
+                                key={method.value}
+                                variant={filters.drawdown.includes(method.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("drawdown", method.value)}
                             >
-                                {method}
+                                {method.name}
                             </Badge>
                         ))}
                     </div>
@@ -248,22 +285,25 @@ export default function FirmAllFilters() {
             {/* otherFeatures  */}
             <AccordionItem value="otherFeatures" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Other Features
+                    {t('otherFeatures')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
-                    {/* <p className="text-xs text-gray-400 mb-3">
-                        Countries supported by firms (Certain restrictions apply for specific challenges)
-                    </p> */}
                     <div className="flex flex-wrap gap-2">
-                        {["Expert Advisor","News Trading","Overnight Holding","Weekend Holding","Swap Free Account","Trade Copying"].map((method) => (
+                        {[
+                            { name: t('expertAdvisor'), value: 'expertAdvisor' },
+                            { name: t('newsTrading'), value: 'newsTrading' },
+                            { name: t('overnightHolding'), value: 'overnightHolding' },
+                            { name: t('weekendHolding'), value: 'weekendHolding' },
+                            { name: t('swapFreeAccount'), value: 'swapFreeAccount' },
+                            { name: t('tradeCopying'), value: 'tradeCopying' }
+                        ].map((method) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={method}
-                                variant={filters.otherFeatures.includes(method) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("otherFeatures", method)}
-
+                                key={method.value}
+                                variant={filters.otherFeatures.includes(method.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("otherFeatures", method.value)}
                             >
-                                {method}
+                                {method.name}
                             </Badge>
                         ))}
                     </div>
@@ -273,7 +313,7 @@ export default function FirmAllFilters() {
             {/* Years in Operation */}
             <AccordionItem value="yearsInOperation" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Years in Operation
+                    {t('yearsInOperation')}
                 </AccordionTrigger>
                 <AccordionContent>
                     <CustomSlider
@@ -287,19 +327,26 @@ export default function FirmAllFilters() {
             {/* Assets */}
             <AccordionItem value="assets" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Assets
+                    {t('assets')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
                     <div className="flex flex-wrap gap-2">
-                        {["FX", "Energy", "Stocks", "Crypto", "Indices", "Other Commodities", "Metals"].map((asset) => (
+                        {[
+                            { name: t('fx'), value: 'fx' },
+                            { name: t('energy'), value: 'energy' },
+                            { name: t('stocks'), value: 'stocks' },
+                            { name: t('crypto'), value: 'crypto' },
+                            { name: t('indices'), value: 'indices' },
+                            { name: t('otherCommodities'), value: 'otherCommodities' },
+                            { name: t('metals'), value: 'metals' }
+                        ].map((asset) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={asset}
-                                variant={filters.assets.includes(asset) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("assets", asset)}
-
+                                key={asset.value}
+                                variant={filters.assets.includes(asset.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("assets", asset.value)}
                             >
-                                {asset}
+                                {asset.name}
                             </Badge>
                         ))}
                     </div>
@@ -309,18 +356,32 @@ export default function FirmAllFilters() {
             {/* Platforms */}
             <AccordionItem value="platforms" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Platforms
+                    {t('platforms')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
                     <div className="flex flex-wrap gap-2">
-                        {["Bookmap", "cTrader", "DXTrade", "Match Trader", "MT4", "MT5", "NinjaTrader", "ProjectX", "Quantower", "Rithmic", "TopstepX", "Tradingview", "Tradovate"].map((platform) => (
+                        {[
+                            { name: t('bookmap'), value: 'bookmap' },
+                            { name: t('cTrader'), value: 'cTrader' },
+                            { name: t('dxTrade'), value: 'dxTrade' },
+                            { name: t('matchTrader'), value: 'matchTrader' },
+                            { name: t('mt4'), value: 'mt4' },
+                            { name: t('mt5'), value: 'mt5' },
+                            { name: t('ninjaTrader'), value: 'ninjaTrader' },
+                            { name: t('projectX'), value: 'projectX' },
+                            { name: t('quantower'), value: 'quantower' },
+                            { name: t('rithmic'), value: 'rithmic' },
+                            { name: t('topstepX'), value: 'topstepX' },
+                            { name: t('tradingview'), value: 'tradingview' },
+                            { name: t('tradovate'), value: 'tradovate' }
+                        ].map((platform) => (
                             <Badge
-                                key={platform}
-                                variant={filters.platforms.includes(platform) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("platforms", platform)}
+                                key={platform.value}
+                                variant={filters.platforms.includes(platform.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("platforms", platform.value)}
                                 className="cursor-pointer"
                             >
-                                {platform}
+                                {platform.name}
                             </Badge>
                         ))}
                     </div>
@@ -330,19 +391,24 @@ export default function FirmAllFilters() {
             {/* Program Type */}
             <AccordionItem value="programType" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Program Type
+                    {t('programType')}
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-4">
                     <div className="flex flex-wrap gap-2">
-                        {["Instant", "1 Step", "2 Step", "3 Step", "4 Step"].map((type) => (
+                        {[
+                            { name: t('instant'), value: 'instant' },
+                            { name: t('oneStep'), value: 'oneStep' },
+                            { name: t('twoStep'), value: 'twoStep' },
+                            { name: t('threeStep'), value: 'threeStep' },
+                            { name: t('fourStep'), value: 'fourStep' }
+                        ].map((type) => (
                             <Badge
                                 className="cursor-pointer"
-                                key={type}
-                                variant={filters.programType.includes(type) ? "defaultBH" : "outline"}
-                                onClick={() => toggleMultiSelect("programType", type)}
-
+                                key={type.value}
+                                variant={filters.programType.includes(type.value) ? "defaultBH" : "outline"}
+                                onClick={() => toggleMultiSelect("programType", type.value)}
                             >
-                                {type}
+                                {type.name}
                             </Badge>
                         ))}
                     </div>
@@ -352,7 +418,7 @@ export default function FirmAllFilters() {
             {/* Max Allocation */}
             <AccordionItem value="maxAllocation" className="border-gray-800">
                 <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-                    Max Allocation
+                    {t('maxAllocation')}
                 </AccordionTrigger>
                 <AccordionContent>
                     <CustomSlider
@@ -362,21 +428,21 @@ export default function FirmAllFilters() {
                     />
                 </AccordionContent>
             </AccordionItem>
-
         </Accordion>
 
-        {/* Reset Filter Button */}
         <Button
             variant="link"
             className="w-full text-success hover:bg-transparent"
             onClick={resetFilters}
         >
-            Reset filter
+            {t('resetFilter')}
         </Button>
     </>
+
     const handleSetCategory = () => {
         handleSetSearchParams({ filterOpen: '' }, searchParams, router)
     }
+    
     return (
         <>
             <div className={cn('w-sm hidden lg:block pr-8 transition-all duration-300 space-y-4 rounded-lg bg-background text-white overflow-hidden', !filterOpen && 'w-0 pr-0')}>
@@ -384,23 +450,15 @@ export default function FirmAllFilters() {
             </div>
             {
                 isMobile && <Dialog open={filterOpen} onOpenChange={handleSetCategory}>
-
                     <DialogContent
                         className="max-w-full! h-full p-4 overflow-auto bg-background text-white lg:hidden flex justify-center items-center"
                     >
-
-                        <div className="w-full max-w-md">
+                        <div className="w-full max-w-md max-h-[90vh] overflow-auto">
                             {items}
                         </div>
-
                     </DialogContent>
                 </Dialog>
             }
         </>
     )
 }
-
-
-
-
-// ["MT5", "cTrader", "Match Trader", "TradeLocker", "DXTrade", "MT4", "TradingView", "Breakout Terminal", "BrightFunded Platform (DxTrade)", "Bybit", "CFT Platform", "Platform 5", "ThinkTrader", "TraderEvolution", "Volumetrica FX"]

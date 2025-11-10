@@ -5,7 +5,10 @@ import DiscountCard from "@/components/Global/DiscountCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { TDummyCompany } from "@/data";
-export default function BS_Row({ company }: { company: TDummyCompany }) {
+import { getTranslations } from "next-intl/server";
+import BS_ArrowBtn from "./BS_ArrowBtn";
+export default async function BS_Row({ company }: { company: TDummyCompany }) {
+    const t = await getTranslations('BestSellers')
     return (
         <LinearBorder className="rounded-2xl max-w-full" className2="rounded-2xl">
             <div className="p-4 md:p-8 flex justify-between items-center gap-4 md:gap-10">
@@ -24,14 +27,9 @@ export default function BS_Row({ company }: { company: TDummyCompany }) {
                         linearClassName="hidden md:block"
                         variant={'outline'}
                     >
-                        See all offers
+                        {t('seeAllOffers')}
                     </Button>
-                    <Button
-                        size={'icon'}
-                        variant={'outline2'}
-                    >
-                        <ArrowRight />
-                    </Button>
+                    <BS_ArrowBtn />
                 </div>
             </div>
         </LinearBorder>

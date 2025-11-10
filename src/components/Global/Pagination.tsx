@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { handleSetSearchParams } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import useIsArabic from "@/hooks/useIsArabic";
 
 interface PaginationWithParamsProps {
   totalPages: number;
@@ -11,6 +12,8 @@ interface PaginationWithParamsProps {
 export function Pagination({
   totalPages,
 }: PaginationWithParamsProps) {
+  const isArabic = useIsArabic()
+  const t = useTranslations('Pagination');
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -24,7 +27,6 @@ export function Pagination({
     createPageURL(page)
   };
 
-
   if (totalPages < 2) {
     return ''
   }
@@ -32,17 +34,17 @@ export function Pagination({
   return (
     <div className="flex items-center justify-center">
       <button
-        className={`group rounded-l-full relative h-10 min-w-8 px-3 flex items-center justify-center border font-medium text-sm transition-all duration-200 ease-out border-primary/40
+        className={`group relative h-10 min-w-8 px-3 flex items-center justify-center border font-medium text-sm transition-all duration-200 ease-out border-primary/40
           ${currentPage === 1
           && 'cursor-not-allowed opacity-50'
-
           }
+           ${isArabic ? 'rounded-r-full' : 'rounded-l-full'}
         `}
         onClick={() => goToPage(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
       >
-        Previous
-        <span className="sr-only">Previous page</span>
+        {t('previous')}
+        <span className="sr-only">{t('previousPage')}</span>
       </button>
 
       <div className="flex items-center">
@@ -63,6 +65,7 @@ export function Pagination({
                     hover:-translate-y-0.5 active:translate-y-0
                   `
               }
+              
               `}
             key={`page-${page}`}
             onClick={() => goToPage(page as number)}
@@ -78,17 +81,17 @@ export function Pagination({
 
       <button
         className={`
-         group rounded-r-full relative h-10 min-w-8 px-3 flex items-center justify-center border font-medium text-sm transition-all duration-200 ease-out border-primary/40
+         group  relative h-10 min-w-8 px-3 flex items-center justify-center border font-medium text-sm transition-all duration-200 ease-out border-primary/40
           ${currentPage === totalPages
             && 'cursor-not-allowed opacity-50'
-
           }
+          ${isArabic ? 'rounded-l-full' : 'rounded-r-full'}
         `}
         onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
       >
-       Next
-        <span className="sr-only">Next page</span>
+       {t('next')}
+        <span className="sr-only">{t('nextPage')}</span>
       </button>
     </div>
   );

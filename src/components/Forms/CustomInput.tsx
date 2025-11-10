@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { JSX, useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import useIsArabic from "@/hooks/useIsArabic";
 
 type TInputProps = {
   type: string;
@@ -40,7 +42,7 @@ const CustomInput = ({
     control,
     formState: { errors },
   } = useFormContext();
-
+  const isArabic = useIsArabic()
   useEffect(() => {
     if (type === "number") {
       const inputElement = document.getElementById(name);
@@ -76,7 +78,7 @@ const CustomInput = ({
               Icon && <div className="absolute text-lg w-8 h-full flex justify-end items-center z-10">{Icon}</div>
             }
             {
-              RightIcon && <div onClick={handleRightClick} className="absolute z-10 text-sm h-full flex justify-center items-center right-0 cursor-pointer"
+              RightIcon && <div onClick={handleRightClick} className={cn('absolute z-10 text-sm h-full flex justify-end  items-center  cursor-pointer', isArabic ? 'left-0 pl-2' : 'right-0 pr-2')}
                 style={{
                   width: RightIconWidth || 8
                 }}
@@ -91,10 +93,10 @@ const CustomInput = ({
               min={type === "number" ? 0 : undefined}
               step={type === "number" ? 0.01 : undefined}
               className={cn("w-full text-sm  disabled:opacity-95",
-                fieldClassName, Icon && 'pl-9'
+                fieldClassName, Icon && (isArabic ? 'pr-9': 'pl-9')
               )}
               style={{
-                ...(RightIcon && { paddingRight: RightIconWidth || 8 })
+                ...(RightIcon && { [isArabic ? 'paddingLeft' : 'paddingRight']: RightIconWidth || 8 })
               }}
             />
           </div>

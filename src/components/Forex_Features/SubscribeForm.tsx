@@ -4,10 +4,14 @@ import CustomForm from '../Forms/CustomForm';
 import { FieldValues } from 'react-hook-form';
 import { CiMail } from "react-icons/ci";
 import { Button } from '../ui/button';
+import { useTranslations } from 'next-intl';
+
 const defaultValues = {
     email: "",
 }
 export default function SubscribeForm() {
+    const t = useTranslations('Subscribe');
+
     const handleSubmit = async (data: FieldValues) => {
         console.log(data)
     }
@@ -22,11 +26,10 @@ export default function SubscribeForm() {
                     type='email'
                     name='email'
                     fieldClassName='h-11'
-                    placeholder='Your Email'
+                    placeholder={t('emailPlaceholder')}
                     Icon={<CiMail />}
                     RightIconWidth={126}
-                    RightIcon={<Button>Subscribe</Button>}
-
+                    RightIcon={<Button>{t('subscribeButton')}</Button>}
                 ></CustomInput>
             </CustomForm>
         </div>

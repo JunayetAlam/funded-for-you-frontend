@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     domains: [
       'www.worldometers.info',
+      'upload.wikimedia.org',
       'localhost',
     ],
   },

@@ -3,8 +3,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { TableHead, TableHeader, TableRow } from "../ui/table";
 import { handleSetSearchParams } from "@/lib/utils";
 import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import { ReactNode } from "react";
 
-export default function SortTableHeader({ headers }: { headers: { label: string; field: string }[] }) {
+export default function SortTableHeader({ headers, skipSort = false }: { headers: { label: string | ReactNode; field: string }[], skipSort?: boolean }) {
     const searchParams = useSearchParams();
     const router = useRouter();
 
@@ -33,11 +34,15 @@ export default function SortTableHeader({ headers }: { headers: { label: string;
                         <div className="flex items-center gap-2">
                             {header.label}
 
-                            {sortBy === header.field && <ChevronUp size={16} />}
+                            {
+                                !skipSort && <>
+                                    {sortBy === header.field && <ChevronUp size={16} />}
 
-                            {sortBy === `-${header.field}` && <ChevronDown size={16} />}
+                                    {sortBy === `-${header.field}` && <ChevronDown size={16} />}
 
-                            {(sortBy !== `-${header.field}` && sortBy !== `${header.field}`) && <ChevronsUpDown size={16} />}
+                                    {(sortBy !== `-${header.field}` && sortBy !== `${header.field}`) && <ChevronsUpDown size={16} />}
+                                </>
+                            }
                         </div>
                     </TableHead>
                 ))}

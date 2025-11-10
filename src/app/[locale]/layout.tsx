@@ -9,6 +9,7 @@ import { Providers } from "./providers";
 import { ThemeProvider } from "@/components/Global/them-provider";
 import SetTheme from "@/components/Global/SetTheme";
 import TopGradient from "@/components/Global/TopGradient";
+import { getMessages } from 'next-intl/server';
 const montserrat = Montserrat({
     variable: "--font-montserrat",
     weight: ['100', '300', '200', '400', '500', '600', '700', '800', '900'],
@@ -25,13 +26,12 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children, params }: Props) {
     const { locale } = await params;
-    console.log({ locale })
+ 
     if (!hasLocale(routing.locales, locale)) {
         notFound();
     }
-    console.log(locale)
     return (
-        <html dir={locale === 'ar' ? 'rtl' : 'ltr' } lang="en">
+        <html dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
             <body className={`${montserrat.variable} relative`}>
                 <TopGradient
                     className='absolute top-0 left-0 w-full flex justify-center items-center z-10'

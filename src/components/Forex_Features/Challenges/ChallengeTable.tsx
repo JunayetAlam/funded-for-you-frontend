@@ -7,7 +7,7 @@ import ChallengeRow from './ChallengeRow';
 
 export default function ChallengeTable() {
   return (
-    <div className="max-w-full w-full space-y-6">
+    <div className="max-w-full w-full space-y-8">
       <Table>
         <SortTableHeader
           headers={[

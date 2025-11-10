@@ -6,8 +6,10 @@ import { FieldValues } from 'react-hook-form';
 import CustomInput from './CustomInput';
 import { Button } from '../ui/button';
 import { Search } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export default function SearchForm() {
+    const t = useTranslations('Search')
     const searchParams = useSearchParams();
     const router = useRouter()
     const search = searchParams.get('search') || ''
@@ -29,7 +31,7 @@ export default function SearchForm() {
                     type='search'
                     name='search'
                     fieldClassName='h-11'
-                    placeholder='Search Here'
+                    placeholder={t('searchPlaceholder')}
                     RightIconWidth={45}
                     RightIcon={<Button size={'sm'} ><Search /></Button>}
                 ></CustomInput>

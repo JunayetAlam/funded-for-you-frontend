@@ -11,6 +11,14 @@ export type TDummyCompany = {
     discount: number;
     image: StaticImageData;
     platforms: StaticImageData[];
+    spreads: {
+        id: string;
+        value: string;
+    }[]
+    spreadPlatform: {
+        name: string;
+        image: StaticImageData;
+    }
 };
 
 export const companyDummyData: TDummyCompany[] = [
@@ -24,6 +32,32 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 10,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            {
+                id: 'group1',
+                value: '2-5'
+            },
+            {
+                id: 'group2',
+                value: '4-12'
+            },
+            {
+                id: 'group3',
+                value: '10-20'
+            },
+            {
+                id: 'group4',
+                value: '0.5-1'
+            },
+            {
+                id: 'group5',
+                value: '3-6'
+            },
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 2,
@@ -35,6 +69,32 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 12,
         image: defaultCompanyImg,
         platforms: [platformImage, platformImage],
+        spreads: [
+            {
+                id: 'group1',
+                value: '1-3'
+            },
+            {
+                id: 'group2',
+                value: '3-8'
+            },
+            {
+                id: 'group3',
+                value: '8-15'
+            },
+            {
+                id: 'group4',
+                value: '0.2-0.8'
+            },
+            {
+                id: 'group5',
+                value: '5-10'
+            }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 3,
@@ -46,6 +106,33 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 8,
         image: defaultCompanyImg,
         platforms: [platformImage, platformImage],
+        spreads: [
+            {
+                id: 'group1',
+                value: '1.5-4'
+            },
+            {
+                id: 'group2',
+                value: '5-9'
+            },
+            {
+                id: 'group3',
+                value: '12-25'
+            },
+            {
+                id: 'group4',
+                value: '0.3-1.2'
+            },
+            {
+                id: 'group5',
+                value: '4-7.5'
+            }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
+
     },
     {
         id: 4,
@@ -57,6 +144,32 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 15,
         image: defaultCompanyImg,
         platforms: [platformImage, platformImage, platformImage, platformImage, platformImage, platformImage],
+        spreads: [
+            {
+                id: 'group1',
+                value: '2-6'
+            },
+            {
+                id: 'group2',
+                value: '6-10'
+            },
+            {
+                id: 'group3',
+                value: '15-30'
+            },
+            {
+                id: 'group4',
+                value: '0.4-1'
+            },
+            {
+                id: 'group5',
+                value: '5-8'
+            }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 5,
@@ -68,6 +181,17 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 10,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            { id: 'group1', value: '1-2.5' },
+            { id: 'group2', value: '3-7' },
+            { id: 'group3', value: '10-18' },
+            { id: 'group4', value: '0.2-0.9' },
+            { id: 'group5', value: '4-6.5' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 6,
@@ -79,6 +203,17 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 9,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            { id: 'group1', value: '2-4' },
+            { id: 'group2', value: '4.5-9.5' },
+            { id: 'group3', value: '11-22' },
+            { id: 'group4', value: '0.6-1.3' },
+            { id: 'group5', value: '3-7' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 7,
@@ -89,7 +224,18 @@ export const companyDummyData: TDummyCompany[] = [
         maxAllocation: 440000,
         discount: 11,
         image: defaultCompanyImg,
-        platforms: [platformImage,platformImage,platformImage],
+        platforms: [platformImage, platformImage, platformImage],
+        spreads: [
+            { id: 'group1', value: '1.2-3.5' },
+            { id: 'group2', value: '5-8.5' },
+            { id: 'group3', value: '9-17' },
+            { id: 'group4', value: '0.4-1' },
+            { id: 'group5', value: '4.2-6.8' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 8,
@@ -101,6 +247,17 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 13,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            { id: 'group1', value: '2.5-5' },
+            { id: 'group2', value: '7-12' },
+            { id: 'group3', value: '14-26' },
+            { id: 'group4', value: '0.3-1' },
+            { id: 'group5', value: '3-7' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 9,
@@ -112,6 +269,17 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 10,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            { id: 'group1', value: '1.8-3.8' },
+            { id: 'group2', value: '6-11' },
+            { id: 'group3', value: '13-24' },
+            { id: 'group4', value: '0.5-1.1' },
+            { id: 'group5', value: '4-7.2' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
     {
         id: 10,
@@ -123,5 +291,16 @@ export const companyDummyData: TDummyCompany[] = [
         discount: 12,
         image: defaultCompanyImg,
         platforms: [platformImage],
+        spreads: [
+            { id: 'group1', value: '2-5' },
+            { id: 'group2', value: '5.5-10' },
+            { id: 'group3', value: '16-28' },
+            { id: 'group4', value: '0.4-1.4' },
+            { id: 'group5', value: '3.5-6.5' }
+        ],
+        spreadPlatform: {
+            name: 'MT5',
+            image: platformImage
+        }
     },
 ];

@@ -3,6 +3,7 @@ import { useDispatch, TypedUseSelectorHook, useSelector } from "react-redux";
 import { persistReducer, persistStore } from "redux-persist";
 import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import authReducer from "../authSlice";
+import gmtReducer from "../gmtSlice";
 import { baseApi } from "../api/baseApi";
 import {
   FLUSH,
@@ -36,12 +37,18 @@ const authPersistConfig = {
   key: "auth",
   storage: storage,
 };
+const gmtPersistConfig = {
+  key: "funded-for-you-gmt",
+  storage: storage,
+};
 
 const persistedReducer = persistReducer(authPersistConfig, authReducer);
+const gmtPersistedReducer = persistReducer(gmtPersistConfig, gmtReducer);
 
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
   auth: persistedReducer,
+  gmt: gmtPersistedReducer,
 });
 
 export const store = configureStore({

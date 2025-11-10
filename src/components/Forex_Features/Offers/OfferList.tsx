@@ -5,7 +5,7 @@ import { Pagination } from '@/components/Global/Pagination';
 
 export default function OfferList() {
     return (
-        <div className='space-y-10'>
+        <div className='space-y-8'>
             {
                 dummyOffers.map((item, idx) => <SingleOffer offer={item} key={idx} />)
             }

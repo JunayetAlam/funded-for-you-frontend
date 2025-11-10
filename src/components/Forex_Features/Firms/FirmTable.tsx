@@ -6,21 +6,23 @@ import { companyDummyData } from "@/data";
 import FirmRow from "./FirmRow";
 import { Pagination } from "@/components/Global/Pagination";
 import SortTableHeader from "@/components/Global/SortTableHeader";
+import { getTranslations } from "next-intl/server";
 
-export default function FirmTable() {
+export default async function FirmTable() {
+    const t = await getTranslations('Firms');
 
     return (
-        <div className="max-w-full w-full">
+        <div className="max-w-full w-full space-y-8">
             <Table>
                 <SortTableHeader
                     headers={[
-                        { label: 'Firm', field: 'firm' },
-                        { label: 'Country', field: 'country' },
-                        { label: 'Years In Operation', field: 'yearsInOperation' },
-                        { label: 'Assets', field: 'assets' },
-                        { label: 'Platforms', field: 'platforms' },
-                        { label: 'Max Allocation', field: 'maxAllocation' },
-                        { label: 'Discount', field: 'discount' },
+                        { label: t('firm'), field: 'firm' },
+                        { label: t('country'), field: 'country' },
+                        { label: t('yearsInOperation'), field: 'yearsInOperation' },
+                        { label: t('assets'), field: 'assets' },
+                        { label: t('platforms'), field: 'platforms' },
+                        { label: t('maxAllocation'), field: 'maxAllocation' },
+                        { label: t('discount'), field: 'discount' },
                     ]}
                 />
                 <TableBody colSpan={7}>

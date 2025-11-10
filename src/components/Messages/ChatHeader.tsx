@@ -48,7 +48,7 @@ const ChatHeader = () => {
                 <div className="relative">
                     <Avatar className="w-10 h-10 shadow-md">
                         <AvatarImage src={`${AppConfig.backendUrl}${friendData?.profile}` || ''} alt="profile" />
-                        <AvatarFallback className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground font-medium uppercase">
+                        <AvatarFallback className="bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-medium uppercase">
                             {friendData?.firstName?.[0]}{friendData?.lastName?.[0]}
                         </AvatarFallback>
                     </Avatar>
