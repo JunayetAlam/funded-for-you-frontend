@@ -1,14 +1,15 @@
-import GaugeMeter from '@/components/Global/Icons/GaugeMeter';
-import { Badge } from '@/components/ui/badge';
+
 import { TableCell, TableRow } from '@/components/ui/table';
-import { ChallengeType, countryData, TDummyCompany } from '@/data';
+import { ChallengeType } from '@/data';
 import Image from 'next/image';
 import { formatCurrencyShort } from '@/lib/formatCurrencyShort ';
-import DiscountCard from '@/components/Global/DiscountCard';
 import { Button } from '@/components/ui/button';
 import BatteryIndicator from '@/components/Global/BatteryIndecator';
+import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function ChallengeRow({ challenge }: { challenge: ChallengeType }) {
+export default async function ChallengeRow({ challenge }: { challenge: ChallengeType }) {
+    const t = await getTranslations('Challenges');
 
     return (
         <TableRow className='font-semibold'>
@@ -41,18 +42,14 @@ export default function ChallengeRow({ challenge }: { challenge: ChallengeType }
                 <BatteryIndicator percentage={challenge.profitSplit} />
             </TableCell>
             <TableCell>
-                {challenge.payoutFreq} winning...
+                {challenge.payoutFreq} {t('winning')}
             </TableCell>
             <TableCell>
                 <div className='flex gap-0.5 items-center'>
-                    <p className='w-17'>  {formatCurrencyShort(challenge.price)}</p>
-                    <Button>Buy</Button>
+                    <p className='w-17'>{formatCurrencyShort(challenge.price)}</p>
+                    <Button>{t('buy')}</Button>
                 </div>
-
             </TableCell>
-            {/* <TableCell>
-                <DiscountCard />
-            </TableCell> */}
         </TableRow>
     );
 }

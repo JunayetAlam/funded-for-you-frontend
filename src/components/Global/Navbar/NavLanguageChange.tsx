@@ -45,7 +45,7 @@ export default function NavLanguageChange() {
       newPath = `/en${basePath}`;
     }
 
-    router.push(`${newPath}${queryString}`);
+    router.push(`${newPath}${queryString}#top`);
   };
 
   // Update language state when pathname changes externally

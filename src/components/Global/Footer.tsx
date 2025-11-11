@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Instagram } from 'lucide-react';
 import Container from './Container';
 import Subtitle from './Subtitle';
@@ -10,6 +9,7 @@ import { FiYoutube } from "react-icons/fi";
 import { LiaTelegramPlane } from "react-icons/lia";
 import { AiOutlineDiscord } from "react-icons/ai";
 import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 
 const Footer = async () => {
   const t = await getTranslations('Footer');

@@ -226,5 +226,44 @@
     "gmtz": "GMTZ",
     "currency": "Currency",
     "eventTitle": "Event Title"
+  },
+  "Offers": {
+    "octoberForexOffers": "October Forex Offers",
+    "exclusiveOffers": "Exclusive Offers",
+    "allCurrentOffers": "All Current Offers",
+    "off": "Off",
+    "code": "Code",
+    "match": "Match",
+    "companyImageAlt": "Company Image"
+  },
+  "Challenges": {
+    "filter": "Filter",
+    "assets": "Assets",
+    "size": "Size",
+    "fx": "FX",
+    "stocks": "Stocks",
+    "crypto": "Crypto",
+    "instant": "Instant",
+    "1step": "1 Step",
+    "2step": "2 Step",
+    "3step": "3 Step",
+    "4step": "4 Step",
+    "firm": "Firm",
+    "accountSize": "Account Size",
+    "steps": "Steps",
+    "profitTarget": "Profit Target",
+    "dailyLoss": "Daily Loss",
+    "maxLoss": "Max Loss",
+    "profitSplit": "Profit Split",
+    "payoutFrequency": "Payout Freq",
+    "price": "Price",
+    "winning": "winning...",
+    "buy": "Buy"
+  },
+  "SelectOption": {
+    "selectOneOrMultiple": "Select One or Multiple Options",
+    "select": "Select",
+    "multiple": "Multiple",
+    "custom": "Custom"
   }
 }

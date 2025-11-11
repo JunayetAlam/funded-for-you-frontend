@@ -1,18 +1,16 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import SwitchIcon from './Icons/SwitchIcon';
+import { Link, usePathname } from '@/i18n/navigation';
 
 export default function FFT_Buttons() {
   const t = useTranslations('Navbar'); // 👈 translations from your "Navbar" namespace
   const pathname = usePathname();
 
   // Extract path after second slash
-  const pathName = `/${pathname.split('/').slice(2).join('/')}`;
-  const isFutures = pathName.startsWith('/futures');
+  const isFutures = pathname.startsWith('/futures');
 
   return (
     <div className="border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10">

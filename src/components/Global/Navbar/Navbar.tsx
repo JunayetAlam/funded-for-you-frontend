@@ -1,6 +1,5 @@
 "use client";
 
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Container from '../Container';
 import { useState, useEffect } from 'react';
@@ -16,6 +15,7 @@ import NavLanguageChange from './NavLanguageChange';
 import ForexFeatureToggle from '../ForexFeatureToggle';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 const Navbar = () => {
   const t = useTranslations('Navbar');
@@ -23,7 +23,6 @@ const Navbar = () => {
   const isLogIn = !!userData;
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // ✅ Translated Nav Items
   const navItems = [
     { name: t('home'), href: '/', part: 1 },
     { name: t('offers'), href: '/exclusive-offers', part: 1 },

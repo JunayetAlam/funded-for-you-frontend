@@ -10,26 +10,33 @@ import { ThemeProvider } from "@/components/Global/them-provider";
 import SetTheme from "@/components/Global/SetTheme";
 import TopGradient from "@/components/Global/TopGradient";
 import { getMessages } from 'next-intl/server';
+
 const montserrat = Montserrat({
     variable: "--font-montserrat",
-    weight: ['100', '300', '200', '400', '500', '600', '700', '800', '900'],
+    weight: ['100','200','300','400','500','600','700','800','900'],
     subsets: ['latin']
 });
+
 type Props = {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
 };
+
 export const metadata: Metadata = {
-    title: "Funded ",
+    title: "Funded",
     description: "Template",
 };
 
 export default async function RootLayout({ children, params }: Props) {
     const { locale } = await params;
- 
+
     if (!hasLocale(routing.locales, locale)) {
         notFound();
     }
+
+    // Load messages for the current locale
+    const messages = await getMessages({locale});
+
     return (
         <html dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
             <body className={`${montserrat.variable} relative`}>
@@ -38,15 +45,14 @@ export default async function RootLayout({ children, params }: Props) {
                 />
                 <ThemeProvider>
                     <Providers>
-
-                        <NextIntlClientProvider>
+                        {/* Provide locale and messages */}
+                        <NextIntlClientProvider locale={locale} messages={messages}>
                             {children}
+                            <Footer />
                         </NextIntlClientProvider>
-                        <Footer />
                         <SetTheme />
                     </Providers>
                 </ThemeProvider>
-
             </body>
         </html>
     );
