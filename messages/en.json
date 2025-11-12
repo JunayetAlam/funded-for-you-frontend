@@ -265,5 +265,18 @@
     "select": "Select",
     "multiple": "Multiple",
     "custom": "Custom"
+  },
+  "About": {
+    "About Us": "About Us",
+    "Industry-Educated, Integrity-Driven": "Industry-Educated, Integrity-Driven",
+    "Prop Firm Match is proud to be a remote-first, diverse team that values inclusion as essential for innovation. Our variety of backgrounds—from ethnicity and gender to age—brings unique perspectives that fuel creative solutions and collaboration.": "Prop Firm Match is proud to be a remote-first, diverse team that values inclusion as essential for innovation...",
+    "Business was founded": "Business was founded",
+    "Arabic & English Spoken": "Arabic & English Spoken",
+    "Vision": "Vision",
+    "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.": "Prop Firm Match's vision is to provide traders worldwide...",
+    "Meet our": "Meet our",
+    "Founding Team": "Founding Team",
+    "CEO": "CEO",
+    "CTO": "CTO"
   }
 }

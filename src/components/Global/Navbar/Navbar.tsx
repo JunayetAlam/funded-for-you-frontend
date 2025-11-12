@@ -13,9 +13,9 @@ import { Input } from '../../ui/input';
 import NavbarLogo from './NavbarLogo';
 import NavLanguageChange from './NavLanguageChange';
 import ForexFeatureToggle from '../ForexFeatureToggle';
-import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import NavItems from './NavItems';
 
 const Navbar = () => {
   const t = useTranslations('Navbar');
@@ -23,13 +23,6 @@ const Navbar = () => {
   const isLogIn = !!userData;
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const navItems = [
-    { name: t('home'), href: '/', part: 1 },
-    { name: t('offers'), href: '/exclusive-offers', part: 1 },
-    { name: t('challenges'), href: '/challenges', part: 2 },
-    { name: t('bestSellers'), href: '/best-sellers', part: 3 },
-    { name: t('spreads'), href: '/spreads', part: 3 },
-  ];
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 100);
@@ -44,12 +37,10 @@ const Navbar = () => {
       }`}
     >
       <Container>
-        {/* ================= Desktop View ================= */}
         <div className="hidden lg:block">
           <div className="flex justify-between items-center py-2">
             {/* Left Section */}
             <div className="flex items-center gap-4">
-              {/* Logo (Small on Scroll) */}
               <div
                 className={`transition-all duration-500 ease-in-out ${
                   isScrolled
@@ -125,47 +116,7 @@ const Navbar = () => {
           </div>
 
           {/* Nav Items (Bottom Row) */}
-          <div className="grid grid-cols-5 pt-5">
-            <div className="grid grid-cols-2 col-span-2">
-              {navItems
-                .filter((i) => i.part === 1)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn('text-foreground/80 hover:text-foreground transition-colors')}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-            </div>
-            <div className="flex justify-center">
-              {navItems
-                .filter((i) => i.part === 2)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn('text-center text-foreground/80 hover:text-foreground transition-colors')}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-            </div>
-            <div className="grid grid-cols-2 col-span-2">
-              {navItems
-                .filter((i) => i.part === 3)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn('text-end text-foreground/80 hover:text-foreground transition-colors')}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-            </div>
-          </div>
+         <NavItems/>
         </div>
 
         {/* ================= Mobile View ================= */}
@@ -192,15 +143,7 @@ const Navbar = () => {
                 <SheetContent side="left" className="w-[280px] px-5">
                   <div className="flex flex-col gap-6 mt-8">
                     {/* Mobile Nav Items */}
-                    {navItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="text-lg text-foreground/80 hover:text-foreground transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
+                        <NavItems/>
 
                     {/* Mobile Auth Buttons */}
                     {!isLogIn && (

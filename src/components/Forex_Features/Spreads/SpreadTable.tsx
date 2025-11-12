@@ -45,7 +45,7 @@ export default async function SpreadTable() {
 
   const currencyIds = currencyWithLabel.map(item => item.id)
   return (
-    <div className="max-w-full w-full space-y-8">
+    <div className="max-w-full w-full space-y-8 overflow-hidden">
       <Table>
         <SortTableHeader
           headers={[

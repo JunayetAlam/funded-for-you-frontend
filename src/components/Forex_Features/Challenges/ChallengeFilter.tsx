@@ -19,7 +19,7 @@ export default function ChallengeFilter() {
     };
 
     return (
-        <div className='flex justify-between md:items-center flex-col lg:flex-row gap-5'>
+        <div className='flex justify-between md:items-center flex-col lg:flex-row gap-5 overflow-y-auto'>
             <div className='flex gap-2 md:gap-4 items-center'>
                 <Button
                     className='px-3! sm:px-6! text-xs sm:text-sm'
