@@ -1,71 +1,66 @@
-import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { CheckCircle2 } from 'lucide-react';
 import LinearBorder from '../Global/LinearBorder';
 import SectionTitle from '../Global/SectionTitle';
 import BatIcon from '../Global/Icons/BatIcon';
+import { getTranslations } from 'next-intl/server';
+import HowItWorksLine from './HowItWorksLine';
+import NumberByLanguage from '../Global/NumberByLanguage';
 
-export default function HowItWorks() {
+export default async function HowItWorks() {
+    const t = await getTranslations('HowItWorks');
     const steps = [
         {
             number: "01",
-            text: "Use our search and compare tools to find your preferred firm and challenge."
+            text: t('steps.step1')
         },
         {
             number: "02",
-            text: "Click \"Buy\" for your selected challenge."
+            text: t('steps.step2')
         },
         {
             number: "03",
-            text: "Provide your email address."
+            text: t('steps.step3')
         },
         {
             number: "04",
-            text: "Click Proceed to Checkout."
+            text: t('steps.step4')
         },
         {
             number: "05",
-            text: "Complete the purchase on the firm's page."
+            text: t('steps.step5')
         },
         {
             number: "06",
-            text: "To earn loyalty points, create an account or log in and upload your order confirmation. Points will be credited within 48 hours."
+            text: t('steps.step6')
         }
     ];
 
     return (
-        <div className="min-h-screen bg-background p-8">
-            <div className="max-w-3xl mx-auto space-y-8">
-                <SectionTitle
-                    title='How It Works'
-                    subtitle='Find the firm that matches your goals, with verified insights and easy comparisons'
-                />
+        <div className="max-w-3xl mx-auto space-y-8 pb-20 md:pb-30">
+            <SectionTitle
+                title={t('title')}
+                subtitle={t('subtitle')}
+            />
 
-                <div className="relative">
-                    {steps.map((step, index) => (
-                        <div key={step.number} className="relative flex gap-3 pb-5 items-center">
-                            {index < steps.length - 1 && (
-                                <div className="absolute left-5 top-[30px] bottom-0 border-r-2 border-primary border-dashed bg-border h-full" />
-                            )}
+            <div className="relative">
+                {steps.map((step, index) => (
+                    <div key={step.number} className="relative flex gap-3 pb-5 items-center">
+                        <HowItWorksLine isShow={index < steps.length - 1} />
 
-                            <LinearBorder className='max-h-max'>
-                                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background">
-                                    <span className="text-sm font-semibold">{step.number}</span>
-                                </div>
-                            </LinearBorder>
-                            <div className='flex gap-2 items-center'>
-                                <BatIcon />
-                                <div className="flex-1 ">
-                                    <div className="flex items-center gap-1 ">
-                                        {/* <CheckCircle2 className="h-4 w-4 text-primary" /> */}
-                                        <p className="text-sm md:text-base leading-relaxed font-semibold">{step.text}</p>
-                                    </div>
+                        <LinearBorder className='max-h-max'>
+                            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background">
+                                <NumberByLanguage className="text-sm font-semibold">{step.number}</NumberByLanguage>
+                            </div>
+                        </LinearBorder>
+                        <div className='flex gap-2 items-center'>
+                            <BatIcon />
+                            <div className="flex-1 ">
+                                <div className="flex items-center gap-1 ">
+                                    <p className="text-sm md:text-base leading-relaxed font-semibold">{step.text}</p>
                                 </div>
                             </div>
                         </div>
-                    ))}
-                </div>
+                    </div>
+                ))}
             </div>
         </div>
     );

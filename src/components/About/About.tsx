@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import LinearBorder from "../Global/LinearBorder";
 import SectionTitle from "../Global/SectionTitle";
 import { Separator } from "../ui/separator";
@@ -60,7 +59,7 @@ export default async function About() {
                         </h4>
                         <h1 className="text-2xl md:text-3xl font-semibold uppercase text-center max-w-5xl">
                             {t(
-                                "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey."
+                                "description"
                             )}
                         </h1>
                     </div>

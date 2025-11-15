@@ -269,7 +269,7 @@
   "About": {
     "About Us": "About Us",
     "Industry-Educated, Integrity-Driven": "Industry-Educated, Integrity-Driven",
-    "Prop Firm Match is proud to be a remote-first, diverse team that values inclusion as essential for innovation. Our variety of backgrounds—from ethnicity and gender to age—brings unique perspectives that fuel creative solutions and collaboration.": "Prop Firm Match is proud to be a remote-first, diverse team that values inclusion as essential for innovation...",
+    "description": "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.",
     "Business was founded": "Business was founded",
     "Arabic & English Spoken": "Arabic & English Spoken",
     "Vision": "Vision",
@@ -278,5 +278,17 @@
     "Founding Team": "Founding Team",
     "CEO": "CEO",
     "CTO": "CTO"
+  },
+  "HowItWorks": {
+    "title": "How It Works",
+    "subtitle": "Find the firm that matches your goals, with verified insights and easy comparisons",
+    "steps": {
+      "step1": "Use our search and compare tools to find your preferred firm and challenge.",
+      "step2": "Click \"Buy\" for your selected challenge.",
+      "step3": "Provide your email address.",
+      "step4": "Click Proceed to Checkout.",
+      "step5": "Complete the purchase on the firm's page.",
+      "step6": "To earn loyalty points, create an account or log in and upload your order confirmation. Points will be credited within 48 hours."
+    }
   }
 }
