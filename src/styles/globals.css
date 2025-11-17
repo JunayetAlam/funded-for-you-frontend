@@ -51,11 +51,11 @@
 :root {
   --radius: 0.65rem;
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #030310;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #030310;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #030310;
   --primary: #10b981;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f5;
@@ -74,7 +74,7 @@
   --chart-4: #047857;
   --chart-5: #065f46;
   --sidebar: #fafafa;
-  --sidebar-foreground: #0a0a0a;
+  --sidebar-foreground: #030310;
   --sidebar-primary: #10b981;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f4f4f5;
@@ -84,7 +84,7 @@
 }
 
 .dark {
-  --background: #0a0a0a;
+  --background: #030310;
   --foreground: #ffffff;
   --card: #18181b;
   --card-foreground: #ffffff;
@@ -125,11 +125,11 @@
 css:root {
   --radius: 0.65rem;
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #030310;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #030310;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #030310;
   --primary: #10b981;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f5;
@@ -148,7 +148,7 @@ css:root {
   --chart-4: #047857;
   --chart-5: #065f46;
   --sidebar: #fafafa;
-  --sidebar-foreground: #0a0a0a;
+  --sidebar-foreground: #030310;
   --sidebar-primary: #10b981;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f4f4f5;
@@ -158,7 +158,7 @@ css:root {
 }
 
 .dark {
-  --background: #0a0a0a;
+  --background: #030310;
   --foreground: #ffffff;
   --card: #18181b;
   --card-foreground: #ffffff;
@@ -198,17 +198,17 @@ css:root {
 
 .yellow-theme {
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #030310;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #030310;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #030310;
   --primary: #E6B100;
   --primary1: #F3C725;
   --primary2: #695300;
   --success: #10b981;
   --primary-dark: #B38E00;
-  --primary-foreground: #0a0a0a;
+  --primary-foreground: #030310;
   --secondary: #f4f4f5;
   --secondary-foreground: #18181b;
   --muted: #f4f4f5;
@@ -225,9 +225,9 @@ css:root {
   --chart-4: #695300;
   --chart-5: #403200;
   --sidebar: #fafafa;
-  --sidebar-foreground: #0a0a0a;
+  --sidebar-foreground: #030310;
   --sidebar-primary: #E6B100;
-  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-primary-foreground: #030310;
   --sidebar-accent: #f4f4f5;
   --sidebar-accent-foreground: #18181b;
   --sidebar-border: #e4e4e7;
@@ -235,7 +235,7 @@ css:root {
 }
 
 .yellow-theme.dark {
-  --background: #0a0a0a;
+  --background: #030310;
   --foreground: #ffffff;
   --card: #18181b;
   --card-foreground: #ffffff;
@@ -265,7 +265,7 @@ css:root {
   --sidebar: #18181b;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #E6B100;
-  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-primary-foreground: #030310;
   --sidebar-accent: #27272a;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #27272a;
@@ -273,7 +273,9 @@ css:root {
 }
 
 
-
+html {
+  scroll-behavior: smooth;
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;

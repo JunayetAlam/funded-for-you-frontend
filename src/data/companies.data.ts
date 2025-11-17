@@ -4,6 +4,7 @@ import platformImage from '@/assets/platform.png'
 export type TDummyCompany = {
     id: number;
     name: string;
+    slug: string;
     country: string;
     yearsInOperation: number;
     assets: string[];
@@ -25,6 +26,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 1,
         name: 'Alpha Futures',
+        slug: 'Alpha-Futures',
         country: 'US',
         yearsInOperation: 8,
         assets: ['Futures', 'Commodities'],
@@ -62,6 +64,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 2,
         name: 'Beta Investments',
+        slug: 'Beta-Investments',
         country: 'UK',
         yearsInOperation: 7,
         assets: ['Stocks', 'Indices'],
@@ -99,6 +102,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 3,
         name: 'Gamma Traders',
+        slug: 'Gamma-Traders',
         country: 'US',
         yearsInOperation: 9,
         assets: ['Crypto', 'Futures'],
@@ -137,6 +141,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 4,
         name: 'Delta Capital',
+        slug: 'Delta-Capital',
         country: 'UK',
         yearsInOperation: 2,
         assets: ['Commodities'],
@@ -174,6 +179,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 5,
         name: 'Epsilon Markets',
+        slug: 'Epsilon-Markets',
         country: 'US',
         yearsInOperation: 6,
         assets: ['Forex', 'Indices'],
@@ -196,6 +202,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 6,
         name: 'Zeta Finance',
+        slug: 'Zeta-Finance',
         country: 'UK',
         yearsInOperation: 8,
         assets: ['Futures', 'Stocks'],
@@ -218,6 +225,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 7,
         name: 'Omega Investments',
+        slug: 'Omega-Investments',
         country: 'US',
         yearsInOperation: 7,
         assets: ['Crypto', 'Forex'],
@@ -240,6 +248,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 8,
         name: 'Sigma Partners',
+        slug: 'Sigma-Partners',
         country: 'UK',
         yearsInOperation: 6,
         assets: ['Commodities', 'Stocks'],
@@ -262,6 +271,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 9,
         name: 'Nova Capital',
+        slug: 'Nova-Capital',
         country: 'US',
         yearsInOperation: 8,
         assets: ['Futures', 'Crypto'],
@@ -284,6 +294,7 @@ export const companyDummyData: TDummyCompany[] = [
     {
         id: 10,
         name: 'Prime Holdings',
+        slug: 'Prime-Holdings',
         country: 'UK',
         yearsInOperation: 5,
         assets: ['Stocks', 'Indices'],

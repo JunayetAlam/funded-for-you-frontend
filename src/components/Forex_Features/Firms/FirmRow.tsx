@@ -6,6 +6,7 @@ import Image from 'next/image';
 import PlatformCell from './PlatformCell';
 import { formatCurrencyShort } from '@/lib/formatCurrencyShort ';
 import DiscountCard from '@/components/Global/DiscountCard';
+import Link from 'next/link';
 
 export default function FirmRow({ company }: { company: TDummyCompany }) {
   const country = countryData(company.country);
@@ -13,14 +14,14 @@ export default function FirmRow({ company }: { company: TDummyCompany }) {
   return (
     <TableRow>
       <TableCell>
-        <div className="flex items-center gap-2">
+        <Link href={`/firms/${company.slug}`} className="flex items-center gap-2">
           <div className="bg-primary3 max-w-max p-2 rounded-full">
             <div className="w-5 xl:w-6 aspect-square relative">
               <Image src={company.image} alt="image" fill className="object-cover" />
             </div>
           </div>
           <h2 className="text-base md:text-lg xl:text-xl font-semibold">{company.name}</h2>
-        </div>
+        </Link>
       </TableCell>
       <TableCell>
         <div className='flex items-center gap-1 justify-center'>

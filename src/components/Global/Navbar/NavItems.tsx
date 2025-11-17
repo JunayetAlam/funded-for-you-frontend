@@ -1,10 +1,11 @@
 'use client'
+import useIsActive from "@/hooks/useIsActive";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 export default function NavItems() {
     const t = useTranslations('Navbar');
-    const pathName = usePathname()
+    const isActive = useIsActive()
     const navItems = [
         { name: t('home'), href: '/', part: 1 },
         { name: t('offers'), href: '/exclusive-offers', part: 1 },
@@ -13,14 +14,6 @@ export default function NavItems() {
         { name: t('spreads'), href: '/spreads', part: 3 },
     ];
 
-    const isActive = (path: string) => {
-        if(path  === '/'){
-            const active = pathName === path && 'border-b-2 border-primary';
-            return active
-        }
-        const active = pathName.startsWith(path) && 'border-b-2 border-primary'
-        return active
-    }
 
     const linkClass = (path: string) => {
         return cn('text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all duration-100', isActive(path) && 'border-b-3 border-primary hover:border-primary')

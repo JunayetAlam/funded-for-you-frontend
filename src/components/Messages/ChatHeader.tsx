@@ -37,7 +37,6 @@ const ChatHeader = () => {
     }
 
     const friendData = data?.data;
-    console.log(friendData)
     console.log(`${AppConfig.backendUrl}${friendData?.profile}`)
     return (
         <div className="border-b border-gray-200 p-4 flex items-center justify-between">

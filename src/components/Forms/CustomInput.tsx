@@ -64,7 +64,6 @@ const CustomInput = ({
       control={control}
       rules={{ required: required ? "This field is required" : false }}
       render={({ field }) => {
-        console.log(field)
         return  <div className={cn("flex flex-col", className)}>
           {label && (
             <label
