@@ -7,8 +7,8 @@ export default async function About() {
     const t = await getTranslations("About");
 
     const members = [
-        { name: "Hassan Chami", role: t("CEO") },
-        { name: "Omar Al Saif", role: t("CTO") },
+        { name: "Hassan Chami", role: t("ceo") },
+        { name: "Omar Al Saif", role: t("cto") },
     ];
 
     return (
@@ -16,23 +16,21 @@ export default async function About() {
             {/* About Us */}
             <div>
                 <h3 className="text-transparent bg-clip-text bg-linear-to-t from-primary1 to-primary2 font-bold text-lg md:text-xl lg:text-2xl text-center">
-                    {t("About Us")}
+                    {t("aboutUs")}
                 </h3>
                 <SectionTitle
-                    title={t("Industry-Educated, Integrity-Driven")}
-                    subtitle={t(
-                        "Prop Firm Match is proud to be a remote-first, diverse team that values inclusion as essential for innovation. Our variety of backgrounds—from ethnicity and gender to age—brings unique perspectives that fuel creative solutions and collaboration."
-                    )}
+                    title={t("title")}
+                    subtitle={t("subtitle")}
                 />
             </div>
 
             {/* Founded & Languages */}
-            <div className="flex gap-8 justify-center items-center">
+            <div className="flex gap-8 justify-center items-center ">
                 <div className="space-y-2 max-w-max text-center">
                     <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-t from-primary1 to-primary2">
                         2023
                     </h1>
-                    <p>{t("Business was founded")}</p>
+                    <p>{t("founded")}</p>
                 </div>
                 <div className="h-15">
                     <Separator orientation="vertical" />
@@ -41,7 +39,7 @@ export default async function About() {
                     <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-t from-primary1 to-primary2">
                         8+
                     </h1>
-                    <p>{t("Arabic & English Spoken")}</p>
+                    <p>{t("language")}</p>
                 </div>
             </div>
 
@@ -55,12 +53,10 @@ export default async function About() {
 
                     <div className="space-y-8">
                         <h4 className="text-base md:text-lg font-semibold text-primary text-center uppercase">
-                            {t("Vision")}
+                            {t("vision")}
                         </h4>
                         <h1 className="text-2xl md:text-3xl font-semibold uppercase text-center max-w-5xl">
-                            {t(
-                                "description"
-                            )}
+                            {t("description")}
                         </h1>
                     </div>
                 </div>
@@ -70,9 +66,9 @@ export default async function About() {
             <div className="space-y-8">
                 <div>
                     <h3 className="text-transparent bg-clip-text bg-linear-to-t from-primary1 to-primary2 font-bold text-lg md:text-xl lg:text-2xl text-center">
-                        {t("Meet our")}
+                        {t("meetTitle")}
                     </h3>
-                    <SectionTitle title={t("Founding Team")} />
+                    <SectionTitle title={t("meetSubtitle")} />
                 </div>
 
                 <div className="flex justify-center items-center gap-5">

@@ -49,7 +49,7 @@ const CustomSelect = ({
       control={control}
       rules={{ required: required ? "This field is required" : false }}
       render={({ field }) => (
-        <div className={cn("flex flex-col", className)}>
+        <div className={cn("flex flex-col w-full", className)}>
           {label && (
             <label
               htmlFor={name}

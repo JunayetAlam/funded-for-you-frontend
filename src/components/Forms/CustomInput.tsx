@@ -63,8 +63,9 @@ const CustomInput = ({
       name={name}
       control={control}
       rules={{ required: required ? "This field is required" : false }}
-      render={({ field }) => (
-        <div className={cn("flex flex-col", className)}>
+      render={({ field }) => {
+        console.log(field)
+        return  <div className={cn("flex flex-col", className)}>
           {label && (
             <label
               htmlFor={name}
@@ -106,7 +107,7 @@ const CustomInput = ({
             </small>
           )}
         </div>
-      )}
+      }}
     />
   );
 };

@@ -267,17 +267,17 @@
     "custom": "مخصص"
   },
   "About": {
-    "About Us": "من نحن",
-    "description": "رؤية **Prop Firm Match** هي توفير أفضل أساس ممكن للنجاح للمتداولين في جميع أنحاء العالم. نحن نسعى لأن نكون شريكًا موثوقًا للمتداولين في كل مرحلة من مراحل رحلتهم التداولية.",
-    "Industry-Educated, Integrity-Driven": "مؤهلون صناعياً، ملتزمون بالنزاهة",
-    "Business was founded": "تأسست الشركة",
-    "Arabic & English Spoken": "يتحدث العربية والإنجليزية",
-    "Vision": "الرؤية",
-    "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.": "رؤية Prop Firm Match هي تقديم أفضل الأسس الممكنة للنجاح للمتداولين حول العالم. نسعى لأن نكون شريكاً موثوقاً للمتداولين في كل مرحلة من مراحل رحلتهم التداولية.",
-    "Meet our": "تعرف على فريقنا",
-    "Founding Team": "الفريق المؤسس",
-    "CEO": "الرئيس التنفيذي",
-    "CTO": "المدير التقني"
+    "aboutUs": "من نحن",
+    "title": "مؤهلون صناعيًا، ملتزمون بالنزاهة",
+    "subtitle": "رؤية Prop Firm Match هي تقديم أفضل أساس ممكن للنجاح للمتداولين حول العالم. نسعى لأن نكون شريكًا موثوقًا للمتداولين في كل مرحلة من مراحل رحلتهم التداولية.",
+    "founded": "تأسست الشركة",
+    "language": "يتحدث العربية والإنجليزية",
+    "vision": "الرؤية",
+    "description": "رؤية Prop Firm Match هي تقديم أفضل الأسس الممكنة للنجاح للمتداولين حول العالم. نسعى لأن نكون شريكًا موثوقًا للمتداولين في كل مرحلة من مراحل رحلتهم التداولية.",
+    "meetTitle": "تعرف على",
+    "meetSubtitle": "الفريق المؤسس",
+    "ceo": "الرئيس التنفيذي",
+    "cto": "المدير التقني"
   },
   "HowItWorks": {
     "title": "كيف يعمل",
