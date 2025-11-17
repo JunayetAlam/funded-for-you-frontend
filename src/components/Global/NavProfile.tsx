@@ -10,10 +10,11 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { AppConfig } from "@/config";
-import defaultUser from "@/assets/user.png";
 
 // icons
 import { User, LayoutDashboard, LogOut } from "lucide-react";
+import LinearBorder from "./LinearBorder";
+import { Separator } from "../ui/separator";
 
 export default function NavProfile() {
   const dispatch = useAppDispatch();
@@ -32,38 +33,57 @@ export default function NavProfile() {
 
   return (
     <DropdownMenu >
-      <DropdownMenuTrigger  asChild>
+      <DropdownMenuTrigger asChild>
         {isLoading ? (
           <Skeleton className="h-11 w-11 rounded-full" />
         ) : (
-          <Avatar className="w-11 h-11 bg-gray-300 cursor-pointer">
+          <Avatar className="w-10 h-10 aspect-square cursor-pointer border-primary/60 border">
             <AvatarImage
               className="object-cover"
-              src={profileUrl ? profileUrl : defaultUser.src}
+              src={profileUrl ? profileUrl : ''}
               alt="Profile"
             />
             <AvatarFallback>
-              {data?.data?.firstName?.slice(0, 1) || "N"}
-              {data?.data?.lastName?.slice(0, 1) || "A"}
+              <p className="text-xs md:text-base"> {data?.data?.firstName?.slice(0, 1) || "N"}
+                {data?.data?.lastName?.slice(0, 1) || "A"}</p>
             </AvatarFallback>
           </Avatar>
         )}
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end"  className="w-44">
+      <DropdownMenuContent align="end" className="p-4">
+
+        <div className="flex gap-3 items-center pb-4">
+          <Avatar className="w-9 md:w-11 h-9 md:h-11 aspect-square cursor-pointer">
+            <AvatarImage
+              className="object-cover"
+              src={profileUrl ? profileUrl : ''}
+              alt="Profile"
+            />
+            <AvatarFallback>
+              <p className="text-xs md:text-base"> {data?.data?.firstName?.slice(0, 1) || "N"}
+                {data?.data?.lastName?.slice(0, 1) || "A"}</p>
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <h3 className="text-base md:text-lg font-semibold">Hasan Chami</h3>
+            <p className="text-sm">hasanchami@gmail.com</p>
+          </div>
+        </div>
+        <DropdownMenuItem asChild>
+          <Link href="/overview" className="flex items-center gap-2">
+            <LayoutDashboard size={16} /> Overview
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/profile" className="flex items-center gap-2">
             <User size={16} /> Profile
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <LayoutDashboard size={16} /> Dashboard
-          </Link>
-        </DropdownMenuItem>
+        <Separator />
         <DropdownMenuItem
           onClick={handleLogout}
-          className="flex items-center gap-2 text-red-600 cursor-pointer"
+          className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"
         >
           <LogOut size={16} /> Logout
         </DropdownMenuItem>

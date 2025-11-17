@@ -58,11 +58,11 @@ export default function ProfilePassword() {
     <CustomForm
       onSubmit={handleSave}
       defaultValues={defaultValues}
-      className="bg-white rounded-lg border border-gray-200 p-6"
+      className="rounded-lg border p-6"
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">Password</h3>
+        <h3 className="text-lg font-semibold ">Password</h3>
 
         {!isEditing ? (
           <Button
@@ -70,7 +70,6 @@ export default function ProfilePassword() {
             variant="outline"
             size="sm"
             onClick={handleEdit}
-            className="text-primary border-primary hover:bg-primary/10"
             disabled={isLoading}
           >
             <Edit3 className="w-4 h-4 mr-2" /> Change Password
@@ -82,14 +81,12 @@ export default function ProfilePassword() {
               variant="outline"
               size="sm"
               onClick={handleCancel}
-              className="text-gray-600"
               disabled={isLoading}
             >
               <X className="w-4 h-4 mr-2" /> Cancel
             </Button>
             <Button
               size="sm"
-              className="bg-primary hover:bg-primary/90 text-white"
               disabled={isLoading}
             >
               {isLoading ? "Updating..." : <><Check className="w-4 h-4 mr-2" /> Update Password</>}

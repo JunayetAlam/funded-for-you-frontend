@@ -10,10 +10,11 @@ import { ThemeProvider } from "@/components/Global/them-provider";
 import SetTheme from "@/components/Global/SetTheme";
 import TopGradient from "@/components/Global/TopGradient";
 import { getMessages } from 'next-intl/server';
+import NotificationToast from '@/components/Global/Toast/NotificationToast';
 
 const montserrat = Montserrat({
     variable: "--font-montserrat",
-    weight: ['100','200','300','400','500','600','700','800','900'],
+    weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
     subsets: ['latin']
 });
 
@@ -35,10 +36,10 @@ export default async function RootLayout({ children, params }: Props) {
     }
 
     // Load messages for the current locale
-    const messages = await getMessages({locale});
+    const messages = await getMessages({ locale });
 
     return (
-        <html dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
+        <html dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale} suppressHydrationWarning>
             <body className={`${montserrat.variable} relative`}>
                 <TopGradient
                     className='absolute top-0 left-0 w-full flex justify-center items-center z-10'

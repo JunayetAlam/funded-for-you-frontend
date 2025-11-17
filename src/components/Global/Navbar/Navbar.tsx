@@ -20,7 +20,7 @@ import NavItems from './NavItems';
 const Navbar = () => {
   const t = useTranslations('Navbar');
   const userData = useAppSelector(useCurrentUser);
-  const isLogIn = !!userData;
+  const isLogIn = true
   const [isScrolled, setIsScrolled] = useState(false);
 
 
@@ -38,7 +38,7 @@ const Navbar = () => {
     >
       <Container>
         <div className="hidden lg:block">
-          <div className="flex justify-between items-center py-2">
+          <div className="grid grid-cols-3 py-2">
             {/* Left Section */}
             <div className="flex items-center gap-4">
               <div
@@ -85,12 +85,14 @@ const Navbar = () => {
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2 lg:gap-3">
+            
+            <div className="flex items-center justify-end gap-2 lg:gap-3">
+               <NavLanguageChange />
               {isLogIn ? (
                 <NavProfile />
               ) : (
                 <>
-                  <NavLanguageChange />
+                 
                   <Link href="/auth/sign-in">
                     <Button variant="outline" className="h-11 px-3">
                       {t('signIn')}
@@ -121,7 +123,7 @@ const Navbar = () => {
 
         {/* ================= Mobile View ================= */}
         <div className="lg:hidden">
-          <div className="flex justify-between items-center py-2">
+          <div className="grid grid-cols-3 py-2">
             {/* Mobile Menu + Logo */}
             <div className="flex items-center">
               <div
@@ -191,8 +193,9 @@ const Navbar = () => {
             </div>
 
             {/* Right Actions (Language / Profile) */}
-            <div className="flex items-center gap-2">
-              {isLogIn ? <NavProfile /> : <NavLanguageChange />}
+            <div className="flex items-center justify-end gap-2">
+              <NavLanguageChange />
+              {isLogIn ? <NavProfile /> : ''}
             </div>
           </div>
 

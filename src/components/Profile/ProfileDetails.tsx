@@ -12,11 +12,9 @@ import { useUpdateProfileMutation } from "@/redux/api/userApi"
 import Spinner from "../Global/Spinner"
 
 type DefaultValues = {
-    firstName: string;
-    lastName: string;
+    name: string;
     email: string;
-    phoneNumber: string;
-    bio: string;
+    location: string;
 }
 
 export default function ProfileDetails({ userData }: { userData: DefaultValues }) {
@@ -45,17 +43,16 @@ export default function ProfileDetails({ userData }: { userData: DefaultValues }
         <CustomForm
             onSubmit={handleSave}
             defaultValues={userData}
-            className="bg-white rounded-lg border border-gray-200 p-6"
+            className="rounded-lg border  p-6"
         >
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Personal Information</h3>
+                <h3 className="text-lg font-semibold ">Personal Information</h3>
                 {!isEditing ? (
                     <Button
                         type="button"
                         variant="outline"
                         size="sm"
                         onClick={handleEdit}
-                        className="text-primary border-primary hover:bg-primary/10"
                         disabled={isLoading}
                     >
                         <Edit3 className="w-4 h-4 mr-2" /> Edit
@@ -74,7 +71,7 @@ export default function ProfileDetails({ userData }: { userData: DefaultValues }
                         </Button>
                         <Button
                             size="sm"
-                            className="bg-primary hover:bg-primary/90 text-white flex items-center"
+                            className="bg-primary hover:bg-primary/90  flex items-center"
                             disabled={isLoading}
                         >
                             {isLoading ? <Spinner /> : <Check className="w-4 h-4 mr-2" />}
@@ -86,17 +83,10 @@ export default function ProfileDetails({ userData }: { userData: DefaultValues }
 
             <div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <CustomInput required name="firstName" type="text" label="First name" disabled={!isEditing || isLoading} />
-                    <CustomInput required name="lastName" type="text" label="Last name" disabled={!isEditing || isLoading} />
+                    <CustomInput required name="name" type="text" label="Name" disabled={!isEditing || isLoading} />
                     <CustomInput required name="email" type="email" label="Email" disabled={true} />
-                    <CustomInput required name="phoneNumber" type="text" label="Phone" disabled={!isEditing || isLoading} />
-                    <CustomTextarea
-                        required={false}
-                        className="col-span-2"
-                        name="bio"
-                        label="Bio"
-                        disabled={!isEditing || isLoading}
-                    />
+                    <CustomInput className="md:col-span-2" required name="location" type="text" label="Location" disabled={!isEditing || isLoading} />
+                  
                 </div>
             </div>
         </CustomForm>

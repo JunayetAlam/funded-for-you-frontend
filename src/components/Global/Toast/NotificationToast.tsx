@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect } from "react";
+import { toast } from "sonner";
+
+interface Notification {
+    username: string;
+    prize: string;
+    userImg: string;
+}
+
+const notifications: Notification[] = [
+    { username: "John Doe", prize: "a Free Trip", userImg: "/john.png" },
+    // { username: "Jane Smith", prize: "a Gift Card", userImg: "/jane.png" },
+    // { username: "Ali Khan", prize: "a Smartphone", userImg: "/ali.png" },
+    // { username: "Sara Lee", prize: "a Headphone", userImg: "/sara.png" },
+];
+
+export default function NotificationToast() {
+    useEffect(() => {
+        let index = 0;
+
+        const interval = setInterval(() => {
+            if (!notifications[index]) return null
+            const { username, prize, userImg } = notifications[index];
+            toast(
+                <div className="flex items-center gap-3 p-3 rounded-xl">
+                    <img
+                        src={userImg}
+                        alt={username}
+                        className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                        <p className="font-semibold">{username} just won {prize}!</p>
+                    </div>
+                </div>,
+                {
+                    duration: 5000, position: 'bottom-left', closeButton: true, style: {
+                        background: 'var(--background)',
+                        boxShadow: '0px 0px 100px 0px  var(--primary)',
+                        color: 'var(--color-foreground)',
+                        padding: '0px 0px',
+                        border: '0.5px solid var(--primary)',
+                        borderRadius: '16px',
+                    }
+                },
+            );
+
+            index = (index + 1)
+        }, 20000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    return null;
+}

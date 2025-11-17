@@ -40,6 +40,7 @@ const Footer = async () => {
       links: [
         { label: t('aboutUs'), href: '/about' },
         { label: t('careers'), href: '/careers' },
+        { label: t('faq'), href: '/faq' },
       ],
     },
     {
