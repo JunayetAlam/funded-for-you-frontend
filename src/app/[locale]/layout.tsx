@@ -49,7 +49,7 @@ export default async function RootLayout({ children, params }: Props) {
                         {/* Provide locale and messages */}
                         <NextIntlClientProvider locale={locale} messages={messages}>
                             {children}
-                            <Footer />
+                            
                         </NextIntlClientProvider>
                         <SetTheme />
                     </Providers>

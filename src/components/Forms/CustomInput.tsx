@@ -78,9 +78,9 @@ const CustomInput = ({
               Icon && <div className="absolute text-lg w-8 h-full flex justify-end items-center z-10">{Icon}</div>
             }
             {
-              RightIcon && <div onClick={handleRightClick} className={cn('absolute z-10 text-sm h-full flex justify-end  items-center  cursor-pointer', isArabic ? 'left-0 pl-2' : 'right-0 pr-2')}
+              RightIcon && <div onClick={handleRightClick} className={cn('absolute z-10 text-sm h-full flex justify-end  items-center  cursor-pointer', isArabic ? 'left-0 pl-4' : 'right-0 pr-4')}
                 style={{
-                  width: RightIconWidth || 8
+                  width: (RightIconWidth || 32) + 'px'
                 }}
               >{RightIcon}</div>
             }
@@ -96,7 +96,7 @@ const CustomInput = ({
                 fieldClassName, Icon && (isArabic ? 'pr-9': 'pl-9')
               )}
               style={{
-                ...(RightIcon && { [isArabic ? 'paddingLeft' : 'paddingRight']: RightIconWidth || 8 })
+                ...(RightIcon && { [isArabic ? 'paddingLeft' : 'paddingRight']: `${RightIconWidth || 32}px` })
               }}
             />
           </div>

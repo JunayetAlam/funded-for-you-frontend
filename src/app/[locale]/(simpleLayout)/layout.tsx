@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import Navbar from "@/components/Global/Navbar/Navbar";
 import Container from "@/components/Global/Container";
+import Footer from "@/components/Global/Footer";
 
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function RootLayout({
         </Container>
       </div>
 
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 }

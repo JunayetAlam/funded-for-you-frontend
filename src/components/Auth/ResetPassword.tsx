@@ -13,6 +13,7 @@ import Link from "next/link"
 import { toast } from "sonner"
 import { useResetPasswordMutation } from "@/redux/api/userApi"
 import { useRouter, useSearchParams } from "next/navigation"
+import AuthContainer from "./AuthContainer"
 
 const defaultValues = {
     newPassword: "",
@@ -48,23 +49,21 @@ export default function ResetPassword() {
             const result = await resetPassword(formData).unwrap()
             toast.success(result?.message || 'Password reset successfully', { id: toastId })
             router.push('/auth/sign-in')
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             toast.error(error?.data?.message || 'Password reset failed', { id: toastId })
         }
     }
 
     return (
-        <Container className="max-w-md">
-            <div className="text-center mb-10 space-y-1">
-                <Title>Set new password</Title>
-                <Subtitle>Your new password must be different to previously used passwords.</Subtitle>
-            </div>
-
-            <CustomForm 
-                onSubmit={handleSubmit} 
-                defaultValues={defaultValues} 
-                className="rounded-lg border border-gray-200 p-6 space-y-6"
+        <AuthContainer
+            title="Set new password"
+            subtitle="Your new password must be different to previously used passwords."
+        >
+            <CustomForm
+                onSubmit={handleSubmit}
+                defaultValues={defaultValues}
+                className="space-y-6"
             >
                 <div className="space-y-4">
                     {/* New Password Field */}
@@ -101,7 +100,7 @@ export default function ResetPassword() {
 
                 {/* Back to Sign In */}
                 <div className="text-center">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground/80">
                         Remember your password?{' '}
                         <Link href="/auth/sign-in">
                             <Button variant="link" className="px-0 text-sm text-primary" disabled={isLoading}>
@@ -111,6 +110,6 @@ export default function ResetPassword() {
                     </p>
                 </div>
             </CustomForm>
-        </Container>
+        </AuthContainer>
     )
 }

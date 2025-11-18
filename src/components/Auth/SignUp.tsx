@@ -13,10 +13,10 @@ import Link from "next/link"
 import { toast } from "sonner"
 import { useSignUpMutation } from "@/redux/api/userApi"
 import { useRouter } from "next/navigation"
+import AuthContainer from "./AuthContainer"
 
 const defaultValues = {
-    firstName: "",
-    lastName: "",
+    fullName: "",
     email: "",
     phoneNumber: "",
     password: "",
@@ -28,7 +28,8 @@ export default function SignUp() {
     const router = useRouter()
     const [showPassword, setShowPassword] = useState(false)
     const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-    const [agreeToTerms] = useState(true)
+    const [agreeToTerms, setAgreeToTerms] = useState(false)
+    const [consentToMarketing, setConsentToMarketing] = useState(false)
 
     const handleSubmit = async (data: FieldValues) => {
         if (data.password !== data.confirmPassword) {
@@ -52,77 +53,51 @@ export default function SignUp() {
 
         const toastId = toast.loading('Creating your account...')
         try {
-            const result = await signUp(formData).unwrap()
-            toast.success(result?.message, { id: toastId })
-           router.push(`/auth/check-email?email=${data.email}`)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // const result = await signUp(formData).unwrap()
+            // toast.success(result?.message, { id: toastId })
+            toast.success('success', { id: toastId })
+            router.push(`/auth/check-email?email=${data.email}`)
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             toast.error(error?.data?.message || 'Sign up failed', { id: toastId })
         }
     }
 
     return (
-        <Container className="max-w-3xl">
-            <div className="text-center mb-10">
-                <Title>Create your account</Title>
-                <Subtitle>Join us to buy or sell vehicles with ease.</Subtitle>
-            </div>
-
-            <CustomForm onSubmit={handleSubmit} defaultValues={defaultValues} className="rounded-lg border border-gray-200 p-6 space-y-6">
+        <AuthContainer
+            className="max-w-2xl"
+            title="Create Account"
+            subtitle="Unlock limitless trading opportunities"
+        >
+            <CustomForm onSubmit={handleSubmit} defaultValues={defaultValues} className="space-y-6">
                 <div className="space-y-4">
                     {/* Name Fields */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <CustomInput
-                            required
-                            name="firstName"
-                            type="text"
-                            label="First Name"
-                            placeholder="John"
-                            Icon={<User size={16} />}
-                            disabled={isLoading}
-                        />
-                        <CustomInput
-                            required
-                            name="lastName"
-                            type="text"
-                            label="Last Name"
-                            placeholder="Doe"
-                            Icon={<User size={16} />}
-                            disabled={isLoading}
-                        />
-                    </div>
+                    <CustomInput
+                        required
+                        name="name"
+                        type="text"
+                        label="Full Name"
+                        placeholder="John"
+                        disabled={isLoading}
+                    />
 
-                    {/* Email and Phone */}
-                    <div className="grid grid-cols-1 gap-4">
-                        <CustomInput
-                            required
-                            name="email"
-                            type="email"
-                            label="Email Address"
-                            placeholder="your.email@example.com"
-                            Icon={<Mail size={16} />}
-                            disabled={isLoading}
-                        />
-                        <CustomInput
-                            required
-                            name="phoneNumber"
-                            type="tel"
-                            label="Phone Number"
-                            placeholder="Enter your phone number"
-                            Icon={<Phone size={16} />}
-                            disabled={isLoading}
-                        />
-                    </div>
+                    <CustomInput
+                        required
+                        name="email"
+                        type="email"
+                        label="Email Address"
+                        placeholder="your.email@example.com"
+                        disabled={isLoading}
+                    />
 
                     {/* Password and Confirm Password */}
-                    <div className="grid grid-cols-1 gap-4">
+                    <div className="grid grid-cols-2 gap-4">
                         <CustomInput
                             required
                             name="password"
                             type={showPassword ? "text" : "password"}
                             label="Password"
                             placeholder="Enter password"
-                            Icon={<LockKeyhole size={16} />}
                             RightIcon={showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                             onRightIconClick={() => setShowPassword(!showPassword)}
                             disabled={isLoading}
@@ -133,7 +108,6 @@ export default function SignUp() {
                             type={showConfirmPassword ? "text" : "password"}
                             label="Confirm Password"
                             placeholder="Confirm password"
-                            Icon={<LockKeyhole size={16} />}
                             RightIcon={showConfirmPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                             onRightIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             disabled={isLoading}
@@ -141,36 +115,52 @@ export default function SignUp() {
                     </div>
                 </div>
 
-                {/* Terms Checkbox */}
-                {/* <div className="flex items-start gap-2">
-                    <input
-                        type="checkbox"
-                        id="agreeToTerms"
-                        checked={agreeToTerms}
-                        onChange={(e) => setAgreeToTerms(e.target.checked)}
-                        className="w-4 h-4 text-blue-600 mt-1"
-                        disabled={isLoading}
-                    />
-                    <label htmlFor="agreeToTerms" className="text-sm text-gray-600">
-                        I agree to the{' '}
-                        <Link href="/terms" className="text-blue-600 hover:underline">
-                            Terms of Service
-                        </Link>{' '}
-                        and{' '}
-                        <Link href="/privacy" className="text-blue-600 hover:underline">
-                            Privacy Policy
-                        </Link>
-                    </label>
-                </div> */}
+                {/* Checkboxes */}
+                <div className="space-y-3">
+                    <div className="flex items-start gap-2">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            checked={agreeToTerms}
+                            onChange={(e) => setAgreeToTerms(e.target.checked)}
+                            disabled={isLoading}
+                            className="mt-1 h-4 w-4 rounded  text-primary focus:ring-primary"
+                        />
+                        <label htmlFor="terms" className="text-sm text-foreground/80">
+                            By signing up, you agree to our{' '}
+                            <Link href="/terms" className="text-primary hover:underline">
+                                Terms of Use
+                            </Link>{' '}
+                            and{' '}
+                            <Link href="/privacy" className="text-primary hover:underline">
+                                Privacy Policy
+                            </Link>
+                            .
+                        </label>
+                    </div>
 
-                {/* Submit Button */}
+                    <div className="flex items-start gap-2">
+                        <input
+                            type="checkbox"
+                            id="marketing"
+                            checked={consentToMarketing}
+                            onChange={(e) => setConsentToMarketing(e.target.checked)}
+                            disabled={isLoading}
+                            className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                        />
+                        <label htmlFor="marketing" className="text-sm text-foreground/80">
+                            I consent to receive marketing emails.
+                        </label>
+                    </div>
+                </div>
+
                 <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Creating Account...' : 'Create Account'}
                 </Button>
 
                 {/* Already have account */}
                 <div className="text-center">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-foreground/80">
                         Already have an account?{' '}
                         <Link href="/auth/sign-in">
                             <Button variant="link" className="px-0 text-sm text-primary" disabled={isLoading}>
@@ -180,6 +170,6 @@ export default function SignUp() {
                     </p>
                 </div>
             </CustomForm>
-        </Container>
+        </AuthContainer>
     )
 }

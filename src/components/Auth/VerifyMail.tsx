@@ -10,6 +10,7 @@ import { Button } from '../ui/button';
 import { Skeleton } from '../ui/skeleton';
 import { useSearchParams } from 'next/navigation';
 import { useVerifyEmailMutation } from '@/redux/api/userApi';
+import AuthContainer from './AuthContainer';
 
 export default function VerifyMail() {
     const searchParams = useSearchParams();
@@ -42,12 +43,10 @@ export default function VerifyMail() {
     }, [token, verify, router]);
 
     return (
-        <div className="w-full max-w-md text-center">
-            <div className="pb-5">
-                <Title>Email Verification</Title>
-                {statusMessage && <Subtitle>{statusMessage}</Subtitle>}
-            </div>
-
+        <AuthContainer
+            title='Email Verification'
+            subtitle={statusMessage && statusMessage}
+        >
             {isLoading && (
                 <div className="flex flex-col items-center mt-6 space-y-4">
                     <div className="flex items-center space-x-2">
@@ -63,10 +62,10 @@ export default function VerifyMail() {
             )}
 
             {error && (
-                <Link href="/">
-                    <Button className="mt-6">Go to Home Page</Button>
+                <Link className='block w-full' href="/">
+                    <Button className="mt-6 w-full">Go to Home Page</Button>
                 </Link>
             )}
-        </div>
+        </AuthContainer>
     );
 }

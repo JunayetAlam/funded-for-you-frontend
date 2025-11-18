@@ -8,6 +8,7 @@ import Title from '../Global/Title';
 import { useSearchParams } from 'next/navigation';
 import { useResendVerificationEmailMutation } from '@/redux/api/userApi';
 import { toast } from 'sonner';
+import AuthContainer from './AuthContainer';
 
 export default function CheckMail() {
     const params = useSearchParams();
@@ -37,24 +38,23 @@ export default function CheckMail() {
     }
 
     return (
-        <div className="w-full max-w-md mx-auto text-center py-10">
-            <Title>Check your email</Title>
-            <Subtitle>
-                We’ve sent a password reset link to <span className="font-semibold">{email}</span>.
-            </Subtitle>
+        <AuthContainer
+            title='Check your email'
+            subtitle={` We’ve sent a password reset link to "${email}"`}
+        >
             <div className="mt-6 w-full">
                 <Button onClick={handleRedirect} size="lg" className="flex items-center justify-center gap-2 w-full">
                     <Mail className="w-5 h-5" /> Open Gmail
                 </Button>
             </div>
             <div className="text-center mt-6">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-foreground/80">
                     Didn’t receive the email? {" "}
                     <Button disabled={isLoading} onClick={resendVerificationMail} variant="link" className="px-0 text-sm">
                         Click to resend
                     </Button>
                 </p>
             </div>
-        </div>
+        </AuthContainer>
     );
 }

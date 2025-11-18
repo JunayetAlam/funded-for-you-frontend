@@ -32,7 +32,7 @@ export default function RootLayout({
         <Subscribe />
       </div>
 
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 }

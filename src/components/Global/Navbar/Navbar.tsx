@@ -20,7 +20,7 @@ import NavItems from './NavItems';
 const Navbar = () => {
   const t = useTranslations('Navbar');
   const userData = useAppSelector(useCurrentUser);
-  const isLogIn = true
+  const isLogIn = false
   const [isScrolled, setIsScrolled] = useState(false);
 
 
