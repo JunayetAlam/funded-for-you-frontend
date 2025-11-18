@@ -17,7 +17,7 @@ export default function FFT_Buttons() {
       {/* Forex Button */}
       <Link href="/#top">
         <Button
-          className="px-4 sm:px-6 text-xs sm:text-sm"
+          className="px-3! text-xs sm:text-sm h-8"
           variant={isFutures ? 'ghost' : 'default'}
         >
           {t('forex')}
@@ -33,7 +33,7 @@ export default function FFT_Buttons() {
       {/* Futures Button */}
       <Link href="/futures#top">
         <Button
-          className="px-4 sm:px-6 text-xs sm:text-sm"
+          className="px-3! text-xs sm:text-sm h-8"
           variant={isFutures ? 'default' : 'ghost'}
         >
           {t('futures')}

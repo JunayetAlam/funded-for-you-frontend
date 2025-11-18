@@ -12,7 +12,7 @@ export default async function Hero() {
                 <div className='absolute w-full h-screen top-0 flex justify-center items-center flex-col gap-5 z-10  pt-30'>
                     <Container className="flex flex-col-reverse lg:flex-row justify-between items-center w-full gap-5 gap-x-10">
                         <h1 className="font-bold text-3xl lg:text-4xl xl:text-5xl max-w-[900px] lg:leading-normal text-center lg:text-start uppercase">
-                            {/* Find the Best Prop Firm For You, Get New & Exclusive Offers, Join the
+                            {/* Find the Best funnded for you For You, Get New & Exclusive Offers, Join the
                             Traders Who */}
                             {t('heroTitle.title1')}
                             <span className="text-primary"> {t('heroTitle.title2')}</span>

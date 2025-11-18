@@ -33,12 +33,12 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed z-50 w-full top-0 shadow-sm transition-all duration-300 ${
-        isScrolled ? 'py-3 bg-background/80 backdrop-blur-sm' : 'py-6'
+        isScrolled ? 'py-2 bg-background/80 backdrop-blur-sm' : 'py-6'
       }`}
     >
       <Container>
         <div className="hidden lg:block">
-          <div className="grid grid-cols-3 py-2">
+          <div className="grid grid-cols-3">
             {/* Left Section */}
             <div className="flex items-center gap-4">
               <div
@@ -94,12 +94,12 @@ const Navbar = () => {
                 <>
                  
                   <Link href="/auth/sign-in">
-                    <Button variant="outline" className="h-11 px-3">
+                    <Button variant="outline" className="h-9 px-4!">
                       {t('signIn')}
                     </Button>
                   </Link>
                   <Link href="/auth/sign-up">
-                    <Button className="h-11 px-3">
+                    <Button className="h-9 px-4!">
                       {t('signUp')}
                     </Button>
                   </Link>
@@ -110,8 +110,8 @@ const Navbar = () => {
 
           {/* Feature Toggle Below (Normal State) */}
           <div
-            className={`flex justify-center items-center mt-4 transition-all duration-500 ease-in-out overflow-hidden ${
-              !isScrolled ? 'opacity-100 max-h-20' : 'opacity-0 max-h-0'
+            className={`flex justify-center items-center  transition-all duration-500 ease-in-out overflow-hidden mb-3  ${
+              !isScrolled ? 'opacity-100 max-h-20 mt-4 mb-4' : 'opacity-0 max-h-0'
             }`}
           >
             <ForexFeatureToggle />

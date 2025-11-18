@@ -1,16 +1,16 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '../ui/separator';
 import defaultLogo from '@/assets/platform.png'
 import Image from 'next/image';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import FO_Sidebar from './FO_Sidebar';
-export default function FirmOverview() {
+import SideAnnouncements from './SideAnnouncements';
+import { getTranslations } from 'next-intl/server';
 
-    // Sidebar items (separate as you requested)
+export default async function FirmOverview({ slug }: { slug: string }) {
+    const t = await getTranslations('FirmOverview');
 
-
-    // Company data stored in one object
+    // Company data stored in one object (kept dynamic as requested)
     const company = {
         brokers: [
             { name: "ACG Markets", icon: defaultLogo },
@@ -78,12 +78,12 @@ export default function FirmOverview() {
 
     return (
         <div>
-            <h1 className="text-3xl font-bold mb-8">Alpha Capital Prop Firm Details</h1>
+            <h1 className="text-3xl font-bold mb-8">{t('title')}</h1>
 
-            <div className="flex gap-8 relative">
+            <div className="flex gap-8 relative flex-col lg:flex-row">
 
                 {/* Sidebar Navigation */}
-                <div className='sticky top-44 h-max'>
+                <div className='sticky top-37 lg:top-1/3 h-max bg-background z-20'>
                     <FO_Sidebar />
                 </div>
 
@@ -91,24 +91,24 @@ export default function FirmOverview() {
                 <div className='flex-1 space-y-6'>
 
                     {/* Firm Overview */}
-                    <section id="firm-overview"  className="space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Firm Overview</div>
+                    <section id="firm-overview" className="space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.firmOverview')}</div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Broker:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.broker')}</h3>
                                 <BadgeList items={company.brokers} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Platform:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.platform')}</h3>
                                 <BadgeList items={company.platforms} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Payment Methods:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.paymentMethods')}</h3>
                                 <BadgeList items={company.paymentMethods} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Payout Methods:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.payoutMethods')}</h3>
                                 <BadgeList items={company.payoutMethods} />
                             </div>
                         </div>
@@ -117,15 +117,15 @@ export default function FirmOverview() {
                     <Separator />
 
                     {/* Instruments and Assets */}
-                    <section id="instruments-and-assets" className="space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Instruments and Assets</div>
+                    <section id="instruments-and-assets" className="space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.instrumentsAndAssets')}</div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Type of Instruments:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.instruments')}</h3>
                                 <BadgeList items={company.instruments} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-medium mb-3">Assets:</h3>
+                                <h3 className="text-sm font-medium mb-3">{t('labels.assets')}</h3>
                                 <BadgeList items={company.assets} />
                             </div>
                         </div>
@@ -134,21 +134,19 @@ export default function FirmOverview() {
                     <Separator />
 
                     {/* Leverage */}
-                    <section id="leverage" className="overflow-x-auto space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Leverage</div>
+                    <section id="leverage" className="overflow-x-auto space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.leverage')}</div>
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Assets</TableHead>
-                                    <TableHead>Instant</TableHead>
-                                    <TableHead>1-Step</TableHead>
-                                    <TableHead>2-Steps</TableHead>
-                                    <TableHead>3-Steps</TableHead>
+                                    <TableHead>{t('tableHeaders.assets')}</TableHead>
+                                    <TableHead>{t('tableHeaders.instant')}</TableHead>
+                                    <TableHead>{t('tableHeaders.oneStep')}</TableHead>
+                                    <TableHead>{t('tableHeaders.twoSteps')}</TableHead>
+                                    <TableHead>{t('tableHeaders.threeSteps')}</TableHead>
                                 </TableRow>
                             </TableHeader>
-                            <TableBody
-                            colSpan={5}
-                            >
+                            <TableBody colSpan={5}>
                                 {company.assetsData.map((item, index) => (
                                     <TableRow key={index}>
                                         <TableCell>{item.Assets}</TableCell>
@@ -165,13 +163,13 @@ export default function FirmOverview() {
                     <Separator />
 
                     {/* Commissions */}
-                    <section id="commissions" className="space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Commissions</div>
+                    <section id="commissions" className="space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.commissions')}</div>
                         <div className='grid grid-cols-2 gap-5'>
                             {company.commissions.map((item, idx) => {
                                 const commissionArray = [];
-                                if (item.raw) commissionArray.push(`Raw: ${item.raw}`);
-                                if (item.standard) commissionArray.push(`Standard: ${item.standard}`);
+                                if (item.raw) commissionArray.push(`${t('commissionTypes.raw')}: ${item.raw}`);
+                                if (item.standard) commissionArray.push(`${t('commissionTypes.standard')}: ${item.standard}`);
                                 return (
                                     <div key={idx} className='bg-foreground/10 py-2 px-3 rounded-lg border border-border'>
                                         <h4 className='text-foreground/80'>{item.asset}</h4>
@@ -185,8 +183,8 @@ export default function FirmOverview() {
                     <Separator />
 
                     {/* Consistency Rules */}
-                    <section id="consistency-rules" className="space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Consistency Rules</div>
+                    <section id="consistency-rules" className="space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.consistencyRules')}</div>
                         <div className='text-sm md:text-base'>
                             {company.consistencyRules.map((item, idx) => <p key={idx}>{item.description}</p>)}
                         </div>
@@ -195,8 +193,8 @@ export default function FirmOverview() {
                     <Separator />
 
                     {/* Firm Rules */}
-                    <section id="firm-rules" className="space-y-6 scroll-mt-[170px]">
-                        <div className='font-bold text-lg md:text-xl'>Firm Rules</div>
+                    <section id="firm-rules" className="space-y-6 scroll-mt-[270px]">
+                        <div className='font-bold text-lg md:text-xl'>{t('sections.firmRules')}</div>
                         <div className='text-sm md:text-base space-y-5'>
                             {company.firmRules.map((item, idx) => (
                                 <div className='space-y-3' key={idx}>
@@ -213,16 +211,14 @@ export default function FirmOverview() {
                             ))}
                         </div>
                     </section>
-
-                    {/* You can add payout-policy and restricted-countries sections later if needed */}
+                </div>
+                <div className='lg:sticky lg:top-60 h-max bg-background z-20'>
+                    <SideAnnouncements slug={slug} />
                 </div>
             </div>
         </div>
     );
 }
-
-
-
 
 function BadgeList({
     items,

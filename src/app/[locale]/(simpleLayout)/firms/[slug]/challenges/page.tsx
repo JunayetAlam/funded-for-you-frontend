@@ -1,9 +1,21 @@
+import ChallengeFilter from '@/components/Forex_Features/Challenges/ChallengeFilter';
+import ChallengeTable from '@/components/Forex_Features/Challenges/ChallengeTable';
 import React from 'react';
 
-export default function page() {
+export default async function page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   return (
-    <>
-      This is the page page.
-    </>
+    <div className='space-y-8 pb-20 md:pb-30'>
+      <ChallengeFilter
+        hideAllFilter
+
+      />
+      <div className='flex'>
+
+        <ChallengeTable
+          companySlug={slug}
+        />
+      </div>
+    </div>
   );
 }

@@ -5,15 +5,13 @@ import { Eye, EyeClosed, LockKeyhole, Mail, Phone, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import CustomForm from "../Forms/CustomForm"
 import CustomInput from "../Forms/CustomInput"
-import Container from "../Global/Container"
-import Title from "../Global/Title"
-import Subtitle from "../Global/Subtitle"
+import AuthContainer from "./AuthContainer"
 import { FieldValues } from "react-hook-form"
 import Link from "next/link"
 import { toast } from "sonner"
 import { useSignUpMutation } from "@/redux/api/userApi"
 import { useRouter } from "next/navigation"
-import AuthContainer from "./AuthContainer"
+import { useTranslations } from "next-intl"
 
 const defaultValues = {
     fullName: "",
@@ -24,6 +22,7 @@ const defaultValues = {
 }
 
 export default function SignUp() {
+    const t = useTranslations('Auth.SignUp')
     const [signUp, { isLoading }] = useSignUpMutation()
     const router = useRouter()
     const [showPassword, setShowPassword] = useState(false)
@@ -33,51 +32,48 @@ export default function SignUp() {
 
     const handleSubmit = async (data: FieldValues) => {
         if (data.password !== data.confirmPassword) {
-            toast.error('Password not matched')
+            toast.error(t('errors.passwordMismatch'))
             return
         }
 
         if (!agreeToTerms) {
-            toast.error('Please agree to the Terms of Service and Privacy Policy')
+            toast.error(t('errors.agreeTerms'))
             return
         }
 
         const formData = {
             email: data.email,
-            firstName: data.firstName,
-            lastName: data.lastName,
+            fullName: data.fullName,
             password: data.password,
             phoneNumber: data.phoneNumber,
             isAgreeWithTerms: agreeToTerms,
         }
 
-        const toastId = toast.loading('Creating your account...')
+        const toastId = toast.loading(t('toast.loading'))
         try {
-            // const result = await signUp(formData).unwrap()
-            // toast.success(result?.message, { id: toastId })
-            toast.success('success', { id: toastId })
+            await signUp(formData).unwrap()
+            toast.success(t('toast.success'), { id: toastId })
             router.push(`/auth/check-email?email=${data.email}`)
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            toast.error(error?.data?.message || 'Sign up failed', { id: toastId })
+            toast.error(error?.data?.message || t('toast.error'), { id: toastId })
         }
     }
 
     return (
         <AuthContainer
             className="max-w-2xl"
-            title="Create Account"
-            subtitle="Unlock limitless trading opportunities"
+            title={t('title')}
+            subtitle={t('subtitle')}
         >
             <CustomForm onSubmit={handleSubmit} defaultValues={defaultValues} className="space-y-6">
                 <div className="space-y-4">
-                    {/* Name Fields */}
                     <CustomInput
                         required
-                        name="name"
+                        name="fullName"
                         type="text"
-                        label="Full Name"
-                        placeholder="John"
+                        label={t('fields.fullName.label')}
+                        placeholder={t('fields.fullName.placeholder')}
+                        Icon={<User size={16} />}
                         disabled={isLoading}
                     />
 
@@ -85,19 +81,28 @@ export default function SignUp() {
                         required
                         name="email"
                         type="email"
-                        label="Email Address"
-                        placeholder="your.email@example.com"
+                        label={t('fields.email.label')}
+                        placeholder={t('fields.email.placeholder')}
+                        Icon={<Mail size={16} />}
                         disabled={isLoading}
                     />
 
-                    {/* Password and Confirm Password */}
+                    <CustomInput
+                        name="phoneNumber"
+                        type="text"
+                        label={t('fields.phone.label')}
+                        placeholder={t('fields.phone.placeholder')}
+                        Icon={<Phone size={16} />}
+                        disabled={isLoading}
+                    />
+
                     <div className="grid grid-cols-2 gap-4">
                         <CustomInput
                             required
                             name="password"
                             type={showPassword ? "text" : "password"}
-                            label="Password"
-                            placeholder="Enter password"
+                            label={t('fields.password.label')}
+                            placeholder={t('fields.password.placeholder')}
                             RightIcon={showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                             onRightIconClick={() => setShowPassword(!showPassword)}
                             disabled={isLoading}
@@ -106,8 +111,8 @@ export default function SignUp() {
                             required
                             name="confirmPassword"
                             type={showConfirmPassword ? "text" : "password"}
-                            label="Confirm Password"
-                            placeholder="Confirm password"
+                            label={t('fields.confirmPassword.label')}
+                            placeholder={t('fields.confirmPassword.placeholder')}
                             RightIcon={showConfirmPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                             onRightIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             disabled={isLoading}
@@ -124,18 +129,17 @@ export default function SignUp() {
                             checked={agreeToTerms}
                             onChange={(e) => setAgreeToTerms(e.target.checked)}
                             disabled={isLoading}
-                            className="mt-1 h-4 w-4 rounded  text-primary focus:ring-primary"
+                            className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary"
                         />
                         <label htmlFor="terms" className="text-sm text-foreground/80">
-                            By signing up, you agree to our{' '}
+                            {t('checkboxes.agreeTerms1')}{' '}
                             <Link href="/terms" className="text-primary hover:underline">
-                                Terms of Use
+                                {t('checkboxes.terms')}
                             </Link>{' '}
-                            and{' '}
+                            {t('checkboxes.and')}{' '}
                             <Link href="/privacy" className="text-primary hover:underline">
-                                Privacy Policy
-                            </Link>
-                            .
+                                {t('checkboxes.privacy')}
+                            </Link>.
                         </label>
                     </div>
 
@@ -149,22 +153,21 @@ export default function SignUp() {
                             className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
                         />
                         <label htmlFor="marketing" className="text-sm text-foreground/80">
-                            I consent to receive marketing emails.
+                            {t('checkboxes.marketing')}
                         </label>
                     </div>
                 </div>
 
                 <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-                    {isLoading ? 'Creating Account...' : 'Create Account'}
+                    {isLoading ? t('submit.loading') : t('submit.default')}
                 </Button>
 
-                {/* Already have account */}
                 <div className="text-center">
                     <p className="text-sm text-foreground/80">
-                        Already have an account?{' '}
+                        {t('alreadyHaveAccount')}{' '}
                         <Link href="/auth/sign-in">
                             <Button variant="link" className="px-0 text-sm text-primary" disabled={isLoading}>
-                                Sign in
+                                {t('signInLink')}
                             </Button>
                         </Link>
                     </p>

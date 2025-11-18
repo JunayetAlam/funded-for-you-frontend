@@ -3,7 +3,7 @@ import SingleOffer from './SingleOffer';
 import { dummyOffers } from '@/data';
 import { Pagination } from '@/components/Global/Pagination';
 
-export default function OfferList() {
+export default function OfferList({ companySlug }: { companySlug?: string }) {
     return (
         <div className='space-y-8'>
             {

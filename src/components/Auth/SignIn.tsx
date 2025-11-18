@@ -1,6 +1,6 @@
 'use client';
-
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Eye, Mail, LockKeyhole, EyeClosed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Subtitle from '../Global/Subtitle';
@@ -20,36 +20,34 @@ const defaultValues = {
 };
 
 export default function SignIn() {
+    const t = useTranslations('Auth.SignIn');
     const [login, { isLoading }] = useLoginMutation();
     const router = useRouter();
     const [showPassword, setShowPassword] = useState(false);
 
     const handleSubmit = async (data: FieldValues) => {
         const { email, password } = data;
-
         if (!email || !password) return;
 
-        const toastId = toast.loading('Logging in...');
+        const toastId = toast.loading(t('toast.loading'));
         try {
             const result = await login({ email, password }).unwrap();
-
             if (result?.data) {
                 router.push('/');
-                toast.success('Login successful!', { id: toastId });
+                toast.success(t('toast.success'), { id: toastId });
             } else {
                 router.push(`/auth/check-email?email=${email}`);
-                toast.warning('Please Verify Email first!', { id: toastId });
+                toast.warning(t('toast.verifyEmail'), { id: toastId });
             }
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            toast.error(error?.data?.message || 'Login failed', { id: toastId });
+            toast.error(error?.data?.message || t('toast.error'), { id: toastId });
         }
     };
 
     return (
         <AuthContainer
-            title="Sign in to Funded For You"
-            subtitle="Welcome back! Please sign in to continue"
+            title={t('title')}
+            subtitle={t('subtitle')}
         >
             <CustomForm onSubmit={handleSubmit} defaultValues={defaultValues} className='space-y-4'>
                 {/* Email Field */}
@@ -57,47 +55,43 @@ export default function SignIn() {
                     required
                     name="email"
                     type="email"
-                    label="Email Address"
-                    placeholder="Enter your email"
+                    label={t('email.label')}
+                    placeholder={t('email.placeholder')}
                     Icon={<Mail size={16} />}
                     disabled={isLoading}
                 />
-
                 {/* Password Field */}
                 <CustomInput
                     required
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    label="Password"
-                    placeholder="Enter your password"
+                    label={t('password.label')}
+                    placeholder={t('password.placeholder')}
                     Icon={<LockKeyhole size={16} />}
                     RightIcon={showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                     onRightIconClick={() => setShowPassword(!showPassword)}
                     disabled={isLoading}
                 />
-
                 {/* Forgot Password */}
                 <div className="flex items-center justify-end">
                     <Link href={'/auth/forget-password'}>
                         <Button variant="link" className="px-0 text-sm" disabled={isLoading}>
-                            Forgot password?
+                            {t('forgotPassword')}
                         </Button>
                     </Link>
                 </div>
-
                 {/* Submit Button */}
                 <Button type="submit" className="w-full" size="lg" disabled={isLoading}>
-                    {isLoading ? 'Signing In...' : 'Sign In'}
+                    {isLoading ? t('submit.loading') : t('submit.default')}
                 </Button>
             </CustomForm>
-
             {/* Sign Up Link */}
             <div className="text-center mt-6">
                 <p className="text-sm text-foreground/80">
-                    Don&apos;t have an account?{' '}
+                    {t('noAccount')}{' '}
                     <Link href="/auth/sign-up">
                         <Button variant="link" className="px-0 text-sm" disabled={isLoading}>
-                            Sign up
+                            {t('signUpLink')}
                         </Button>
                     </Link>
                 </p>

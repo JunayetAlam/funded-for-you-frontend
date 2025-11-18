@@ -1,9 +1,9 @@
-import React from 'react';
+import Announcements from '@/components/Forex_Features/Announcements/Announcements';
 
 export default function page() {
   return (
     <>
-      This is the page page.
+      <Announcements />
     </>
   );
 }

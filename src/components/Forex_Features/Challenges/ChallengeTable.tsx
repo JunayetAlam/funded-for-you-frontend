@@ -3,12 +3,10 @@ import { Pagination } from '@/components/Global/Pagination';
 import SortTableHeader from '@/components/Global/SortTableHeader';
 import { Table, TableBody } from '@/components/ui/table';
 import { challengeDummyData } from '@/data';
-import React from 'react';
 import ChallengeRow from './ChallengeRow';
-import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-export default async function ChallengeTable() {
+export default async function ChallengeTable({ companySlug }: { companySlug?: string }) {
   const t = await getTranslations('Challenges');
 
   return (

@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import SelectOptions from './SelectOptions';
 import { useTranslations } from 'next-intl';
 
-export default function ChallengeFilter() {
+export default function ChallengeFilter({ hideAllFilter }: { hideAllFilter?: boolean }) {
     const t = useTranslations('Challenges');
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -21,16 +21,18 @@ export default function ChallengeFilter() {
     return (
         <div className='flex justify-between md:items-center flex-col lg:flex-row gap-5 overflow-y-auto'>
             <div className='flex gap-2 md:gap-4 items-center'>
-                <Button
-                    className='px-3! sm:px-6! text-xs sm:text-sm'
-                    onClick={() => {
-                        handleSetCategory({ filterOpen: filterOpen ? '' : 'true' });
-                    }}
-                    variant={filterOpen ? 'defaultBH' : 'secondary'}
-                >
-                    <ListFilter /> {t('filter')}
-                </Button>
+                {
+                    !hideAllFilter && <Button
+                        className='px-3! sm:px-6! text-xs sm:text-sm'
+                        onClick={() => {
+                            handleSetCategory({ filterOpen: filterOpen ? '' : 'true' });
+                        }}
+                        variant={filterOpen ? 'defaultBH' : 'secondary'}
+                    >
+                        <ListFilter /> {t('filter')}
+                    </Button>
 
+                }
                 <SelectOptions
                     name='assets'
                     title={t('assets')}

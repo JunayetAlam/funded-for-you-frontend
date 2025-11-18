@@ -55,8 +55,8 @@ export default function NavLanguageChange() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <div>
+      <DropdownMenuTrigger className="relative" asChild>
+        <div className="z-30">
           <LinearBorder>
             <div className="px-1 sm:px-2 py-1 flex items-center gap-1 cursor-pointer text-sm sm:text-base">
               <Globe className="w-5 sm:w-6" />

@@ -3,55 +3,52 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Subtitle from '../Global/Subtitle';
-import Title from '../Global/Title';
+import AuthContainer from './AuthContainer';
 import { useSearchParams } from 'next/navigation';
 import { useResendVerificationEmailMutation } from '@/redux/api/userApi';
 import { toast } from 'sonner';
-import AuthContainer from './AuthContainer';
+import { useTranslations } from 'next-intl';
 
 export default function CheckMail() {
+    const t = useTranslations('Auth.CheckMail');
     const params = useSearchParams();
     const email = params.get('email');
-    const [resend, { isLoading }] = useResendVerificationEmailMutation()
+    const [resend, { isLoading }] = useResendVerificationEmailMutation();
+
     const handleRedirect = () => {
-        // Gmail search URL for emails between the user and muhammadjunayetmaruf@gmail.com
-        const gmailSearchUrl =
-            'https://mail.google.com/mail/u/0/#search/from%3Amuhammadjunayetmaruf%40gmail.com';
+        const gmailSearchUrl = 'https://mail.google.com/mail/u/0/#search/from%3Amuhammadjunayetmaruf%40gmail.com';
         window.open(gmailSearchUrl, '_blank');
     };
 
     const resendVerificationMail = async () => {
-
         if (email) {
-            const toastId = toast.loading('Resending Email...')
+            const toastId = toast.loading(t('toast.resending'));
             try {
                 const result = await resend({ email }).unwrap();
-                toast.success(result?.message || 'Resent Successfully', { id: toastId })
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                toast.success(result?.message || t('toast.success'), { id: toastId });
             } catch (error: any) {
-                toast.error(error?.data?.message || 'something went wrong!', { id: toastId })
+                toast.error(error?.data?.message || t('toast.error'), { id: toastId });
             }
         } else {
-            toast.error('User Email not found..')
+            toast.error(t('errors.noEmail'));
         }
-    }
+    };
 
     return (
         <AuthContainer
-            title='Check your email'
-            subtitle={` We’ve sent a password reset link to "${email}"`}
+            title={t('title')}
+            subtitle={`${t('subtitle')} ${email}`}
         >
             <div className="mt-6 w-full">
                 <Button onClick={handleRedirect} size="lg" className="flex items-center justify-center gap-2 w-full">
-                    <Mail className="w-5 h-5" /> Open Gmail
+                    <Mail className="w-5 h-5" /> {t('openGmail')}
                 </Button>
             </div>
             <div className="text-center mt-6">
                 <p className="text-sm text-foreground/80">
-                    Didn’t receive the email? {" "}
+                    {t('didntReceive')}{' '}
                     <Button disabled={isLoading} onClick={resendVerificationMail} variant="link" className="px-0 text-sm">
-                        Click to resend
+                        {t('resendLink')}
                     </Button>
                 </p>
             </div>

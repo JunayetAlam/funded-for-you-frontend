@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   description: "Explore You Want",
 };
 import Container from "@/components/Global/Container";
+import NavLanguageChange from "@/components/Global/Navbar/NavLanguageChange";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -13,8 +18,18 @@ export default function RootLayout({
 }>) {
   return (
     <div>
-      <Container className="w-full min-h-screen  flex justify-center items-center py-20 px-5">
+      <Container className="w-full min-h-screen  flex justify-center items-center py-20 px-5 relative">
+        <div className="absolute top-5 left-5 flex gap-3 z-10">
+          <Link href={'/#top'}>
+            <Button variant={'outline'}>
+              <ArrowLeft /> Home
+            </Button>
+          </Link>
 
+        </div>
+        <div className="absolute top-5 right-5">
+          <NavLanguageChange />
+        </div>
         <div className="flex justify-center items-center flex-col gap-5  min-h-full w-full">
 
           {children}

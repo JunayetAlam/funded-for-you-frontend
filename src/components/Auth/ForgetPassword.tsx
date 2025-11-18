@@ -4,14 +4,16 @@ import React, { FormEvent } from 'react';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import Title from '../Global/Title';
 import Subtitle from '../Global/Subtitle';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import Title from '../Global/Title';
 import { useForgetPasswordMutation } from '@/redux/api/userApi';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 
 export default function ForgetPassword() {
+    const t = useTranslations('Auth.ForgetPassword');
     const [forgetPassword, { isLoading }] = useForgetPasswordMutation();
     const router = useRouter();
 
@@ -24,37 +26,32 @@ export default function ForgetPassword() {
 
         if (!email) return;
 
-        const toastId = toast.loading('Sending reset link...');
+        const toastId = toast.loading(t('toast.sending'));
         
         try {
             const result = await forgetPassword({ email }).unwrap();
             
             form.reset();
             
-            
             if (result?.success) {
                 router.push(`/auth/check-email?email=${email}`);
-                toast.success('Reset link sent successfully!', { id: toastId });
+                toast.success(t('toast.success'), { id: toastId });
             } else {
-                toast.error(result?.message || 'Failed to send reset link', { id: toastId });
+                toast.error(result?.message || t('toast.error'), { id: toastId });
             }
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            toast.error(error?.data?.message || 'Failed to send reset link', { id: toastId });
+            toast.error(error?.data?.message || t('toast.error'), { id: toastId });
         }
     };
 
     return (
         <div className="w-full max-w-md">
-            {/* Page Subtitle */}
             <div className="text-center mb-10">
-                <Title>Forgot password?</Title>
-                <Subtitle>No worries, we&lsquo;ll send you reset instructions.</Subtitle>
+                <Title>{t('title')}</Title>
+                <Subtitle>{t('subtitle')}</Subtitle>
             </div>
 
-            {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Email Field */}
                 <div className="space-y-2">
                     <div className="relative">
                         <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -64,25 +61,23 @@ export default function ForgetPassword() {
                             type="email"
                             required
                             className="pl-10 md:h-11"
-                            placeholder="Enter your email"
+                            placeholder={t('fields.emailPlaceholder')}
                             disabled={isLoading}
                         />
                     </div>
                 </div>
 
-                {/* Submit Button */}
                 <Button type="submit" className="w-full" size="lg" disabled={isLoading}>
-                    {isLoading ? 'Sending Reset Link...' : 'Send Reset Link'}
+                    {isLoading ? t('submit.sending') : t('submit.default')}
                 </Button>
             </form>
 
-            {/* Back to Sign In */}
             <div className="text-center mt-6">
                 <p className="text-sm text-gray-600">
-                    Go back to{' '}
+                    {t('backToSignIn')}{' '}
                     <Link href="/auth/sign-in">
                         <Button variant="link" className="px-0 text-sm" disabled={isLoading}>
-                            Sign In
+                            {t('signInLink')}
                         </Button>
                     </Link>
                 </p>

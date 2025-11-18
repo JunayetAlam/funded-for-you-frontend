@@ -62,21 +62,23 @@ export default function HINFilter() {
                     <Calendar className='text-primary' /> {t('calendarLabel', { date: 'Monday, 20 October' })}
                 </Button>
 
-                <Select
-                    defaultValue={gmt}
-                    onValueChange={handleGmtChange}
-                >
-                    <SelectTrigger className='px-7'>
-                        <SelectValue placeholder={t('gmt')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {options.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                                {option.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                <div>
+                    <Select
+                        defaultValue={gmt}
+                        onValueChange={handleGmtChange}
+                    >
+                        <SelectTrigger className='px-7 w-full'>
+                            <SelectValue placeholder={t('gmt')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {options.map((option) => (
+                                <SelectItem key={option.value} value={option.value}>
+                                    {option.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
             </div>
         </div>
     );

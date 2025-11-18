@@ -5,15 +5,13 @@ import { Eye, EyeClosed, LockKeyhole } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import CustomForm from "../Forms/CustomForm"
 import CustomInput from "../Forms/CustomInput"
-import Container from "../Global/Container"
-import Title from "../Global/Title"
-import Subtitle from "../Global/Subtitle"
+import AuthContainer from "./AuthContainer"
 import { FieldValues } from "react-hook-form"
-import Link from "next/link"
 import { toast } from "sonner"
 import { useResetPasswordMutation } from "@/redux/api/userApi"
 import { useRouter, useSearchParams } from "next/navigation"
-import AuthContainer from "./AuthContainer"
+import { useTranslations } from "next-intl"
+import Link from "next/link"
 
 const defaultValues = {
     newPassword: "",
@@ -21,6 +19,7 @@ const defaultValues = {
 }
 
 export default function ResetPassword() {
+    const t = useTranslations('Auth.ResetPassword')
     const [resetPassword, { isLoading }] = useResetPasswordMutation()
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -30,12 +29,12 @@ export default function ResetPassword() {
 
     const handleSubmit = async (data: FieldValues) => {
         if (data.newPassword !== data.confirmPassword) {
-            toast.error('Passwords do not match')
+            toast.error(t('errors.passwordMismatch'))
             return
         }
 
         if (!token) {
-            toast.error('Invalid reset token')
+            toast.error(t('errors.invalidToken'))
             return
         }
 
@@ -44,21 +43,20 @@ export default function ResetPassword() {
             token: token,
         }
 
-        const toastId = toast.loading('Resetting your password...')
+        const toastId = toast.loading(t('toast.resetting'))
         try {
             const result = await resetPassword(formData).unwrap()
-            toast.success(result?.message || 'Password reset successfully', { id: toastId })
+            toast.success(result?.message || t('toast.success'), { id: toastId })
             router.push('/auth/sign-in')
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            toast.error(error?.data?.message || 'Password reset failed', { id: toastId })
+            toast.error(error?.data?.message || t('toast.error'), { id: toastId })
         }
     }
 
     return (
         <AuthContainer
-            title="Set new password"
-            subtitle="Your new password must be different to previously used passwords."
+            title={t('title')}
+            subtitle={t('subtitle')}
         >
             <CustomForm
                 onSubmit={handleSubmit}
@@ -66,26 +64,24 @@ export default function ResetPassword() {
                 className="space-y-6"
             >
                 <div className="space-y-4">
-                    {/* New Password Field */}
                     <CustomInput
                         required
                         name="newPassword"
                         type={showPassword ? "text" : "password"}
-                        label="New Password"
-                        placeholder="Enter new password"
+                        label={t('fields.newPassword.label')}
+                        placeholder={t('fields.newPassword.placeholder')}
                         Icon={<LockKeyhole size={16} />}
                         RightIcon={showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                         onRightIconClick={() => setShowPassword(!showPassword)}
                         disabled={isLoading}
                     />
 
-                    {/* Confirm Password Field */}
                     <CustomInput
                         required
                         name="confirmPassword"
                         type={showConfirmPassword ? "text" : "password"}
-                        label="Confirm Password"
-                        placeholder="Confirm new password"
+                        label={t('fields.confirmPassword.label')}
+                        placeholder={t('fields.confirmPassword.placeholder')}
                         Icon={<LockKeyhole size={16} />}
                         RightIcon={showConfirmPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
                         onRightIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -93,18 +89,16 @@ export default function ResetPassword() {
                     />
                 </div>
 
-                {/* Submit Button */}
                 <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-                    {isLoading ? 'Resetting Password...' : 'Reset Password'}
+                    {isLoading ? t('submit.resetting') : t('submit.default')}
                 </Button>
 
-                {/* Back to Sign In */}
                 <div className="text-center">
                     <p className="text-sm text-foreground/80">
-                        Remember your password?{' '}
+                        {t('backToSignIn')}{' '}
                         <Link href="/auth/sign-in">
                             <Button variant="link" className="px-0 text-sm text-primary" disabled={isLoading}>
-                                Sign in
+                                {t('signInLink')}
                             </Button>
                         </Link>
                     </p>

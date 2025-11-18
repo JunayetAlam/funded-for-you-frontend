@@ -1,9 +1,13 @@
+import OfferFilter from '@/components/Forex_Features/Offers/OfferFilter';
+import OfferList from '@/components/Forex_Features/Offers/OfferList';
 import React from 'react';
 
-export default function page() {
+export default async function page({ params }: { params: Promise<{ slug: string }> }) {
+   const { slug } = await params;
   return (
-    <>
-      This is the page page.
-    </>
+    <div className='space-y-8'>
+      <OfferFilter />
+      <OfferList companySlug={slug} />
+    </div>
   );
 }

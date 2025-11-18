@@ -7,7 +7,7 @@
   },
   "HomePage": {
     "heroTitle": {
-      "title1": "Find the Best Prop Firm For You, Get New & Exclusive Offers, Join the Traders Who",
+      "title1": "Find the Best funnded for you For You, Get New & Exclusive Offers, Join the Traders Who",
       "title2": "Trust Our Platform"
     }
   },
@@ -26,7 +26,7 @@
   },
   "Features": {
     "title": "October Futures Offers",
-    "mostPopularTitle": "Most Popular Futures prop Firms",
+    "mostPopularTitle": "Most Popular Futures frop firms",
     "bonusText": "AN ADDITIONAL FREE SAME-SIZED ACCOUNT AT PAYOUT",
     "useCode": "USE CODE",
     "codeValue": "MATCH",
@@ -166,8 +166,8 @@
     "nextPage": "Next page"
   },
   "Footer": {
-    "propFirms": "prop firms",
-    "allPropFirms": "All Prop Firms",
+    "propFirms": "funded for you",
+    "allPropFirms": "All frop firms",
     "compareChallenges": "Compare Challenges",
     "bestSellers": "Best Sellers",
     "offers": "Offers",
@@ -184,8 +184,8 @@
     "contactUs": "Contact Us",
     "howItWorks": "How it Works",
     "socialLinks": "Social Links",
-    "description": "A Prop Firm provides traders with company-funded accounts to trade the financial markets using their skills. Traders keep a portion of the profits they generate while the firm covers the losses.",
-    "copyright": "2025 All Rights Reserved by Prop Firm"
+    "description": "A funnded for you provides traders with company-funded accounts to trade the financial markets using their skills. Traders keep a portion of the profits they generate while the firm covers the losses.",
+    "copyright": "2025 All Rights Reserved by funnded for you"
   },
   "Subscribe": {
     "stayConnected": "STAY CONNECTED",
@@ -204,8 +204,8 @@
     "monthly": "Monthly"
   },
   "Spread": {
-    "title": "Best Prop Firm Spreads",
-    "subtitle": "Compare prop firm spreads and commissions across top prop firms to optimize your trading performance. Currently covering MT5/Platform5, more firms platforms will be added soon.",
+    "title": "Best funnded for you Spreads",
+    "subtitle": "Compare funnded for you spreads and commissions across top funded for you to optimize your trading performance. Currently covering MT5/Platform5, more firms platforms will be added soon.",
     "firm": "Firm",
     "platform": "Platform",
     "popular": "Popular",
@@ -270,11 +270,11 @@
   "About": {
     "aboutUs": "About Us",
     "title": "Industry-Educated, Integrity-Driven",
-    "subtitle": "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.",
+    "subtitle": "funnded for you Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.",
     "founded": "Business was founded",
     "language": "Arabic & English Spoken",
     "vision": "Vision",
-    "description": "Prop Firm Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.",
+    "description": "funnded for you Match's vision is to provide traders worldwide with the best possible foundation for success. We strive to be a trusted companion for traders at every stage of their trading journey.",
     "meetTitle": "Meet our",
     "meetSubtitle": "Founding Team",
     "ceo": "CEO",
@@ -291,5 +291,304 @@
       "step5": "Complete the purchase on the firm's page.",
       "step6": "To earn loyalty points, create an account or log in and upload your order confirmation. Points will be credited within 48 hours."
     }
+  },
+  "FAQ": {
+    "title": "FAQ",
+    "subtitle": "Need help or more information? Check out these frequently asked questions.",
+    "commonQuestions": "Common Questions",
+    "q1": {
+      "question": "How do I upload documents to the site to receive loyalty points?",
+      "answer": "To upload documents and earn loyalty points, navigate to your account dashboard..."
+    },
+    "q2": {
+      "question": "Are you a funnded for you?",
+      "answer": "Yes, we are a proprietary trading firm..."
+    },
+    "q3": {
+      "question": "How do I use and apply the promo codes on the site?",
+      "answer": "To use a promo code, proceed to checkout..."
+    },
+    "q4": {
+      "question": "I'm a firm, how do I get listed on Propfirmmatch.com?",
+      "answer": "To get your firm listed, visit our 'List Your Firm' page..."
+    },
+    "q5": {
+      "question": "How do I redeem an account using loyalty points?",
+      "answer": "To redeem loyalty points, go to your dashboard..."
+    },
+    "q6": {
+      "question": "How do I become an affiliate?",
+      "answer": "To join our affiliate program, visit the Affiliate Program page..."
+    },
+    "q7": {
+      "question": "Do you have a firm that accepts HFT?",
+      "answer": "Yes, several funded for you accept HFT strategies..."
+    },
+    "q8": {
+      "question": "Are all the funded for you listed reliable?",
+      "answer": "We conduct due diligence before listing firms, but users should research as well..."
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "subtitle": "Use the form below or select Contact Support to be paired with our Support team."
+  },
+  "ContactForm": {
+    "tabs": {
+      "question": "Question",
+      "suggestion": "Suggestion"
+    },
+    "inquiry": {
+      "label": "Inquiry",
+      "placeholder": "Select Inquiry",
+      "options": {
+        "general": "General Inquiry",
+        "technical": "Technical Support",
+        "billing": "Billing Question",
+        "feature": "Feature Request",
+        "other": "Other"
+      }
+    },
+    "fullName": {
+      "label": "Full Name",
+      "placeholder": "Enter your full name"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter your email"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Write your message"
+    },
+    "recaptcha": {
+      "text": "This site is protected by reCAPTCHA and the Google",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "and": "and",
+      "apply": "apply."
+    },
+    "submit": {
+      "default": "Submit",
+      "submitting": "Submitting..."
+    }
+  },
+  "Auth": {
+    "SignIn": {
+      "title": "Sign in to Funded For You",
+      "subtitle": "Welcome back! Please sign in to continue",
+      "email": {
+        "label": "Email Address",
+        "placeholder": "Enter your email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password"
+      },
+      "forgotPassword": "Forgot password?",
+      "submit": {
+        "default": "Sign In",
+        "loading": "Signing In..."
+      },
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up",
+      "toast": {
+        "loading": "Logging in...",
+        "success": "Login successful!",
+        "verifyEmail": "Please Verify Email first!",
+        "error": "Login failed"
+      }
+    },
+    "SignUp": {
+      "title": "Create Account",
+      "subtitle": "Unlock limitless trading opportunities",
+      "fields": {
+        "fullName": {
+          "label": "Full Name",
+          "placeholder": "John Doe"
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "your.email@example.com"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "+880 1XXXXXXXXX"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter password"
+        },
+        "confirmPassword": {
+          "label": "Confirm Password",
+          "placeholder": "Confirm password"
+        }
+      },
+      "checkboxes": {
+        "agreeTerms1": "By signing up, you agree to our",
+        "terms": "Terms of Use",
+        "privacy": "Privacy Policy",
+        "and": "and",
+        "marketing": "I consent to receive marketing emails."
+      },
+      "submit": {
+        "default": "Create Account",
+        "loading": "Creating Account..."
+      },
+      "alreadyHaveAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "toast": {
+        "loading": "Creating your account...",
+        "success": "Account created successfully!",
+        "error": "Sign up failed"
+      },
+      "errors": {
+        "passwordMismatch": "Passwords do not match",
+        "agreeTerms": "Please agree to the Terms of Service and Privacy Policy"
+      }
+    },
+    "CheckMail": {
+      "title": "Check your email",
+      "subtitle": "We’ve sent a password reset link to \"{email}\"",
+      "openGmail": "Open Gmail",
+      "didntReceive": "Didn’t receive the email?",
+      "resendLink": "Click to resend",
+      "toast": {
+        "resending": "Resending Email...",
+        "success": "Resent successfully",
+        "error": "Something went wrong!"
+      },
+      "errors": {
+        "noEmail": "User Email not found."
+      }
+    },
+    "ForgetPassword": {
+      "title": "Forgot password?",
+      "subtitle": "No worries, we’ll send you reset instructions.",
+      "fields": {
+        "emailPlaceholder": "Enter your email"
+      },
+      "submit": {
+        "default": "Send Reset Link",
+        "sending": "Sending Reset Link..."
+      },
+      "backToSignIn": "Go back to",
+      "signInLink": "Sign In",
+      "toast": {
+        "sending": "Sending reset link...",
+        "success": "Reset link sent successfully!",
+        "error": "Failed to send reset link"
+      }
+    },
+    "ResetPassword": {
+      "title": "Set new password",
+      "subtitle": "Your new password must be different from previously used passwords.",
+      "fields": {
+        "newPassword": {
+          "label": "New Password",
+          "placeholder": "Enter new password"
+        },
+        "confirmPassword": {
+          "label": "Confirm Password",
+          "placeholder": "Confirm new password"
+        }
+      },
+      "submit": {
+        "default": "Reset Password",
+        "resetting": "Resetting Password..."
+      },
+      "backToSignIn": "Remember your password?",
+      "signInLink": "Sign in",
+      "toast": {
+        "resetting": "Resetting your password...",
+        "success": "Password reset successfully",
+        "error": "Password reset failed"
+      },
+      "errors": {
+        "passwordMismatch": "Passwords do not match",
+        "invalidToken": "Invalid reset token"
+      }
+    },
+    "VerifyMail": {
+      "title": "Email Verification",
+      "verifying": "Verifying your email...",
+      "goHome": "Go to Home Page",
+      "toast": {
+        "success": "Your email has been successfully verified."
+      },
+      "errors": {
+        "noToken": "Token not found.",
+        "verificationFailed": "Email verification failed."
+      }
+    }
+  },
+
+
+  "FirmOverview": {
+    "title": "Alpha Capital funnded for you Details",
+    "sections": {
+      "firmOverview": "Firm Overview",
+      "instrumentsAndAssets": "Instruments and Assets",
+      "leverage": "Leverage",
+      "commissions": "Commissions",
+      "consistencyRules": "Consistency Rules",
+      "firmRules": "Firm Rules"
+    },
+    "labels": {
+      "broker": "Broker:",
+      "platform": "Platform:",
+      "paymentMethods": "Payment Methods:",
+      "payoutMethods": "Payout Methods:",
+      "instruments": "Type of Instruments:",
+      "assets": "Assets:"
+    },
+    "tableHeaders": {
+      "assets": "Assets",
+      "instant": "Instant",
+      "oneStep": "1-Step",
+      "twoSteps": "2-Steps",
+      "threeSteps": "3-Steps"
+    },
+    "commissionTypes": {
+      "raw": "Raw",
+      "standard": "Standard"
+    }
+  },
+  "FirmHeader": {
+    "companyName": "Alpha Futures",
+    "ceoName": "Saul Lokier",
+    "creationDate": "Jan 2016",
+    "yearsOperation": "2",
+    "buyButton": "Buy",
+    "labels": {
+      "ceo": "CEO",
+      "country": "Country",
+      "dateCreated": "Date Created",
+      "yearsInOperation": "Years in Operation"
+    }
+  },
+  "FDTabs": {
+    "tabs": {
+      "overview": "Overview",
+      "challenges": "Challenges",
+      "offers": "Offers",
+      "announcements": "Announcements"
+    }
+  },
+  "FOSidebar": {
+    "items": {
+      "firmOverview": "Firm Overview",
+      "instrumentsAndAssets": "Instruments and Assets",
+      "leverage": "Leverage",
+      "commissions": "Commissions",
+      "consistencyRules": "Consistency Rules",
+      "firmRules": "Firm Rules",
+      "payoutPolicy": "Payout Policy",
+      "restrictedCountries": "Restricted Countries"
+    }
+  },
+    "SideAnnouncements": {
+    "title": "Announcements",
+    "seeAll": "See All"
   }
 }

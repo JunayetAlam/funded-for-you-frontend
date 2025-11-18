@@ -2,17 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
-import Title from '../Global/Title';
-import Subtitle from '../Global/Subtitle';
 import { Button } from '../ui/button';
 import { Skeleton } from '../ui/skeleton';
-import { useSearchParams } from 'next/navigation';
-import { useVerifyEmailMutation } from '@/redux/api/userApi';
 import AuthContainer from './AuthContainer';
+import { useVerifyEmailMutation } from '@/redux/api/userApi';
+import { useTranslations } from 'next-intl';
 
 export default function VerifyMail() {
+    const t = useTranslations('Auth.VerifyMail');
     const searchParams = useSearchParams();
     const router = useRouter();
     const [verify, { isLoading }] = useVerifyEmailMutation();
@@ -23,7 +22,7 @@ export default function VerifyMail() {
 
     useEffect(() => {
         if (!token) {
-            setStatusMessage('Token not found.');
+            setStatusMessage(t('errors.noToken'));
             setError(true);
             return;
         }
@@ -31,27 +30,27 @@ export default function VerifyMail() {
         const verifyEmail = async () => {
             try {
                 await verify({ token }).unwrap();
-                toast.success('Your email has been successfully verified.');
+                toast.success(t('toast.success'));
                 router.push('/');
             } catch {
-                setStatusMessage('Email verification failed.');
+                setStatusMessage(t('errors.verificationFailed'));
                 setError(true);
             }
         };
 
         verifyEmail();
-    }, [token, verify, router]);
+    }, [token, verify, router, t]);
 
     return (
         <AuthContainer
-            title='Email Verification'
+            title={t('title')}
             subtitle={statusMessage && statusMessage}
         >
             {isLoading && (
                 <div className="flex flex-col items-center mt-6 space-y-4">
                     <div className="flex items-center space-x-2">
                         <div className="w-4 h-4 bg-primary rounded-full animate-pulse"></div>
-                        <span className="text-sm text-muted-foreground">Verifying your email...</span>
+                        <span className="text-sm text-muted-foreground">{t('verifying')}</span>
                     </div>
                     <div className="space-y-2 w-full">
                         <Skeleton className="h-4 w-3/4 mx-auto" />
@@ -63,7 +62,7 @@ export default function VerifyMail() {
 
             {error && (
                 <Link className='block w-full' href="/">
-                    <Button className="mt-6 w-full">Go to Home Page</Button>
+                    <Button className="mt-6 w-full">{t('goHome')}</Button>
                 </Link>
             )}
         </AuthContainer>

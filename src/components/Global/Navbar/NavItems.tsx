@@ -16,11 +16,11 @@ export default function NavItems() {
 
 
     const linkClass = (path: string) => {
-        return cn('text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all duration-100', isActive(path) && 'border-b-3 border-primary hover:border-primary')
+        return cn('text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all text-[13px] duration-100', isActive(path) && 'border-b-3 border-primary hover:border-primary')
     }
     return (
         <>
-            <div className="lg:grid grid-cols-5 pt-5 hidden">
+            <div className="lg:grid grid-cols-5 hidden">
                 <div className="grid grid-cols-2 col-span-2">
                     {navItems
                         .filter((i) => i.part === 1)
