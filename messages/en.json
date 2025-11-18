@@ -522,8 +522,6 @@
       }
     }
   },
-
-
   "FirmOverview": {
     "title": "Alpha Capital funnded for you Details",
     "sections": {
@@ -587,8 +585,15 @@
       "restrictedCountries": "Restricted Countries"
     }
   },
-    "SideAnnouncements": {
+  "SideAnnouncements": {
     "title": "Announcements",
     "seeAll": "See All"
+  },
+  "AnnouncementSort": {
+    "placeholder": "Funded for you",
+    "options": {
+      "recent": "Recent",
+      "old": "Old"
+    }
   }
 }

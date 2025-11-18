@@ -588,5 +588,12 @@
    "SideAnnouncements": {
     "title": "الإعلانات",
     "seeAll": "عرض الكل"
+  },
+   "AnnouncementSort": {
+    "placeholder": "ممول من أجلك",
+    "options": {
+      "recent": "الأحدث",
+      "old": "الأقدم"
+    }
   }
 }
