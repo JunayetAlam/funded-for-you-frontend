@@ -1,4 +1,4 @@
-import BannerLogo from './BannerLogo';
+import Logo from '@/utils/Logo';
 import ForexFeatureToggle from './ForexFeatureToggle';
 
 export default function ComingSoon() {
@@ -10,7 +10,9 @@ export default function ComingSoon() {
           <ForexFeatureToggle />
         </div>
         <div className='fixed w-full h-full top-0 flex justify-center items-center flex-col gap-5 z-10 p-5'>
-          <BannerLogo />
+          <div className="aspect-8/9 h-45 md:h-[220px] lg:h-[280px]  xl:h-[303px] relative">
+            <Logo />
+          </div>
           <div className='space-y-3.5 text-center'>
             <h1 className='text-4xl md:text-6xl lg:text-7xl font-bold'>Coming Soon</h1>
             <p className='text-sm font-normal text-gray-200'>Be ready for the best platform for comparing funded for you</p>

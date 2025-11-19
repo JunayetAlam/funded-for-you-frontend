@@ -79,7 +79,7 @@ export default function NavProfile() {
           </div>
         </div>
 
-        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'}  asChild>
+        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
           <Link href="overview" className="flex items-center gap-2">
             <LayoutDashboard size={16} /> {t("overview")}
           </Link>
@@ -100,7 +100,7 @@ export default function NavProfile() {
         <Separator />
 
         <DropdownMenuItem
-        dir={isArabic ? 'rtl' : 'ltr'}
+          dir={isArabic ? 'rtl' : 'ltr'}
           onClick={handleLogout}
           className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"
         >
