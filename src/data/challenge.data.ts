@@ -3,6 +3,7 @@ import { StaticImageData } from 'next/image';
 
 export type ChallengeType = {
     name: string;
+    slug: string;
     image: StaticImageData;
     accountSize: number;
     steps: string;
@@ -19,6 +20,7 @@ export type ChallengeType = {
 export const challengeDummyData: ChallengeType[] = [
     {
         name: "Alpha Futures",
+        slug: "alpha-futures",
         image: defaultCompanyImg,
         accountSize: 100000,
         steps: "1 Step",
@@ -31,6 +33,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Beta Trading",
+        slug: "beta-trading",
         image: defaultCompanyImg,
         accountSize: 50000,
         steps: "2 Step",
@@ -43,6 +46,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Gamma Capital",
+        slug: "gamma-capital",
         image: defaultCompanyImg,
         accountSize: 200000,
         steps: "1 Step",
@@ -55,6 +59,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Delta Traders",
+        slug: "delta-traders",
         image: defaultCompanyImg,
         accountSize: 25000,
         steps: "3 Step",
@@ -67,6 +72,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Epsilon Markets",
+        slug: "epsilon-markets",
         image: defaultCompanyImg,
         accountSize: 150000,
         steps: "2 Step",
@@ -79,6 +85,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Zeta Fund",
+        slug: "zeta-fund",
         image: defaultCompanyImg,
         accountSize: 75000,
         steps: "1 Step",
@@ -91,6 +98,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Eta Securities",
+        slug: "eta-securities",
         image: defaultCompanyImg,
         accountSize: 300000,
         steps: "1 Step",
@@ -103,6 +111,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Theta Trading Co",
+        slug: "theta-trading-co",
         image: defaultCompanyImg,
         accountSize: 50000,
         steps: "2 Step",
@@ -115,6 +124,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Iota Investments",
+        slug: "iota-investments",
         image: defaultCompanyImg,
         accountSize: 100000,
         steps: "3 Step",
@@ -127,6 +137,7 @@ export const challengeDummyData: ChallengeType[] = [
     },
     {
         name: "Kappa Partners",
+        slug: "kappa-partners",
         image: defaultCompanyImg,
         accountSize: 250000,
         steps: "2 Step",

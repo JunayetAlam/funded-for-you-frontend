@@ -21,6 +21,7 @@ const montserrat = Montserrat({
 type Props = {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
+    
 };
 
 export const metadata: Metadata = {

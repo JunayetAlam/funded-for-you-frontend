@@ -1484,6 +1484,9 @@ export const countries = [
 export const countryData = (code: string) => {
     return countries.find(item => item.code === code)
 }
+export const countriesByCode = (codes: string[]) => {
+    return countries.filter(item => codes.includes(item.code));
+}
 export const countryDataByCurrency = (currency: string) => {
     return countries.find(item => item.currency === currency)
 }

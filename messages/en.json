@@ -29,7 +29,6 @@
     "mostPopularTitle": "Most Popular Futures frop firms",
     "bonusText": "AN ADDITIONAL FREE SAME-SIZED ACCOUNT AT PAYOUT",
     "useCode": "USE CODE",
-    "codeValue": "MATCH",
     "offLabel": "OFF"
   },
   "Filters": {
@@ -174,6 +173,7 @@
     "exclusiveOffers": "Exclusive Offers",
     "allCurrentOffers": "All Current Offers",
     "termsConditions": "Terms & Conditions",
+    "privacyPolicy": "Privacy Policy",
     "resources": "Resources",
     "highImpactNews": "High Impact News",
     "company": "Company",
@@ -185,7 +185,7 @@
     "howItWorks": "How it Works",
     "socialLinks": "Social Links",
     "description": "A funnded for you provides traders with company-funded accounts to trade the financial markets using their skills. Traders keep a portion of the profits they generate while the firm covers the losses.",
-    "copyright": "2025 All Rights Reserved by funnded for you"
+    "copyright": "© 2026 Funded For You. All rights reserved"
   },
   "Subscribe": {
     "stayConnected": "STAY CONNECTED",
@@ -204,8 +204,8 @@
     "monthly": "Monthly"
   },
   "Spread": {
-    "title": "Best funnded for you Spreads",
-    "subtitle": "Compare funnded for you spreads and commissions across top funded for you to optimize your trading performance. Currently covering MT5/Platform5, more firms platforms will be added soon.",
+    "title": "Best Prop Firm Spreads",
+    "subtitle": "Compare Prop Firm spreads and commissions across top funded for you to optimize your trading performance. Currently covering MT5/Platform5, more firms platforms will be added soon.",
     "firm": "Firm",
     "platform": "Platform",
     "popular": "Popular",

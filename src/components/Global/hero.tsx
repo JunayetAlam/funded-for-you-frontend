@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import BannerLogo from "./BannerLogo";
 import Container from "./Container";
+import Logo from "@/utils/Logo";
 
 export default async function Hero() {
     const t = await getTranslations('HomePage');
@@ -12,14 +12,14 @@ export default async function Hero() {
                 <div className='absolute w-full h-screen top-0 flex justify-center items-center flex-col gap-5 z-10  pt-30'>
                     <Container className="flex flex-col-reverse lg:flex-row justify-between items-center w-full gap-5 gap-x-10">
                         <h1 className="font-bold text-3xl lg:text-4xl xl:text-5xl max-w-[900px] lg:leading-normal text-center lg:text-start uppercase">
-                            {/* Find the Best funnded for you For You, Get New & Exclusive Offers, Join the
-                            Traders Who */}
                             {t('heroTitle.title1')}
                             <span className="text-primary"> {t('heroTitle.title2')}</span>
                         </h1>
 
                         <div className="mx-auto">
-                            <BannerLogo />
+                            <div className="aspect-8/9 h-45 md:h-[220px] lg:h-[280px]  xl:h-[303px] relative">
+                                <Logo />
+                            </div>
                         </div>
                     </Container>
 

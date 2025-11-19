@@ -6,6 +6,8 @@ import useIsArabic from "@/hooks/useIsArabic";
 type ArabicNumberProps = {
     children: number | string | bigint;
     className?: string;
+    percent?: boolean;
+    numberTitle?: string
 };
 
 const toArabicDigits = (num: number | string | bigint) => {
@@ -30,7 +32,11 @@ const toArabicDigits = (num: number | string | bigint) => {
         .join("");
 };
 
-export default function NumberByLanguage({ children, className }: ArabicNumberProps) {
+export default function NumberByLanguage({ children, className, percent, numberTitle }: ArabicNumberProps) {
     const isArabic = useIsArabic()
-    return <span className={className}>{isArabic ? toArabicDigits(children) : children}</span>;
+    return <>
+        {numberTitle && isArabic && <span> {numberTitle} </span>}
+        <span dir="ltr" className={className}>{isArabic ? toArabicDigits(children) : children}{percent && (isArabic ? '٪' : '%')} </span>
+        {numberTitle && !isArabic && <span> {numberTitle} </span>}
+    </>;
 }

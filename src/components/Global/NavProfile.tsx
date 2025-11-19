@@ -12,7 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { AppConfig } from "@/config";
 
 // icons
-import { User, LayoutDashboard, LogOut } from "lucide-react";
+import { User, LayoutDashboard, LogOut, Box } from "lucide-react"; // Box icon for onboarding
 import LinearBorder from "./LinearBorder";
 import { Separator } from "../ui/separator";
 
@@ -32,7 +32,7 @@ export default function NavProfile() {
   };
 
   return (
-    <DropdownMenu >
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         {isLoading ? (
           <Skeleton className="h-11 w-11 rounded-full" />
@@ -44,15 +44,16 @@ export default function NavProfile() {
               alt="Profile"
             />
             <AvatarFallback>
-              <p className="text-xs md:text-base"> {data?.data?.firstName?.slice(0, 1) || "N"}
-                {data?.data?.lastName?.slice(0, 1) || "A"}</p>
+              <p className="text-xs md:text-base">
+                {data?.data?.firstName?.slice(0, 1) || "N"}
+                {data?.data?.lastName?.slice(0, 1) || "A"}
+              </p>
             </AvatarFallback>
           </Avatar>
         )}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="p-4">
-
         <div className="flex gap-3 items-center pb-4">
           <Avatar className="w-9 md:w-11 h-9 md:h-11 aspect-square cursor-pointer">
             <AvatarImage
@@ -61,8 +62,10 @@ export default function NavProfile() {
               alt="Profile"
             />
             <AvatarFallback>
-              <p className="text-xs md:text-base"> {data?.data?.firstName?.slice(0, 1) || "N"}
-                {data?.data?.lastName?.slice(0, 1) || "A"}</p>
+              <p className="text-xs md:text-base">
+                {data?.data?.firstName?.slice(0, 1) || "N"}
+                {data?.data?.lastName?.slice(0, 1) || "A"}
+              </p>
             </AvatarFallback>
           </Avatar>
           <div>
@@ -70,17 +73,28 @@ export default function NavProfile() {
             <p className="text-sm">hasanchami@gmail.com</p>
           </div>
         </div>
+
         <DropdownMenuItem asChild>
           <Link href="/overview" className="flex items-center gap-2">
             <LayoutDashboard size={16} /> Overview
           </Link>
         </DropdownMenuItem>
+
         <DropdownMenuItem asChild>
           <Link href="/profile" className="flex items-center gap-2">
             <User size={16} /> Profile
           </Link>
         </DropdownMenuItem>
+
+        {/* New Onboarding Menu Item */}
+        <DropdownMenuItem asChild>
+          <Link href="/onboarding" className="flex items-center gap-2">
+            <Box size={16} /> Onboarding
+          </Link>
+        </DropdownMenuItem>
+
         <Separator />
+
         <DropdownMenuItem
           onClick={handleLogout}
           className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"

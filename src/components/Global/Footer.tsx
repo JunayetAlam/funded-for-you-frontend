@@ -28,6 +28,7 @@ const Footer = async () => {
       links: [
         { label: t('exclusiveOffers'), href: '/exclusive-offers' },
         { label: t('allCurrentOffers'), href: '/exclusive-offers' },
+        { label: t('privacyPolicy'), href: '/privacy-policy' },
         { label: t('termsConditions'), href: '/terms-and-conditions' },
       ],
       subItems: {
@@ -73,15 +74,16 @@ const Footer = async () => {
 
         <Container className='text-white relative overflow-hidden pb-10 lg:pb-0'>
           <div className='text-lg font-normal py-16 relative z-10'>
-            <div className='grid grid-cols-1 lg:grid-cols-5 gap-10'>
-              {/* Logo + Description */}
-              <div className='lg:col-span-2 max-w-[440px] space-y-4'>
-                <NavbarLogo isScrolled={false} />
-                <Subtitle className='text-white'>{t('description')}</Subtitle>
-              </div>
 
-              {/* Footer Links */}
-              <div className='lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-10'>
+            <div className='lg:col-span-2 max-w-[440px] space-y-4 mb-12'>
+              <NavbarLogo
+              logoClassName='h-16 md:h-22'
+              textClassName='text-lg sm:text-xl md:text-2xl'
+              isScrolled={false} />
+            </div>
+            <div className='grid grid-cols-2  lg:grid-cols-4 gap-3 md:gap-10'>
+              {/* Logo + Description */}
+
                 {footerLinks.map((section, index) => (
                   <div key={index} className='flex flex-col space-y-4'>
                     <h1 className='text-base md:text-lg lg:text-xl font-bold uppercase'>{section.title}</h1>
@@ -122,7 +124,7 @@ const Footer = async () => {
                     )}
                   </div>
                 ))}
-              </div>
+              
             </div>
           </div>
 

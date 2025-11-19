@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { handleSetSearchParams } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import useIsArabic from "@/hooks/useIsArabic";
+import NumberByLanguage from "./NumberByLanguage";
 
 interface PaginationWithParamsProps {
   totalPages: number;
@@ -70,7 +71,7 @@ export function Pagination({
             key={`page-${page}`}
             onClick={() => goToPage(page as number)}
           >
-            <span className="relative z-10">{page}</span>
+            <span className="relative z-10"><NumberByLanguage>{page}</NumberByLanguage></span>
             {currentPage === page && (
               <div className="absolute inset-0 bg-primary/20 rounded-lg opacity-20 blur-sm"></div>
             )}

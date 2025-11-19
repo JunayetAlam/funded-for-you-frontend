@@ -7,22 +7,16 @@ import { Button } from '@/components/ui/button';
 import BatteryIndicator from '@/components/Global/BatteryIndecator';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
+import FirmCell from '../Firms/FirmCell';
 
 export default async function ChallengeRow({ challenge }: { challenge: ChallengeType }) {
     const t = await getTranslations('Challenges');
 
     return (
         <TableRow className='font-semibold'>
-            <TableCell>
-                <div className="flex items-center gap-2">
-                    <div className="bg-primary3 max-w-max p-2 rounded-full">
-                        <div className="w-5 xl:w-6 aspect-square relative">
-                            <Image src={challenge.image} alt="image" fill className="object-cover" />
-                        </div>
-                    </div>
-                    <h2 className="text-base md:text-lg xl:text-xl font-semibold">{challenge.name}</h2>
-                </div>
-            </TableCell>
+            <FirmCell
+                   company={{image: challenge.image, name: challenge.name,slug: challenge.slug}}
+                 />
             <TableCell>
                 {formatCurrencyShort(challenge.accountSize, false)}
             </TableCell>

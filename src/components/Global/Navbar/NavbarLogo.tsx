@@ -1,15 +1,39 @@
-
 import { cn } from '@/lib/utils';
 import Logo from '@/utils/Logo';
 
-export default function NavbarLogo({ isScrolled }: { isScrolled: boolean }) {
-  return <div>
-<div className=' w-max flex items-center' dir="ltr">
-    <div className={cn(`aspect-8/9 ${isScrolled ? 'h-9' : 'h-12 md:h-16'} relative`)}>
-      <Logo />
-    </div>
-    {!isScrolled && <h2 className='font-bold text-base sm:text-lg md:text-xl'>Funded For You</h2>}
-    </div>
-  </div>;
+interface NavbarLogoProps {
+  isScrolled: boolean;
+  logoClassName?: string;
+  textClassName?: string;
 }
 
+export default function NavbarLogo({
+  isScrolled,
+  logoClassName,
+  textClassName,
+}: NavbarLogoProps) {
+  return (
+    <div>
+      <div className='w-max flex items-center' dir="ltr">
+        <div
+          className={cn(
+            `aspect-8/9 ${isScrolled ? 'h-9' : 'h-12 md:h-16'} relative`,
+            logoClassName
+          )}
+        >
+          <Logo />
+        </div>
+        {!isScrolled && (
+          <h2
+            className={cn(
+              'font-bold text-base sm:text-lg md:text-xl',
+              textClassName
+            )}
+          >
+            Funded For You
+          </h2>
+        )}
+      </div>
+    </div>
+  );
+}
