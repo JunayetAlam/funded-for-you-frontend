@@ -1,10 +1,10 @@
 import { Megaphone } from "lucide-react";
-import Link from "next/link";
 import { IoMegaphone } from "react-icons/io5";
 import { Button } from "../ui/button";
 import SingleAnnouncement from "../Forex_Features/Announcements/SingleAnnouncement";
 import { announcements } from "@/data";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
 export default async function SideAnnouncements({ slug }: { slug: string }) {
     const t = await getTranslations('SideAnnouncements');

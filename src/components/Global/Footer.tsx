@@ -10,45 +10,48 @@ import { LiaTelegramPlane } from "react-icons/lia";
 import { AiOutlineDiscord } from "react-icons/ai";
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import HomeHref from './HomeHref';
 
 const Footer = async () => {
   const t = await getTranslations('Footer');
 
   const footerLinks = [
     {
+      id: 0,
       title: t('propFirms'),
       links: [
-        { label: t('allPropFirms'), href: '/' },
-        { label: t('compareChallenges'), href: '/challenges' },
-        { label: t('bestSellers'), href: '/best-sellers' },
+        { label: t('compareChallenges'), href: 'challenges' },
+        { label: t('bestSellers'), href: 'best-sellers' },
       ],
     },
     {
+      id: 1,
       title: t('offers'),
       links: [
-        { label: t('exclusiveOffers'), href: '/exclusive-offers' },
-        { label: t('allCurrentOffers'), href: '/exclusive-offers' },
-        { label: t('privacyPolicy'), href: '/privacy-policy' },
-        { label: t('termsConditions'), href: '/terms-and-conditions' },
+        { label: t('exclusiveOffers'), href: 'exclusive-offers' },
+        { label: t('allCurrentOffers'), href: 'exclusive-offers' },
+        { label: t('privacyPolicy'), href: 'privacy-policy' },
+        { label: t('termsConditions'), href: 'terms-and-conditions' },
       ],
       subItems: {
         title: t('resources'),
-        links: [{ label: t('highImpactNews'), href: '/high-impact-news' }],
+        links: [{ label: t('highImpactNews'), href: 'high-impact-news' }],
       },
     },
     {
+      id: 3,
       title: t('company'),
       links: [
-        { label: t('aboutUs'), href: '/about' },
-        { label: t('careers'), href: '/careers' },
-        { label: t('faq'), href: '/faq' },
+        { label: t('aboutUs'), href: 'about' },
+        { label: t('careers'), href: 'careers' },
+        { label: t('faq'), href: 'faq' },
       ],
     },
     {
       title: t('getHelp'),
       links: [
-        { label: t('contactUs'), href: '/contact' },
-        { label: t('howItWorks'), href: '/how-it-works' },
+        { label: t('contactUs'), href: 'contact' },
+        { label: t('howItWorks'), href: 'how-it-works' },
       ],
     },
   ];
@@ -77,54 +80,54 @@ const Footer = async () => {
 
             <div className='lg:col-span-2 max-w-[440px] space-y-4 mb-12'>
               <NavbarLogo
-              logoClassName='h-16 md:h-22'
-              textClassName='text-lg sm:text-xl md:text-2xl'
-              isScrolled={false} />
+                logoClassName='h-16 md:h-22'
+                textClassName='text-lg sm:text-xl md:text-2xl'
+                isScrolled={false} />
             </div>
             <div className='grid grid-cols-2  lg:grid-cols-4 gap-3 md:gap-10'>
               {/* Logo + Description */}
 
-                {footerLinks.map((section, index) => (
-                  <div key={index} className='flex flex-col space-y-4'>
-                    <h1 className='text-base md:text-lg lg:text-xl font-bold uppercase'>{section.title}</h1>
+              {footerLinks.map((section, index) => (
+                <div key={index} className='flex flex-col space-y-4'>
+                  <h1 className='text-base md:text-lg lg:text-xl font-bold uppercase'>{section.title}</h1>
+                  {index === 0 && <HomeHref link={{ label: t('allPropFirms'), href: '' }} />}
+                  {/* Main Links */}
+                  {section.links.map((link, i) => (
+                    <Link key={i} href={link.href} className='hover:underline'>
+                      <Subtitle className='text-white/80'>{link.label}</Subtitle>
+                    </Link>
+                  ))}
 
-                    {/* Main Links */}
-                    {section.links.map((link, i) => (
-                      <Link key={i} href={link.href} className='hover:underline'>
-                        <Subtitle className='text-white/80'>{link.label}</Subtitle>
-                      </Link>
-                    ))}
-
-                    {/* Social Links */}
-                    {section.title === t('getHelp') && (
-                      <div className="mt-4">
-                        <Subtitle className="font-bold mb-2 text-white">{t('socialLinks')}</Subtitle>
-                        <div className="flex gap-1.5 flex-wrap">
-                          {socialLinks.map((social, i) => (
-                            <Link key={i} href={social.href} target='_blank' className='hover:text-primary transition-colors'>
-                              {social.icon}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* SubItems */}
-                    {section?.subItems && (
-                      <div className='flex flex-col space-y-4'>
-                        <h1 className='text-base md:text-lg lg:text-xl font-bold uppercase'>
-                          {section.subItems.title}
-                        </h1>
-                        {section.subItems.links.map((subLink, i) => (
-                          <Link key={i} href={subLink.href} className='hover:underline'>
-                            <Subtitle className='text-white/80'>{subLink.label}</Subtitle>
+                  {/* Social Links */}
+                  {section.title === t('getHelp') && (
+                    <div className="mt-4">
+                      <Subtitle className="font-bold mb-2 text-white">{t('socialLinks')}</Subtitle>
+                      <div className="flex gap-1.5 flex-wrap">
+                        {socialLinks.map((social, i) => (
+                          <Link key={i} href={social.href} target='_blank' className='hover:text-primary transition-colors'>
+                            {social.icon}
                           </Link>
                         ))}
                       </div>
-                    )}
-                  </div>
-                ))}
-              
+                    </div>
+                  )}
+
+                  {/* SubItems */}
+                  {section?.subItems && (
+                    <div className='flex flex-col space-y-4'>
+                      <h1 className='text-base md:text-lg lg:text-xl font-bold uppercase'>
+                        {section.subItems.title}
+                      </h1>
+                      {section.subItems.links.map((subLink, i) => (
+                        <Link key={i} href={subLink.href} className='hover:underline'>
+                          <Subtitle className='text-white/80'>{subLink.label}</Subtitle>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+
             </div>
           </div>
 

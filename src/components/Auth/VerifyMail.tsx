@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { Button } from '../ui/button';
@@ -9,6 +8,7 @@ import { Skeleton } from '../ui/skeleton';
 import AuthContainer from './AuthContainer';
 import { useVerifyEmailMutation } from '@/redux/api/userApi';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
 export default function VerifyMail() {
     const t = useTranslations('Auth.VerifyMail');

@@ -11,7 +11,7 @@ import { toast } from "sonner"
 import { useResetPasswordMutation } from "@/redux/api/userApi"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 const defaultValues = {
     newPassword: "",

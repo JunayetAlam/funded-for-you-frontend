@@ -22,15 +22,7 @@ export default function RootLayout({
   return (
     <div>
       <Navbar />
-      <Hero />
-      <div className="py-30">
-        <Features />
-        <HomeNavItems />
-        <Container>
-          {children}
-        </Container>
-        <Subscribe />
-      </div>
+     {children}
 
       <Footer />
     </div>

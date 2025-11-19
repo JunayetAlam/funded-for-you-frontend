@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { useCurrentToken, logout } from "@/redux/authSlice";
@@ -12,11 +11,15 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { AppConfig } from "@/config";
 
 // icons
-import { User, LayoutDashboard, LogOut, Box } from "lucide-react"; // Box icon for onboarding
-import LinearBorder from "./LinearBorder";
+import { User, LayoutDashboard, LogOut, Box } from "lucide-react";
 import { Separator } from "../ui/separator";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function NavProfile() {
+  const t = useTranslations("Navbar"); // 🔥 For i18n
+  const isArabic = useIsArabic()
   const dispatch = useAppDispatch();
   const router = useRouter();
   const token = useAppSelector(useCurrentToken);
@@ -40,8 +43,8 @@ export default function NavProfile() {
           <Avatar className="w-10 h-10 aspect-square cursor-pointer border-primary/60 border">
             <AvatarImage
               className="object-cover"
-              src={profileUrl ? profileUrl : ''}
-              alt="Profile"
+              src={profileUrl || ""}
+              alt={t("profileImage")}
             />
             <AvatarFallback>
               <p className="text-xs md:text-base">
@@ -58,8 +61,8 @@ export default function NavProfile() {
           <Avatar className="w-9 md:w-11 h-9 md:h-11 aspect-square cursor-pointer">
             <AvatarImage
               className="object-cover"
-              src={profileUrl ? profileUrl : ''}
-              alt="Profile"
+              src={profileUrl || ""}
+              alt={t("profileImage")}
             />
             <AvatarFallback>
               <p className="text-xs md:text-base">
@@ -69,37 +72,39 @@ export default function NavProfile() {
             </AvatarFallback>
           </Avatar>
           <div>
-            <h3 className="text-base md:text-lg font-semibold">Hasan Chami</h3>
-            <p className="text-sm">hasanchami@gmail.com</p>
+            <h3 className="text-base md:text-lg font-semibold">
+              {data?.data?.firstName} {data?.data?.lastName}
+            </h3>
+            <p className="text-sm">{data?.data?.email}</p>
           </div>
         </div>
 
-        <DropdownMenuItem asChild>
-          <Link href="/overview" className="flex items-center gap-2">
-            <LayoutDashboard size={16} /> Overview
+        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'}  asChild>
+          <Link href="overview" className="flex items-center gap-2">
+            <LayoutDashboard size={16} /> {t("overview")}
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem asChild>
-          <Link href="/profile" className="flex items-center gap-2">
-            <User size={16} /> Profile
+        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
+          <Link href="profile" className="flex items-center gap-2">
+            <User size={16} /> {t("profile")}
           </Link>
         </DropdownMenuItem>
 
-        {/* New Onboarding Menu Item */}
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
           <Link href="/onboarding" className="flex items-center gap-2">
-            <Box size={16} /> Onboarding
+            <Box size={16} /> {t("onboarding")}
           </Link>
         </DropdownMenuItem>
 
         <Separator />
 
         <DropdownMenuItem
+        dir={isArabic ? 'rtl' : 'ltr'}
           onClick={handleLogout}
           className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"
         >
-          <LogOut size={16} /> Logout
+          <LogOut size={16} /> {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

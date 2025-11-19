@@ -8,6 +8,7 @@ export default function useIsActive() {
             return active
         }
         const active = pathName.startsWith(path)
+        console.log(path, active)
         return active
     }
     return isActive

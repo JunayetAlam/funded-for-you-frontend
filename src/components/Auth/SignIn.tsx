@@ -3,9 +3,6 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Eye, Mail, LockKeyhole, EyeClosed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Subtitle from '../Global/Subtitle';
-import Link from 'next/link';
-import Title from '../Global/Title';
 import { useLoginMutation } from '@/redux/api/userApi';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
@@ -13,6 +10,7 @@ import AuthContainer from './AuthContainer';
 import CustomForm from '../Forms/CustomForm';
 import CustomInput from '../Forms/CustomInput';
 import { FieldValues } from 'react-hook-form';
+import { Link } from '@/i18n/navigation';
 
 const defaultValues = {
     email: '',

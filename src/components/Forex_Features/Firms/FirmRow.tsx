@@ -6,7 +6,6 @@ import Image from 'next/image';
 import PlatformCell from './PlatformCell';
 import { formatCurrencyShort } from '@/lib/formatCurrencyShort ';
 import DiscountCard from '@/components/Global/DiscountCard';
-import Link from 'next/link';
 import FirmCell from './FirmCell';
 
 export default function FirmRow({ company }: { company: TDummyCompany }) {

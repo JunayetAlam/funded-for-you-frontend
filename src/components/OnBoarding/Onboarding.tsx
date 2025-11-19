@@ -1,6 +1,6 @@
 'use client'
-
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import AuthContainer from "../Auth/AuthContainer";
 import SelectCountry from "../Global/SelectCountry";
 import { countriesByCode } from "@/data";
@@ -14,30 +14,33 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 const tradingExperienceTimes = [
-    '0-3 months',
-    '4-12 months',
-    '1-2 years',
-    '3-5 years',
-    '5+ years',
-]
+    { value: '0-3 months', name: '0-3months' },
+    { value: '4-12 months', name: '4-12months' },
+    { value: '1-2 years', name: '1-2years' },
+    { value: '3-5 years', name: '3-5years' },
+    { value: '5+ years', name: '5plus' },
+];
+
 const assetsTraded = [
-    'Forex',
-    'Futures',
-    'Crypto',
-    'Stocks',
-    // 'Metals',
-]
+    { value: 'Forex', name: 'forex' },
+    { value: 'Futures', name: 'futures' },
+    { value: 'Crypto', name: 'crypto' },
+    { value: 'Stocks', name: 'stocks' },
+];
+
 const tookChallenge = [
-    'Never',
-    '1-3',
-    '4-9',
-    '10*',
-]
+    { value: 'Never', name: 'never' },
+    { value: '1-3', name: '1-3' },
+    { value: '4-9', name: '4-9' },
+    { value: '10*', name: '10plus' },
+];
 
 const defaultCountries = countriesByCode(['US', 'UK', 'AE', 'KW', 'BD', 'CA']);
 
 export default function Onboarding() {
-    const router = useRouter()
+    const router = useRouter();
+    const t = useTranslations("Onboarding");
+    
     const [formData, setFormData] = useState<{
         country: string;
         tradingExperience: string;
@@ -49,56 +52,58 @@ export default function Onboarding() {
         assetsTraded: [],
         tookChallenge: ''
     });
-
+    
     const [step, setStep] = useState<'country' | 'about'>('country');
     const [direction, setDirection] = useState<1 | -1>(-1);
-
+    
     const setCountryValue = (value: string) => {
         setFormData(prev => ({ ...prev, country: value }));
     }
-
+    
     const handleNext = () => {
         if (!formData.country) return;
         setDirection(1);
         setStep('about');
     }
-
+    
     const handlePrev = () => {
         setDirection(-1);
         setStep('country');
     }
-
+    
     const handleSetTradeExperience = (value: string) => {
         setFormData({
             ...formData,
             tradingExperience: value
         })
     };
+    
     const handleSetTookChallenge = (value: string) => {
         setFormData({
             ...formData,
             tookChallenge: value
         })
     };
+    
     const handleAssetsTraded = (value: string) => {
-        const newAssets = formData.assetsTraded.includes(value) ? formData.assetsTraded.filter(item => item !== value) : [...formData.assetsTraded, value]
+        const newAssets = formData.assetsTraded.includes(value) 
+            ? formData.assetsTraded.filter(item => item !== value) 
+            : [...formData.assetsTraded, value]
         setFormData({
             ...formData,
             assetsTraded: newAssets
         })
     };
-
+    
     const handleComplete = () => {
         if (formData.tookChallenge && formData.tradingExperience && formData.assetsTraded.length) {
-            toast.success('Onboarding completed')
+            toast.success(t('success'))
             router.push('/#top')
         }
-
     }
-
-
+    
     return (
-        <div>
+        <div className="w-full max-w-xl">
             <AnimatePresence mode="wait">
                 {step === 'country' && (
                     <motion.div
@@ -109,8 +114,8 @@ export default function Onboarding() {
                         transition={{ duration: 0.4 }}
                     >
                         <AuthContainer
-                            title="Your Country"
-                            subtitle="Let us know your country and we will customize the tables based on the country that you selected"
+                            title={t('country.title')}
+                            subtitle={t('country.subtitle')}
                             className="w-full"
                         >
                             <div className="space-y-8">
@@ -118,7 +123,6 @@ export default function Onboarding() {
                                     setValue: setCountryValue,
                                     value: formData.country
                                 }} />
-
                                 <div className="grid grid-cols-2 gap-5">
                                     {defaultCountries?.map(item => (
                                         <Button
@@ -142,28 +146,25 @@ export default function Onboarding() {
                                         </Button>
                                     ))}
                                 </div>
-
                                 <Button
                                     variant={'outline2'}
                                     type="button"
                                     className="w-full justify-start text-primary hover:text-primary cursor-default!"
                                 >
                                     <CircleQuestionMark />
-                                    This is a required step in order to access your account
+                                    {t('country.info')}
                                 </Button>
-
                                 <Button
                                     size={'lg'}
                                     onClick={handleNext}
                                     className="w-full"
                                 >
-                                    Next
+                                    {t('country.next')}
                                 </Button>
                             </div>
                         </AuthContainer>
                     </motion.div>
                 )}
-
                 {step === 'about' && (
                     <motion.div
                         key="about"
@@ -173,28 +174,32 @@ export default function Onboarding() {
                         transition={{ duration: 0.4 }}
                     >
                         <AuthContainer
-                            title="Tell Us About You"
-                            subtitle="Complete Survey"
+                            title={t('about.title')}
+                            subtitle={t('about.subtitle')}
+                            className="w-full"
                         >
                             <div className="space-y-10">
                                 <OptionButtons
-                                    label="How long have you been trading"
+                                    label={t('about.tradingExperience.label')}
                                     points={tradingExperienceTimes}
                                     action={handleSetTradeExperience}
                                     singleValue={formData.tradingExperience}
+                                    translationKey="about.tradingExperience.options"
                                 />
                                 <OptionButtons
-                                    label="What instruments do you trade?"
+                                    label={t('about.assetsTraded.label')}
                                     points={assetsTraded}
                                     action={handleAssetsTraded}
                                     values={formData.assetsTraded}
                                     multiple
+                                    translationKey="about.assetsTraded.options"
                                 />
                                 <OptionButtons
-                                    label="How long have you been trading"
+                                    label={t('about.tookChallenge.label')}
                                     points={tookChallenge}
                                     action={handleSetTookChallenge}
                                     singleValue={formData.tookChallenge}
+                                    translationKey="about.tookChallenge.options"
                                 />
                                 <Button
                                     variant={'outline2'}
@@ -202,9 +207,8 @@ export default function Onboarding() {
                                     className="w-full justify-start text-primary hover:text-primary cursor-default!"
                                 >
                                     <CircleQuestionMark />
-                                    This is a required step in order to access your account
+                                    {t('about.info')}
                                 </Button>
-
                                 <div className="flex gap-3 ">
                                     <Button
                                         size={'icon'}
@@ -218,7 +222,7 @@ export default function Onboarding() {
                                         className="flex-1"
                                         onClick={handleComplete}
                                     >
-                                        Complete
+                                        {t('about.complete')}
                                     </Button>
                                 </div>
                             </div>
@@ -230,40 +234,60 @@ export default function Onboarding() {
     )
 }
 
-
-
-const OptionButtons = ({ label, points, values = [], singleValue = '', multiple, action }: { label: string, points: string[], singleValue?: string, values?: string[], multiple?: boolean, action: (value: string) => void }) => {
-    const pointsLength = points.length
-    return <div className="space-y-3">
-        <Label>{label}</Label>
-        <div className={cn('grid grid-cols-6 gap-3', pointsLength < 5 && 'grid-cols-4')}>
-            {
-                points.map((item, index) => {
-                    const isSelected = multiple ? values?.includes(item) : item === singleValue
-                    console.log(values, item)
-                    return <div className={cn(
-                        'col-span-2 w-full',
-                        pointsLength > 4
-                        &&
-                        (pointsLength % 3)
-                        && (
-                            (index === (Number(Math.ceil(pointsLength / 3)) * 3) - 3)
-                            ||
-                            (index === (Number(Math.ceil(pointsLength / 3)) * 3) - 2)
-                        ) && 'col-span-3'
-                    )}
-                    >
-                        <Button
-                            variant={isSelected ? 'outline' : 'outline2'}
-                            onClick={() => action(item)}
-                            size={'lg'}
-                            key={item}
-                            linearClassName="max-w-full!"
-                            className="w-full"
-                        >{item}</Button>
-                    </div>
-                })
-            }
+const OptionButtons = ({ 
+    label, 
+    points, 
+    values = [], 
+    singleValue = '', 
+    multiple, 
+    action,
+    translationKey
+}: { 
+    label: string, 
+    points: Array<{ value: string, name: string }>, 
+    singleValue?: string, 
+    values?: string[], 
+    multiple?: boolean, 
+    action: (value: string) => void,
+    translationKey: string
+}) => {
+    const t = useTranslations("Onboarding");
+    const pointsLength = points.length;
+    
+    return (
+        <div className="space-y-3">
+            <Label>{label}</Label>
+            <div className={cn('grid grid-cols-6 gap-3', pointsLength < 5 && 'grid-cols-4')}>
+                {points.map((item, index) => {
+                    const isSelected = multiple ? values?.includes(item.value) : item.value === singleValue;
+                    return (
+                        <div 
+                            key={item.value}
+                            className={cn(
+                                'col-span-2 w-full',
+                                pointsLength > 4
+                                &&
+                                (pointsLength % 3)
+                                && (
+                                    (index === (Number(Math.ceil(pointsLength / 3)) * 3) - 3)
+                                    ||
+                                    (index === (Number(Math.ceil(pointsLength / 3)) * 3) - 2)
+                                ) && 'col-span-3'
+                            )}
+                        >
+                            <Button
+                                variant={isSelected ? 'outline' : 'outline2'}
+                                onClick={() => action(item.value)}
+                                size={'lg'}
+                                linearClassName="max-w-full!"
+                                className="w-full"
+                            >
+                                {t(`${translationKey}.${item.name}`)}
+                            </Button>
+                        </div>
+                    )
+                })}
+            </div>
         </div>
-    </div>
-};
+    )
+}

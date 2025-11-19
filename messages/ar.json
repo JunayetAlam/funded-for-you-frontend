@@ -22,7 +22,12 @@
     "signUp": "إنشاء حساب",
     "searchPlaceholder": "بحث",
     "forex": "فوركس",
-    "futures": "فيوتشرز"
+    "futures": "فيوتشرز",
+    "overview": "نظرة عامة",
+    "profile": "الملف الشخصي",
+    "onboarding": "التهيئة",
+    "logout": "تسجيل الخروج",
+    "profileImage": "صورة الملف"
   },
   "Features": {
     "title": "عروض أكتوبر للعقود الآجلة",
@@ -585,15 +590,58 @@
       "restrictedCountries": "الدول المقيدة"
     }
   },
-   "SideAnnouncements": {
+  "SideAnnouncements": {
     "title": "الإعلانات",
     "seeAll": "عرض الكل"
   },
-   "AnnouncementSort": {
+  "AnnouncementSort": {
     "placeholder": "ممول من أجلك",
     "options": {
       "recent": "الأحدث",
       "old": "الأقدم"
+    }
+  },
+  "Onboarding": {
+    "success": "تم إكمال التسجيل",
+    "country": {
+      "title": "بلدك",
+      "subtitle": "أخبرنا عن بلدك وسنقوم بتخصيص الجداول بناءً على البلد الذي اخترته",
+      "info": "هذه خطوة مطلوبة للوصول إلى حسابك",
+      "next": "التالي"
+    },
+    "about": {
+      "title": "أخبرنا عنك",
+      "subtitle": "إكمال الاستبيان",
+      "info": "هذه خطوة مطلوبة للوصول إلى حسابك",
+      "complete": "إكمال",
+      "tradingExperience": {
+        "label": "منذ متى وأنت تتداول؟",
+        "options": {
+          "0-3months": "0-3 أشهر",
+          "4-12months": "4-12 شهر",
+          "1-2years": "1-2 سنة",
+          "3-5years": "3-5 سنوات",
+          "5plus": "أكثر من 5 سنوات"
+        }
+      },
+      "assetsTraded": {
+        "label": "ما هي الأدوات التي تتداولها؟",
+        "options": {
+          "forex": "الفوركس",
+          "futures": "العقود الآجلة",
+          "crypto": "العملات الرقمية",
+          "stocks": "الأسهم"
+        }
+      },
+      "tookChallenge": {
+        "label": "كم عدد التحديات التي خضتها؟",
+        "options": {
+          "never": "أبداً",
+          "1-3": "1-3",
+          "4-9": "4-9",
+          "10plus": "10+"
+        }
+      }
     }
   }
 }

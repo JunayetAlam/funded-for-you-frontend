@@ -22,11 +22,16 @@
     "signUp": "Sign Up",
     "searchPlaceholder": "Search",
     "forex": "Forex",
-    "futures": "Futures"
+    "futures": "Futures",
+    "overview": "Overview",
+    "profile": "Profile",
+    "onboarding": "Onboarding",
+    "logout": "Logout",
+    "profileImage": "Profile Image"
   },
   "Features": {
     "title": "October Futures Offers",
-    "mostPopularTitle": "Most Popular Futures frop firms",
+    "mostPopularTitle": "Most Popular Futures prof firms",
     "bonusText": "AN ADDITIONAL FREE SAME-SIZED ACCOUNT AT PAYOUT",
     "useCode": "USE CODE",
     "offLabel": "OFF"
@@ -166,7 +171,7 @@
   },
   "Footer": {
     "propFirms": "funded for you",
-    "allPropFirms": "All frop firms",
+    "allPropFirms": "All prof firms",
     "compareChallenges": "Compare Challenges",
     "bestSellers": "Best Sellers",
     "offers": "Offers",
@@ -594,6 +599,49 @@
     "options": {
       "recent": "Recent",
       "old": "Old"
+    }
+  },
+  "Onboarding": {
+    "success": "Onboarding completed",
+    "country": {
+      "title": "Your Country",
+      "subtitle": "Let us know your country and we will customize the tables based on the country that you selected",
+      "info": "This is a required step in order to access your account",
+      "next": "Next"
+    },
+    "about": {
+      "title": "Tell Us About You",
+      "subtitle": "Complete Survey",
+      "info": "This is a required step in order to access your account",
+      "complete": "Complete",
+      "tradingExperience": {
+        "label": "How long have you been trading",
+        "options": {
+          "0-3months": "0-3 months",
+          "4-12months": "4-12 months",
+          "1-2years": "1-2 years",
+          "3-5years": "3-5 years",
+          "5plus": "5+ years"
+        }
+      },
+      "assetsTraded": {
+        "label": "What instruments do you trade?",
+        "options": {
+          "forex": "Forex",
+          "futures": "Futures",
+          "crypto": "Crypto",
+          "stocks": "Stocks"
+        }
+      },
+      "tookChallenge": {
+        "label": "How many challenges have you taken?",
+        "options": {
+          "never": "Never",
+          "1-3": "1-3",
+          "4-9": "4-9",
+          "10plus": "10+"
+        }
+      }
     }
   }
 }

@@ -17,14 +17,12 @@ export default function RootLayout({
 }>) {
   return (
     <div>
-      <Navbar />
       <div className="pb-20 pt-67">
         <Container>
           {children}
         </Container>
       </div>
 
-      <Footer />
     </div>
   );
 }

@@ -7,11 +7,11 @@ import CustomForm from "../Forms/CustomForm"
 import CustomInput from "../Forms/CustomInput"
 import AuthContainer from "./AuthContainer"
 import { FieldValues } from "react-hook-form"
-import Link from "next/link"
 import { toast } from "sonner"
 import { useSignUpMutation } from "@/redux/api/userApi"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 
 const defaultValues = {
     fullName: "",

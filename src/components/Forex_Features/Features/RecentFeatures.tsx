@@ -155,7 +155,7 @@ export default function RecentFeatures() {
 
                     <Button size="sm" className="mt-2 md:mt-0 flex items-center gap-1 md:gap-2">
                         <span className="font-semibold text-xs md:text-sm">{t('useCode')}</span>|
-                        <span className="text-sm md:text-base font-semibold">{t('codeValue')}</span>
+                        <span className="text-sm md:text-base font-semibold">MATCH</span>
                         <Copy className="w-3 h-3 md:w-4 md:h-4 text-accent-foreground" />
                     </Button>
                 </div>

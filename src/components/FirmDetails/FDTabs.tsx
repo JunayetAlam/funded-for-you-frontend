@@ -5,11 +5,12 @@ import useIsActive from '@/hooks/useIsActive';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import NumberByLanguage from '../Global/NumberByLanguage';
+import useIsFutures from '@/hooks/useIsFutures';
 
 export default function FDTabs({ slug }: { slug: string }) {
     const t = useTranslations('FDTabs');
     const isActive = useIsActive();
-
+    const isFutures = useIsFutures()
     const tabs = [
         {
             name: <div>{t('tabs.overview')} (<NumberByLanguage>2</NumberByLanguage>)</div>,
@@ -28,7 +29,7 @@ export default function FDTabs({ slug }: { slug: string }) {
             value: 'announcements'
         },
     ].map(item => {
-        const newLink = '/firms/' + slug + (item.value !== 'overview' ? ('/' + item.value) : '');
+        const newLink = (isFutures ? '/futures/' : '/') + 'firms/' + slug + (item.value !== 'overview' ? ('/' + item.value) : '');
         return {
             ...item,
             value: newLink

@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Title from '../Global/Title';
 import Subtitle from '../Global/Subtitle';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForgetPasswordMutation } from '@/redux/api/userApi';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 export default function ForgetPassword() {
     const t = useTranslations('Auth.ForgetPassword');

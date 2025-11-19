@@ -9,7 +9,7 @@ import CustomInput from "../Forms/CustomInput";
 import CustomSelect from "../Forms/CustomSelect";
 import CustomTextarea from "../Forms/CustomTextarea";
 import CustomTabToggler from "../Forms/CustomTabToggler";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 const defaultValues = {
     inquiryType: "question",
