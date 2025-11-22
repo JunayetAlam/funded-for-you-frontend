@@ -264,7 +264,15 @@
     "payoutFrequency": "سحب الأرباح",
     "price": "السعر",
     "winning": "جارٍ الفوز...",
-    "buy": "شراء"
+    "buy": "شراء",
+    "immediate": "فوري",
+    "7days": "7 أيام",
+    "14days": "14 يومًا",
+    "21days": "21 يومًا",
+    "30days": "30 يومًا",
+    "biWeekly": "مرة كل أسبوعين",
+    "onDemand": "عند الطلب",
+    "payoutOnDemandThen7Days": "السحب عند الطلب، بعدها كل 7 أيام"
   },
   "SelectOption": {
     "selectOneOrMultiple": "اختر خيارًا واحدًا أو عدة خيارات",
@@ -643,5 +651,8 @@
         }
       }
     }
+  },
+  "BatteryIndicator": {
+    "tooltip": "احسب عدد الأشرطة التي يجب ملؤها (من أصل 10)"
   }
 }

@@ -8,6 +8,7 @@ import BatteryIndicator from '@/components/Global/BatteryIndecator';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import FirmCell from '../Firms/FirmCell';
+import NumberByLanguage from '@/components/Global/NumberByLanguage';
 
 export default async function ChallengeRow({ challenge }: { challenge: ChallengeType }) {
     const t = await getTranslations('Challenges');
@@ -21,22 +22,22 @@ export default async function ChallengeRow({ challenge }: { challenge: Challenge
                 {formatCurrencyShort(challenge.accountSize, false)}
             </TableCell>
             <TableCell>
-                {challenge.steps}
+                 {t(challenge.steps)}
             </TableCell>
             <TableCell>
-                {challenge.profitTarget}%
+                  <NumberByLanguage percent >{challenge.profitTarget}</NumberByLanguage>
             </TableCell>
             <TableCell>
-                {challenge.dailyLoss}%
+                 <NumberByLanguage percent >{challenge.dailyLoss}</NumberByLanguage>
             </TableCell>
             <TableCell>
-                {challenge.maxLoss}%
+                <NumberByLanguage percent >{challenge.maxLoss}</NumberByLanguage>
             </TableCell>
             <TableCell>
                 <BatteryIndicator percentage={challenge.profitSplit} />
             </TableCell>
             <TableCell>
-                {challenge.payoutFreq} {t('winning')}
+                 {t(challenge.payoutFreq)}
             </TableCell>
             <TableCell>
                 <div className='flex gap-0.5 items-center'>

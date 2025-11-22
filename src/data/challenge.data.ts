@@ -1,6 +1,16 @@
 import defaultCompanyImg from '@/assets/companyIcon.png';
 import { StaticImageData } from 'next/image';
 
+export type PayoutFrequency =
+  | "immediate"
+  | "7days"
+  | "14days"
+  | "21days"
+  | "30days"
+  | "biWeekly"
+  | "onDemand"
+  | "payoutOnDemandThen7Days";
+
 export type ChallengeType = {
     name: string;
     slug: string;
@@ -11,11 +21,9 @@ export type ChallengeType = {
     dailyLoss: number;
     maxLoss: number;
     profitSplit: number;
-    payoutFreq: number;
+    payoutFreq: PayoutFrequency;
     price: number;
 };
-
-
 
 export const challengeDummyData: ChallengeType[] = [
     {
@@ -23,12 +31,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "alpha-futures",
         image: defaultCompanyImg,
         accountSize: 100000,
-        steps: "1 Step",
+        steps: "1step",
         profitTarget: 9,
         dailyLoss: 8,
         maxLoss: 10,
         profitSplit: 80,
-        payoutFreq: 5,
+        payoutFreq: "7days",
         price: 253.65
     },
     {
@@ -36,12 +44,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "beta-trading",
         image: defaultCompanyImg,
         accountSize: 50000,
-        steps: "2 Step",
+        steps: "2step",
         profitTarget: 8,
         dailyLoss: 5,
         maxLoss: 10,
         profitSplit: 75,
-        payoutFreq: 7,
+        payoutFreq: "14days",
         price: 149.99
     },
     {
@@ -49,12 +57,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "gamma-capital",
         image: defaultCompanyImg,
         accountSize: 200000,
-        steps: "1 Step",
+        steps: "1step",
         profitTarget: 10,
         dailyLoss: 10,
         maxLoss: 12,
         profitSplit: 85,
-        payoutFreq: 3,
+        payoutFreq: "onDemand",
         price: 499.00
     },
     {
@@ -62,12 +70,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "delta-traders",
         image: defaultCompanyImg,
         accountSize: 25000,
-        steps: "3 Step",
+        steps: "3step",
         profitTarget: 6,
         dailyLoss: 4,
         maxLoss: 8,
         profitSplit: 70,
-        payoutFreq: 10,
+        payoutFreq: "21days",
         price: 89.00
     },
     {
@@ -75,12 +83,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "epsilon-markets",
         image: defaultCompanyImg,
         accountSize: 150000,
-        steps: "2 Step",
+        steps: "2step",
         profitTarget: 9,
         dailyLoss: 7,
         maxLoss: 11,
         profitSplit: 80,
-        payoutFreq: 5,
+        payoutFreq: "7days",
         price: 349.99
     },
     {
@@ -88,12 +96,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "zeta-fund",
         image: defaultCompanyImg,
         accountSize: 75000,
-        steps: "1 Step",
+        steps: "1step",
         profitTarget: 7,
         dailyLoss: 6,
         maxLoss: 9,
         profitSplit: 75,
-        payoutFreq: 7,
+        payoutFreq: "14days",
         price: 199.00
     },
     {
@@ -101,12 +109,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "eta-securities",
         image: defaultCompanyImg,
         accountSize: 300000,
-        steps: "1 Step",
+        steps: "1step",
         profitTarget: 12,
         dailyLoss: 12,
         maxLoss: 15,
         profitSplit: 90,
-        payoutFreq: 2,
+        payoutFreq: "immediate",
         price: 799.00
     },
     {
@@ -114,12 +122,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "theta-trading-co",
         image: defaultCompanyImg,
         accountSize: 50000,
-        steps: "2 Step",
+        steps: "2step",
         profitTarget: 8,
         dailyLoss: 5,
         maxLoss: 10,
         profitSplit: 80,
-        payoutFreq: 5,
+        payoutFreq: "7days",
         price: 129.99
     },
     {
@@ -127,12 +135,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "iota-investments",
         image: defaultCompanyImg,
         accountSize: 100000,
-        steps: "3 Step",
+        steps: "3step",
         profitTarget: 7,
         dailyLoss: 5,
         maxLoss: 8,
         profitSplit: 70,
-        payoutFreq: 14,
+        payoutFreq: "14days",
         price: 179.00
     },
     {
@@ -140,12 +148,12 @@ export const challengeDummyData: ChallengeType[] = [
         slug: "kappa-partners",
         image: defaultCompanyImg,
         accountSize: 250000,
-        steps: "2 Step",
+        steps: "2step",
         profitTarget: 10,
         dailyLoss: 9,
         maxLoss: 12,
         profitSplit: 85,
-        payoutFreq: 4,
+        payoutFreq: "payoutOnDemandThen7Days",
         price: 599.99
     }
 ];

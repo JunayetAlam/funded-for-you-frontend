@@ -3,12 +3,15 @@ import { Card } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Button } from '../ui/button';
 import { Info } from 'lucide-react';
+import NumberByLanguage from './NumberByLanguage';
+import { getTranslations } from 'next-intl/server';
 
 interface BatteryIndicatorProps {
     percentage?: number;
 }
 
-const BatteryIndicator: React.FC<BatteryIndicatorProps> = ({ percentage = 80 }) => {
+const BatteryIndicator: React.FC<BatteryIndicatorProps> = async ({ percentage = 80 }) => {
+    const t = await getTranslations('BatteryIndicator');
     const level: number = Math.min(Math.max(percentage, 0), 100);
 
     // Determine color based on battery level
@@ -24,7 +27,7 @@ const BatteryIndicator: React.FC<BatteryIndicatorProps> = ({ percentage = 80 }) 
         <div className="flex items-center gap-2">
             {/* Percentage Display */}
             <div className="text-sm font-bold">
-                {level}%
+                <NumberByLanguage percent >{level}</NumberByLanguage>
             </div>
 
             <Tooltip>
@@ -32,7 +35,7 @@ const BatteryIndicator: React.FC<BatteryIndicatorProps> = ({ percentage = 80 }) 
                     <Info size={16} />
                 </TooltipTrigger>
                 <TooltipContent className=''>
-                    <p className='font-semibold text-sm max-w-sm'>Calculate how many bars should be filled (out of 10)</p>
+                    <p className='font-semibold text-sm max-w-sm'>{t('tooltip')}</p>
                 </TooltipContent>
             </Tooltip>
 

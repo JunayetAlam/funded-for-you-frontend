@@ -251,9 +251,9 @@
     "crypto": "Crypto",
     "instant": "Instant",
     "1step": "1 Step",
-    "2step": "2 Step",
-    "3step": "3 Step",
-    "4step": "4 Step",
+    "2step": "2 Steps",
+    "3step": "3 Steps",
+    "4step": "4 Steps",
     "firm": "Firm",
     "accountSize": "Account Size",
     "steps": "Steps",
@@ -264,7 +264,15 @@
     "payoutFrequency": "Payout Freq",
     "price": "Price",
     "winning": "winning...",
-    "buy": "Buy"
+    "buy": "Buy",
+    "immediate": "Immediate",
+    "7days": "7 Days",
+    "14days": "14 Days",
+    "21days": "21 Days",
+    "30days": "30 Days",
+    "biWeekly": "Bi-Weekly",
+    "onDemand": "On-Demand",
+    "payoutOnDemandThen7Days": "Payout on Demand, then every 7 Days"
   },
   "SelectOption": {
     "selectOneOrMultiple": "Select One or Multiple Options",
@@ -643,5 +651,8 @@
         }
       }
     }
+  },
+  "BatteryIndicator": {
+    "tooltip": "Calculate how many bars should be filled (out of 10)"
   }
 }
