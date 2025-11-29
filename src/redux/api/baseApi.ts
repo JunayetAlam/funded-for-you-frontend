@@ -91,6 +91,9 @@ export const baseApi = createApi({
     "Support",
     "Faq",
     "ContactUs",
+    "Firm",
+    "Platform",
+    "Spread",
   ],
   endpoints: () => ({}),
 });
