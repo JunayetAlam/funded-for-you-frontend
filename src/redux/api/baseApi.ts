@@ -38,7 +38,7 @@ const baseQueryWithToken: BaseQueryFn<
   if (result.error?.data?.message === "Expired token") {
     toast.error("Login Expired");
     api.dispatch(logout());
-     window.location.href = '/auth/sign-in';
+    window.location.href = "/auth/sign-in";
   }
 
   return result;
@@ -47,6 +47,16 @@ const baseQueryWithToken: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithToken,
-  tagTypes: ["User", "Category", "Product", "Message", 'Payment', 'Support'],
+  tagTypes: [
+    "User",
+    "Category",
+    "Product",
+    "Message",
+    "Payment",
+    "Support",
+    "Firm",
+    "Platform",
+    "Spread",
+  ],
   endpoints: () => ({}),
 });
