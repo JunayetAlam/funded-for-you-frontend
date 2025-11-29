@@ -2,7 +2,6 @@ import SetTheme from "@/components/Global/SetTheme";
 import { ThemeProvider } from "@/components/Global/them-provider";
 import TopGradient from "@/components/Global/TopGradient";
 import { routing } from "@/i18n/routing";
-import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
