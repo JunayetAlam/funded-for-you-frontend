@@ -1,44 +1,79 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
-  BaseQueryApi,
   BaseQueryFn,
   createApi,
-  DefinitionType,
-  FetchArgs,
   fetchBaseQuery,
 } from "@reduxjs/toolkit/query/react";
 
-import { RootState } from "../store";
-import { TResponse, User } from "@/types";
-import { toast } from "sonner";
-import { logout } from "../authSlice";
 import { AppConfig } from "@/config";
+import { ServerError_T } from "@/types";
+import Cookies from "js-cookie";
+import { logout, setUser } from "../authSlice";
 
 const baseQuery = fetchBaseQuery({
   baseUrl: `${AppConfig.backendUrl}/api/v1`,
   credentials: "include",
-  prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as RootState).auth.token;
-
-    if (token) {
-      headers.set("authorization", `${token}`);
+  prepareHeaders: (headers) => {
+    const accessToken = Cookies.get("accessToken");
+    if (accessToken) {
+      headers.set("Authorization", `${accessToken}`);
     }
 
+    headers.set("x-client-type", "MOBILE");
     return headers;
   },
 });
 
-const baseQueryWithToken: BaseQueryFn<
-  FetchArgs,
-  BaseQueryApi,
-  DefinitionType
-> = async (args, api, extraOptions): Promise<any> => {
-  const result = (await baseQuery(args, api, extraOptions)) as TResponse<User>;
+export const baseQueryWithReauth: BaseQueryFn = async (
+  args,
+  api,
+  extraOptions
+) => {
+  let result = await baseQuery(args, api, extraOptions);
 
-  if (result.error?.data?.message === "Expired token") {
-    toast.error("Login Expired");
-    api.dispatch(logout());
-    window.location.href = "/auth/sign-in";
+  // if access token expired
+
+  const error = result.error?.data as ServerError_T;
+
+  console.log({ error });
+
+  if (error?.statusCode === 401) {
+    const refreshToken = Cookies.get("refreshToken");
+    if (!refreshToken) {
+      api.dispatch(logout());
+      return result;
+    }
+
+    // try refreshing
+    const refreshResult = (await baseQuery(
+      {
+        url: "/auth/refresh-token",
+        method: "POST",
+        body: { refreshToken },
+      },
+      api,
+      extraOptions
+    )) as {
+      data?: { data: { accessToken: string; refreshToken: string; user: {} } };
+    };
+
+    if (refreshResult?.data?.data?.accessToken) {
+      // store new tokens
+      Cookies.set("accessToken", refreshResult.data.data.accessToken);
+      Cookies.set("refreshToken", refreshResult.data.data.refreshToken);
+
+      api.dispatch(
+        setUser({
+          user: { ...refreshResult.data.data.user },
+          token: refreshResult.data.data.accessToken,
+        })
+      );
+
+      // retry original request
+      result = await baseQuery(args, api, extraOptions);
+    } else {
+      api.dispatch(logout());
+    }
   }
 
   return result;
@@ -46,7 +81,7 @@ const baseQueryWithToken: BaseQueryFn<
 
 export const baseApi = createApi({
   reducerPath: "baseApi",
-  baseQuery: baseQueryWithToken,
+  baseQuery: baseQueryWithReauth,
   tagTypes: [
     "User",
     "Category",
@@ -54,6 +89,8 @@ export const baseApi = createApi({
     "Message",
     "Payment",
     "Support",
+    "Faq",
+    "ContactUs",
     "Firm",
     "Platform",
     "Spread",

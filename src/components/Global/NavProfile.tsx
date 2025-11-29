@@ -1,32 +1,36 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { useCurrentToken, logout } from "@/redux/authSlice";
-import { useGetMeQuery } from "@/redux/api/userApi";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { AppConfig } from "@/config";
+import { useGetMeQuery } from "@/redux/api/userApi";
+import { logout, useCurrentToken } from "@/redux/authSlice";
+import { useAppDispatch, useAppSelector } from "@/redux/store";
+import { useRouter } from "next/navigation";
 
 // icons
-import { User, LayoutDashboard, LogOut, Box } from "lucide-react";
-import { Separator } from "../ui/separator";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
 import useIsArabic from "@/hooks/useIsArabic";
+import { Link } from "@/i18n/navigation";
+import { Box, LayoutDashboard, LogOut, User } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Separator } from "../ui/separator";
 
 export default function NavProfile() {
   const t = useTranslations("Navbar"); // 🔥 For i18n
-  const isArabic = useIsArabic()
+  const isArabic = useIsArabic();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const token = useAppSelector(useCurrentToken);
   const { data, isLoading } = useGetMeQuery(undefined, { skip: !token });
 
-  const profileUrl = data?.data?.profile
-    ? `${AppConfig.backendUrl}${data.data.profile}`
+  const profileUrl = data?.data?.user?.profile
+    ? `${AppConfig.backendUrl}${data.data.user.profile}`
     : undefined;
 
   const handleLogout = () => {
@@ -48,8 +52,7 @@ export default function NavProfile() {
             />
             <AvatarFallback>
               <p className="text-xs md:text-base">
-                {data?.data?.firstName?.slice(0, 1) || "N"}
-                {data?.data?.lastName?.slice(0, 1) || "A"}
+                {data?.data?.user?.fullName?.slice(0, 2) || "N"}
               </p>
             </AvatarFallback>
           </Avatar>
@@ -66,32 +69,31 @@ export default function NavProfile() {
             />
             <AvatarFallback>
               <p className="text-xs md:text-base">
-                {data?.data?.firstName?.slice(0, 1) || "N"}
-                {data?.data?.lastName?.slice(0, 1) || "A"}
+                {data?.data?.user?.fullName?.slice(0, 2) || "N"}
               </p>
             </AvatarFallback>
           </Avatar>
           <div>
             <h3 className="text-base md:text-lg font-semibold">
-              {data?.data?.firstName} {data?.data?.lastName}
+              {data?.data?.user?.fullName}
             </h3>
-            <p className="text-sm">{data?.data?.email}</p>
+            <p className="text-sm">{data?.data?.user?.email}</p>
           </div>
         </div>
 
-        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
+        <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
           <Link href="overview" className="flex items-center gap-2">
             <LayoutDashboard size={16} /> {t("overview")}
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
+        <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
           <Link href="profile" className="flex items-center gap-2">
             <User size={16} /> {t("profile")}
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
+        <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
           <Link href="/onboarding" className="flex items-center gap-2">
             <Box size={16} /> {t("onboarding")}
           </Link>
@@ -100,10 +102,9 @@ export default function NavProfile() {
         <Separator />
 
         <DropdownMenuItem
-          dir={isArabic ? 'rtl' : 'ltr'}
+          dir={isArabic ? "rtl" : "ltr"}
           onClick={handleLogout}
-          className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"
-        >
+          className="flex items-center gap-2 text-red-500 cursor-pointer font-medium">
           <LogOut size={16} /> {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>

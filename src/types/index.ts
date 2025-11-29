@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { BaseQueryApi } from "@reduxjs/toolkit/query";
 import { SVGProps } from "react";
-export * from './message.type'
+export * from "./message.type";
 
 export type IconSvgProps = SVGProps<SVGSVGElement> & {
   size?: number;
@@ -13,19 +13,14 @@ export type UserStatus = "ACTIVE" | "INACTIVE" | "BLOCKED";
 
 export interface User {
   id: string;
-  firstName: string;
-  lastName: string;
+  fullName: string;
   email: string;
-  phoneNumber: string;
-  role: UserRoleEnum;
-  status: UserStatus;
-  bio?: string | null;
-  location?: string | null;
-  isAgreeWithTerms: boolean;
-  profile?: string | null;
-  sentMessages?: any[];
-  receivedMessages?: any[];
-  supports?: any[];
+  status: string;
+  profile: string;
+  location: string;
+  authType: string;
+  role: string;
+  phoneNumber: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -57,4 +52,28 @@ export type TResponse<T> = {
   message: string;
 };
 
-export type TResponseRedux<T> = TResponse<T> & BaseQueryApi
+export type TResponseRedux<T> = TResponse<T> & BaseQueryApi;
+
+export type TApiResponse<T = any> = {
+  statusCode?: number; // HTTP status code
+  success?: boolean; // true if statusCode is 2xx/3xx
+  message?: string; // optional message, could be from top-level or data.message
+  data?:
+    | {
+        signOut?: boolean;
+        accessTokenExpired?: boolean;
+        refreshTokenExpired?: boolean;
+        [key: string]: any;
+      }
+    | T;
+  meta?: TMeta; // optional pagination/meta info
+};
+
+export type ServerError_T = {
+  statusCode?: number;
+  errorDetails?: {
+    signOut?: boolean;
+    accessTokenExpired?: boolean;
+    refreshTokenExpired?: boolean;
+  };
+};

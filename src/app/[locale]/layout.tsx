@@ -1,16 +1,13 @@
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
+import SetTheme from "@/components/Global/SetTheme";
+import { ThemeProvider } from "@/components/Global/them-provider";
+import TopGradient from "@/components/Global/TopGradient";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
-import "@/styles/globals.css";
-import Footer from "@/components/Global/Footer";
-import { Providers } from "./providers";
-import { ThemeProvider } from "@/components/Global/them-provider";
-import SetTheme from "@/components/Global/SetTheme";
-import TopGradient from "@/components/Global/TopGradient";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
-import NotificationToast from "@/components/Global/Toast/NotificationToast";
+import { Montserrat } from "next/font/google";
+import { notFound } from "next/navigation";
+import { Providers } from "./providers";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -42,8 +39,7 @@ export default async function RootLayout({ children, params }: Props) {
     <html
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
-      suppressHydrationWarning
-    >
+      suppressHydrationWarning>
       <body className={`${montserrat.variable} relative`}>
         <TopGradient className="absolute top-0 left-0 w-full flex justify-center items-center z-10" />
         <ThemeProvider>
