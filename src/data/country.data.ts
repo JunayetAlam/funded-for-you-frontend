@@ -1514,3 +1514,4 @@ export const countriesAndCurrency = (currencies: { id: string; currencies: strin
 
     return newData;
 };
+

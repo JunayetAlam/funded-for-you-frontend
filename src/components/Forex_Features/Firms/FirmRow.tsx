@@ -1,50 +1,61 @@
-import GaugeMeter from '@/components/Global/Icons/GaugeMeter';
-import { Badge } from '@/components/ui/badge';
-import { TableCell, TableRow } from '@/components/ui/table';
-import { countryData, TDummyCompany } from '@/data';
-import Image from 'next/image';
-import PlatformCell from './PlatformCell';
-import { formatCurrencyShort } from '@/lib/formatCurrencyShort ';
-import DiscountCard from '@/components/Global/DiscountCard';
-import FirmCell from './FirmCell';
+import DiscountCard from "@/components/Global/DiscountCard";
+import GaugeMeter from "@/components/Global/Icons/GaugeMeter";
+import { Badge } from "@/components/ui/badge";
+import { TableCell, TableRow } from "@/components/ui/table";
+import { countryData } from "@/data";
+import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
+import { PropFirm_T } from "@/types/firm.types";
+import Image from "next/image";
+import FirmCell from "./FirmCell";
+import PlatformCell from "./PlatformCell";
 
-export default function FirmRow({ company }: { company: TDummyCompany }) {
+export default function FirmRow({ company }: { company: PropFirm_T }) {
   const country = countryData(company.country);
+  console.log(company.assets);
 
   return (
     <TableRow>
       <FirmCell
-        company={company}
+        company={{
+          image: company.logoUrl,
+          name: company.title,
+          slug: company.slug,
+        }}
       />
       <TableCell>
-        <div className='flex items-center gap-1 justify-center'>
+        <div className="flex items-center gap-1 justify-center">
           <div className="w-6  h-4 relative">
             <Image
-              src={country?.flag || ''}
+              src={country?.flag || ""}
               alt="image"
               fill
-              className="object-cover"
+              unoptimized
+              className="object-cover "
             />
           </div>
-          <p className='text-base  font-semibold'> {country?.code}</p>
+          <p className="text-base  font-semibold"> {country?.code}</p>
         </div>
       </TableCell>
       <TableCell>
         <GaugeMeter value={company.yearsInOperation} />
       </TableCell>
       <TableCell>
-        <div className='flex flex-wrap gap-2 justify-center'>
-          {
-            company.assets.map(item => <Badge variant={'secondary'} key={item}>{item}</Badge>)
-          }
+        <div className="flex flex-wrap gap-2 justify-center">
+          {company.assets.map((item) => (
+            <Badge variant={"secondary"} key={item}>
+              {item}
+            </Badge>
+          ))}
         </div>
       </TableCell>
       <PlatformCell platforms={company.platforms} />
       <TableCell>
-        <p className='text-center font-bold text-base'>{formatCurrencyShort(company.maxAllocation)}</p>
+        <p className="text-center font-bold text-base">
+          {formatCurrencyShort(company.maxAllocation)}
+        </p>
       </TableCell>
       <TableCell>
-        <DiscountCard discount={company.discount} />
+        <DiscountCard discount={company.offers} />
       </TableCell>
     </TableRow>
   );

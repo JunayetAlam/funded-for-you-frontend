@@ -95,6 +95,7 @@ export const baseApi = createApi({
     "Firm",
     "Platform",
     "Spread",
+    "Firms",
   ],
   endpoints: () => ({}),
 });
