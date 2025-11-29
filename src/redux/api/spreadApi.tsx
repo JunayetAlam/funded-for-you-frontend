@@ -24,6 +24,14 @@ const spreadApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Spread"],
     }),
+    createSymbol: builder.mutation({
+      query: (payload) => ({
+        url: "/spreads/symbol",
+        method: "POST",
+        body: payload,
+      }),
+      invalidatesTags: ["Symbol"],
+    }),
   }),
 });
 
@@ -31,4 +39,5 @@ export const {
   useGetFirmsQuery,
   useGetPlatformsQuery,
   useCreateSpreadMutation,
+  useCreateSymbolMutation,
 } = spreadApi;

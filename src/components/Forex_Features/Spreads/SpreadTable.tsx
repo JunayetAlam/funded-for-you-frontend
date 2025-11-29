@@ -8,6 +8,7 @@ import SpreadRow from "./SpreadRow";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import AddSpreadModal from "./AddSpreadModal";
+import AddSymbolModal from "./AddSymbolModal";
 
 export default async function SpreadTable() {
   const t = await getTranslations("Spread");
@@ -52,21 +53,27 @@ export default async function SpreadTable() {
   const currencyIds = currencyWithLabel.map((item) => item.id);
   return (
     <div className="max-w-full w-full space-y-8 overflow-hidden">
-      <Table>
-        <SortTableHeader
-          headers={[
-            { label: t("firm"), field: "firm" },
-            { label: t("platform"), field: "platform" },
-            ...currencyWithLabel,
-          ]}
-        />
-        <TableBody colSpan={7}>
-          {companyDummyData.map((item) => (
-            <SpreadRow currencyIds={currencyIds} key={item.id} company={item} />
-          ))}
-        </TableBody>
-      </Table>
-
+      <div className="flex items-start gap-2">
+        <Table>
+          <SortTableHeader
+            headers={[
+              { label: t("firm"), field: "firm" },
+              { label: t("platform"), field: "platform" },
+              ...currencyWithLabel,
+            ]}
+          />
+          <TableBody colSpan={7}>
+            {companyDummyData.map((item) => (
+              <SpreadRow
+                currencyIds={currencyIds}
+                key={item.id}
+                company={item}
+              />
+            ))}
+          </TableBody>
+        </Table>
+        <AddSymbolModal />
+      </div>
       <AddSpreadModal />
       <Pagination totalPages={5} />
     </div>
