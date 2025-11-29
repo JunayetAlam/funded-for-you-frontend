@@ -2,14 +2,14 @@ import { baseApi } from "./baseApi";
 
 const spreadApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getFirms: builder.query<any[], void>({
+    getFirms: builder.query<any, void>({
       query: () => ({ url: "/firms", method: "GET" }),
-      transformResponse: (response: any) => response?.data ?? [],
+
       providesTags: ["Firm"],
     }),
-    getPlatforms: builder.query<any[], void>({
+    getPlatforms: builder.query<any, void>({
       query: () => ({ url: "/platforms", method: "GET" }),
-      transformResponse: (response: any) => response?.data ?? [],
+
       providesTags: ["Platform"],
     }),
     createSpread: builder.mutation({
