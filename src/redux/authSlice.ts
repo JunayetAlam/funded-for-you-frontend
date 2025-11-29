@@ -1,13 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { RootState } from "./store";
 import Cookies from "js-cookie";
-
+import { RootState } from "./store";
 
 type User = {
   email: string;
   id: string;
   name: string;
-  role: "USER" | "SUPERADMIN"; // Add other roles if needed
+  role: "USER" | "SUPER_ADMIN"; // Add other roles if needed
 };
 
 type TAuthState = {
@@ -29,7 +28,6 @@ export const authSlice = createSlice({
 
       state.user = user;
       state.token = token;
-      Cookies.set("accessToken", token, { expires: 30 });
     },
 
     logout: (state) => {
@@ -38,6 +36,7 @@ export const authSlice = createSlice({
 
       // Remove token from cookies
       Cookies.remove("accessToken");
+      Cookies.remove("refreshToken");
     },
   },
 });

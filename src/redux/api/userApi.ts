@@ -1,12 +1,12 @@
-import { User, TQueryParam, TResponseRedux } from "@/types";
-import { baseApi } from "./baseApi";
+import { TQueryParam, TResponseRedux, User } from "@/types";
 import { setUser } from "../authSlice";
+import { baseApi } from "./baseApi";
 
 const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     signUp: builder.mutation({
       query: (userInfo) => ({
-        url: "/auth/register",
+        url: "/auth/signup",
         method: "POST",
         body: userInfo,
       }),
@@ -21,8 +21,11 @@ const userApi = baseApi.injectEndpoints({
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          const { accessToken, ...rest } = data.data as User & { accessToken: string };
-          if (accessToken) dispatch(setUser({ user: { ...rest }, token: accessToken }));
+          const { accessToken, ...rest } = data.data as User & {
+            accessToken: string;
+          };
+          if (accessToken)
+            dispatch(setUser({ user: { ...rest }, token: accessToken }));
         } catch (error) {
           console.error("Login failed:", error);
         }
@@ -31,7 +34,7 @@ const userApi = baseApi.injectEndpoints({
     }),
     resendVerificationEmail: builder.mutation({
       query: (userInfo) => ({
-        url: "/auth/resend-verification-email",
+        url: "/auth/resend-verification",
         method: "POST",
         body: userInfo,
       }),
@@ -46,8 +49,11 @@ const userApi = baseApi.injectEndpoints({
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          const { accessToken, ...rest } = data.data as User & { accessToken: string };
-          if (accessToken) dispatch(setUser({ user: { ...rest }, token: accessToken }));
+          const { accessToken, ...rest } = data.data as User & {
+            accessToken: string;
+          };
+          if (accessToken)
+            dispatch(setUser({ user: { ...rest }, token: accessToken }));
         } catch (error) {
           console.error("Email verification failed:", error);
         }
@@ -78,10 +84,21 @@ const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["User"],
     }),
+    refreshAccessToken: builder.mutation({
+      query: (token) => ({
+        url: "/auth/refresh-token",
+        method: "POST",
+        body: { refreshToken: token },
+      }),
+      invalidatesTags: ["User"],
+    }),
     getAllUsers: builder.query({
       query: (args: TQueryParam[]) => {
         const params = new URLSearchParams();
-        if (args) args.forEach((item) => params.append(item.name, item.value as string));
+        if (args)
+          args.forEach((item) =>
+            params.append(item.name, item.value as string)
+          );
         return { url: "/users", method: "GET", params };
       },
       transformResponse: (response: TResponseRedux<User[]>) => ({
@@ -92,17 +109,28 @@ const userApi = baseApi.injectEndpoints({
     }),
     getUserById: builder.query({
       query: (id: string) => ({ url: `/users/${id}`, method: "GET" }),
-      transformResponse: (response: TResponseRedux<User>) => ({ data: response.data }),
+      transformResponse: (response: TResponseRedux<User>) => ({
+        data: response.data,
+      }),
       providesTags: (result, error, id) => [{ type: "User", id }],
     }),
     getMe: builder.query({
       query: () => ({ url: `/users/me`, method: "GET" }),
-      transformResponse: (response: TResponseRedux<User>) => ({ data: response.data }),
+      transformResponse: (response: TResponseRedux<{ user: User }>) => ({
+        data: response.data,
+      }),
       providesTags: ["User"],
     }),
     updateProfile: builder.mutation({
-      query: (data) => ({ url: `/users/update-profile`, method: "PUT", body: data }),
-      invalidatesTags: (result, error, { id }) => ["User", { type: "User", id }],
+      query: (data) => ({
+        url: `/users/me`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: (result, error, { id }) => [
+        "User",
+        { type: "User", id },
+      ],
     }),
     deleteUser: builder.mutation({
       query: (id: string) => ({ url: `/users/${id}`, method: "DELETE" }),
@@ -114,7 +142,7 @@ const userApi = baseApi.injectEndpoints({
         method: "PUT",
         body: formData,
       }),
-      invalidatesTags: () => ["User", { type: "User"}],
+      invalidatesTags: () => ["User", { type: "User" }],
     }),
   }),
 });
@@ -133,4 +161,5 @@ export const {
   useUpdateProfileMutation,
   useDeleteUserMutation,
   useUpdateProfileImgMutation,
+  useRefreshAccessTokenMutation,
 } = userApi;
