@@ -11,7 +11,7 @@ import CustomInput from "../Forms/CustomInput";
 import Spinner from "../Global/Spinner";
 
 type DefaultValues = {
-  name: string;
+  fullName: string;
   email: string;
   location: string;
 };
@@ -42,6 +42,8 @@ export default function ProfileDetails({
       console.error(error);
     }
   };
+
+  console.log(userData);
 
   return (
     <CustomForm

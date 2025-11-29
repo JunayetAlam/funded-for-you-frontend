@@ -78,7 +78,7 @@ export default function Profile() {
             userData={{
               location: profileData?.location || "",
               email: profileData?.email || "",
-              name: profileData?.fullName || "",
+              fullName: profileData?.fullName || "",
             }}
           />
           <ProfilePassword />
