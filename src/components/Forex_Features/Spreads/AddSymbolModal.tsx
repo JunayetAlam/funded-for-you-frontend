@@ -21,6 +21,7 @@ import {
 } from "@/redux/api/spreadApi";
 import { Plus } from "lucide-react";
 import { countries } from "@/data";
+import { set } from "zod";
 
 export default function AddSymbolModal() {
   const [open, setOpen] = useState(false);
@@ -34,6 +35,7 @@ export default function AddSymbolModal() {
     try {
       await createSymbol({ countries: selectedSymbol }).unwrap();
       toast.success("Spread created");
+      setSelectedSymbol([]);
       setOpen(false);
     } catch (err: any) {
       const msg = err?.data?.message ?? "Failed to create spread";
