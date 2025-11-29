@@ -95,6 +95,8 @@ export const baseApi = createApi({
     "Platform",
     "Spread",
     "Symbol",
+    "Subscribe",
+    "Challenge",
   ],
   endpoints: () => ({}),
 });

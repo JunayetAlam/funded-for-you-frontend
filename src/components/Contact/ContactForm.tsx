@@ -24,24 +24,32 @@ const defaultValues = {
 export default function ContactForm() {
   const t = useTranslations("ContactForm");
 
-  const [createContact, ] = useCreateContactUsMutation();
+  const [createContact] = useCreateContactUsMutation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (data: any) => {
     try {
-      console.log(data);
+      setIsSubmitting(true);
 
-      const res = await createContact(data);
-    setIsSubmitting(false);
-      toast.success(res?.data?.message || t("Message Sent Successfully"));
+      // Convert tab toggler lowercase to uppercase
+      const payload = {
+        ...data,
+        contactType: data?.contactType?.toUpperCase(),
+      };
+
+
+
+      await createContact(payload).unwrap();
+
+      toast.success( t("Message Sent Successfully"));
     } catch (error: any) {
-
-
       toast.error(
-        error?.response?.data?.message ||
+        error?.data?.message ||
           error?.message ||
           t("Something went wrong! Try again.")
       );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
