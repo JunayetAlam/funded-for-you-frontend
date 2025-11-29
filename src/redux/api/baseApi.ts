@@ -82,6 +82,15 @@ export const baseQueryWithReauth: BaseQueryFn = async (
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["User", "Category", "Product", "Message", "Payment", "Support"],
+  tagTypes: [
+    "User",
+    "Category",
+    "Product",
+    "Message",
+    "Payment",
+    "Support",
+    "Faq",
+    "ContactUs",
+  ],
   endpoints: () => ({}),
 });
