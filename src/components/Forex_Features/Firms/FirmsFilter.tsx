@@ -1,56 +1,58 @@
-'use client'
-import { Button } from '@/components/ui/button';
-import { cn, handleSetSearchParams } from '@/lib/utils';
-import { ListFilter } from 'lucide-react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { FaFire } from 'react-icons/fa';
-import { FaThumbsUp } from 'react-icons/fa6';
-import { IconType } from 'react-icons/lib';
-import { useTranslations } from 'next-intl';
+"use client";
+import { Button } from "@/components/ui/button";
+import { cn, handleSetSearchParams } from "@/lib/utils";
+import { ListFilter } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FaFire } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa6";
+import { IconType } from "react-icons/lib";
 
 export default function FirmsFilter() {
-    const t = useTranslations('Filters');
-    const searchParams = useSearchParams();
-    const router = useRouter()
-    const category = searchParams.get('category') || '';
-    const filterOpen = searchParams.get('filterOpen') === 'true' ? true : false;
-    
-    const categories: { name: string, value: string, icon?: IconType }[] = [
-        { name: t('popular'), value: 'POPULAR', icon: FaFire },
-        { name: t('new'), value: 'NEW', icon: FaThumbsUp },
-        { name: t('all'), value: '' },
-    ]
+  const t = useTranslations("Filters");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const category = searchParams.get("category") || "";
+  const filterOpen = searchParams.get("filterOpen") === "true" ? true : false;
 
-    const handleSetCategory = (value: Record<string, string>) => {
-        handleSetSearchParams(value, searchParams, router)
-    }
-    return (
-        <div className='flex gap-2 md:gap-4 items-center'>
+  const categories: { name: string; value: string; icon?: IconType }[] = [
+    { name: t("popular"), value: "POPULAR", icon: FaFire },
+    { name: t("new"), value: "NEW", icon: FaThumbsUp },
+    { name: t("all"), value: "" },
+  ];
+
+  const handleSetCategory = (value: Record<string, string>) => {
+    handleSetSearchParams(value, searchParams, router);
+  };
+  return (
+    <div className="flex gap-2 md:gap-4 items-center">
+      <Button
+        className="px-3! sm:px-6! text-xs sm:text-sm"
+        onClick={() => {
+          handleSetCategory({ filterOpen: filterOpen ? "" : "true" });
+        }}
+        variant={filterOpen ? "defaultBH" : "secondary"}>
+        <ListFilter /> {t("filter")}
+      </Button>
+      <div className="flex gap-2 md:gap-4 items-center">
+        {categories.map((item) => {
+          const isActive = category === item.value;
+          return (
             <Button
-                className='px-3! sm:px-6! text-xs sm:text-sm'
-                onClick={() => {
-                    handleSetCategory({ filterOpen: filterOpen ? '' : 'true' })
-                }}
-                variant={filterOpen ? 'defaultBH' : 'secondary'}>
-                <ListFilter /> {t('filter')}
+              key={item.value}
+              className="px-3! sm:px-6! text-xs sm:text-sm"
+              onClick={() => handleSetCategory({ category: item.value })}
+              variant={isActive ? "default" : "outline"}>
+              {item.icon && (
+                <item.icon
+                  className={cn("text-primary", isActive && "text-foreground")}
+                />
+              )}
+              {item.name}
             </Button>
-            <div className='flex gap-2 md:gap-4 items-center'>
-                {
-                    categories.map(item => {
-                        const isActive = category === item.value
-                        return <Button
-                            key={item.value}
-                            className='px-3! sm:px-6! text-xs sm:text-sm'
-                            onClick={() => handleSetCategory({ category: item.value })}
-                            variant={isActive ? 'default' : 'outline'}>
-                            {item.icon && <item.icon className={cn('text-primary', isActive && 'text-foreground')} />}
-                            {item.name}
-
-                        </Button>
-                    })
-                }
-            </div>
-
-        </div>
-    );
+          );
+        })}
+      </div>
+    </div>
+  );
 }

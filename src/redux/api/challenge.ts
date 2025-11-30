@@ -17,9 +17,10 @@ const challengeApi = baseApi.injectEndpoints({
     getAllChallenges: builder.query({
       query: (args: TQueryParam[] = []) => {
         const params = new URLSearchParams();
-        args
-          .filter((arg) => arg.value !== undefined && arg.value !== null)
-          .forEach((arg) => params.append(arg.name, String(arg.value)));
+        args.forEach((arg) => {
+          if (arg === undefined || arg === null || arg.value === undefined || arg.value === null) return;
+          params.append(arg.name, String(arg.value));
+        });
 
         return {
           url: `/challenges`,

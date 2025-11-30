@@ -11,6 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { useGetAllPaymentMethodQuery } from "@/redux/api/paymentMethodApi";
+import { PaymentMethod } from "@/types/payment-method";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -46,6 +48,62 @@ export default function FirmAllFilters() {
   const router = useRouter();
   const filterOpen = searchParams.get("filterOpen") === "true" ? true : false;
 
+  const { data: dataRaw } = useGetAllPaymentMethodQuery([
+    {
+      name: "limit",
+      value: "100",
+    },
+  ]);
+
+  const paymentMethods = dataRaw?.data?.data || [];
+  const paymentMethodsMeta = dataRaw?.data?.meta || {};
+
+  const countryList = [
+    { name: t("afghanistan"), value: "afghanistan" },
+    { name: t("algeria"), value: "algeria" },
+    { name: t("argentina"), value: "argentina" },
+    { name: t("australia"), value: "australia" },
+    { name: t("brazil"), value: "brazil" },
+    { name: t("canada"), value: "canada" },
+    { name: t("chad"), value: "chad" },
+    { name: t("china"), value: "china" },
+    { name: t("france"), value: "france" },
+    { name: t("germany"), value: "germany" },
+    { name: t("ghana"), value: "ghana" },
+    { name: t("hongKong"), value: "hongKong" },
+    { name: t("india"), value: "india" },
+    { name: t("indonesia"), value: "indonesia" },
+    { name: t("iran"), value: "iran" },
+    { name: t("iraq"), value: "iraq" },
+    { name: t("italy"), value: "italy" },
+    { name: t("kenya"), value: "kenya" },
+    { name: t("lebanon"), value: "lebanon" },
+    { name: t("libya"), value: "libya" },
+    { name: t("malaysia"), value: "malaysia" },
+    { name: t("morocco"), value: "morocco" },
+    { name: t("netherlands"), value: "netherlands" },
+    { name: t("nigeria"), value: "nigeria" },
+    { name: t("pakistan"), value: "pakistan" },
+    { name: t("philippines"), value: "philippines" },
+    { name: t("poland"), value: "poland" },
+    { name: t("russia"), value: "russia" },
+    { name: t("singapore"), value: "singapore" },
+    { name: t("southAfrica"), value: "southAfrica" },
+    { name: t("southSudan"), value: "southSudan" },
+    { name: t("spain"), value: "spain" },
+    { name: t("sudan"), value: "sudan" },
+    { name: t("syria"), value: "syria" },
+    { name: t("thailand"), value: "thailand" },
+    { name: t("turkey"), value: "turkey" },
+    { name: t("tunisia"), value: "tunisia" },
+    { name: t("ukraine"), value: "ukraine" },
+    { name: t("uae"), value: "uae" },
+    { name: t("uk"), value: "uk" },
+    { name: t("us"), value: "us" },
+    { name: t("vietnam"), value: "vietnam" },
+    { name: t("yemen"), value: "yemen" },
+  ];
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 1040);
     handleResize();
@@ -75,19 +133,19 @@ export default function FirmAllFilters() {
   const filters = {
     yearsInOperation: getYearsInOperation(),
     assets: getArrayParam("assets"),
-    paymentMethods: getArrayParam("paymentMethods"),
-    payoutMethods: getArrayParam("payoutMethods"),
+    "paymentMethods.array_id": getArrayParam("paymentMethods.array_id"),
+    "payoutMethods.array_id": getArrayParam("payoutMethods.array_id"),
     drawdown: getArrayParam("drawdown"),
     otherFeatures: getArrayParam("otherFeatures"),
     platforms: getArrayParam("platforms"),
     programType: getArrayParam("programType"),
     maxAllocation: getMaxAllocation(),
     typeOfFirm: getArrayParam("typeOfFirm"),
-    countries: getArrayParam("countries"),
+    oneItemArray_countries: getArrayParam("oneItemArray_countries"),
   };
 
   const toggleMultiSelect = (key: string, value: string) => {
-    const current = filters[key as keyof typeof filters] as string[];
+    const current = (filters[key as keyof typeof filters] as string[]) ?? [];
     const updated = current.includes(value)
       ? current.filter((item) => item !== value)
       : [...current, value];
@@ -153,61 +211,20 @@ export default function FirmAllFilters() {
               {t("countriesDescription")}
             </p>
             <div className="flex flex-wrap gap-2">
-              {[
-                { name: t("afghanistan"), value: "afghanistan" },
-                { name: t("algeria"), value: "algeria" },
-                { name: t("argentina"), value: "argentina" },
-                { name: t("australia"), value: "australia" },
-                { name: t("brazil"), value: "brazil" },
-                { name: t("canada"), value: "canada" },
-                { name: t("chad"), value: "chad" },
-                { name: t("china"), value: "china" },
-                { name: t("france"), value: "france" },
-                { name: t("germany"), value: "germany" },
-                { name: t("ghana"), value: "ghana" },
-                { name: t("hongKong"), value: "hongKong" },
-                { name: t("india"), value: "india" },
-                { name: t("indonesia"), value: "indonesia" },
-                { name: t("iran"), value: "iran" },
-                { name: t("iraq"), value: "iraq" },
-                { name: t("italy"), value: "italy" },
-                { name: t("kenya"), value: "kenya" },
-                { name: t("lebanon"), value: "lebanon" },
-                { name: t("libya"), value: "libya" },
-                { name: t("malaysia"), value: "malaysia" },
-                { name: t("morocco"), value: "morocco" },
-                { name: t("netherlands"), value: "netherlands" },
-                { name: t("nigeria"), value: "nigeria" },
-                { name: t("pakistan"), value: "pakistan" },
-                { name: t("philippines"), value: "philippines" },
-                { name: t("poland"), value: "poland" },
-                { name: t("russia"), value: "russia" },
-                { name: t("singapore"), value: "singapore" },
-                { name: t("southAfrica"), value: "southAfrica" },
-                { name: t("southSudan"), value: "southSudan" },
-                { name: t("spain"), value: "spain" },
-                { name: t("sudan"), value: "sudan" },
-                { name: t("syria"), value: "syria" },
-                { name: t("thailand"), value: "thailand" },
-                { name: t("turkey"), value: "turkey" },
-                { name: t("tunisia"), value: "tunisia" },
-                { name: t("ukraine"), value: "ukraine" },
-                { name: t("uae"), value: "uae" },
-                { name: t("uk"), value: "uk" },
-                { name: t("us"), value: "us" },
-                { name: t("vietnam"), value: "vietnam" },
-                { name: t("yemen"), value: "yemen" },
-              ].map((country) => (
+              {countryList.map((country) => (
                 <Badge
                   className="cursor-pointer"
                   key={country.value}
                   variant={
-                    filters.countries.includes(country.value)
+                    (filters["oneItemArray_countries"] ?? []).includes(
+                      country.value
+                    )
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("countries", country.value)}
-                >
+                  onClick={() =>
+                    toggleMultiSelect("oneItemArray_countries", country.value)
+                  }>
                   {country.name}
                 </Badge>
               ))}
@@ -222,33 +239,19 @@ export default function FirmAllFilters() {
           </AccordionTrigger>
           <AccordionContent className="space-y-3 pt-4">
             <div className="flex flex-wrap gap-2">
-              {[
-                { name: t("alipay"), value: "alipay" },
-                { name: t("americanExpress"), value: "americanExpress" },
-                { name: t("applePay"), value: "applePay" },
-                { name: t("bankTransfer"), value: "bankTransfer" },
-                { name: t("creditDebitCard"), value: "creditDebitCard" },
-                { name: t("crypto"), value: "crypto" },
-                { name: t("googlePay"), value: "googlePay" },
-                { name: t("neteller"), value: "neteller" },
-                { name: t("paypal"), value: "paypal" },
-                { name: t("skrill"), value: "skrill" },
-                { name: t("visa"), value: "visa" },
-                { name: t("wise"), value: "wise" },
-              ].map((method) => (
+              {paymentMethods?.map((method: PaymentMethod) => (
                 <Badge
                   className="cursor-pointer"
-                  key={method.value}
+                  key={method.id}
                   variant={
-                    filters.paymentMethods.includes(method.value)
+                    filters["paymentMethods.array_id"].includes(method.id)
                       ? "defaultBH"
                       : "outline"
                   }
                   onClick={() =>
-                    toggleMultiSelect("paymentMethods", method.value)
-                  }
-                >
-                  {method.name}
+                    toggleMultiSelect("paymentMethods.array_id", method.id)
+                  }>
+                  {method.title}
                 </Badge>
               ))}
             </div>
@@ -262,29 +265,19 @@ export default function FirmAllFilters() {
           </AccordionTrigger>
           <AccordionContent className="space-y-3 pt-4">
             <div className="flex flex-wrap gap-2">
-              {[
-                { name: t("bankTransfer"), value: "bankTransfer" },
-                { name: t("crypto"), value: "crypto" },
-                { name: t("mastercard"), value: "mastercard" },
-                { name: t("neteller"), value: "neteller" },
-                { name: t("paypal"), value: "paypal" },
-                { name: t("riseworks"), value: "riseworks" },
-                { name: t("skrill"), value: "skrill" },
-                { name: t("wise"), value: "wise" },
-              ].map((method) => (
+              {paymentMethods?.map((method: PaymentMethod) => (
                 <Badge
                   className="cursor-pointer"
-                  key={method.value}
+                  key={method.id}
                   variant={
-                    filters.payoutMethods.includes(method.value)
+                    filters["payoutMethods.array_id"].includes(method.id)
                       ? "defaultBH"
                       : "outline"
                   }
                   onClick={() =>
-                    toggleMultiSelect("payoutMethods", method.value)
-                  }
-                >
-                  {method.name}
+                    toggleMultiSelect("payoutMethods.array_id", method.id)
+                  }>
+                  {method.title}
                 </Badge>
               ))}
             </div>

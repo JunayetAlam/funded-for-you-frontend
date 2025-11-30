@@ -1,52 +1,65 @@
-'use client'
-import { useRouter, useSearchParams } from "next/navigation";
-import { TableHead, TableHeader, TableRow } from "../ui/table";
-import { handleSetSearchParams } from "@/lib/utils";
+"use client";
+import { useQueryBuilder } from "@/hooks/usePagination";
 import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { ReactNode } from "react";
+import { TableHead, TableHeader, TableRow } from "../ui/table";
 
-export default function SortTableHeader({ headers, skipSort = false }: { headers: { label: string | ReactNode; field: string }[], skipSort?: boolean }) {
-    const searchParams = useSearchParams();
-    const router = useRouter();
+export default function SortTableHeader({
+  headers,
+  skipSort = false,
+  skipSortOptionFor = [],
+}: {
+  headers: { label: string | ReactNode; field: string }[];
+  skipSort?: boolean;
+  skipSortOptionFor?: string[];
+}) {
+  const searchParams = useSearchParams();
+  const { setParam, getParam } = useQueryBuilder();
 
-    const sortBy = searchParams.get('sortBy') || '';
+  const sortBy = getParam("sort") || "";
 
-    const handleSort = (field: string) => {
-        let newSortBy = field;
+  const handleSort = (field: string) => {
+    let newSortBy = field;
 
-        if (sortBy === field) {
-            newSortBy = `-${field}`;
-        } else if (sortBy === `-${field}`) {
-            newSortBy = '';
-        }
-
-        handleSetSearchParams({ sortBy: newSortBy }, searchParams, router)
+    if (sortBy === field) {
+      newSortBy = `-${field}`;
+    } else if (sortBy === `-${field}`) {
+      newSortBy = "";
     }
-    return (
-        <TableHeader>
-            <TableRow className="uppercase">
-                {headers.map((header) => (
-                    <TableHead
-                        key={header.field}
-                        className="cursor-pointer select-none"
-                        onClick={() => handleSort(header.field)}
-                    >
-                        <div className="flex items-center gap-2">
-                            {header.label}
 
-                            {
-                                !skipSort && <>
-                                    {sortBy === header.field && <ChevronUp size={16} />}
+    setParam("sort", newSortBy);
+  };
 
-                                    {sortBy === `-${header.field}` && <ChevronDown size={16} />}
+  return (
+    <TableHeader>
+      <TableRow className="uppercase">
+        {headers.map((header) => {
+          const skipIcons = skipSortOptionFor.includes(header.field);
 
-                                    {(sortBy !== `-${header.field}` && sortBy !== `${header.field}`) && <ChevronsUpDown size={16} />}
-                                </>
-                            }
-                        </div>
-                    </TableHead>
-                ))}
-            </TableRow>
-        </TableHeader>
-    );
+          return (
+            <TableHead
+              key={header.field}
+              className="cursor-pointer select-none"
+              onClick={() => handleSort(header.field)}>
+              <div className="flex items-center gap-2">
+                {header.label}
+
+                {!skipSort && !skipIcons && (
+                  <>
+                    {sortBy === header.field && <ChevronUp size={16} />}
+                    {sortBy === `-${header.field}` && <ChevronDown size={16} />}
+                    {sortBy !== header.field &&
+                      sortBy !== `-${header.field}` && (
+                        <ChevronsUpDown size={16} />
+                      )}
+                  </>
+                )}
+              </div>
+            </TableHead>
+          );
+        })}
+      </TableRow>
+    </TableHeader>
+  );
 }
