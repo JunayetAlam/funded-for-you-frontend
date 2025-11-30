@@ -28,6 +28,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { useDebounce } from "use-debounce";
+import CustomSearch from "../search-input/CustomSearch";
 import { Card } from "../ui/card";
 import DropzoneUploader from "../ui/file-dropzone";
 
@@ -111,12 +112,25 @@ export const AddEditBrokerDialog = ({
           </Button>
         </div>
       ) : (
-        <BrokerSearch
-          setBrokerId={(broker) => {
-            form.setValue("id", broker.id);
-            form.setValue("broker", broker);
-          }}
-        />
+        <>
+          {/* <BrokerSearch
+            setBrokerId={(broker) => {
+              form.setValue("id", broker.id);
+              form.setValue("broker", broker);
+            }}
+          /> */}
+          <CustomSearch
+            onClick={() => {}}
+            isLoading={false}
+            data={[
+              {
+                name: "",
+                title: "",
+              },
+            ]}
+            render={(data) => <div>{data.name}</div>}
+          />
+        </>
       )}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>
