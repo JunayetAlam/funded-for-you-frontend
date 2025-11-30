@@ -13,26 +13,22 @@ export default function Firms() {
   const { getParamsWithKey } = useQueryBuilder();
 
   const user = useAppSelector((state) => state.auth.user);
-
-  console.log(user);
+  const pathname = usePathname();
+  const isFuturesPage = pathname.includes("futures");
 
   const searchTerm = getParamsWithKey("searchTerm", undefined);
   const page = getParamsWithKey("page", 1);
-  const firmType = getParamsWithKey("firmType", 1);
+
   const limit = getParamsWithKey("limit", 10);
-  const range_maxAllocation = getParamsWithKey("platforms.array_id");
-  const array_countries = getParamsWithKey("oneItemArray_countries");
+  const range_maxAllocation = getParamsWithKey("range_maxAllocation");
+  const array_countries = getParamsWithKey("array_countries");
   const paymentMethodsArray_id = getParamsWithKey("paymentMethods.array_id");
   const payoutMethodsArray_id = getParamsWithKey("payoutMethods.array_id");
-  const array_typeOfInstruments = getParamsWithKey("platforms.array_id");
-  const range_yearsInOperation = getParamsWithKey("platforms.array_id");
-  const brokersArray_id = getParamsWithKey("platforms.array_id");
-  const arrayTypeOfInstruments = getParamsWithKey("platforms.array_id");
+  const array_typeOfInstruments = getParamsWithKey("array_typeOfInstruments");
+  const range_yearsInOperation = getParamsWithKey("range_yearsInOperation");
+  const brokersArray_id = getParamsWithKey("brokers.array_id");
   const platformsArray_id = getParamsWithKey("platforms.array_id");
   const sort = getParamsWithKey("sort");
-
-  const pathname = usePathname();
-  const isFuturesPage = pathname.includes("futures");
 
   const {
     data: dataRaw,
@@ -49,12 +45,15 @@ export default function Firms() {
     array_typeOfInstruments,
     range_yearsInOperation,
     brokersArray_id,
-    arrayTypeOfInstruments,
     platformsArray_id,
     sort,
+    {
+      name: "firmType",
+      value: isFuturesPage ? "FUTURES" : "FOREX",
+    },
   ]);
 
-  const firms = dataRaw?.data || [];
+  const firms = dataRaw?.firms || [];
   const firmsMeta = dataRaw?.meta || {};
 
   return (
@@ -62,7 +61,9 @@ export default function Firms() {
       <div className="flex items-center justify-between w-full">
         <FirmsFilter />
 
-        {user?.role === "SUPER_ADMIN" && <AddFirmDialog />}
+        {user?.role === "SUPER_ADMIN" && (
+          <AddFirmDialog firmType={isFuturesPage ? "FUTURES" : "FOREX"} />
+        )}
       </div>
 
       <div className="flex">

@@ -47,8 +47,10 @@ type BrokerFormValues = z.infer<typeof brokerSchema>;
 
 export const AddEditBrokerDialog = ({
   broker,
+  onSelect,
 }: {
   broker?: BrokerFormValues;
+  onSelect?: (broker: Broker) => void;
 }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -96,30 +98,13 @@ export const AddEditBrokerDialog = ({
 
   return (
     <div className="flex items-center gap-3">
-      {selectedBroker ? (
-        <div className="p-2 relative bg-secondary rounded-md w-full">
-          <p>{selectedBroker.title}</p>
-          <Button
-            onClick={() => {
-              form.setValue("id", "");
-              form.setValue("broker", undefined);
-            }}
-            variant={"destructive-outline"}
-            size={"icon"}
-            className="absolute top-1/2 -translate-y-1/2 right-1">
-            <RiDeleteBin6Line />
-          </Button>
-        </div>
-      ) : (
-        <>
-          <BrokerSearch
-            setBroker={(broker) => {
-              form.setValue("id", broker.id);
-              form.setValue("broker", broker);
-            }}
-          />
-        </>
-      )}
+      <BrokerSearch
+        setBroker={(broker) => {
+          form.setValue("id", broker.id);
+          form.setValue("broker", broker);
+          onSelect && onSelect(broker);
+        }}
+      />
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>
           <Button>{broker ? "Edit Broker" : "Add Broker"}</Button>

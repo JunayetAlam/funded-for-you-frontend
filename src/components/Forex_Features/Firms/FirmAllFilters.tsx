@@ -55,7 +55,7 @@ export default function FirmAllFilters() {
     },
   ]);
 
-  const paymentMethods = dataRaw?.data?.data || [];
+  const paymentMethods = dataRaw?.data || [];
   const paymentMethodsMeta = dataRaw?.data?.meta || {};
 
   const countryList = [
@@ -112,14 +112,14 @@ export default function FirmAllFilters() {
   }, []);
 
   const getYearsInOperation = () => {
-    const years = searchParams.get("yearsInOperation");
+    const years = searchParams.get("range_yearsInOperation");
     return years
       ? (years.split(",") || []).map((item: string) => Number(item))
       : [0, 10];
   };
 
   const getMaxAllocation = () => {
-    const allocation = searchParams.get("maxAllocation");
+    const allocation = searchParams.get("range_maxAllocation");
     return allocation
       ? (allocation.split(",") || []).map((item: string) => Number(item))
       : [100000, 6000000];
@@ -131,7 +131,7 @@ export default function FirmAllFilters() {
   };
 
   const filters = {
-    yearsInOperation: getYearsInOperation(),
+    range_yearsInOperation: getYearsInOperation(),
     assets: getArrayParam("assets"),
     "paymentMethods.array_id": getArrayParam("paymentMethods.array_id"),
     "payoutMethods.array_id": getArrayParam("payoutMethods.array_id"),
@@ -139,9 +139,9 @@ export default function FirmAllFilters() {
     otherFeatures: getArrayParam("otherFeatures"),
     platforms: getArrayParam("platforms"),
     programType: getArrayParam("programType"),
-    maxAllocation: getMaxAllocation(),
+    range_maxAllocation: getMaxAllocation(),
     typeOfFirm: getArrayParam("typeOfFirm"),
-    oneItemArray_countries: getArrayParam("oneItemArray_countries"),
+    array_countries: getArrayParam("array_countries"),
   };
 
   const toggleMultiSelect = (key: string, value: string) => {
@@ -214,14 +214,12 @@ export default function FirmAllFilters() {
                   className="cursor-pointer"
                   key={country.value}
                   variant={
-                    (filters["oneItemArray_countries"] ?? []).includes(
-                      country.value
-                    )
+                    (filters["array_countries"] ?? []).includes(country.value)
                       ? "defaultBH"
                       : "outline"
                   }
                   onClick={() =>
-                    toggleMultiSelect("oneItemArray_countries", country.value)
+                    toggleMultiSelect("array_countries", country.value)
                   }>
                   {country.name}
                 </Badge>
@@ -346,12 +344,14 @@ export default function FirmAllFilters() {
         </AccordionItem>
 
         {/* Years in Operation */}
-        <AccordionItem value="yearsInOperation" className="border-gray-800">
+        <AccordionItem
+          value="range_yearsInOperation"
+          className="border-gray-800">
           <AccordionTrigger className="text-sm font-semibold hover:no-underline">
             {t("yearsInOperation")}
           </AccordionTrigger>
           <AccordionContent>
-            <CustomSlider max={10} min={0} name="yearsInOperation" />
+            <CustomSlider max={10} min={0} name="range_yearsInOperation" />
           </AccordionContent>
         </AccordionItem>
 
@@ -456,12 +456,16 @@ export default function FirmAllFilters() {
         </AccordionItem>
 
         {/* Max Allocation */}
-        <AccordionItem value="maxAllocation" className="border-gray-800">
+        <AccordionItem value="range_maxAllocation" className="border-gray-800">
           <AccordionTrigger className="text-sm font-semibold hover:no-underline">
             {t("maxAllocation")}
           </AccordionTrigger>
           <AccordionContent>
-            <CustomSlider max={6000000} min={100000} name="maxAllocation" />
+            <CustomSlider
+              max={6000000}
+              min={100000}
+              name="range_maxAllocation"
+            />
           </AccordionContent>
         </AccordionItem>
       </Accordion>
