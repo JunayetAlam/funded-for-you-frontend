@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "nyc3.digitaloceanspaces.com",
       },
+      {
+        protocol: "https",
+        hostname: "www.worldometers.info",
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
     ],
   },
 };
