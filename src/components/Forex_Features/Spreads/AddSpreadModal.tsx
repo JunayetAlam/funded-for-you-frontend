@@ -26,7 +26,7 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
 
   const { data: firmsData, isLoading: firmsLoading } = useGetFirmsQuery();
   const { data: platformsData, isLoading: platformsLoading } =
-    useGetPlatformsQuery();
+    useGetPlatformsQuery([]);
   const [createSpread, { isLoading: creating }] = useCreateSpreadMutation();
 
   const firms = firmsData?.data;

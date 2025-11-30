@@ -17,19 +17,48 @@ const challengeApi = baseApi.injectEndpoints({
     getAllChallenges: builder.query({
       query: (args: TQueryParam[] = []) => {
         const params = new URLSearchParams();
-        args
-          .filter((arg) => arg.value !== undefined && arg.value !== null)
-          .forEach((arg) => params.append(arg.name, String(arg.value)));
+        args.forEach((arg) => {
+          if (arg === undefined || arg === null || arg.value === undefined || arg.value === null) return;
+          params.append(arg.name, String(arg.value));
+        });
 
         return {
           url: `/challenges`,
           method: "GET",
+          params,
         };
       },
       providesTags: ["Challenge"],
     }),
+    getSingleChallenge: builder.query({
+      query: (id) => ({
+        url: `/challenges/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["Challenge"],
+    }),
+    updateChallenge: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `/challenges/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Challenge"],
+    }),
+    deleteChallenge: builder.mutation({
+      query: (id) => ({
+        url: `/challenges/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Challenge"],
+    }),
   }),
 });
 
-export const { useCreateChallengeMutation, useGetAllChallengesQuery } =
-  challengeApi;
+export const {
+  useCreateChallengeMutation,
+  useGetAllChallengesQuery,
+  useGetSingleChallengeQuery,
+  useUpdateChallengeMutation,
+  useDeleteChallengeMutation,
+} = challengeApi;

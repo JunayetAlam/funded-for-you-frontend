@@ -21,16 +21,30 @@ import { useCurrentUser } from "@/redux/authSlice";
 import { useState } from "react";
 import { toast } from "sonner";
 import LoadingSpin from "./LoadingSpin";
+import { TMeta } from "@/types";
+import { useSearchParams } from "next/navigation";
 
 export default function SpreadTable() {
   const t = useTranslations("Spread");
   const currentUser = useAppSelector(useCurrentUser);
   const userRole = currentUser?.role;
-  const { data: spreadData } = useGetAllSpreadQuery([]);
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") || "1";
+  const category = searchParams.get("category") || "";
+
+  const queries = [
+    { name: "page", value: page },
+    { name: "limit", value: 10 },
+    { name: "type", value: category },
+  ];
+
+  const { data: spreadData } = useGetAllSpreadQuery(queries);
   const { data: symbolData } = useGetAllSymbolQuery();
   const [deletingSymbolId, setDeletingSymbolId] = useState<string | null>(null);
   const [deleteSymbol, { isLoading: isSymbolDeleting }] =
     useDeleteSymbolMutation();
+
+  const meta: TMeta = spreadData?.meta;
 
   const symbols = symbolData?.data || [];
   const currencies = countriesAndCurrency(symbols);
@@ -113,7 +127,7 @@ export default function SpreadTable() {
         {userRole === "SUPER_ADMIN" && <AddSymbolModal />}
       </div>
       {userRole === "SUPER_ADMIN" && <AddSpreadModal />}
-      <Pagination totalPages={5} />
+      <Pagination totalPages={meta?.totalPage} />
     </div>
   );
 }

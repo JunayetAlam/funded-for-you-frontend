@@ -118,6 +118,12 @@ const offerApi = baseApi.injectEndpoints({
         { type: "Offers", id: firmId },
       ],
     }),
+    getAllOfferdata: builder.query({
+      query: () => ({
+        url: "/offers?isCurrentMonth=true&limit=5",
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -131,4 +137,5 @@ export const {
   useLazyGetSingleOfferQuery,
   useLazyGetAllOffersQuery,
   useLazyGetOffersByFirmQuery,
+  useGetAllOfferdataQuery,
 } = offerApi;

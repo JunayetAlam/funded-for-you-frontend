@@ -96,6 +96,7 @@ export const baseApi = createApi({
     "Platform",
     "Spread",
     "Spreads",
+    "Firms",
     "Symbol",
     "Subscribe",
     "Challenge",

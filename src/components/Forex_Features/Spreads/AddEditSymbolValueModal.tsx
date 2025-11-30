@@ -52,7 +52,7 @@ export default function AddEditSymbolValueModal({
     try {
       if (isEdit) {
         // include the existing value id when updating (flattened payload)
-        await updateSymbolValue({ ...payload, id: initialValue?.id }).unwrap();
+        await updateSymbolValue({ payload, id: initialValue?.id }).unwrap();
         toast.success("Spread value updated");
       } else {
         await createSymbolValue(payload).unwrap();
