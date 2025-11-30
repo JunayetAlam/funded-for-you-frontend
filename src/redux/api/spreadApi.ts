@@ -1,3 +1,4 @@
+import { generateParams } from "@/hooks/usePagination";
 import { TQueryParam } from "@/types";
 import { baseApi } from "./baseApi";
 
@@ -18,10 +19,11 @@ const spreadApi = baseApi.injectEndpoints({
         const params = new URLSearchParams();
         if (args.length > 0) {
           args
-            .filter((arg: TQueryParam) => arg.value)
-            .forEach((arg: TQueryParam) =>
-              params.append(arg.name, String(arg.value))
-            );
+            .filter((arg: TQueryParam) => arg?.value)
+            .forEach((arg: TQueryParam) => {
+              if (arg?.name && arg?.value)
+                params.append(arg?.name, String(arg.value));
+            });
         }
         return {
           url: "/spreads",
@@ -32,10 +34,23 @@ const spreadApi = baseApi.injectEndpoints({
 
       providesTags: ["Spreads"],
     }),
-    getPlatforms: builder.query<any, void>({
-      query: () => ({ url: "/platforms", method: "GET" }),
+    getPlatforms: builder.query({
+      query: (query: TQueryParam[]) => ({
+        url: "/platforms",
+        method: "GET",
+        params: generateParams(query),
+      }),
 
       providesTags: ["Platform"],
+    }),
+    createPlatforms: builder.mutation({
+      query: (formData) => ({
+        url: "/platforms",
+        method: "POST",
+        body: formData,
+      }),
+
+      invalidatesTags: ["Platform"],
     }),
     createSpread: builder.mutation({
       query: (payload: {
@@ -93,4 +108,5 @@ export const {
   useGetAllSymbolQuery,
   useGetAllSpreadQuery,
   useDeleteSymbolMutation,
+  useCreatePlatformsMutation,
 } = spreadApi;

@@ -93,7 +93,7 @@ export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] max-h-[80vh] overflow-y-auto">
+      <DialogContent className="min-w-[90vw] max-w-2xl">
         <DialogHeader>
           <DialogTitle>Add New Firm</DialogTitle>
         </DialogHeader>
