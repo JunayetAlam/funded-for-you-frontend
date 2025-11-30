@@ -1,7 +1,6 @@
 import { TQueryParam } from "@/types";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
-import { useDebouncedCallback } from "use-debounce";
 
 export const useQueryBuilder = () => {
   const searchParams = useSearchParams();
@@ -10,9 +9,7 @@ export const useQueryBuilder = () => {
   const convertValue = (value: string): string | number | boolean => {
     if (value === "true") return true;
     if (value === "false") return false;
-
-    const num = Number(value);
-    return isNaN(num) ? value : num;
+    return value;
   };
 
   // Memoize params so they are stable
@@ -30,18 +27,9 @@ export const useQueryBuilder = () => {
     return val;
   };
 
-  const debouncedSearch = useDebouncedCallback((value: string) => {
-    params.set("searchTerm", value);
-    window.history.replaceState(null, "", "?" + params.toString());
-  }, 300);
-
   const setParam = (key: string, value: string | number | boolean) => {
-    if (key === "searchTerm") {
-      debouncedSearch(String(value));
-      return;
-    }
     params.set(key, value as string);
-    window.history.replaceState(null, "", "?" + params.toString());
+    window.history.replaceState(null, "", "?" + params);
   };
 
   const getAllParams = (): TQueryParam[] =>
@@ -74,7 +62,8 @@ export const useQueryBuilder = () => {
 export const generateParams = (args: TQueryParam[]) => {
   const params = new URLSearchParams();
   args.forEach((item) => {
-    if (item?.value !== undefined && item.value !== null) {
+    console.log(item);
+    if (item?.name && item?.value !== undefined) {
       params.append(item.name, item.value as string);
     }
   });

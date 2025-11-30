@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -18,13 +17,30 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useQueryBuilder } from "@/hooks/usePagination";
+import {
+  useCreateBrokerMutation,
+  useGetBrokersQuery,
+} from "@/redux/api/brokerApi";
+import { Broker } from "@/types/firm.types";
+import { handleRTKMutation } from "@/utils/handleRTKMutation";
 import Image from "next/image";
+import { useRef } from "react";
+import { RiDeleteBin6Line } from "react-icons/ri";
+import { useDebounce } from "use-debounce";
+import { Card } from "../ui/card";
 import DropzoneUploader from "../ui/file-dropzone";
 
 // --- Zod schema for broker ---
 const brokerSchema = z.object({
   id: z.string().uuid("Invalid broker ID").optional(),
   title: z.string().min(1, "Title is required"),
+  broker: z
+    .object({
+      id: z.string().uuid("Invalid broker ID").optional(),
+      title: z.string().min(1, "Title is required"),
+    })
+    .optional(),
 });
 
 type BrokerFormValues = z.infer<typeof brokerSchema>;
@@ -34,8 +50,11 @@ export const AddEditBrokerDialog = ({
 }: {
   broker?: BrokerFormValues;
 }) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const [createBroker, { isLoading }] = useCreateBrokerMutation();
 
   const form = useForm<BrokerFormValues>({
     resolver: zodResolver(brokerSchema),
@@ -57,43 +76,56 @@ export const AddEditBrokerDialog = ({
     return () => URL.revokeObjectURL(objectUrl);
   }, [logoFile]);
 
-  const onSubmit = (data: BrokerFormValues) => {
-    if (!logoFile && !broker?.id) {
-      toast.error("Please upload a broker logo");
-      return;
-    }
-
-    // Construct FormData for API (if needed)
+  const onSubmit = async (data: BrokerFormValues) => {
     const formData = new FormData();
-    formData.append("data", JSON.stringify(data));
-    if (logoFile) formData.append("logo", logoFile);
+    formData.append(
+      "data",
+      JSON.stringify({
+        title: data.title,
+      })
+    );
+    formData.append("logo", logoFile as Blob);
 
-    // Mock submit without API
-    const action = broker ? "updated" : "created";
-    toast.success(`Broker ${action} successfully`, {
-      description: (
-        <pre className="bg-code text-code-foreground mt-2 w-[320px] overflow-x-auto rounded-md p-4">
-          <code>
-            {JSON.stringify({ ...data, logoFile: logoFile?.name }, null, 2)}
-          </code>
-        </pre>
-      ),
-    });
+    await handleRTKMutation(createBroker(formData));
 
-    form.reset({ title: "" });
-    setLogoFile(null);
+    form.reset();
+    setDialogOpen(false);
   };
 
+  const selectedBroker = form.watch("broker");
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button>{broker ? "Edit Broker" : "Add Broker"}</Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[400px] max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{broker ? "Edit Broker" : "Add Broker"}</DialogTitle>
-        </DialogHeader>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 p-2">
+    <div className="flex items-center gap-3">
+      {selectedBroker ? (
+        <div className="p-2 relative bg-secondary rounded-md w-full">
+          <p>{selectedBroker.title}</p>
+          <Button
+            onClick={() => {
+              form.setValue("id", "");
+              form.setValue("broker", undefined);
+            }}
+            variant={"destructive-outline"}
+            size={"icon"}
+            className="absolute top-1/2 -translate-y-1/2 right-1">
+            <RiDeleteBin6Line />
+          </Button>
+        </div>
+      ) : (
+        <BrokerSearch
+          setBrokerId={(broker) => {
+            form.setValue("id", broker.id);
+            form.setValue("broker", broker);
+          }}
+        />
+      )}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogTrigger asChild>
+          <Button>{broker ? "Edit Broker" : "Add Broker"}</Button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-[400px] max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{broker ? "Edit Broker" : "Add Broker"}</DialogTitle>
+          </DialogHeader>
           {/* Title */}
           <Field>
             <FieldLabel htmlFor="title">Broker Title</FieldLabel>
@@ -113,16 +145,24 @@ export const AddEditBrokerDialog = ({
             <FieldLabel>Broker Logo</FieldLabel>
 
             {previewUrl ? (
-              <div className="mt-2">
+              <div className="mt-2 relative h-30 w-auto">
                 <Image
                   unoptimized
-                  height={500}
-                  width={500}
                   src={previewUrl}
                   alt="Logo Preview"
-                  className="w-24 h-24 object-cover rounded-md border"
+                  fill
+                  className=" object-contain rounded-md border"
                 />
-                <Button></Button>
+                <Button
+                  onClick={() => {
+                    setLogoFile(null);
+                    setPreviewUrl(null);
+                  }}
+                  variant={"destructive-outline"}
+                  size={"icon"}
+                  className="absolute top-1 right-1">
+                  <RiDeleteBin6Line />
+                </Button>
               </div>
             ) : (
               <DropzoneUploader
@@ -132,16 +172,105 @@ export const AddEditBrokerDialog = ({
               />
             )}
           </Field>
-          <DialogFooter className="flex gap-2 mt-4">
+          <DialogFooter className="gap-2 mt-4 grid grid-cols-2">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button disabled={isLoading} variant="outline">
+                Cancel
+              </Button>
             </DialogClose>
-            <Button type="submit">
+            <Button
+              isLoading={isLoading}
+              type="button"
+              onClick={() => form.handleSubmit(onSubmit)()} // MANUALLY triggering submit
+            >
               {broker ? "Update Broker" : "Add Broker"}
             </Button>
           </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+const BrokerSearch = ({
+  setBrokerId,
+}: {
+  setBrokerId: (broker: Broker) => void;
+}) => {
+  const { getParamsWithKey, setParam } = useQueryBuilder();
+  const search = getParamsWithKey("searchTerm");
+  const { data, isLoading, isFetching } = useGetBrokersQuery([search]);
+
+  const [searchTerm, setSearchTerm] = useState((search?.value as string) || "");
+  const [searchDebounce] = useDebounce(searchTerm, 600);
+
+  // Dropdown open state
+  const [open, setOpen] = useState(false);
+
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setParam("searchTerm", searchDebounce);
+  }, [searchDebounce]);
+
+  const brokers = data?.data?.brokers || [];
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        wrapperRef.current &&
+        !wrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Determine when dropdown should be open
+  const shouldShowDropdown =
+    open &&
+    (searchTerm.length > 0 || isLoading || isFetching || brokers.length > 0);
+
+  return (
+    <div className="w-full relative z-20" ref={wrapperRef}>
+      <Input
+        value={searchTerm}
+        onChange={(e) => {
+          setSearchTerm(e.target.value);
+          setOpen(true); // open when typing
+        }}
+        onFocus={() => setOpen(true)} // open on focus
+        placeholder="Search Broker by name"
+        containerClass="w-full"
+      />
+
+      {shouldShowDropdown && (
+        <Card className="absolute bg-card top-full mt-3 w-full gap-0 p-0 rounded-md overflow-hidden border-border shadow max-h-60 overflow-y-auto">
+          {isLoading || isFetching ? (
+            <p className="p-2">Loading...</p>
+          ) : brokers.length > 0 ? (
+            brokers.map((broker: Broker) => (
+              <button
+                onClick={() => {
+                  setBrokerId(broker);
+                  setSearchTerm(broker.title);
+                  setOpen(false); // hide after selection
+                }}
+                type="button"
+                key={broker.id}
+                className="text-start bg-card py-2 px-3 border-b last:border-b-0 hover:bg-secondary">
+                <p>{broker.title}</p>
+              </button>
+            ))
+          ) : (
+            <p className="p-2">No brokers found.</p>
+          )}
+        </Card>
+      )}
+    </div>
   );
 };

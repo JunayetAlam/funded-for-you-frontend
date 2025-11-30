@@ -75,7 +75,7 @@ export const AddFirmDialog = () => {
   };
 
   return (
-    <Dialog>
+    <Dialog open={true}>
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
