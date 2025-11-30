@@ -17,6 +17,7 @@ import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import { useUpdateOfferMutation } from "@/redux/api/offerApi";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { FieldValues } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -39,9 +40,11 @@ export default function EditOfferModal({
   offer,
 }: EditOfferModalProps) {
   const t = useTranslations("Offers");
+  const [searchTerm, setSearchTerm] = useState("");
   const [updateOffer, { isLoading: isUpdating }] = useUpdateOfferMutation();
   const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery({
-    limit: 1000,
+    searchTerm,
+    limit: 50,
   });
 
   const handleSubmit = async (data: FieldValues) => {
@@ -107,8 +110,9 @@ export default function EditOfferModal({
             required
             disabled={isFirmsLoading}
             buttonClassName="h-11"
-          />
-
+            onSearchChange={setSearchTerm}
+            isSearching={isFirmsLoading}
+          />{" "}
           <CustomInput
             type="text"
             name="code"
@@ -117,7 +121,6 @@ export default function EditOfferModal({
             required
             fieldClassName="h-11"
           />
-
           <CustomInput
             type="number"
             name="offerPercentage"
@@ -126,13 +129,11 @@ export default function EditOfferModal({
             required
             fieldClassName="h-11"
           />
-
           <CustomYesNoToggle
             name="isExclusive"
             label={t("offerType")}
             required
           />
-
           <CustomInput
             type="date"
             name="endDate"
@@ -141,7 +142,6 @@ export default function EditOfferModal({
             required
             fieldClassName="h-11"
           />
-
           <DialogFooter className="mt-6">
             <Button
               type="button"

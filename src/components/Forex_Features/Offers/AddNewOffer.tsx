@@ -24,11 +24,13 @@ import { toast } from "sonner";
 export default function AddNewOffer() {
   const t = useTranslations("Offers");
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [createOffer, { isLoading: isCreating }] = useCreateOfferMutation();
 
-  // Fetch all firms with pagination to get all results
+  // Fetch firms with search support
   const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery({
-    limit: 1000, // Get all firms for selection
+    limit: 50, // Reasonable limit for dropdown
+    searchTerm,
   });
 
   const handleSubmit = async (data: FieldValues) => {
@@ -97,6 +99,8 @@ export default function AddNewOffer() {
               required
               disabled={isFirmsLoading}
               buttonClassName="h-11"
+              onSearchChange={setSearchTerm}
+              isSearching={isFirmsLoading}
             />
 
             {/* Offer Code */}
@@ -123,7 +127,7 @@ export default function AddNewOffer() {
             <CustomYesNoToggle
               name="isExclusive"
               label={t("offerType")}
-              required
+              //   required
             />
 
             {/* End Date */}

@@ -7,6 +7,7 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
+  CommandList,
 } from "@/components/ui/command";
 import {
   Popover,
@@ -14,8 +15,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { Check, ChevronsUpDown } from "lucide-react";
-import { useState } from "react";
+import { Check, ChevronsUpDown, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 type TComboboxOption = {
@@ -31,10 +32,14 @@ type TCustomComboboxProps = {
   emptyMessage?: string;
   required?: boolean;
   disabled?: boolean;
-  options: TComboboxOption[];
+  options?: TComboboxOption[];
   className?: string;
   labelClassName?: string;
   buttonClassName?: string;
+  // Server-side search props
+  onSearchChange?: (searchTerm: string) => void;
+  isSearching?: boolean;
+  debounceMs?: number;
 };
 
 export default function CustomCombobox({
@@ -45,16 +50,31 @@ export default function CustomCombobox({
   emptyMessage = "No results found.",
   required,
   disabled,
-  options,
+  options = [],
   className,
   labelClassName,
   buttonClassName,
+  onSearchChange,
+  isSearching = false,
+  debounceMs = 200,
 }: TCustomComboboxProps) {
   const {
     control,
     formState: { errors },
   } = useFormContext();
   const [open, setOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+
+  // Debounce search
+  useEffect(() => {
+    if (!onSearchChange) return;
+
+    const timer = setTimeout(() => {
+      onSearchChange(searchValue);
+    }, debounceMs);
+
+    return () => clearTimeout(timer);
+  }, [searchValue, debounceMs, onSearchChange]);
 
   return (
     <Controller
@@ -95,34 +115,53 @@ export default function CustomCombobox({
                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-full p-0" align="start">
-                <Command>
-                  <CommandInput placeholder={searchPlaceholder} />
-                  <CommandEmpty>{emptyMessage}</CommandEmpty>
-                  <CommandGroup className="max-h-[300px] overflow-auto">
-                    {options.map((option) => (
-                      <CommandItem
-                        key={option.value}
-                        value={option.value}
-                        onSelect={(currentValue) => {
-                          field.onChange(
-                            currentValue === field.value ? "" : currentValue
-                          );
-                          setOpen(false);
-                        }}
-                      >
-                        <Check
-                          className={cn(
-                            "mr-2 h-4 w-4",
-                            field.value === option.value
-                              ? "opacity-100"
-                              : "opacity-0"
-                          )}
-                        />
-                        {option.label}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
+              <PopoverContent className="w-full sm:w-[300px] md:w-[450px] p-0">
+                <Command shouldFilter={!onSearchChange} className="">
+                  <CommandInput
+                    placeholder={searchPlaceholder}
+                    value={searchValue}
+                    onValueChange={setSearchValue}
+                  />
+                  <CommandList>
+                    {isSearching ? (
+                      <div className="flex items-center justify-center py-6">
+                        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                        <span className="ml-2 text-sm text-muted-foreground">
+                          Searching...
+                        </span>
+                      </div>
+                    ) : (
+                      <>
+                        <CommandEmpty>{emptyMessage}</CommandEmpty>
+                        <CommandGroup className="max-h-[300px] overflow-auto">
+                          {options.map((option) => (
+                            <CommandItem
+                              key={option.value}
+                              value={option.value}
+                              onSelect={(currentValue) => {
+                                field.onChange(
+                                  currentValue === field.value
+                                    ? ""
+                                    : currentValue
+                                );
+                                setOpen(false);
+                              }}
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  field.value === option.value
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                )}
+                              />
+                              {option.label}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </>
+                    )}
+                  </CommandList>
                 </Command>
               </PopoverContent>
             </Popover>
