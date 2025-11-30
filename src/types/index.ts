@@ -24,10 +24,13 @@ export interface User {
   createdAt: string;
   updatedAt: string;
 }
-export type TQueryParam = {
-  name: string;
-  value: boolean | React.Key;
-};
+export type TQueryParam =
+  | {
+      name: string;
+      value: boolean | React.Key;
+    }
+  | undefined;
+
 export type TError = {
   data: {
     message: string;

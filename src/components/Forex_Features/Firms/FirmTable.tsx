@@ -21,7 +21,7 @@ export default function FirmTable({
   const t = useTranslations("Firms");
 
   const headers = [
-    { label: t("firm"), field: "firm" },
+    { label: t("firm"), field: "title" },
     { label: t("country"), field: "country" },
     { label: t("yearsInOperation"), field: "yearsInOperation" },
     { label: t("assets"), field: "assets" },
@@ -42,14 +42,17 @@ export default function FirmTable({
   return (
     <div className="max-w-full w-full space-y-8 overflow-hidden">
       <Table>
-        <SortTableHeader headers={headers} />
+        <SortTableHeader
+          headers={headers}
+          skipSortOptionFor={["assets", "platforms", "discount"]}
+        />
         <TableBody colSpan={7}>
           {firms.map((item) => (
             <FirmRow key={item.id} company={item} />
           ))}
         </TableBody>
       </Table>
-      <Pagination totalPages={5} />
+      <Pagination totalPages={meta?.totalPage ?? 0} />
     </div>
   );
 }
