@@ -4,12 +4,15 @@ import { baseApi } from "./baseApi";
 
 const firmApiApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getAllFirms: builder.query({
+    getAllFirms: builder.query<
+      { firms: PropFirm_T[]; meta: TMeta },
+      { searchTerm?: string; limit?: number; page?: number } | void
+    >({
       query: (params) => ({
         url: "/firms",
         params,
       }),
-      transformErrorResponse: (response: TResponse<PropFirm_T[]>) => ({
+      transformResponse: (response: TResponse<PropFirm_T[]>) => ({
         firms: response.data as PropFirm_T[],
         meta: response.meta as TMeta,
       }),
