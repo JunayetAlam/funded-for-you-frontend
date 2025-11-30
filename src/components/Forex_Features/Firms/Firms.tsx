@@ -72,6 +72,7 @@ export default function Firms() {
 
         <FirmTable
           firms={firms}
+          // @ts-ignore
           meta={firmsMeta}
           isFuturesPage={isFuturesPage}
           isLoading={isLoading || isFetching}

@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 import { RiLoader2Fill } from "react-icons/ri";
+import LinearBorder from "../Global/LinearBorder";
 
 const buttonVariants = cva(
   "inline-flex relative items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive ",
@@ -46,13 +47,49 @@ function Button({
   size,
   asChild = false,
   isLoading = false,
+  linearClassName,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     isLoading?: boolean | string;
+    linearClassName?: string;
   }) {
   const Comp = asChild ? Slot : "button";
+
+  if (variant === "outline") {
+    return (
+      <LinearBorder className={cn("max-w-full", linearClassName)}>
+        <Comp
+          {...props}
+          data-slot="button"
+          className={cn(
+            buttonVariants({ variant, size, className }),
+            isLoading && "text-transparent",
+            isLoading ||
+              (props.disabled && "select-none px-6", "rounded-full px-6")
+          )}
+          type={props.type || "button"}
+          disabled={!!isLoading || props.disabled}
+        >
+          {props.children}
+          {typeof isLoading === "string" ? (
+            <span
+              className={cn(
+                "text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none"
+              )}
+            >
+              {isLoading}
+            </span>
+          ) : (
+            isLoading && (
+              <RiLoader2Fill className="text-primary-foreground absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 animate-spin" />
+            )
+          )}
+        </Comp>
+      </LinearBorder>
+    );
+  }
 
   return (
     <Comp
@@ -61,16 +98,18 @@ function Button({
       className={cn(
         buttonVariants({ variant, size, className }),
         isLoading && "text-transparent",
-        isLoading || (props.disabled && "select-none")
+        isLoading || (props.disabled && "select-none", "rounded-full")
       )}
       type={props.type || "button"}
-      disabled={!!isLoading || props.disabled}>
+      disabled={!!isLoading || props.disabled}
+    >
       {props.children}
       {typeof isLoading === "string" ? (
         <span
           className={cn(
             "text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none"
-          )}>
+          )}
+        >
           {isLoading}
         </span>
       ) : (
