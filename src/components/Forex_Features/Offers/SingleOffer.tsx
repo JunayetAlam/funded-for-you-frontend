@@ -14,12 +14,17 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Copy } from "lucide-react";
+import { useAppSelector } from "@/redux/store";
+import { UserRole } from "@/types";
+import { ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useState } from "react";
 import { FaFire } from "react-icons/fa";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { TbTagFilled } from "react-icons/tb";
+import DeleteOfferModal from "./DeleteOfferModal";
+import EditOfferModal from "./EditOfferModal";
 import { Offer, OfferCardData } from "./types/offer.types";
 
 export default function SingleOffer({
@@ -35,6 +40,11 @@ export default function SingleOffer({
   const isArabic = useIsArabic();
   const offerFirstData = offer.offer[0];
   const offersOtherData = offer.offer.slice(1);
+
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const currUser = useAppSelector((state) => state.auth.user);
+  const isAdmin = currUser ? currUser.role !== UserRole.USER : false;
 
   return (
     <Card
@@ -62,16 +72,54 @@ export default function SingleOffer({
             showingNumber={offersOtherData.length}
             t={t}
             onlyShowMatch={onlyShowMatch}
+            isAdmin={isAdmin}
+            onEdit={() => setEditModalOpen(true)}
+            onDelete={() => setDeleteModalOpen(true)}
           />
           <AccordionContent>
             <div className="flex flex-col gap-8 mt-8">
               {offersOtherData?.map((item, idx) => (
-                <OfferCard key={idx} offer={item} t={t} />
+                <OfferCard
+                  key={idx}
+                  offer={item}
+                  t={t}
+                  isAdmin={isAdmin}
+                  onEdit={() => setEditModalOpen(true)}
+                  onDelete={() => setDeleteModalOpen(true)}
+                />
               ))}
             </div>
           </AccordionContent>
         </AccordionItem>
       </Accordion>
+
+      {/* Edit and Delete Modals */}
+      {isAdmin && offerFirstData && (
+        <>
+          <EditOfferModal
+            open={editModalOpen}
+            onOpenChange={setEditModalOpen}
+            offer={{
+              id: offerFirstData.id,
+              firmId: offerFirstData.firmId || offer.firmId || "",
+              code: offerFirstData.code,
+              offerPercentage:
+                offerFirstData.offerPercentage ||
+                offerFirstData.discountPercentage,
+              isExclusive: offerFirstData.isExclusive || false,
+              endDate:
+                offerFirstData.endDate ||
+                new Date().toISOString().split("T")[0],
+            }}
+          />
+          <DeleteOfferModal
+            open={deleteModalOpen}
+            onOpenChange={setDeleteModalOpen}
+            offerId={offerFirstData.id}
+            offerCode={offerFirstData.code}
+          />
+        </>
+      )}
     </Card>
   );
 }
@@ -82,12 +130,18 @@ const OfferCard = ({
   showingNumber = 1,
   t,
   onlyShowMatch,
+  isAdmin,
+  onEdit,
+  onDelete,
 }: {
   offer: Offer;
   showTag?: boolean;
   showingNumber?: number;
   t: any;
   onlyShowMatch?: boolean;
+  isAdmin?: boolean;
+  onEdit?: () => void;
+  onDelete?: () => void;
 }) => {
   const isArabic = useIsArabic();
   const percantCard = (
@@ -170,6 +224,28 @@ const OfferCard = ({
                     <ChevronDown className="text-sm" />
                   </Button>
                 </AccordionTrigger>
+              )}
+              {isAdmin && (
+                <>
+                  <Button
+                    variant={"outline"}
+                    size={"sm"}
+                    onClick={onEdit}
+                    className="gap-1.5"
+                  >
+                    <Pencil size={14} />
+                    <span className="hidden sm:inline">{t("edit")}</span>
+                  </Button>
+                  <Button
+                    variant={"destructive"}
+                    size={"sm"}
+                    onClick={onDelete}
+                    className="gap-1.5"
+                  >
+                    <Trash2 size={14} />
+                    <span className="hidden sm:inline">{t("delete")}</span>
+                  </Button>
+                </>
               )}
               <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
                 <span className="text-primary font-normal">{offer.code}</span>

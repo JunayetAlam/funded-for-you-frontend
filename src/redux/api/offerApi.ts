@@ -7,6 +7,7 @@ export type Offer = {
   endDate: string;
   id: string;
   code: string;
+  isExclusive?: boolean;
   createdAt?: string;
 };
 

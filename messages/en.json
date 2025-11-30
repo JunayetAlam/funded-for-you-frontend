@@ -271,7 +271,20 @@
     "create": "Create Offer",
     "creating": "Creating...",
     "offerCreated": "Offer created successfully!",
-    "offerCreateFailed": "Failed to create offer. Please try again."
+    "offerCreateFailed": "Failed to create offer. Please try again.",
+    "editOffer": "Edit Offer",
+    "editOfferDescription": "Update the offer details below.",
+    "update": "Update Offer",
+    "updating": "Updating...",
+    "offerUpdated": "Offer updated successfully!",
+    "offerUpdateFailed": "Failed to update offer. Please try again.",
+    "deleteOffer": "Delete Offer",
+    "deleteOfferConfirmation": "Are you sure you want to delete this offer? This action cannot be undone.",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "offerDeleted": "Offer deleted successfully!",
+    "offerDeleteFailed": "Failed to delete offer. Please try again.",
+    "edit": "Edit"
   },
   "Challenges": {
     "filter": "Filter",

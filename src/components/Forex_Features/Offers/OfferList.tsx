@@ -27,17 +27,25 @@ export default function OfferList({
 }: OfferListProps) {
   // Convert API data to match SingleOffer expected format
   const convertToOfferCardData = (firm: FirmWithOffers) => ({
+    firmId: firm.id,
+    firmTitle: firm.title,
+    firmLogoUrl: firm.logoUrl,
     offer: firm.offers.map((offer) => ({
       id: offer.id,
       discountPercentage: offer.offerPercentage,
       companyName: firm.title,
       companyImage: firm.logoUrl,
       code: offer.code,
+      // Preserve original offer data for editing
+      offerPercentage: offer.offerPercentage,
+      endDate: offer.endDate,
+      isExclusive: offer.isExclusive,
+      firmId: firm.id,
     })),
   });
 
   // Loading state
-  if (isLoading || isFetching) {
+  if (isLoading) {
     return (
       <div className="space-y-8">
         <OfferListSkeleton count={3} />

@@ -271,7 +271,20 @@
     "create": "إنشاء عرض",
     "creating": "جاري الإنشاء...",
     "offerCreated": "تم إنشاء العرض بنجاح!",
-    "offerCreateFailed": "فشل إنشاء العرض. يرجى المحاولة مرة أخرى."
+    "offerCreateFailed": "فشل إنشاء العرض. يرجى المحاولة مرة أخرى.",
+    "editOffer": "تعديل العرض",
+    "editOfferDescription": "قم بتحديث تفاصيل العرض أدناه.",
+    "update": "تحديث العرض",
+    "updating": "جاري التحديث...",
+    "offerUpdated": "تم تحديث العرض بنجاح!",
+    "offerUpdateFailed": "فشل تحديث العرض. يرجى المحاولة مرة أخرى.",
+    "deleteOffer": "حذف العرض",
+    "deleteOfferConfirmation": "هل أنت متأكد من حذف هذا العرض؟ لا يمكن التراجع عن هذا الإجراء.",
+    "delete": "حذف",
+    "deleting": "جاري الحذف...",
+    "offerDeleted": "تم حذف العرض بنجاح!",
+    "offerDeleteFailed": "فشل حذف العرض. يرجى المحاولة مرة أخرى.",
+    "edit": "تعديل"
   },
   "Challenges": {
     "filter": "تصفية",
