@@ -1,3 +1,5 @@
+import { Offer } from "@/redux/api/offerApi";
+
 export interface PropFirm_T {
   id: string;
   affiliateLink: string;
@@ -74,4 +76,5 @@ export type SinglePropFirm = {
   programTypes: string[];
   assets: string[];
   paymentMethods: PaymentMethod[];
+  offers: Offer[];
 };

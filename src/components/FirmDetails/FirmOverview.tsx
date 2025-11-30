@@ -8,7 +8,6 @@ import { Separator } from "../ui/separator";
 import {
   Table,
   TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow,
@@ -210,7 +209,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 </TableRow>
               </TableHeader>
               <TableBody colSpan={5}>
-                {company?.assetsData.map((item, index) => (
+                {/* {company?.assetsData.map((item, index) => (
                   <TableRow key={index}>
                     <TableCell>{item.Assets}</TableCell>
                     <TableCell>{item.Instant}</TableCell>
@@ -218,7 +217,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                     <TableCell>{item["2-Steps"]}</TableCell>
                     <TableCell>{item["3-Steps"]}</TableCell>
                   </TableRow>
-                ))}
+                ))} */}
               </TableBody>
             </Table>
           </section>
