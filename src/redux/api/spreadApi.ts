@@ -18,10 +18,12 @@ const spreadApi = baseApi.injectEndpoints({
         const params = new URLSearchParams();
         if (args.length > 0) {
           args
-            .filter((arg: TQueryParam) => arg.value)
-            .forEach((arg: TQueryParam) =>
-              params.append(arg.name, String(arg.value))
-            );
+            .filter((arg: TQueryParam) => arg?.value)
+            .forEach((arg: TQueryParam) => {
+              if (arg) {
+                params.append((arg.name), String(arg.value));
+              }
+            });
         }
         return {
           url: "/spreads",
