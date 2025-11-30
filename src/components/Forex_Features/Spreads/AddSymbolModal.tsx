@@ -21,19 +21,24 @@ import {
 } from "@/redux/api/spreadApi";
 import { Plus } from "lucide-react";
 import { countries } from "@/data";
-import { set } from "zod";
-
+import Image from "next/image";
+export type TCountry = {
+  country: string;
+  code: string;
+  flag?: string;
+  currency: string;
+};
 export default function AddSymbolModal() {
   const [open, setOpen] = useState(false);
 
-  const [selectedSymbol, setSelectedSymbol] = useState<string[]>([]);
+  const [selectedSymbol, setSelectedSymbol] = useState<TCountry[]>([]);
 
-  const countriesName = countries.map((c) => c.country);
   const [createSymbol, { isLoading: creating }] = useCreateSymbolMutation();
 
   const handleSubmit = async () => {
+    const payload = selectedSymbol?.map((item) => item.country);
     try {
-      await createSymbol({ countries: selectedSymbol }).unwrap();
+      await createSymbol({ countries: payload }).unwrap();
       toast.success("Spread created");
       setSelectedSymbol([]);
       setOpen(false);
@@ -43,7 +48,7 @@ export default function AddSymbolModal() {
     }
   };
 
-  const handleCountrySelect = (value: string) => {
+  const handleCountrySelect = (value: TCountry) => {
     if (selectedSymbol.includes(value)) {
       setSelectedSymbol(selectedSymbol.filter((item) => item !== value));
       return;
@@ -65,18 +70,25 @@ export default function AddSymbolModal() {
           </DialogHeader>
 
           <div className="flex flex-wrap gap-2">
-            {countriesName.map((item) => (
-              <button
+            {countries?.map((item) => (
+              <Button
                 onClick={() => handleCountrySelect(item)}
-                key={item}
-                className={`px-2 py-1 rounded-full text-sm ${
-                  selectedSymbol.includes(item)
-                    ? "bg-primary border-primary"
-                    : "border border-primary bg-primary/10"
-                }`}
+                key={item.flag}
+                variant={
+                  selectedSymbol.includes(item) ? "defaultBH" : "outline2"
+                }
               >
-                {item}
-              </button>
+                {item.currency}{" "}
+                {item.flag && (
+                  <Image
+                    src={item.flag}
+                    alt="image"
+                    width={50}
+                    height={50}
+                    className="w-6"
+                  />
+                )}
+              </Button>
             ))}
           </div>
 

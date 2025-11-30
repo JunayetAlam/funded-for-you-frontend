@@ -1491,7 +1491,7 @@ export const countryDataByCurrency = (currency: string) => {
 };
 
 export const countriesAndCurrency = (
-  currencies: { id: string; currencies: string[] }[]
+  currencies: { id: string; countries: string[] }[]
 ) => {
   const newData: {
     id: string;
@@ -1501,8 +1501,8 @@ export const countriesAndCurrency = (
   for (const group of currencies) {
     const groupData: { flag: string; currency: string }[] = [];
 
-    for (const currency of group.currencies) {
-      const match = countries.find((c) => c.currency === currency);
+    for (const country of group.countries) {
+      const match = countries.find((c) => c.country === country);
       if (match) {
         groupData.push({
           currency: match.currency,
