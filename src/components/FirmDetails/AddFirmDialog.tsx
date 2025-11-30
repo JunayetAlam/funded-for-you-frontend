@@ -124,7 +124,8 @@ export const AddFirmDialog = () => {
                 />
                 <Button
                   type="button"
-                  onClick={() => platformsArray.remove(index)}>
+                  onClick={() => platformsArray.remove(index)}
+                >
                   Remove
                 </Button>
               </div>
@@ -162,14 +163,16 @@ export const AddFirmDialog = () => {
                 />
                 <Button
                   type="button"
-                  onClick={() => leverageArray.remove(index)}>
+                  onClick={() => leverageArray.remove(index)}
+                >
                   Remove
                 </Button>
               </div>
             ))}
             <Button
               type="button"
-              onClick={() => leverageArray.append({ asset: "" })}>
+              onClick={() => leverageArray.append({ asset: "" })}
+            >
               Add Leverage
             </Button>
           </div>

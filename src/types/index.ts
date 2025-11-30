@@ -80,3 +80,10 @@ export type ServerError_T = {
     refreshTokenExpired?: boolean;
   };
 };
+
+export type OmitTypes = "id" | "createdAt" | "updatedAt";
+
+export enum UserRole {
+  USER = "USER",
+  SUPER_ADMIN = "SUPER_ADMIN",
+}

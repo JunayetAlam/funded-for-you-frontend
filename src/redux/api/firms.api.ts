@@ -10,7 +10,7 @@ const firmApiApi = baseApi.injectEndpoints({
         url: "/firms",
         params: generateParams(params),
       }),
-      transformErrorResponse: (response: TResponse<PropFirm_T[]>) => ({
+      transformResponse: (response: TResponse<PropFirm_T[]>) => ({
         firms: response.data as PropFirm_T[],
         meta: response.meta as TMeta,
       }),
