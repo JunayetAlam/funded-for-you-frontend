@@ -12,12 +12,15 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FirmTypeEnum } from "@/schema/firms.schema";
+import { FirmType_T, FirmTypeEnum } from "@/schema/firms.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AddEditBrokerDialog } from "./AddBrokerDialog";
+import { AddEditPaymentMethodDialog } from "./AddEditPaymentMethodDialog";
+import { AddEditPayoutMethodDialog } from "./AddEditPayoutMethodDialog";
+import { AddEditPlatformDialog } from "./AddEditPlatformDialog";
 
 // --- Zod schema ---
 const LeverageSchema = z.array(
@@ -40,28 +43,25 @@ const createFirmSchema = z.object({
   brokers: stringArray("Broker"),
   platforms: stringArray("Platform"),
   leverage: LeverageSchema.optional(),
+  paymentMethods: stringArray("Payment method"),
 });
 
 type FormValues = z.infer<typeof createFirmSchema>;
 
-export const AddFirmDialog = () => {
+export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
   const { control, handleSubmit, reset, register, formState } =
     useForm<FormValues>({
       resolver: zodResolver(createFirmSchema),
       defaultValues: {
-        firmType: FirmTypeEnum.FOREX,
+        firmType: firmType,
         title: "",
         yearsInOperation: 0,
-        brokers: [""],
-        platforms: [""],
+        brokers: [],
+        platforms: [],
         leverage: [],
+        paymentMethods: [],
       },
     });
-
-  // Field arrays
-  const brokersArray = useFieldArray({ control, name: "brokers" });
-  const platformsArray = useFieldArray({ control, name: "platforms" });
-  const leverageArray = useFieldArray({ control, name: "leverage" });
 
   const onSubmit = (data: FormValues) => {
     toast("Firm created!", {
@@ -75,7 +75,7 @@ export const AddFirmDialog = () => {
   };
 
   return (
-    <Dialog open={true}>
+    <Dialog>
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
@@ -114,67 +114,13 @@ export const AddFirmDialog = () => {
           <AddEditBrokerDialog />
 
           {/* Platforms */}
-          <div className="grid gap-1">
-            <Label>Platforms</Label>
-            {platformsArray.fields.map((field, index) => (
-              <div key={field.id} className="flex gap-2 items-center">
-                <Input
-                  {...register(`platforms.${index}` as const)}
-                  placeholder="Platform name"
-                />
-                <Button
-                  type="button"
-                  onClick={() => platformsArray.remove(index)}>
-                  Remove
-                </Button>
-              </div>
-            ))}
-            {formState.errors.platforms?.map((err, index) => (
-              <p key={index} className="text-red-600 text-sm">
-                {err?.message}
-              </p>
-            ))}
-            <Button type="button" onClick={() => platformsArray.append("")}>
-              Add Platform
-            </Button>
-          </div>
+          <AddEditPlatformDialog />
 
-          {/* Leverage */}
-          <div className="grid gap-1">
-            <Label>Leverage</Label>
-            {leverageArray.fields.map((field, index) => (
-              <div key={field.id} className="grid gap-1 border p-2 rounded">
-                <Input
-                  {...register(`leverage.${index}.asset` as const)}
-                  placeholder="Asset"
-                />
-                {formState.errors.leverage?.[index]?.asset && (
-                  <p className="text-red-600 text-sm">
-                    {formState.errors.leverage[index]?.asset?.message}
-                  </p>
-                )}
-                <Input
-                  {...register(`leverage.${index}.instantLeverage` as const, {
-                    valueAsNumber: true,
-                  })}
-                  placeholder="Instant Leverage"
-                  type="number"
-                />
-                <Button
-                  type="button"
-                  onClick={() => leverageArray.remove(index)}>
-                  Remove
-                </Button>
-              </div>
-            ))}
-            <Button
-              type="button"
-              onClick={() => leverageArray.append({ asset: "" })}>
-              Add Leverage
-            </Button>
-          </div>
+          {/* Payment Methods */}
+          <AddEditPaymentMethodDialog />
+          <AddEditPayoutMethodDialog />
 
-          <DialogFooter className="flex gap-2 mt-4">
+          <DialogFooter className="grid grid-cols-2 mt-3">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>

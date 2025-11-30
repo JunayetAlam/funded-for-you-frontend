@@ -5,6 +5,8 @@ export const FirmTypeEnum = {
   FUTURES: "FUTURES",
 };
 
+export type FirmType_T = keyof typeof FirmTypeEnum;
+
 export const StepsEnum = {
   STEP1: "STEP1",
   STEP2: "STEP2",

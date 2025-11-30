@@ -22,14 +22,13 @@ import {
   useCreateBrokerMutation,
   useGetBrokersQuery,
 } from "@/redux/api/brokerApi";
+import { useGetPlatformsQuery } from "@/redux/api/spreadApi";
 import { Broker } from "@/types/firm.types";
+import { Platform_T } from "@/types/spread.types";
 import { handleRTKMutation } from "@/utils/handleRTKMutation";
 import Image from "next/image";
-import { useRef } from "react";
 import { RiDeleteBin6Line } from "react-icons/ri";
-import { useDebounce } from "use-debounce";
 import CustomSearch from "../search-input/CustomSearch";
-import { Card } from "../ui/card";
 import DropzoneUploader from "../ui/file-dropzone";
 
 // --- Zod schema for broker ---
@@ -113,22 +112,11 @@ export const AddEditBrokerDialog = ({
         </div>
       ) : (
         <>
-          {/* <BrokerSearch
-            setBrokerId={(broker) => {
+          <BrokerSearch
+            setBroker={(broker) => {
               form.setValue("id", broker.id);
               form.setValue("broker", broker);
             }}
-          /> */}
-          <CustomSearch
-            onClick={() => {}}
-            isLoading={false}
-            data={[
-              {
-                name: "",
-                title: "",
-              },
-            ]}
-            render={(data) => <div>{data.name}</div>}
           />
         </>
       )}
@@ -207,84 +195,68 @@ export const AddEditBrokerDialog = ({
 };
 
 const BrokerSearch = ({
-  setBrokerId,
+  setBroker,
 }: {
-  setBrokerId: (broker: Broker) => void;
+  setBroker: (broker: Broker) => void;
 }) => {
-  const { getParamsWithKey, setParam } = useQueryBuilder();
+  const { getParamsWithKey } = useQueryBuilder();
   const search = getParamsWithKey("searchTerm");
   const { data, isLoading, isFetching } = useGetBrokersQuery([search]);
 
-  const [searchTerm, setSearchTerm] = useState((search?.value as string) || "");
-  const [searchDebounce] = useDebounce(searchTerm, 600);
-
   // Dropdown open state
-  const [open, setOpen] = useState(false);
 
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setParam("searchTerm", searchDebounce);
-  }, [searchDebounce]);
-
-  const brokers = data?.data?.brokers || [];
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Determine when dropdown should be open
-  const shouldShowDropdown =
-    open &&
-    (searchTerm.length > 0 || isLoading || isFetching || brokers.length > 0);
+  const brokers = (data?.data?.brokers || []) as Broker[];
 
   return (
-    <div className="w-full relative z-20" ref={wrapperRef}>
-      <Input
-        value={searchTerm}
-        onChange={(e) => {
-          setSearchTerm(e.target.value);
-          setOpen(true); // open when typing
-        }}
-        onFocus={() => setOpen(true)} // open on focus
-        placeholder="Search Broker by name"
-        containerClass="w-full"
-      />
-
-      {shouldShowDropdown && (
-        <Card className="absolute bg-card top-full mt-3 w-full gap-0 p-0 rounded-md overflow-hidden border-border shadow max-h-60 overflow-y-auto">
-          {isLoading || isFetching ? (
-            <p className="p-2">Loading...</p>
-          ) : brokers.length > 0 ? (
-            brokers.map((broker: Broker) => (
-              <button
-                onClick={() => {
-                  setBrokerId(broker);
-                  setSearchTerm(broker.title);
-                  setOpen(false); // hide after selection
-                }}
-                type="button"
-                key={broker.id}
-                className="text-start bg-card py-2 px-3 border-b last:border-b-0 hover:bg-secondary">
-                <p>{broker.title}</p>
-              </button>
-            ))
-          ) : (
-            <p className="p-2">No brokers found.</p>
-          )}
-        </Card>
+    <CustomSearch
+      onClick={(data) => setBroker(data)}
+      isLoading={isLoading || isFetching}
+      data={brokers}
+      render={(data) => (
+        <div className="flex gap-3">
+          <Image
+            src={data.logoUrl}
+            alt={data.title}
+            width={50}
+            height={50}
+            className="h-10 object-contain rounded-md border"
+          />
+          {data.title}
+        </div>
       )}
-    </div>
+    />
+  );
+};
+
+const PlatformSearch = ({
+  setPlatform,
+}: {
+  setPlatform: (platform: {}) => void;
+}) => {
+  const { getParamsWithKey } = useQueryBuilder();
+  const search = getParamsWithKey("searchTerm");
+  const { data, isLoading, isFetching } = useGetPlatformsQuery([search]);
+
+  // Dropdown open state
+
+  const platforms = (data?.data?.platforms || []) as Platform_T[];
+  return (
+    <CustomSearch
+      onClick={(data) => setPlatform(data)}
+      isLoading={isLoading || isFetching}
+      data={platforms}
+      render={(data) => (
+        <div className="flex gap-3">
+          <Image
+            src={data.logoUrl}
+            alt={data.title}
+            width={50}
+            height={50}
+            className="h-10 object-contain rounded-md border"
+          />
+          {data.title}
+        </div>
+      )}
+    />
   );
 };

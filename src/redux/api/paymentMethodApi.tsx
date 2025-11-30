@@ -1,3 +1,4 @@
+import { generateParams } from "@/hooks/usePagination";
 import { TQueryParam } from "@/types";
 import { PaymentMethod } from "@/types/payment-method";
 import { baseApi } from "./baseApi";
@@ -13,6 +14,7 @@ const paymentMethodApi = baseApi.injectEndpoints({
         return {
           url: "/payment-methods",
           method: "GET",
+          params: generateParams(params),
         };
       },
 

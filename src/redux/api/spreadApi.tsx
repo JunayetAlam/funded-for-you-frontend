@@ -1,3 +1,5 @@
+import { generateParams } from "@/hooks/usePagination";
+import { TQueryParam } from "@/types";
 import { baseApi } from "./baseApi";
 
 const spreadApi = baseApi.injectEndpoints({
@@ -7,10 +9,23 @@ const spreadApi = baseApi.injectEndpoints({
 
       providesTags: ["Firm"],
     }),
-    getPlatforms: builder.query<any, void>({
-      query: () => ({ url: "/platforms", method: "GET" }),
+    getPlatforms: builder.query({
+      query: (params: TQueryParam[]) => ({
+        url: "/platforms",
+        method: "GET",
+        params: generateParams(params),
+      }),
 
       providesTags: ["Platform"],
+    }),
+    createPlatforms: builder.mutation({
+      query: (formData) => ({
+        url: "/platforms",
+        method: "POST",
+        body: formData,
+      }),
+
+      invalidatesTags: ["Platform"],
     }),
     createSpread: builder.mutation({
       query: (payload: {
@@ -40,4 +55,5 @@ export const {
   useGetPlatformsQuery,
   useCreateSpreadMutation,
   useCreateSymbolMutation,
+  useCreatePlatformsMutation,
 } = spreadApi;
