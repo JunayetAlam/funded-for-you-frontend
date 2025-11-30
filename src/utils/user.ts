@@ -11,7 +11,7 @@ export const getCurrentSession = async () => {
       return { session: null, jwtUser: null };
     }
 
-    const session = decodeJwt(token.value);
+    const session = decodeJwt(token?.value);
 
     console.log({ session });
     return { session, user: {} };

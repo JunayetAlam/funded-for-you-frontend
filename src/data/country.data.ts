@@ -1518,3 +1518,4 @@ export const countriesAndCurrency = (
 
   return newData;
 };
+

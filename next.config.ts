@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from 'next-intl/plugin';
+import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   images: {
-    domains: [
-      'www.worldometers.info',
-      'upload.wikimedia.org',
-      'localhost',
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "nyc3.digitaloceanspaces.com",
+      },
     ],
   },
 };

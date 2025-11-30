@@ -1,18 +1,33 @@
-import FirmAllFilters from './FirmAllFilters';
-import FirmsFilter from './FirmsFilter';
-import FirmTable from './FirmTable';
+"use client";
+
+import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
+import { usePathname } from "next/navigation";
+import FirmAllFilters from "./FirmAllFilters";
+import FirmsFilter from "./FirmsFilter";
+import FirmTable from "./FirmTable";
 
 export default function Firms() {
-    return (
-        <div className='space-y-8 pb-20 md:pb-30'>
-            <FirmsFilter />
-            <div className='flex'>
-                <div className='max-w-sm flex'>
-                    <FirmAllFilters />
+  const pathname = usePathname();
+  const isFuturesPage = pathname.includes("futures");
 
-                </div>
-                <FirmTable />
-            </div>
+  const { data: dataRaw, isLoading } = useGetAllFirmsQuery([]);
+  const firms = dataRaw?.data || [];
+  const firmsMeta = dataRaw?.meta || {};
+
+  return (
+    <div className="space-y-8 pb-20 md:pb-30">
+      <FirmsFilter />
+      <div className="flex">
+        <div className="max-w-sm flex">
+          <FirmAllFilters />
         </div>
-    );
+        <FirmTable
+          firms={firms}
+          meta={firmsMeta}
+          isFuturesPage={isFuturesPage}
+          isLoading={isLoading}
+        />
+      </div>
+    </div>
+  );
 }
