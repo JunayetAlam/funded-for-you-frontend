@@ -34,7 +34,7 @@ const LeverageSchema = z.array(
 );
 
 const stringArray = (fieldName: string) =>
-  z.array(z.string().min(1, `${fieldName} is required`));
+  z.array(z.object({ id: z.uuid(), title: z.string().min(1) }));
 
 const createFirmSchema = z.object({
   firmType: z.enum(FirmTypeEnum),
@@ -44,12 +44,23 @@ const createFirmSchema = z.object({
   platforms: stringArray("Platform"),
   leverage: LeverageSchema.optional(),
   paymentMethods: stringArray("Payment method"),
+  // Added payoutMethods to schema since there's a dedicated component,
+  // otherwise, the setValue will fail or be meaningless for form submission.
+  payoutMethods: stringArray("Payout method"),
 });
 
 type FormValues = z.infer<typeof createFirmSchema>;
 
 export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
-  const { control, handleSubmit, reset, register, formState } =
+  const {
+    control,
+    handleSubmit,
+    reset,
+    register,
+    formState,
+    setValue,
+    watch,
+  } = // Added setValue
     useForm<FormValues>({
       resolver: zodResolver(createFirmSchema),
       defaultValues: {
@@ -60,6 +71,7 @@ export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
         platforms: [],
         leverage: [],
         paymentMethods: [],
+        payoutMethods: [], // Added default for new field
       },
     });
 
@@ -74,12 +86,14 @@ export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
     reset();
   };
 
+  // Type for the data expected from the dialogs (array of strings)
+
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] max-h-[80vh] overflow-y-auto">
+      <DialogContent className="min-w-[90vw] max-w-2xl">
         <DialogHeader>
           <DialogTitle>Add New Firm</DialogTitle>
         </DialogHeader>
@@ -110,19 +124,88 @@ export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
             )}
           </div>
 
-          {/* Brokers */}
-          <AddEditBrokerDialog />
+          <div>
+            <AddEditBrokerDialog
+              onSelect={(newBrokers) => {
+                const prev = watch("brokers") || [];
+                setValue("brokers", [...prev, newBrokers], {
+                  shouldValidate: true,
+                });
+              }}
+            />
 
-          {/* Platforms */}
-          <AddEditPlatformDialog />
+            {watch("brokers") && watch("brokers").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("brokers").map((broker, index) => (
+                  <li key={index}>{broker.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-          {/* Payment Methods */}
-          <AddEditPaymentMethodDialog />
-          <AddEditPayoutMethodDialog />
+          <div>
+            <AddEditPlatformDialog
+              onSelect={(newPlatforms) => {
+                const prev = watch("platforms") || [];
+                setValue("platforms", [...prev, newPlatforms], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+
+            {watch("platforms") && watch("platforms").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("platforms").map((platform, index) => (
+                  <li key={index}>{platform.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div>
+            <AddEditPaymentMethodDialog
+              onSelect={(newMethods) => {
+                const prev = watch("paymentMethods") || [];
+                setValue("paymentMethods", [...prev, newMethods], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+
+            {watch("paymentMethods") && watch("paymentMethods").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("paymentMethods").map((method, index) => (
+                  <li key={index}>{method.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div>
+            <AddEditPayoutMethodDialog
+              onSelect={(newPayouts) => {
+                const prev = watch("payoutMethods") || [];
+                setValue("payoutMethods", [...prev, newPayouts], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+            {watch("payoutMethods") && watch("payoutMethods").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("payoutMethods").map((payout, index) => (
+                  <li key={index}>{payout.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div></div>
 
           <DialogFooter className="grid grid-cols-2 mt-3">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button className="w-full" variant="outline">
+                Cancel
+              </Button>
             </DialogClose>
             <Button type="submit">Save Firm</Button>
           </DialogFooter>

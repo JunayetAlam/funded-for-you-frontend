@@ -45,8 +45,10 @@ type PlatformFormValues = z.infer<typeof platformSchema>;
 
 export const AddEditPlatformDialog = ({
   platform,
+  onSelect,
 }: {
   platform?: PlatformFormValues;
+  onSelect?: (platform: Platform_T) => void;
 }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -94,28 +96,13 @@ export const AddEditPlatformDialog = ({
 
   return (
     <div className="flex items-center gap-3 w-full">
-      {selectedPlatform ? (
-        <div className="p-2 relative bg-secondary rounded-md w-full">
-          <p>{selectedPlatform.title}</p>
-          <Button
-            onClick={() => {
-              form.setValue("id", "");
-              form.setValue("platform", undefined);
-            }}
-            variant={"destructive-outline"}
-            size={"icon"}
-            className="absolute top-1/2 -translate-y-1/2 right-1">
-            <RiDeleteBin6Line />
-          </Button>
-        </div>
-      ) : (
-        <PlatformSearch
-          setPlatform={(platform) => {
-            form.setValue("id", platform.id);
-            form.setValue("platform", platform);
-          }}
-        />
-      )}
+      <PlatformSearch
+        setPlatform={(platform) => {
+          form.setValue("id", platform.id);
+          form.setValue("platform", platform);
+          onSelect && onSelect(platform);
+        }}
+      />
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>

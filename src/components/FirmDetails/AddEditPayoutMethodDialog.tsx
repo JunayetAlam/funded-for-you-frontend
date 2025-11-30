@@ -46,8 +46,10 @@ type PaymentMethodFormValues = z.infer<typeof paymentMethodFormSchema>;
 
 export const AddEditPayoutMethodDialog = ({
   paymentMethod,
+  onSelect,
 }: {
-  paymentMethod?: PaymentMethodFormValues;
+  paymentMethod?: PaymentMethod;
+  onSelect?: (method: PaymentMethod) => void;
 }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -94,28 +96,14 @@ export const AddEditPayoutMethodDialog = ({
 
   return (
     <div className="flex items-center gap-3 w-full">
-      {selectedPaymentMethod ? (
-        <div className="p-2 relative bg-secondary rounded-md w-full">
-          <p>{selectedPaymentMethod.title}</p>
-          <Button
-            onClick={() => {
-              form.setValue("id", "");
-              form.setValue("paymentMethod", undefined);
-            }}
-            variant={"destructive-outline"}
-            size={"icon"}
-            className="absolute top-1/2 -translate-y-1/2 right-1">
-            <RiDeleteBin6Line />
-          </Button>
-        </div>
-      ) : (
-        <PaymentMethodSearch
-          setPaymentMethod={(method) => {
-            form.setValue("id", method.id);
-            form.setValue("paymentMethod", method);
-          }}
-        />
-      )}
+      <PaymentMethodSearch
+        setPaymentMethod={(method) => {
+          form.setValue("id", method.id);
+          form.setValue("paymentMethod", method);
+          onSelect && onSelect(method);
+        }}
+      />
+
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>
           <Button>

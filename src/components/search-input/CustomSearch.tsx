@@ -45,17 +45,18 @@ function CustomSearch<T>({
   }, [queryDebounce]);
 
   return (
-    <div ref={containerRef} className="w-full relative z-20">
+    <div ref={containerRef} className="w-full relative">
       <Input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setIsDropdownOpen(true)}
         placeholder="Search..."
         className="border rounded px-3 py-2 w-full"
+        containerClass="z-10"
       />
 
       {isDropdownOpen && (
-        <Card className="absolute bg-card top-full mt-1 w-full gap-0 p-0 rounded-md overflow-hidden border-border shadow max-h-60 overflow-y-auto">
+        <Card className="absolute bg-card top-full mt-1 w-full gap-0 p-0 rounded-md overflow-hidden z-20 border-border shadow max-h-60 overflow-y-auto">
           {isLoading ? (
             <p className="p-2">Loading...</p>
           ) : !data.length ? (
