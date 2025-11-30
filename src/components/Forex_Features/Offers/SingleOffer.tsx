@@ -15,6 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
+import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
 import { useAppSelector } from "@/redux/store";
 import { UserRole } from "@/types";
 import { Check, ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
@@ -26,21 +27,25 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import { TbTagFilled } from "react-icons/tb";
 import DeleteOfferModal from "./DeleteOfferModal";
 import EditOfferModal from "./EditOfferModal";
-import { Offer, OfferCardData } from "./types/offer.types";
+import { Offer } from "./types/offer.types";
 
 export default function SingleOffer({
-  offer,
   onlyShowMatch,
   hideBlackHoles,
+  slug,
 }: {
-  offer: OfferCardData;
   onlyShowMatch?: boolean;
   hideBlackHoles?: boolean;
+  slug: string;
 }) {
+  const { data } = useGetSingleFirmQuery(slug);
+  const firm = data?.data;
+  const offer = firm?.offers ?? [];
+
   const t = useTranslations("Offers");
   const isArabic = useIsArabic();
-  const offerFirstData = offer.offer[0];
-  const offersOtherData = offer.offer.slice(1);
+  const offerFirstData = offer[0];
+  const offersOtherData = offer?.slice(1) as Offer[];
 
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -68,7 +73,7 @@ export default function SingleOffer({
           <OfferCard
             offer={offerFirstData}
             showTag
-            showingNumber={offersOtherData.length}
+            showingNumber={offersOtherData?.length}
             t={t}
             onlyShowMatch={onlyShowMatch}
             isAdmin={isAdmin}
@@ -100,7 +105,7 @@ export default function SingleOffer({
             onOpenChange={setEditModalOpen}
             offer={{
               id: offerFirstData.id,
-              firmId: offerFirstData.firmId || offer.firmId || "",
+              firmId: offerFirstData.firmId || offer?.firmId || "",
               code: offerFirstData.code,
               offerPercentage:
                 offerFirstData.offerPercentage ||
@@ -155,7 +160,7 @@ const OfferCard = ({
       </Button>
       <h1 className="text-[11px] sm:text-[13px] lg:text-sm font-bold uppercase">
         <span className="text-primary font-medium">
-          <NumberByLanguage>{offer.discountPercentage}</NumberByLanguage>%
+          <NumberByLanguage>{offer?.discountPercentage}</NumberByLanguage>%
         </span>{" "}
         {t("off")}
       </h1>
@@ -163,7 +168,7 @@ const OfferCard = ({
         <GiftBox size={14} className="text-yellow-500" />+{" "}
         <h1 className="text-[11px] lg:text-[13px] font-medium uppercase">
           <span className="text-primary">
-            <NumberByLanguage>{offer.discountPercentage}</NumberByLanguage>%
+            <NumberByLanguage>{offer?.discountPercentage}</NumberByLanguage>%
           </span>{" "}
           {t("off")}
         </h1>
@@ -177,7 +182,7 @@ const OfferCard = ({
       <div className="bg-primary3 max-w-max p-1.5 md:p-2.5 rounded-full">
         <div className="w-4 md:w-7 xl:w-9 aspect-square relative">
           <Image
-            src={offer.companyImage || defaultCompanyImg}
+            src={offer?.companyImage || defaultCompanyImg}
             alt={t("companyImageAlt")}
             fill
             className="object-cover"
@@ -185,7 +190,7 @@ const OfferCard = ({
         </div>
       </div>
       <h2 className="text-[12px] sm:text-sm md:text-base xl:text-lg font-semibold">
-        {offer.companyName}
+        {offer?.companyName}
       </h2>
     </div>
   );
@@ -227,7 +232,9 @@ const OfferCard = ({
 
               <div className="flex flex-col gap-3 lg:gap-4 ml-0 lg:ml-4">
                 <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
-                  <span className="text-primary font-normal">{offer.code}</span>
+                  <span className="text-primary font-normal">
+                    {offer?.code}
+                  </span>
                   {/* <span className="text-primary font-normal">{t("code")}</span> */}
                   <p className="h-6 border-r border-foreground/20"></p>
                   <span className="font-semibold uppercase">{t("match")}</span>
@@ -238,7 +245,7 @@ const OfferCard = ({
                     />
                   ) : (
                     <Copy
-                      onClick={() => copyToClipboard(offer.code)}
+                      onClick={() => copyToClipboard(offer?.code)}
                       size={14}
                       className="cursor-pointer hover:text-primary transition-colors"
                     />

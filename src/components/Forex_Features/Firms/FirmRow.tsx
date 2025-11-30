@@ -40,7 +40,7 @@ export default function FirmRow({ company }: { company: PropFirm_T }) {
       </TableCell>
       <TableCell>
         <div className="flex flex-wrap gap-2 justify-center">
-          {company.assets.map((item) => (
+          {company?.assets?.map((item) => (
             <Badge variant={"secondary"} key={item}>
               {item}
             </Badge>

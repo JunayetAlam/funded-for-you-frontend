@@ -16,19 +16,10 @@ const spreadApi = baseApi.injectEndpoints({
     }),
     getAllSpread: builder.query<any, TQueryParam[]>({
       query: (args) => {
-        const params = new URLSearchParams();
-        if (args.length > 0) {
-          args
-            .filter((arg: TQueryParam) => arg?.value)
-            .forEach((arg: TQueryParam) => {
-              if (arg?.name && arg?.value)
-                params.append(arg?.name, String(arg.value));
-            });
-        }
         return {
           url: "/spreads",
           method: "GET",
-          params,
+          params: generateParams(args),
         };
       },
 
