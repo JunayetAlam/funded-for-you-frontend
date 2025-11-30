@@ -30,7 +30,6 @@ export default function CustomYesNoToggle({
     <Controller
       name={name}
       control={control}
-      rules={{ required: required ? "This field is required" : false }}
       render={({ field }) => {
         return (
           <div className={cn("flex items-center justify-between", className)}>

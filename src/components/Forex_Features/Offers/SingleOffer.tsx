@@ -27,21 +27,24 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import { TbTagFilled } from "react-icons/tb";
 import DeleteOfferModal from "./DeleteOfferModal";
 import EditOfferModal from "./EditOfferModal";
-import { Offer } from "./types/offer.types";
+import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
 
 export default function SingleOffer({
   onlyShowMatch,
   hideBlackHoles,
-  slug,
+  data,
 }: {
   onlyShowMatch?: boolean;
   hideBlackHoles?: boolean;
-  slug: string;
+  data: FirmWithOffers;
 }) {
-  const { data } = useGetSingleFirmQuery(slug);
-  const firm = data?.data;
-  const offer = firm?.offers ?? [];
-
+  const offer = data?.offers ?? [];
+  const companyData = {
+    id: data.id,
+    title: data.title,
+    logoUrl: data.logoUrl,
+    slug: data.slug,
+  };
   const t = useTranslations("Offers");
   const isArabic = useIsArabic();
   const offerFirstData = offer[0];
@@ -57,13 +60,15 @@ export default function SingleOffer({
       className={cn(
         "border-foreground/30 p-3 lg:p-6 bg-foreground/10 flex flex-col gap-8 relative",
         onlyShowMatch && "border-none rounded-none bg-background"
-      )}>
+      )}
+    >
       {!hideBlackHoles && (
         <div
           className={cn(
             "absolute border-r-2 top-0 min-h-full border-foreground/20 border-dashed left-75 hidden lg:block w-0",
             isArabic && "right-75"
-          )}>
+          )}
+        >
           <div className="absolute -top-6 w-9 h-12 rounded-full bg-background -left-4"></div>
           <div className="absolute -bottom-6 w-9 h-12 rounded-full bg-background -left-4"></div>
         </div>
@@ -71,6 +76,7 @@ export default function SingleOffer({
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="item-1" className="">
           <OfferCard
+            companyData={companyData}
             offer={offerFirstData}
             showTag
             showingNumber={offersOtherData?.length}
@@ -86,6 +92,7 @@ export default function SingleOffer({
                 <OfferCard
                   key={idx}
                   offer={item}
+                  companyData={companyData}
                   t={t}
                   isAdmin={isAdmin}
                   onEdit={() => setEditModalOpen(true)}
@@ -105,11 +112,11 @@ export default function SingleOffer({
             onOpenChange={setEditModalOpen}
             offer={{
               id: offerFirstData.id,
-              firmId: offerFirstData.firmId || offer?.firmId || "",
+              firmId: data.id || "",
               code: offerFirstData.code,
               offerPercentage:
                 offerFirstData.offerPercentage ||
-                offerFirstData.discountPercentage,
+                offerFirstData.offerPercentage,
               isExclusive: offerFirstData.isExclusive || false,
               endDate:
                 offerFirstData.endDate ||
@@ -130,6 +137,7 @@ export default function SingleOffer({
 
 const OfferCard = ({
   offer,
+  companyData,
   showTag = false,
   showingNumber = 1,
   t,
@@ -139,6 +147,12 @@ const OfferCard = ({
   onDelete,
 }: {
   offer: Offer;
+  companyData: {
+    id: string;
+    title: string;
+    logoUrl: string;
+    slug: string;
+  };
   showTag?: boolean;
   showingNumber?: number;
   t: any;
@@ -160,7 +174,7 @@ const OfferCard = ({
       </Button>
       <h1 className="text-[11px] sm:text-[13px] lg:text-sm font-bold uppercase">
         <span className="text-primary font-medium">
-          <NumberByLanguage>{offer?.discountPercentage}</NumberByLanguage>%
+          <NumberByLanguage>{offer?.offerPercentage}</NumberByLanguage>%
         </span>{" "}
         {t("off")}
       </h1>
@@ -168,7 +182,7 @@ const OfferCard = ({
         <GiftBox size={14} className="text-yellow-500" />+{" "}
         <h1 className="text-[11px] lg:text-[13px] font-medium uppercase">
           <span className="text-primary">
-            <NumberByLanguage>{offer?.discountPercentage}</NumberByLanguage>%
+            <NumberByLanguage>{offer?.offerPercentage}</NumberByLanguage>%
           </span>{" "}
           {t("off")}
         </h1>
@@ -177,12 +191,12 @@ const OfferCard = ({
     </Card>
   );
 
-  const companyData = (
+  const companyDataUi = (
     <div className="flex items-center gap-1.5 md:gap-2.5">
       <div className="bg-primary3 max-w-max p-1.5 md:p-2.5 rounded-full">
         <div className="w-4 md:w-7 xl:w-9 aspect-square relative">
           <Image
-            src={offer?.companyImage || defaultCompanyImg}
+            src={companyData?.logoUrl || defaultCompanyImg}
             alt={t("companyImageAlt")}
             fill
             className="object-cover"
@@ -190,7 +204,7 @@ const OfferCard = ({
         </div>
       </div>
       <h2 className="text-[12px] sm:text-sm md:text-base xl:text-lg font-semibold">
-        {offer?.companyName}
+        {companyData?.title}
       </h2>
     </div>
   );
@@ -200,9 +214,10 @@ const OfferCard = ({
       className={cn(
         "px-0 flex gap-y-3 gap-x-12 flex-col lg:flex-row ",
         !showTag && "border-t border-white/20 pt-8"
-      )}>
+      )}
+    >
       <div className="flex justify-between items-center">
-        <div className="block lg:hidden">{companyData}</div>
+        <div className="block lg:hidden">{companyDataUi}</div>
         {onlyShowMatch ? (
           <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
             <span className="text-primary font-normal">{t("code")}</span>
@@ -218,15 +233,15 @@ const OfferCard = ({
         <>
           <div className="w-full border-b border-white/20 block lg:hidden"></div>
           <div className="flex justify-between items-center w-full h-max ">
-            <div className="hidden lg:block">{companyData}</div>
+            <div className="hidden lg:block">{companyDataUi}</div>
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
                 <AccordionTrigger hideArrow className="p-0">
-                  <div>
+                  <Button variant={"outline"}>
                     <TbTagFilled className="text-success rotate-y-180 text-sm" />
                     <NumberByLanguage>{showingNumber}</NumberByLanguage>
                     <ChevronDown className="text-sm" />
-                  </div>
+                  </Button>
                 </AccordionTrigger>
               )}
 
@@ -259,7 +274,8 @@ const OfferCard = ({
                         variant={"outline"}
                         size={"sm"}
                         onClick={onEdit}
-                        className="gap-1.5">
+                        className="gap-1.5"
+                      >
                         <Pencil size={14} />
                         <span className="hidden sm:inline">{t("edit")}</span>
                       </Button>
@@ -267,7 +283,8 @@ const OfferCard = ({
                         variant={"destructive"}
                         size={"sm"}
                         onClick={onDelete}
-                        className="gap-1.5">
+                        className="gap-1.5"
+                      >
                         <Trash2 size={14} />
                         <span className="hidden sm:inline">{t("delete")}</span>
                       </Button>

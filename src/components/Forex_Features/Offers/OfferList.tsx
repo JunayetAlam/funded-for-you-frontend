@@ -8,6 +8,7 @@ import { Package } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import SingleOffer from "./SingleOffer";
 import { OfferListSkeleton } from "./Skeleton";
+import useIsFutures from "@/hooks/useIsFutures";
 
 interface OfferListProps {
   data?: { firms: FirmWithOffers[]; meta: TMeta };
@@ -19,6 +20,7 @@ interface OfferListProps {
 }
 
 export default function OfferList({ companySlug }: { companySlug?: string }) {
+  const isFutures = useIsFutures();
   const searchParams = useSearchParams();
   const currentPage = Number(searchParams.get("page") || 1);
   const searchTerm = searchParams.get("search") || "";
@@ -33,6 +35,7 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
       searchTerm?: string;
       isExclusive?: boolean;
       isCurrentMonth?: boolean;
+      firmType?: string;
     } = {
       page: currentPage,
       limit: 10,
@@ -52,6 +55,7 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
       params.isCurrentMonth = true;
     }
 
+    params.firmType = isFutures ? "FUTURES" : "FOREX";
     return params;
   };
 
@@ -122,7 +126,7 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
       {/* Offers List */}
       <div className="space-y-4">
         {data.firms.map((firm) => (
-          <SingleOffer key={firm.id} offer={convertToOfferCardData(firm)} />
+          <SingleOffer key={firm.id} data={firm} />
         ))}
       </div>
 
