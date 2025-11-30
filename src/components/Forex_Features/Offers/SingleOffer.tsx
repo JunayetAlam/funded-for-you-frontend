@@ -65,7 +65,7 @@ export default function SingleOffer({
         </div>
       )}
       <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
+        <AccordionItem value="item-1" className="">
           <OfferCard
             offer={offerFirstData}
             showTag
@@ -77,7 +77,7 @@ export default function SingleOffer({
             onDelete={() => setDeleteModalOpen(true)}
           />
           <AccordionContent>
-            <div className="flex flex-col gap-8 mt-8">
+            <div className="flex flex-col gap-8 mt-8 ">
               {offersOtherData?.map((item, idx) => (
                 <OfferCard
                   key={idx}
@@ -189,7 +189,7 @@ const OfferCard = ({
   return (
     <CardContent
       className={cn(
-        "px-0 flex gap-y-3 gap-x-12 flex-col lg:flex-row",
+        "px-0 flex gap-y-3 gap-x-12 flex-col lg:flex-row ",
         !showTag && "border-t border-white/20 pt-8"
       )}
     >
@@ -209,7 +209,7 @@ const OfferCard = ({
       {!onlyShowMatch && (
         <>
           <div className="w-full border-b border-white/20 block lg:hidden"></div>
-          <div className="flex justify-between items-center w-full h-max">
+          <div className="flex justify-between items-center w-full h-max ">
             <div className="hidden lg:block">{companyData}</div>
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
@@ -225,35 +225,41 @@ const OfferCard = ({
                   </Button>
                 </AccordionTrigger>
               )}
-              {isAdmin && (
-                <>
-                  <Button
-                    variant={"outline"}
-                    size={"sm"}
-                    onClick={onEdit}
-                    className="gap-1.5"
-                  >
-                    <Pencil size={14} />
-                    <span className="hidden sm:inline">{t("edit")}</span>
-                  </Button>
-                  <Button
-                    variant={"destructive"}
-                    size={"sm"}
-                    onClick={onDelete}
-                    className="gap-1.5"
-                  >
-                    <Trash2 size={14} />
-                    <span className="hidden sm:inline">{t("delete")}</span>
-                  </Button>
-                </>
-              )}
-              <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
-                <span className="text-primary font-normal">{offer.code}</span>
-                {/* <span className="text-primary font-normal">{t("code")}</span> */}
-                <p className="h-6 border-r border-foreground/20"></p>
-                <span className="font-semibold uppercase">{t("match")}</span>
-                <Copy size={14} />
-              </button>
+
+              <div className="flex flex-col gap-3 lg:gap-4 ml-0 lg:ml-4">
+                <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
+                  <span className="text-primary font-normal">{offer.code}</span>
+                  {/* <span className="text-primary font-normal">{t("code")}</span> */}
+                  <p className="h-6 border-r border-foreground/20"></p>
+                  <span className="font-semibold uppercase">{t("match")}</span>
+                  <Copy size={14} />
+                </button>
+
+                <div className="">
+                  {isAdmin && (
+                    <div className="flex gap-2 justify-end  items-center">
+                      <Button
+                        variant={"outline"}
+                        size={"sm"}
+                        onClick={onEdit}
+                        className="gap-1.5"
+                      >
+                        <Pencil size={14} />
+                        <span className="hidden sm:inline">{t("edit")}</span>
+                      </Button>
+                      <Button
+                        variant={"destructive"}
+                        size={"sm"}
+                        onClick={onDelete}
+                        className="gap-1.5"
+                      >
+                        <Trash2 size={14} />
+                        <span className="hidden sm:inline">{t("delete")}</span>
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </>
