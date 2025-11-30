@@ -53,7 +53,7 @@ const spreadApi = baseApi.injectEndpoints({
         method: "POST",
         body: payload,
       }),
-      invalidatesTags: ["Spread"],
+      invalidatesTags: ["Spreads"],
     }),
     createSymbol: builder.mutation({
       query: (payload) => ({

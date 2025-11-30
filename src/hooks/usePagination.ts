@@ -70,7 +70,6 @@ export const generateParams = (args: TQueryParam[] = []) => {
     return params;
   }
   (args ?? [])?.forEach((item) => {
-    console.log(item);
     if (item?.name && item?.value !== undefined) {
       params.append(item.name, item.value as string);
     }
