@@ -10,7 +10,8 @@ export default function Firms() {
   const pathname = usePathname();
   const isFuturesPage = pathname.includes("futures");
 
-  const { data: dataRaw, isLoading } = useGetAllFirmsQuery([]);
+  const { data: dataRaw, isLoading } = useGetAllFirmsQuery();
+  // @ts-ignore
   const firms = dataRaw?.data || [];
   const firmsMeta = dataRaw?.meta || {};
 
@@ -23,6 +24,7 @@ export default function Firms() {
         </div>
         <FirmTable
           firms={firms}
+          // @ts-ignore
           meta={firmsMeta}
           isFuturesPage={isFuturesPage}
           isLoading={isLoading}
