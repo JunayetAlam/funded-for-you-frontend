@@ -28,10 +28,10 @@ export default function AddNewOffer() {
   const [createOffer, { isLoading: isCreating }] = useCreateOfferMutation();
 
   // Fetch firms with search support
-  const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery({
-    limit: 50, // Reasonable limit for dropdown
-    searchTerm,
-  });
+  const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery([
+    { name: "limit", value: 50 },
+    { name: "searchTerm", value: searchTerm },
+  ]);
 
   const handleSubmit = async (data: FieldValues) => {
     try {

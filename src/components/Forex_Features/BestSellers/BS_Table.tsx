@@ -4,9 +4,26 @@ import { PropFirm_T } from "@/types/firm.types";
 import BS_Row from "./BS_Row";
 import { useGetAllBestSellersQuery } from "@/redux/api/bestSellerApi";
 import { OfferCardSkeleton } from "../Offers/Skeleton";
+import { useSearchParams } from "next/navigation";
+import { TQueryParam } from "@/types";
+import useIsFutures from "@/hooks/useIsFutures";
 
 export default function BS_Table() {
-  const { data, isLoading } = useGetAllBestSellersQuery([]);
+  const isFutures = useIsFutures();
+  const searchParams = useSearchParams();
+  const sort = searchParams.get("sort") || "";
+  const type = searchParams.get("type") || "";
+  const page = searchParams.get("page") || "";
+  const queryParams: TQueryParam[] = [];
+  if (sort) queryParams.push({ name: "sort", value: sort });
+  if (type) queryParams.push({ name: "type", value: type });
+  if (page) queryParams.push({ name: "page", value: page });
+  queryParams.push({
+    name: "firm.firmType",
+    value: isFutures ? "FUTURES" : "FOREX",
+  });
+  console.log("queryParams", queryParams, isFutures);
+  const { data, isLoading } = useGetAllBestSellersQuery(queryParams);
 
   if (isLoading)
     return (
@@ -23,7 +40,7 @@ export default function BS_Table() {
       {bestSellers?.map((item, idx) => (
         <BS_Row company={item} key={idx} />
       ))}
-      <Pagination totalPages={5} />
+      <Pagination totalPages={data?.meta?.totalPage || 0} />
     </div>
   );
 }

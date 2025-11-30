@@ -72,20 +72,23 @@ function Button({
           type={props.type || "button"}
           disabled={!!isLoading || props.disabled}
         >
-          {props.children}
-          {typeof isLoading === "string" ? (
-            <span
-              className={cn(
-                "text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none"
-              )}
-            >
-              {isLoading}
-            </span>
-          ) : (
-            isLoading && (
-              <RiLoader2Fill className="text-primary-foreground absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 animate-spin" />
-            )
-          )}
+          <>
+            {" "}
+            {props.children}
+            {typeof isLoading === "string" ? (
+              <span
+                className={cn(
+                  "text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none"
+                )}
+              >
+                {isLoading}
+              </span>
+            ) : (
+              isLoading && (
+                <RiLoader2Fill className="text-primary-foreground absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 animate-spin" />
+              )
+            )}
+          </>
         </Comp>
       </LinearBorder>
     );

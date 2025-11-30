@@ -1,73 +1,89 @@
-'use client'
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { cn, handleSetSearchParams } from '@/lib/utils';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { IconType } from 'react-icons/lib';
-import { useTranslations } from 'next-intl';
+import { Button } from "@/components/ui/button";
+import { cn, handleSetSearchParams } from "@/lib/utils";
+import { useRouter, useSearchParams } from "next/navigation";
+import { IconType } from "react-icons/lib";
+import { useTranslations } from "next-intl";
+import { IoCreate } from "react-icons/io5";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import Create_BS from "./Create_BS";
 
 export default function BS_Filter() {
-    const t = useTranslations('BestSellers');
-    const searchParams = useSearchParams();
-    const router = useRouter();
+  const t = useTranslations("BestSellers");
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
-    const categories: { name: string; value: string; icon?: IconType }[] = [
-        { name: t('all'), value: '' },
-        { name: t('crypto'), value: 'POPULAR' },
-        { name: t('stock'), value: 'NEW' },
-    ];
+  const categories: { name: string; value: string; icon?: IconType }[] = [
+    { name: t("all"), value: "" },
+    { name: t("crypto"), value: "CRYPTO" },
+    { name: t("stock"), value: "STOCK" },
+  ];
 
-    const dateRange: { name: string; value: string; icon?: IconType }[] = [
-        { name: t('weekly'), value: 'WEEKLY' },
-        { name: t('monthly'), value: 'MONTHLY' },
-    ];
+  const dateRange: { name: string; value: string; icon?: IconType }[] = [
+    { name: t("weekly"), value: "weeklyRank" },
+    { name: t("monthly"), value: "monthlyRank" },
+  ];
 
-    const category = searchParams.get('category') || '';
-    const date_range = searchParams.get('date_range') || '';
+  const type = searchParams.get("type") || "";
+  const sort = searchParams.get("sort") || "";
 
-    const handleSetUrl = (value: Record<string, string>) => {
-        handleSetSearchParams(value, searchParams, router);
-    };
+  const handleSetUrl = (value: Record<string, string>) => {
+    handleSetSearchParams(value, searchParams, router);
+  };
 
-    return (
-        <div className='flex gap-2 md:gap-4 items-center justify-between'>
-            <div className='flex gap-2 md:gap-4 items-center'>
-                {categories.map((item) => {
-                    const isActive = category === item.value;
-                    return (
-                        <Button
-                            key={item.value}
-                            className='px-3! sm:px-6! text-xs sm:text-sm'
-                            onClick={() => handleSetUrl({ category: item.value })}
-                            variant={isActive ? 'outline' : 'outline2'}
-                        >
-                            {item.icon && (
-                                <item.icon className={cn('text-primary', isActive && 'text-foreground')} />
-                            )}
-                            {item.name}
-                        </Button>
-                    );
-                })}
-            </div>
+  return (
+    <div className="flex gap-2 md:gap-4 items-center justify-between">
+      <div className="flex gap-2 md:gap-4 items-center">
+        {categories.map((item) => {
+          const isActive = type === item.value;
+          return (
+            <Button
+              key={item.value}
+              className="px-3! sm:px-6! text-xs sm:text-sm"
+              onClick={() => handleSetUrl({ type: item.value })}
+              variant={isActive ? "outline" : "outline2"}
+            >
+              {item.icon && (
+                <item.icon
+                  className={cn("text-primary", isActive && "text-foreground")}
+                />
+              )}
+              {item.name}
+            </Button>
+          );
+        })}
+      </div>
 
-            <div className='flex gap-2 md:gap-4 items-center'>
-                {dateRange.map((item) => {
-                    const isActive = date_range === item.value;
-                    return (
-                        <Button
-                            key={item.value}
-                            className='px-3! sm:px-6! text-xs sm:text-sm'
-                            onClick={() => handleSetUrl({ date_range: item.value })}
-                            variant={isActive ? 'outline' : 'outline2'}
-                        >
-                            {item.icon && (
-                                <item.icon className={cn('text-primary', isActive && 'text-foreground')} />
-                            )}
-                            {item.name}
-                        </Button>
-                    );
-                })}
-            </div>
-        </div>
-    );
+      <div className="flex gap-2 md:gap-4 items-center">
+        {dateRange.map((item) => {
+          const isActive = sort === item.value;
+          return (
+            <Button
+              key={item.value}
+              className="px-3! sm:px-6! text-xs sm:text-sm"
+              onClick={() => handleSetUrl({ sort: item.value })}
+              variant={isActive ? "outline" : "outline2"}
+            >
+              {item.icon && (
+                <item.icon
+                  className={cn("text-primary", isActive && "text-foreground")}
+                />
+              )}
+              {item.name}
+            </Button>
+          );
+        })}
+
+        <Create_BS />
+      </div>
+    </div>
+  );
 }
