@@ -172,7 +172,8 @@ const OfferCard = ({
                 </AccordionTrigger>
               )}
               <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
-                <span className="text-primary font-normal">{t("code")}</span>
+                <span className="text-primary font-normal">{offer.code}</span>
+                {/* <span className="text-primary font-normal">{t("code")}</span> */}
                 <p className="h-6 border-r border-foreground/20"></p>
                 <span className="font-semibold uppercase">{t("match")}</span>
                 <Copy size={14} />

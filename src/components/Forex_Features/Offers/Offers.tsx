@@ -41,7 +41,6 @@ export default function Offers() {
 
     return params;
   };
-  console.log("🚀 ~ getFilterParams ~ getFilterParams:", getFilterParams());
 
   const { data, isLoading, isFetching, isError, error, refetch } =
     useGetAllOffersQuery(getFilterParams());
