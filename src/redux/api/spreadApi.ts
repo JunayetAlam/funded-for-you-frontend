@@ -1,5 +1,6 @@
 import { TQueryParam } from "@/types";
 import { baseApi } from "./baseApi";
+import { generateParams } from "@/hooks/usePagination";
 
 const spreadApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -15,18 +16,10 @@ const spreadApi = baseApi.injectEndpoints({
     }),
     getAllSpread: builder.query<any, TQueryParam[]>({
       query: (args) => {
-        const params = new URLSearchParams();
-        if (args.length > 0) {
-          args
-            .filter((arg: TQueryParam) => arg.value)
-            .forEach((arg: TQueryParam) =>
-              params.append(arg.name, String(arg.value))
-            );
-        }
         return {
           url: "/spreads",
           method: "GET",
-          params,
+          params: generateParams(args),
         };
       },
 
