@@ -1,3 +1,5 @@
+import { Offer } from "@/redux/api/offerApi";
+
 export interface PropFirm_T {
   id: string;
   affiliateLink: string;
@@ -7,11 +9,7 @@ export interface PropFirm_T {
   ceo: string;
   dateEstablished: string;
   yearsInOperation: number;
-  offers: {
-    code: string;
-    description: string;
-    offerPercentage: number;
-  };
+  offers: Offer[];
   brokers: Broker[];
   platforms: any[];
   paymentMethods: PaymentMethod[];
