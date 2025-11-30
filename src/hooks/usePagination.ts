@@ -70,7 +70,7 @@ export const generateParams = (args: TQueryParam[] = []) => {
     return params;
   }
   (args ?? [])?.forEach((item) => {
-    if (item?.name && item?.value !== undefined) {
+    if (item?.name && item?.value) {
       params.append(item.name, item.value as string);
     }
   });
