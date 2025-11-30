@@ -1,16 +1,23 @@
-import React from 'react';
-import FirmHeader from './FirmHeader';
-import SingleOffer from '../Forex_Features/Offers/SingleOffer';
-import { dummyOffers } from '@/data';
-import FDTabs from './FDTabs';
-import TopOffer from './TopOffer';
+"use client";
+
+import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
+import { SinglePropFirm } from "@/types/firm.types";
+import FirmHeader, { FirmHeaderSkeleton } from "./FirmHeader";
+import TopOffer from "./TopOffer";
 
 export default function FirmDetails({ slug }: { slug: string }) {
-    return (
-        <div className='space-y-10 relative '>
-            <FirmHeader />
-            <TopOffer />
+  const { data, isLoading } = useGetSingleFirmQuery(slug);
 
-        </div>
-    );
+  const company = data?.data as SinglePropFirm;
+
+  console.log({ company });
+
+  return (
+    <div className="space-y-10 relative ">
+      {isLoading ? <FirmHeaderSkeleton /> : <FirmHeader company={company} />}
+      {isLoading ? null : (
+        <TopOffer slug="slug" offers={company?.offers ?? []} />
+      )}
+    </div>
+  );
 }

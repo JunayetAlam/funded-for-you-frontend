@@ -1,3 +1,4 @@
+"use client";
 import { TQueryParam } from "@/types";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
@@ -59,9 +60,16 @@ export const useQueryBuilder = () => {
 };
 
 // ⭐ Fixed generateParams to return a stable object
-export const generateParams = (args: TQueryParam[]) => {
+export const generateParams = (args: TQueryParam[] = []) => {
   const params = new URLSearchParams();
-  args.forEach((item) => {
+  if (!Array.isArray(args)) {
+    return params;
+  }
+  // If empty array, return null
+  if (args.length === 0) {
+    return params;
+  }
+  (args ?? [])?.forEach((item) => {
     console.log(item);
     if (item?.name && item?.value !== undefined) {
       params.append(item.name, item.value as string);

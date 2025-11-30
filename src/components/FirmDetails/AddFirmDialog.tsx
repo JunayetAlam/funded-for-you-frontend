@@ -12,12 +12,15 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FirmTypeEnum } from "@/schema/firms.schema";
+import { FirmType_T, FirmTypeEnum } from "@/schema/firms.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AddEditBrokerDialog } from "./AddBrokerDialog";
+import { AddEditPaymentMethodDialog } from "./AddEditPaymentMethodDialog";
+import { AddEditPayoutMethodDialog } from "./AddEditPayoutMethodDialog";
+import { AddEditPlatformDialog } from "./AddEditPlatformDialog";
 
 // --- Zod schema ---
 const LeverageSchema = z.array(
@@ -31,7 +34,7 @@ const LeverageSchema = z.array(
 );
 
 const stringArray = (fieldName: string) =>
-  z.array(z.string().min(1, `${fieldName} is required`));
+  z.array(z.object({ id: z.uuid(), title: z.string().min(1) }));
 
 const createFirmSchema = z.object({
   firmType: z.enum(FirmTypeEnum),
@@ -40,28 +43,37 @@ const createFirmSchema = z.object({
   brokers: stringArray("Broker"),
   platforms: stringArray("Platform"),
   leverage: LeverageSchema.optional(),
+  paymentMethods: stringArray("Payment method"),
+  // Added payoutMethods to schema since there's a dedicated component,
+  // otherwise, the setValue will fail or be meaningless for form submission.
+  payoutMethods: stringArray("Payout method"),
 });
 
 type FormValues = z.infer<typeof createFirmSchema>;
 
-export const AddFirmDialog = () => {
-  const { control, handleSubmit, reset, register, formState } =
+export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
+  const {
+    control,
+    handleSubmit,
+    reset,
+    register,
+    formState,
+    setValue,
+    watch,
+  } = // Added setValue
     useForm<FormValues>({
       resolver: zodResolver(createFirmSchema),
       defaultValues: {
-        firmType: FirmTypeEnum.FOREX,
+        firmType: firmType,
         title: "",
         yearsInOperation: 0,
-        brokers: [""],
-        platforms: [""],
+        brokers: [],
+        platforms: [],
         leverage: [],
+        paymentMethods: [],
+        payoutMethods: [], // Added default for new field
       },
     });
-
-  // Field arrays
-  const brokersArray = useFieldArray({ control, name: "brokers" });
-  const platformsArray = useFieldArray({ control, name: "platforms" });
-  const leverageArray = useFieldArray({ control, name: "leverage" });
 
   const onSubmit = (data: FormValues) => {
     toast("Firm created!", {
@@ -74,12 +86,14 @@ export const AddFirmDialog = () => {
     reset();
   };
 
+  // Type for the data expected from the dialogs (array of strings)
+
   return (
-    <Dialog open={true}>
+    <Dialog>
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] max-h-[80vh] overflow-y-auto">
+      <DialogContent className="min-w-[90vw] max-w-2xl">
         <DialogHeader>
           <DialogTitle>Add New Firm</DialogTitle>
         </DialogHeader>
@@ -110,76 +124,88 @@ export const AddFirmDialog = () => {
             )}
           </div>
 
-          {/* Brokers */}
-          <AddEditBrokerDialog />
+          <div>
+            <AddEditBrokerDialog
+              onSelect={(newBrokers) => {
+                const prev = watch("brokers") || [];
+                setValue("brokers", [...prev, newBrokers], {
+                  shouldValidate: true,
+                });
+              }}
+            />
 
-          {/* Platforms */}
-          <div className="grid gap-1">
-            <Label>Platforms</Label>
-            {platformsArray.fields.map((field, index) => (
-              <div key={field.id} className="flex gap-2 items-center">
-                <Input
-                  {...register(`platforms.${index}` as const)}
-                  placeholder="Platform name"
-                />
-                <Button
-                  type="button"
-                  onClick={() => platformsArray.remove(index)}
-                >
-                  Remove
-                </Button>
-              </div>
-            ))}
-            {formState.errors.platforms?.map((err, index) => (
-              <p key={index} className="text-red-600 text-sm">
-                {err?.message}
-              </p>
-            ))}
-            <Button type="button" onClick={() => platformsArray.append("")}>
-              Add Platform
-            </Button>
+            {watch("brokers") && watch("brokers").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("brokers").map((broker, index) => (
+                  <li key={index}>{broker.title}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          {/* Leverage */}
-          <div className="grid gap-1">
-            <Label>Leverage</Label>
-            {leverageArray.fields.map((field, index) => (
-              <div key={field.id} className="grid gap-1 border p-2 rounded">
-                <Input
-                  {...register(`leverage.${index}.asset` as const)}
-                  placeholder="Asset"
-                />
-                {formState.errors.leverage?.[index]?.asset && (
-                  <p className="text-red-600 text-sm">
-                    {formState.errors.leverage[index]?.asset?.message}
-                  </p>
-                )}
-                <Input
-                  {...register(`leverage.${index}.instantLeverage` as const, {
-                    valueAsNumber: true,
-                  })}
-                  placeholder="Instant Leverage"
-                  type="number"
-                />
-                <Button
-                  type="button"
-                  onClick={() => leverageArray.remove(index)}
-                >
-                  Remove
-                </Button>
-              </div>
-            ))}
-            <Button
-              type="button"
-              onClick={() => leverageArray.append({ asset: "" })}
-            >
-              Add Leverage
-            </Button>
+          <div>
+            <AddEditPlatformDialog
+              onSelect={(newPlatforms) => {
+                const prev = watch("platforms") || [];
+                setValue("platforms", [...prev, newPlatforms], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+
+            {watch("platforms") && watch("platforms").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("platforms").map((platform, index) => (
+                  <li key={index}>{platform.title}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <DialogFooter className="flex gap-2 mt-4">
+          <div>
+            <AddEditPaymentMethodDialog
+              onSelect={(newMethods) => {
+                const prev = watch("paymentMethods") || [];
+                setValue("paymentMethods", [...prev, newMethods], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+
+            {watch("paymentMethods") && watch("paymentMethods").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("paymentMethods").map((method, index) => (
+                  <li key={index}>{method.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div>
+            <AddEditPayoutMethodDialog
+              onSelect={(newPayouts) => {
+                const prev = watch("payoutMethods") || [];
+                setValue("payoutMethods", [...prev, newPayouts], {
+                  shouldValidate: true,
+                });
+              }}
+            />
+            {watch("payoutMethods") && watch("payoutMethods").length > 0 && (
+              <ul className="mt-2 list-disc list-inside">
+                {watch("payoutMethods").map((payout, index) => (
+                  <li key={index}>{payout.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div></div>
+
+          <DialogFooter className="grid grid-cols-2 mt-3">
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button className="w-full" variant="outline">
+                Cancel
+              </Button>
             </DialogClose>
             <Button type="submit">Save Firm</Button>
           </DialogFooter>
