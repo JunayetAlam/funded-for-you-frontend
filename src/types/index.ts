@@ -24,10 +24,13 @@ export interface User {
   createdAt: string;
   updatedAt: string;
 }
-export type TQueryParam = {
-  name: string;
-  value: boolean | React.Key;
-};
+export type TQueryParam =
+  | {
+      name: string;
+      value: boolean | React.Key;
+    }
+  | undefined;
+
 export type TError = {
   data: {
     message: string;
@@ -77,3 +80,10 @@ export type ServerError_T = {
     refreshTokenExpired?: boolean;
   };
 };
+
+export type OmitTypes = "id" | "createdAt" | "updatedAt";
+
+export enum UserRole {
+  USER = "USER",
+  SUPER_ADMIN = "SUPER_ADMIN",
+}

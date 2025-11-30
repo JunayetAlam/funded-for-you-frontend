@@ -1,15 +1,142 @@
-import React from 'react';
-import SingleOffer from './SingleOffer';
-import { dummyOffers } from '@/data';
-import { Pagination } from '@/components/Global/Pagination';
+"use client";
+import { EmptyState, ErrorState } from "@/components/Global/Error";
+import { Pagination } from "@/components/Global/Pagination";
+import { PaginationSkeleton } from "@/components/Global/Skeleton";
+import { FirmWithOffers, useGetAllOffersQuery } from "@/redux/api/offerApi";
+import { TMeta } from "@/types";
+import { Package } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import SingleOffer from "./SingleOffer";
+import { OfferListSkeleton } from "./Skeleton";
+
+interface OfferListProps {
+  data?: { firms: FirmWithOffers[]; meta: TMeta };
+  isLoading: boolean;
+  isFetching: boolean;
+  isError: boolean;
+  error?: any;
+  refetch: () => void;
+}
 
 export default function OfferList({ companySlug }: { companySlug?: string }) {
+  const searchParams = useSearchParams();
+  const currentPage = Number(searchParams.get("page") || 1);
+  const searchTerm = searchParams.get("search") || "";
+  const isExclusive = searchParams.get("isExclusive") === "true";
+  const isCurrentMonth = searchParams.get("isCurrentMonth") === "true";
+
+  // Build filter parameters from URL query params
+  const getFilterParams = () => {
+    const params: {
+      page: number;
+      limit: number;
+      searchTerm?: string;
+      isExclusive?: boolean;
+      isCurrentMonth?: boolean;
+    } = {
+      page: currentPage,
+      limit: 10,
+    };
+
+    // Add search term if exists
+    if (searchTerm) {
+      params.searchTerm = searchTerm;
+    }
+
+    // Add filter parameters if they exist
+    if (isExclusive) {
+      params.isExclusive = true;
+    }
+
+    if (isCurrentMonth) {
+      params.isCurrentMonth = true;
+    }
+
+    return params;
+  };
+
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetAllOffersQuery(getFilterParams());
+
+  // Convert API data to match SingleOffer expected format
+  const convertToOfferCardData = (firm: FirmWithOffers) => ({
+    firmId: firm.id,
+    firmTitle: firm.title,
+    firmLogoUrl: firm.logoUrl,
+    offer: firm.offers.map((offer) => ({
+      id: offer.id,
+      discountPercentage: offer.offerPercentage,
+      companyName: firm.title,
+      companyImage: firm.logoUrl,
+      code: offer.code,
+      // Preserve original offer data for editing
+      offerPercentage: offer.offerPercentage,
+      endDate: offer.endDate,
+      isExclusive: offer.isExclusive,
+      firmId: firm.id,
+    })),
+  });
+
+  // Loading state
+  if (isLoading) {
     return (
-        <div className='space-y-8'>
-            {
-                dummyOffers.map((item, idx) => <SingleOffer offer={item} key={idx} />)
-            }
-            <Pagination totalPages={5} />
-        </div>
+      <div className="space-y-8">
+        <OfferListSkeleton count={3} />
+        <PaginationSkeleton pageCount={5} />
+      </div>
     );
+  }
+
+  // Error state with retry
+  if (isError) {
+    return (
+      <ErrorState
+        error={error}
+        onRetry={refetch}
+        type={
+          error &&
+          typeof error === "object" &&
+          "status" in error &&
+          error.status === "FETCH_ERROR"
+            ? "network"
+            : "generic"
+        }
+      />
+    );
+  }
+
+  // Empty state
+  if (!data?.firms || data.firms.length === 0) {
+    return (
+      <EmptyState
+        icon={<Package className="w-12 h-12 text-muted-foreground/60" />}
+        title="No offers available"
+        description="There are currently no offers matching your criteria. Please check back later."
+      />
+    );
+  }
+
+  // Success state with data
+  return (
+    <div className="space-y-8">
+      {/* Offers List */}
+      <div className="space-y-4">
+        {data.firms.map((firm) => (
+          <SingleOffer key={firm.id} offer={convertToOfferCardData(firm)} />
+        ))}
+      </div>
+
+      {/* Loading overlay for refetching */}
+      {isFetching && !isLoading && (
+        <div className="fixed bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg text-sm animate-pulse">
+          Refreshing...
+        </div>
+      )}
+
+      {/* Pagination */}
+      {data.meta && data.meta.totalPage > 1 && (
+        <Pagination totalPages={data.meta.totalPage} />
+      )}
+    </div>
+  );
 }

@@ -11,7 +11,6 @@ import PlatformCell from "./PlatformCell";
 
 export default function FirmRow({ company }: { company: PropFirm_T }) {
   const country = countryData(company.country);
-  console.log(company.assets);
 
   return (
     <TableRow>
