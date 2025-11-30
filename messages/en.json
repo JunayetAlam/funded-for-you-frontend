@@ -284,7 +284,9 @@
     "deleting": "Deleting...",
     "offerDeleted": "Offer deleted successfully!",
     "offerDeleteFailed": "Failed to delete offer. Please try again.",
-    "edit": "Edit"
+    "edit": "Edit",
+    "codeCopied": "Code copied to clipboard!",
+    "copyFailed": "Failed to copy code"
   },
   "Challenges": {
     "filter": "Filter",

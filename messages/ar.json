@@ -284,7 +284,9 @@
     "deleting": "جاري الحذف...",
     "offerDeleted": "تم حذف العرض بنجاح!",
     "offerDeleteFailed": "فشل حذف العرض. يرجى المحاولة مرة أخرى.",
-    "edit": "تعديل"
+    "edit": "تعديل",
+    "codeCopied": "تم نسخ الرمز إلى الحافظة!",
+    "copyFailed": "فشل نسخ الرمز"
   },
   "Challenges": {
     "filter": "تصفية",

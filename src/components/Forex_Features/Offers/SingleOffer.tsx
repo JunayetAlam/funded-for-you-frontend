@@ -12,11 +12,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/store";
 import { UserRole } from "@/types";
-import { ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
@@ -144,6 +145,11 @@ const OfferCard = ({
   onDelete?: () => void;
 }) => {
   const isArabic = useIsArabic();
+  const { isCopied, copyToClipboard } = useCopyToClipboard({
+    successMessage: t("codeCopied") || "Code copied to clipboard!",
+    errorMessage: t("copyFailed") || "Failed to copy code",
+  });
+
   const percantCard = (
     <Card className="h-12 sm:h-16 lg:h-20 aspect-5/2 flex flex-col justify-center items-center gap-y-1 bg-transparent relative rounded-2xl">
       <Button className="rounded-bl-none! rounded-tr-none! rounded-tl-xl! rounded-br-2xl! absolute top-0 left-0 h-5 w-5 sm:w-7 sm:h-7">
@@ -232,7 +238,18 @@ const OfferCard = ({
                   {/* <span className="text-primary font-normal">{t("code")}</span> */}
                   <p className="h-6 border-r border-foreground/20"></p>
                   <span className="font-semibold uppercase">{t("match")}</span>
-                  <Copy size={14} />
+                  {isCopied ? (
+                    <Check
+                      size={14}
+                      className="text-green-500 transition-colors"
+                    />
+                  ) : (
+                    <Copy
+                      onClick={() => copyToClipboard(offer.code)}
+                      size={14}
+                      className="cursor-pointer hover:text-primary transition-colors"
+                    />
+                  )}
                 </button>
 
                 <div className="">
