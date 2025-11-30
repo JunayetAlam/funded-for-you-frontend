@@ -52,15 +52,13 @@ export default function SingleOffer({
       className={cn(
         "border-foreground/30 p-3 lg:p-6 bg-foreground/10 flex flex-col gap-8 relative",
         onlyShowMatch && "border-none rounded-none bg-background"
-      )}
-    >
+      )}>
       {!hideBlackHoles && (
         <div
           className={cn(
             "absolute border-r-2 top-0 min-h-full border-foreground/20 border-dashed left-75 hidden lg:block w-0",
             isArabic && "right-75"
-          )}
-        >
+          )}>
           <div className="absolute -top-6 w-9 h-12 rounded-full bg-background -left-4"></div>
           <div className="absolute -bottom-6 w-9 h-12 rounded-full bg-background -left-4"></div>
         </div>
@@ -197,8 +195,7 @@ const OfferCard = ({
       className={cn(
         "px-0 flex gap-y-3 gap-x-12 flex-col lg:flex-row ",
         !showTag && "border-t border-white/20 pt-8"
-      )}
-    >
+      )}>
       <div className="flex justify-between items-center">
         <div className="block lg:hidden">{companyData}</div>
         {onlyShowMatch ? (
@@ -220,15 +217,11 @@ const OfferCard = ({
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
                 <AccordionTrigger hideArrow className="p-0">
-                  <Button
-                    variant={"outline"}
-                    linearClassName="max-w-max"
-                    className="px-1! gap-1"
-                  >
+                  <div>
                     <TbTagFilled className="text-success rotate-y-180 text-sm" />
                     <NumberByLanguage>{showingNumber}</NumberByLanguage>
                     <ChevronDown className="text-sm" />
-                  </Button>
+                  </div>
                 </AccordionTrigger>
               )}
 
@@ -259,8 +252,7 @@ const OfferCard = ({
                         variant={"outline"}
                         size={"sm"}
                         onClick={onEdit}
-                        className="gap-1.5"
-                      >
+                        className="gap-1.5">
                         <Pencil size={14} />
                         <span className="hidden sm:inline">{t("edit")}</span>
                       </Button>
@@ -268,8 +260,7 @@ const OfferCard = ({
                         variant={"destructive"}
                         size={"sm"}
                         onClick={onDelete}
-                        className="gap-1.5"
-                      >
+                        className="gap-1.5">
                         <Trash2 size={14} />
                         <span className="hidden sm:inline">{t("delete")}</span>
                       </Button>
