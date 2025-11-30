@@ -16,7 +16,14 @@ const firmApiApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Firms"],
     }),
+    getAllOfferFirms: builder.query({
+      query: () => ({
+        url: "/firms?limit=3&firmType=FUTURES",
+        method: "GET",
+      }),
+      providesTags: ["Firms"],
+    }),
   }),
 });
 
-export const { useGetAllFirmsQuery } = firmApiApi;
+export const { useGetAllFirmsQuery , useGetAllOfferFirmsQuery} = firmApiApi;

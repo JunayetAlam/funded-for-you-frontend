@@ -1,6 +1,6 @@
 'use client';
 
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,36 +17,41 @@ import defaultCompanyImg from '@/assets/companyIcon.png';
 import LinearBorder from '@/components/Global/LinearBorder';
 import GiftBox from '@/components/Global/Icons/GiftBox';
 import { Button } from '@/components/ui/button';
+import { useSearchParams } from 'next/navigation';
+import { useGetAllOfferdataQuery, useGetAllOffersQuery } from '@/redux/api/offerApi';
 
-type Company = {
+export type TOffer = {
     id: string;
-    name: string;
-    off: number;
-    image: string | StaticImageData;
+    code: string;
+    createdAt?: string;
+    endDate: string;
+    offerPercentage: number;
+};
+
+export type TFirm = {
+    id: string;
+    title: string;
+    slug: string;
+    logoUrl: string;
+    offers: TOffer[];
 };
 
 export default function RecentFeatures() {
-    const t = useTranslations('Features'); // 👈 translations from "RecentFeatures" namespace
+    const searchParams = useSearchParams();
+    const currentPage = Number(searchParams.get('page') || 1);
+
+    const { data: getAllOders } = useGetAllOfferdataQuery({});
+
+    const firms: TFirm[] = getAllOders?.data || [];
+   
+    const t = useTranslations('Features');
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
 
-    const companies: Company[] = [
-        { id: '1', name: 'TechNova', off: 10, image: defaultCompanyImg },
-        { id: '2', name: 'GreenLeaf', off: 15, image: defaultCompanyImg },
-        { id: '3', name: 'AquaPure', off: 5, image: defaultCompanyImg },
-        { id: '4', name: 'Skyline Corp', off: 20, image: defaultCompanyImg },
-        { id: '5', name: 'UrbanVibe', off: 12, image: defaultCompanyImg },
-        { id: '6', name: 'NextWave', off: 8, image: defaultCompanyImg },
-        { id: '7', name: 'BluePeak', off: 18, image: defaultCompanyImg },
-        { id: '8', name: 'Solaris', off: 25, image: defaultCompanyImg },
-        { id: '9', name: 'EcoSphere', off: 7, image: defaultCompanyImg },
-        { id: '10', name: 'QuantumWorks', off: 30, image: defaultCompanyImg },
-    ];
-
-    // Group companies into pairs (2 per slide)
-    const groupedCompanies: Company[][] = [];
-    for (let i = 0; i < companies.length; i += 2) {
-        groupedCompanies.push(companies.slice(i, i + 2));
+    // ✅ Group companies into pairs of 2
+    const groupedCompanies: TFirm[][] = [];
+    for (let i = 0; i < firms.length; i += 1) {
+        groupedCompanies.push(firms.slice(i, i + 2));
     }
 
     useEffect(() => {
@@ -68,7 +73,7 @@ export default function RecentFeatures() {
     return (
         <Card className="h-full">
             <CardContent className="flex flex-col justify-between pb-1 h-full gap-8">
-                {/* Header Section */}
+                {/* Header */}
                 <div className="font-bold text-lg md:text-xl flex justify-between items-center flex-col md:flex-row">
                     <div className="flex items-center gap-2">
                         {t('title')} <FaFire className="text-primary" />
@@ -135,7 +140,7 @@ export default function RecentFeatures() {
                             <CarouselItem key={idx} className="pl-2 md:pl-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {group.map((item) => (
-                                        <CompanyCard key={item.id} item={item} />
+                                        <CompanyCard key={item.id} firm={item} />
                                     ))}
                                 </div>
                             </CarouselItem>
@@ -164,20 +169,34 @@ export default function RecentFeatures() {
     );
 }
 
-const CompanyCard = ({ item }: { item: Company }) => {
+// ********************
+// Company Card Component
+// ********************
+const CompanyCard = ({ firm }: { firm: TFirm }) => {
     const t = useTranslations('Features');
+
+    const bestOffer = firm.offers?.[0]?.offerPercentage || 0;
+
     return (
         <div className="border-primary border rounded-lg p-5 flex justify-between items-center">
             <div className="flex items-center gap-2">
                 <div className="bg-primary3 max-w-max p-2 rounded-full">
                     <div className="w-5 xl:w-6 aspect-square relative">
-                        <Image src={item.image} alt="image" fill className="object-cover" />
+                        <Image
+                            src={firm.logoUrl || defaultCompanyImg}
+                            alt="firm"
+                            fill
+                            className="object-cover rounded-full"
+                        />
                     </div>
                 </div>
-                <h2 className="text-base md:text-lg xl:text-xl font-semibold">{item.name}</h2>
+                <h2 className="text-base md:text-lg xl:text-xl font-semibold">{firm.title}</h2>
             </div>
+
             <LinearBorder className="rounded-lg" className2="rounded-lg">
-                <div className="px-4 py-2 text-sm xl:text-base">{item.off}% {t('offLabel')}</div>
+                <div className="px-4 py-2 text-sm xl:text-base">
+                    {bestOffer}% {t('offLabel')}
+                </div>
             </LinearBorder>
         </div>
     );

@@ -86,6 +86,13 @@ export default function NavProfile() {
             <LayoutDashboard size={16} /> {t("overview")}
           </Link>
         </DropdownMenuItem>
+        {data?.data?.user?.role === "SUPER_ADMIN" && (
+          <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
+            <Link href="user-management" className="flex items-center gap-2">
+              <LayoutDashboard size={16} /> {"User Management"}
+            </Link>
+          </DropdownMenuItem>
+        )}
 
         <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
           <Link href="profile" className="flex items-center gap-2">
@@ -104,7 +111,8 @@ export default function NavProfile() {
         <DropdownMenuItem
           dir={isArabic ? "rtl" : "ltr"}
           onClick={handleLogout}
-          className="flex items-center gap-2 text-red-500 cursor-pointer font-medium">
+          className="flex items-center gap-2 text-red-500 cursor-pointer font-medium"
+        >
           <LogOut size={16} /> {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
