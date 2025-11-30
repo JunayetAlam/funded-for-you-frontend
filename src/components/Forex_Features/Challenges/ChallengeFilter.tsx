@@ -9,6 +9,8 @@ import SelectOptions from "./SelectOptions";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import CreateChallengeModal from "./CreateChallengeModal";
+import { useCurrentUser } from "@/redux/authSlice";
+import { useAppSelector } from "@/redux/store";
 
 export default function ChallengeFilter({
   hideAllFilter,
@@ -20,7 +22,10 @@ export default function ChallengeFilter({
   const router = useRouter();
   const filterOpen = searchParams.get("filterOpen") === "true";
 
-    const [openModal, setOpenModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
+
+  const user = useAppSelector(useCurrentUser);
+  const role = user?.role;
 
   const handleSetCategory = (value: Record<string, string>) => {
     handleSetSearchParams(value, searchParams, router);
@@ -75,24 +80,31 @@ export default function ChallengeFilter({
           name="steps"
           title={t("steps")}
           options={[
-            { name: t("instant"), value: "Instant" },
-            { name: t("1step"), value: "1" },
-            { name: t("2step"), value: "2" },
-            { name: t("3step"), value: "3" },
-            { name: t("4step"), value: "4" },
+            { name: t("INSTANT"), value: "INSTANT" },
+            { name: t("STEP1"), value: "1" },
+            { name: t("STEP2"), value: "2" },
+            { name: t("STEP3"), value: "3" },
+            { name: t("STEP4"), value: "4" },
           ]}
           cols={2}
         />
       </div>
       <SearchForm />
 
-      <div>
-        <Button variant="default" onClick={() => setOpenModal(true)}>
-          <Plus />
-        </Button>
-      </div>
+      {role === "SUPER_ADMIN" && (
+        <div>
+          <Button variant="default" onClick={() => setOpenModal(true)}>
+            <Plus />
+          </Button>
+        </div>
+      )}
 
-       <CreateChallengeModal open={openModal} setOpen={setOpenModal} firmOptions={[]} firmsLoading={false} />
+      <CreateChallengeModal
+        open={openModal}
+        setOpen={setOpenModal}
+        firmOptions={[]}
+        firmsLoading={false}
+      />
     </div>
   );
 }

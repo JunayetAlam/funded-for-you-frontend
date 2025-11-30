@@ -113,7 +113,8 @@ export default function FirmAllFilters() {
         type="multiple"
         value={getExpandedItems()}
         onValueChange={handleAccordionChange}
-        className="w-full">
+        className="w-full"
+      >
         {/* type of firm  */}
         <AccordionItem value="typeOfFirm" className="border-gray-800">
           <AccordionTrigger className="text-base hover:no-underline text-success font-bold">
@@ -134,7 +135,8 @@ export default function FirmAllFilters() {
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("typeOfFirm", type.value)}>
+                  onClick={() => toggleMultiSelect("typeOfFirm", type.value)}
+                >
                   {type.name}
                 </Badge>
               ))}
@@ -204,7 +206,8 @@ export default function FirmAllFilters() {
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("countries", country.value)}>
+                  onClick={() => toggleMultiSelect("countries", country.value)}
+                >
                   {country.name}
                 </Badge>
               ))}
@@ -243,7 +246,8 @@ export default function FirmAllFilters() {
                   }
                   onClick={() =>
                     toggleMultiSelect("paymentMethods", method.value)
-                  }>
+                  }
+                >
                   {method.name}
                 </Badge>
               ))}
@@ -278,7 +282,8 @@ export default function FirmAllFilters() {
                   }
                   onClick={() =>
                     toggleMultiSelect("payoutMethods", method.value)
-                  }>
+                  }
+                >
                   {method.name}
                 </Badge>
               ))}
@@ -308,7 +313,8 @@ export default function FirmAllFilters() {
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("drawdown", method.value)}>
+                  onClick={() => toggleMultiSelect("drawdown", method.value)}
+                >
                   {method.name}
                 </Badge>
               ))}
@@ -341,7 +347,8 @@ export default function FirmAllFilters() {
                   }
                   onClick={() =>
                     toggleMultiSelect("otherFeatures", method.value)
-                  }>
+                  }
+                >
                   {method.name}
                 </Badge>
               ))}
@@ -383,7 +390,8 @@ export default function FirmAllFilters() {
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("assets", asset.value)}>
+                  onClick={() => toggleMultiSelect("assets", asset.value)}
+                >
                   {asset.name}
                 </Badge>
               ))}
@@ -421,7 +429,8 @@ export default function FirmAllFilters() {
                       : "outline"
                   }
                   onClick={() => toggleMultiSelect("platforms", platform.value)}
-                  className="cursor-pointer">
+                  className="cursor-pointer"
+                >
                   {platform.name}
                 </Badge>
               ))}
@@ -437,7 +446,7 @@ export default function FirmAllFilters() {
           <AccordionContent className="space-y-3 pt-4">
             <div className="flex flex-wrap gap-2">
               {[
-                { name: t("instant"), value: "instant" },
+                { name: t("INSTANT"), value: "INSTANT" },
                 { name: t("oneStep"), value: "oneStep" },
                 { name: t("twoStep"), value: "twoStep" },
                 { name: t("threeStep"), value: "threeStep" },
@@ -451,7 +460,8 @@ export default function FirmAllFilters() {
                       ? "defaultBH"
                       : "outline"
                   }
-                  onClick={() => toggleMultiSelect("programType", type.value)}>
+                  onClick={() => toggleMultiSelect("programType", type.value)}
+                >
                   {type.name}
                 </Badge>
               ))}
@@ -473,7 +483,8 @@ export default function FirmAllFilters() {
       <Button
         variant="link"
         className="w-full text-success hover:bg-transparent"
-        onClick={resetFilters}>
+        onClick={resetFilters}
+      >
         {t("resetFilter")}
       </Button>
     </>
@@ -489,7 +500,8 @@ export default function FirmAllFilters() {
         className={cn(
           "w-sm hidden lg:block pr-8 transition-all duration-300 space-y-4 rounded-lg bg-background text-white overflow-hidden",
           !filterOpen && "w-0 pr-0"
-        )}>
+        )}
+      >
         {items}
       </div>
       {isMobile && (

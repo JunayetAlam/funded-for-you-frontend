@@ -24,12 +24,40 @@ const challengeApi = baseApi.injectEndpoints({
         return {
           url: `/challenges`,
           method: "GET",
+          params,
         };
       },
       providesTags: ["Challenge"],
     }),
+    getSingleChallenge: builder.query({
+      query: (id) => ({
+        url: `/challenges/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["Challenge"],
+    }),
+    updateChallenge: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `/challenges/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Challenge"],
+    }),
+    deleteChallenge: builder.mutation({
+      query: (id) => ({
+        url: `/challenges/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Challenge"],
+    }),
   }),
 });
 
-export const { useCreateChallengeMutation, useGetAllChallengesQuery } =
-  challengeApi;
+export const {
+  useCreateChallengeMutation,
+  useGetAllChallengesQuery,
+  useGetSingleChallengeQuery,
+  useUpdateChallengeMutation,
+  useDeleteChallengeMutation,
+} = challengeApi;
