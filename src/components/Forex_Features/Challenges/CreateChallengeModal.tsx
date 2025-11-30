@@ -209,6 +209,7 @@ export default function CreateChallengeModal({
                 { label: "STEP2", value: "STEP2" },
                 { label: "STEP3", value: "STEP3" },
                 { label: "STEP4", value: "STEP4" },
+                { label: "INSTANT", value: "INSTANT" },
               ]}
             />
 
@@ -246,9 +247,12 @@ export default function CreateChallengeModal({
               label="Payout Frequency"
               name="payouFrequency"
               options={[
+                { label: "On Demand", value: "ON_DEMAND" },
                 { label: "Every 7 Days", value: "DAYS_7" },
-                { label: "Every 14 Days", value: "DAYS_14" },
-                { label: "Every 30 Days", value: "DAYS_30" },
+                { label: "Every 7 Days", value: "DAYS_7" },
+                { label: "Every 21 Days", value: "DAYS_21" },
+                { label: "Immediate", value: "IMMEDIATE" },
+                { label: "On Demand Then Every 7 Days", value: "ON_DEMAND_THEN_EVERY_7_DAYS" },
               ]}
             />
 

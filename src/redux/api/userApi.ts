@@ -1,6 +1,7 @@
 import { TQueryParam, TResponseRedux, User } from "@/types";
 import { setUser } from "../authSlice";
 import { baseApi } from "./baseApi";
+import { generateParams } from "@/hooks/usePagination";
 
 const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -144,6 +145,24 @@ const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: () => ["User", { type: "User" }],
     }),
+    getAllUserAdmin: builder.query({
+      query: (args) => {
+        return {
+          url: `/users`,
+          method: "GET",
+          params: generateParams(args),
+        };
+      },
+      providesTags: ["User"],
+    }),
+    UpdateUserAdmin: builder.mutation({
+      query: ({id, data}) => ({
+        url: `/users/${id}/status`,
+        method: "PATCH",
+        body: data
+      }),
+      invalidatesTags: ["User"],
+    })
   }),
 });
 
@@ -162,4 +181,6 @@ export const {
   useDeleteUserMutation,
   useUpdateProfileImgMutation,
   useRefreshAccessTokenMutation,
+  useGetAllUserAdminQuery,
+  useUpdateUserAdminMutation
 } = userApi;
