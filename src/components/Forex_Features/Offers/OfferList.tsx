@@ -1,32 +1,101 @@
 "use client";
+import { EmptyState, ErrorState } from "@/components/Global/Error";
 import { Pagination } from "@/components/Global/Pagination";
-import { dummyOffers } from "@/data";
-import React, { useEffect } from "react";
+import { PaginationSkeleton } from "@/components/Global/Skeleton";
+import { FirmWithOffers } from "@/redux/api/offerApi";
+import { TMeta } from "@/types";
+import { Package } from "lucide-react";
 import SingleOffer from "./SingleOffer";
 import { OfferListSkeleton } from "./Skeleton";
 
-export default function OfferList({ companySlug }: { companySlug?: string }) {
-  const [isLoading, setIsLoading] = React.useState(false);
+interface OfferListProps {
+  data?: { firms: FirmWithOffers[]; meta: TMeta };
+  isLoading: boolean;
+  isFetching: boolean;
+  isError: boolean;
+  error?: any;
+  refetch: () => void;
+}
 
-  // Dummy loader
-  useEffect(() => {
-    let timeoutId = setTimeout(() => {
-      setIsLoading(true);
-    }, 2000);
-
-    () => {
-      clearTimeout(timeoutId);
-    };
+export default function OfferList({
+  data,
+  isLoading,
+  isFetching,
+  isError,
+  error,
+  refetch,
+}: OfferListProps) {
+  // Convert API data to match SingleOffer expected format
+  const convertToOfferCardData = (firm: FirmWithOffers) => ({
+    offer: firm.offers.map((offer) => ({
+      id: offer.id,
+      discountPercentage: offer.offerPercentage,
+      companyName: firm.title,
+      companyImage: firm.logoUrl,
+      code: offer.code,
+    })),
   });
 
+  // Loading state
+  if (isLoading || isFetching) {
+    return (
+      <div className="space-y-8">
+        <OfferListSkeleton count={3} />
+        <PaginationSkeleton pageCount={5} />
+      </div>
+    );
+  }
+
+  // Error state with retry
+  if (isError) {
+    return (
+      <ErrorState
+        error={error}
+        onRetry={refetch}
+        type={
+          error &&
+          typeof error === "object" &&
+          "status" in error &&
+          error.status === "FETCH_ERROR"
+            ? "network"
+            : "generic"
+        }
+      />
+    );
+  }
+
+  // Empty state
+  if (!data?.firms || data.firms.length === 0) {
+    return (
+      <EmptyState
+        icon={<Package className="w-12 h-12 text-muted-foreground/60" />}
+        title="No offers available"
+        description="There are currently no offers matching your criteria. Please check back later."
+      />
+    );
+  }
+
+  // Success state with data
   return (
     <div className="space-y-8">
-      {isLoading ? (
-        dummyOffers.map((item, idx) => <SingleOffer offer={item} key={idx} />)
-      ) : (
-        <OfferListSkeleton count={3} />
+      {/* Offers List */}
+      <div className="space-y-4">
+        {data.firms.map((firm) => (
+          <SingleOffer key={firm.id} offer={convertToOfferCardData(firm)} />
+        ))}
+      </div>
+
+      {/* Loading overlay for refetching */}
+      {isFetching && !isLoading && (
+        <div className="fixed bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-full shadow-lg text-sm animate-pulse">
+          Refreshing...
+        </div>
       )}
-      <Pagination totalPages={5} />
+
+      {/* Pagination */}
+      {data.meta && data.meta.totalPage > 1 && (
+        <Pagination totalPages={data.meta.totalPage} />
+      )}
     </div>
   );
 }

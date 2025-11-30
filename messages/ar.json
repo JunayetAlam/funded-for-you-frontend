@@ -169,6 +169,17 @@
     "previousPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية"
   },
+  "Error": {
+    "networkError": "خطأ في الشبكة",
+    "serverError": "خطأ في الخادم",
+    "notFoundError": "غير موجود",
+    "genericError": "حدث خطأ ما",
+    "networkErrorDesc": "تعذر الاتصال. يرجى التحقق من اتصالك بالإنترنت.",
+    "serverErrorDesc": "واجه الخادم خطأ. يرجى المحاولة مرة أخرى لاحقًا.",
+    "notFoundErrorDesc": "تعذر العثور على المورد المطلوب.",
+    "genericErrorDesc": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "retry": "حاول مرة أخرى"
+  },
   "Footer": {
     "propFirms": "الشركات الممولة",
     "allPropFirms": "جميع الشركات الممولة",

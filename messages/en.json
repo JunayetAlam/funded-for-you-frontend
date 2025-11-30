@@ -169,6 +169,17 @@
     "previousPage": "Previous page",
     "nextPage": "Next page"
   },
+  "Error": {
+    "networkError": "Network Error",
+    "serverError": "Server Error",
+    "notFoundError": "Not Found",
+    "genericError": "Something went wrong",
+    "networkErrorDesc": "Unable to connect. Please check your internet connection.",
+    "serverErrorDesc": "The server encountered an error. Please try again later.",
+    "notFoundErrorDesc": "The requested resource could not be found.",
+    "genericErrorDesc": "An unexpected error occurred. Please try again.",
+    "retry": "Try Again"
+  },
   "Footer": {
     "propFirms": "funded for you",
     "allPropFirms": "All prof firms",

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Offer, OfferCardData } from "@/data";
+
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Copy } from "lucide-react";
@@ -20,6 +20,7 @@ import Image from "next/image";
 import { FaFire } from "react-icons/fa";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { TbTagFilled } from "react-icons/tb";
+import { Offer, OfferCardData } from "./types/offer.types";
 
 export default function SingleOffer({
   offer,
