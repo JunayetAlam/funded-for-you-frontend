@@ -7,6 +7,8 @@ import Image from "next/image";
 import SpreadRow from "./SpreadRow";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import AddSpreadModal from "./AddSpreadModal";
+import AddSymbolModal from "./AddSymbolModal";
 
 export default async function SpreadTable() {
   const t = await getTranslations("Spread");
@@ -16,7 +18,6 @@ export default async function SpreadTable() {
     { id: "group3", currencies: ["EUR", "CAD"] },
     { id: "group4", currencies: ["AUD", "JPY"] },
     { id: "group5", currencies: ["CHF", "SGD"] },
-    { id: "group6", currencies: ["CHF", "SGD"] },
   ];
   const currencies = countriesAndCurrency(initialCurrencies);
   const currencyWithLabel = currencies.map((item) => {
@@ -71,10 +72,9 @@ export default async function SpreadTable() {
             ))}
           </TableBody>
         </Table>
-        <Button>
-          <Plus />
-        </Button>
+        <AddSymbolModal />
       </div>
+      <AddSpreadModal />
       <Pagination totalPages={5} />
     </div>
   );

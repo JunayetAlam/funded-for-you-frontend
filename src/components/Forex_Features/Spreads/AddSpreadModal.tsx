@@ -18,15 +18,19 @@ import {
   useGetPlatformsQuery,
   useCreateSpreadMutation,
 } from "@/redux/api/spreadApi";
+import { Plus } from "lucide-react";
 
 export interface IAddSpreadModalProps {}
 export default function AddSpreadModal({}: IAddSpreadModalProps) {
   const [open, setOpen] = useState(false);
 
-  const { data: firms = [], isLoading: firmsLoading } = useGetFirmsQuery();
-  const { data: platforms = [], isLoading: platformsLoading } =
+  const { data: firmsData, isLoading: firmsLoading } = useGetFirmsQuery();
+  const { data: platformsData, isLoading: platformsLoading } =
     useGetPlatformsQuery();
   const [createSpread, { isLoading: creating }] = useCreateSpreadMutation();
+
+  const firms = firmsData?.data;
+  const platforms = platformsData?.data?.platforms;
 
   const firmOptions = (firms || []).map((f: any) => ({
     label: f.name ?? f.title ?? f.companyName ?? f.id,
@@ -39,14 +43,15 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
   }));
 
   const typeOptions = [
-    { label: "POPULAR", value: "POPULAR" },
-    { label: "STANDARD", value: "STANDARD" },
-    { label: "EXCLUSIVE", value: "EXCLUSIVE" },
+    { label: "Popular", value: "POPULAR" },
+    { label: "Forex", value: "FOREX" },
+    { label: "Crypto", value: "CRYPTO" },
+    { label: "Indices", value: "INDICES" },
+    { label: "Metals", value: "METALS" },
   ];
 
   const handleSubmit = async (data: any, _methods?: any) => {
     try {
-      // data should have firmId, platformId, type
       await createSpread(data).unwrap();
       toast.success("Spread created");
       setOpen(false);
@@ -60,7 +65,9 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="default">Add Spread</Button>
+          <Button variant="default">
+            <Plus />
+          </Button>
         </DialogTrigger>
         <DialogContent className="max-w-md">
           <DialogHeader>

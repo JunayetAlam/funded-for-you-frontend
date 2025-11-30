@@ -5,6 +5,7 @@ import { Table, TableBody } from '@/components/ui/table';
 import { challengeDummyData } from '@/data';
 import ChallengeRow from './ChallengeRow';
 import { getTranslations } from 'next-intl/server';
+import ChallengeTableData from './ChallengeTableData';
 
 export default async function ChallengeTable({ companySlug }: { companySlug?: string }) {
   const t = await getTranslations('Challenges');
@@ -25,11 +26,7 @@ export default async function ChallengeTable({ companySlug }: { companySlug?: st
             { label: t('price'), field: 'price' },
           ]}
         />
-        <TableBody colSpan={7}>
-          {challengeDummyData.map((item, key) => (
-            <ChallengeRow key={key} challenge={item} />
-          ))}
-        </TableBody>
+         <ChallengeTableData />
       </Table>
       <Pagination totalPages={5} />
     </div>
