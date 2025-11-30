@@ -30,7 +30,7 @@ const spreadApi = baseApi.injectEndpoints({
         };
       },
 
-      providesTags: ["Symbol"],
+      providesTags: ["Spreads"],
     }),
     getPlatforms: builder.query<any, void>({
       query: () => ({ url: "/platforms", method: "GET" }),
@@ -57,6 +57,22 @@ const spreadApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Symbol"],
     }),
+    createSymbolValue: builder.mutation({
+      query: (payload) => ({
+        url: "/spreads/symbol-value",
+        method: "POST",
+        body: payload,
+      }),
+      invalidatesTags: ["Spreads"],
+    }),
+    updateSymbolValue: builder.mutation({
+      query: ({ payload, id }) => ({
+        url: `/spreads/symbol-value/${id}`,
+        method: "PATCH",
+        body: payload,
+      }),
+      invalidatesTags: ["Spreads"],
+    }),
     deleteSymbol: builder.mutation({
       query: (id) => ({
         url: `/spreads/symbol/${id}`,
@@ -71,6 +87,8 @@ export const {
   useGetFirmsQuery,
   useGetPlatformsQuery,
   useCreateSpreadMutation,
+  useCreateSymbolValueMutation,
+  useUpdateSymbolValueMutation,
   useCreateSymbolMutation,
   useGetAllSymbolQuery,
   useGetAllSpreadQuery,

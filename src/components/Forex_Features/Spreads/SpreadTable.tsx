@@ -100,11 +100,12 @@ export default function SpreadTable() {
             ]}
           />
           <TableBody colSpan={7}>
-            {companyDummyData.map((item) => (
+            {(spreadData?.data || []).map((item: any) => (
               <SpreadRow
                 currencyIds={currencyIds}
                 key={item.id}
-                company={item}
+                spreadItem={item}
+                userRole={userRole}
               />
             ))}
           </TableBody>
