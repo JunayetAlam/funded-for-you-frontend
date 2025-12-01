@@ -38,6 +38,7 @@ export default function SingleOffer({
   hideBlackHoles?: boolean;
   data: FirmWithOffers;
 }) {
+  console.log("hello", data);
   const offer = data?.offers ?? [];
   const companyData = {
     id: data.id,

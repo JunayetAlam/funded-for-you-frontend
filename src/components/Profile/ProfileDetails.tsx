@@ -43,13 +43,12 @@ export default function ProfileDetails({
     }
   };
 
-  console.log(userData);
-
   return (
     <CustomForm
       onSubmit={handleSave}
       defaultValues={userData}
-      className="rounded-lg border  p-6">
+      className="rounded-lg border  p-6"
+    >
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold ">Personal Information</h3>
         {!isEditing ? (
@@ -58,7 +57,8 @@ export default function ProfileDetails({
             variant="outline"
             size="sm"
             onClick={handleEdit}
-            disabled={isLoading}>
+            disabled={isLoading}
+          >
             <Edit3 className="w-4 h-4 mr-2" /> Edit
           </Button>
         ) : (
@@ -69,13 +69,15 @@ export default function ProfileDetails({
               size="sm"
               onClick={handleCancel}
               className="text-gray-600"
-              disabled={isLoading}>
+              disabled={isLoading}
+            >
               <X className="w-4 h-4 mr-2" /> Cancel
             </Button>
             <Button
               size="sm"
               className="bg-primary hover:bg-primary/90  flex items-center"
-              disabled={isLoading}>
+              disabled={isLoading}
+            >
               {isLoading ? <Spinner /> : <Check className="w-4 h-4 mr-2" />}
               Save
             </Button>

@@ -4,14 +4,14 @@ import { AddFirmDialog } from "@/components/FirmDetails/AddFirmDialog";
 import { useQueryBuilder } from "@/hooks/usePagination";
 import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import { useAppSelector } from "@/redux/store";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import FirmAllFilters from "./FirmAllFilters";
 import FirmsFilter from "./FirmsFilter";
 import FirmTable from "./FirmTable";
 
 export default function Firms() {
   const { getParamsWithKey } = useQueryBuilder();
-
+  const searchParams = useSearchParams();
   const user = useAppSelector((state) => state.auth.user);
   const pathname = usePathname();
   const isFuturesPage = pathname.includes("futures");
@@ -20,16 +20,19 @@ export default function Firms() {
   const page = getParamsWithKey("page", 1);
 
   const limit = getParamsWithKey("limit", 10);
-  const range_maxAllocation = getParamsWithKey("range_maxAllocation");
-  const array_countries = getParamsWithKey("array_countries");
-  const paymentMethodsArray_id = getParamsWithKey("paymentMethods.array_id");
-  const payoutMethodsArray_id = getParamsWithKey("payoutMethods.array_id");
-  const array_typeOfInstruments = getParamsWithKey("array_typeOfInstruments");
-  const range_yearsInOperation = getParamsWithKey("range_yearsInOperation");
-  const brokersArray_id = getParamsWithKey("brokers.array_id");
-  const platformsArray_id = getParamsWithKey("platforms.array_id");
+  const assets = searchParams.get("assets") || "";
+  const countries = searchParams.get("countries") || "";
+  const range_maxAllocation = searchParams.get("range_maxAllocation") || "";
+  const paymentMethodsArray_id = searchParams.get("paymentMethods") || "";
+  const payoutMethodsArray_id = searchParams.get("payoutMethods") || "";
+  const array_typeOfInstruments =
+    searchParams.get("array_typeOfInstruments") || "";
+  const range_yearsInOperation =
+    searchParams.get("range_yearsInOperation") || "";
+  const brokersArray_id = searchParams.get("brokers.array_id") || "";
+  const platformsArray_id = searchParams.get("platforms") || "";
   const sort = getParamsWithKey("sort");
-
+  const category = getParamsWithKey("category");
   const {
     data: dataRaw,
     isLoading,
@@ -38,15 +41,17 @@ export default function Firms() {
     searchTerm,
     page,
     limit,
-    range_maxAllocation,
-    array_countries,
-    paymentMethodsArray_id,
-    payoutMethodsArray_id,
-    array_typeOfInstruments,
-    range_yearsInOperation,
-    brokersArray_id,
-    platformsArray_id,
+    { name: "leverages.array_assets", value: assets },
+    { name: "array_countries", value: countries },
+    { name: "range_maxAllocation", value: range_maxAllocation },
+    { name: "paymentMethods.array_id", value: paymentMethodsArray_id },
+    { name: "payoutMethods.array_id", value: payoutMethodsArray_id },
+    { name: "array_typeOfInstruments", value: array_typeOfInstruments },
+    { name: "range_yearsInOperation", value: range_yearsInOperation },
+    { name: "brokers.array_id", value: brokersArray_id },
+    { name: "platforms.array_id", value: platformsArray_id },
     sort,
+    category,
     {
       name: "firmType",
       value: isFuturesPage ? "FUTURES" : "FOREX",

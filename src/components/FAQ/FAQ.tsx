@@ -1,5 +1,3 @@
-
-
 import { getTranslations } from "next-intl/server";
 import SectionTitle from "../Global/SectionTitle";
 import {
@@ -12,11 +10,9 @@ import LinearBorder from "../Global/LinearBorder";
 import { useGetAllFaqsQuery } from "@/redux/api/faq";
 
 export default async function FAQ() {
-
   const t = await getTranslations("FAQ");
-//   const { data: AllFaqData } = useGetAllFaqsQuery({});
+  //   const { data: AllFaqData } = useGetAllFaqsQuery({});
 
-//   console.log("this is data", AllFaqData)
   // Prepare data from translations
   const questions = [
     {

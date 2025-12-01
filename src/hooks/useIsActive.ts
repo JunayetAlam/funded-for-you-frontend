@@ -1,15 +1,14 @@
-import { usePathname } from '@/i18n/navigation';
+import { usePathname } from "@/i18n/navigation";
 
 export default function useIsActive() {
-    const pathName = usePathname()
-    const isActive = (path: string, strictCheck: string[] = ['/']) => {
-        if (strictCheck.includes(path)) {
-            const active = pathName === path
-            return active
-        }
-        const active = pathName.startsWith(path)
-        console.log(path, active)
-        return active
+  const pathName = usePathname();
+  const isActive = (path: string, strictCheck: string[] = ["/"]) => {
+    if (strictCheck.includes(path)) {
+      const active = pathName === path;
+      return active;
     }
-    return isActive
+    const active = pathName.startsWith(path);
+    return active;
+  };
+  return isActive;
 }

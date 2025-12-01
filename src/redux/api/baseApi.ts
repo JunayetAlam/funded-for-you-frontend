@@ -35,8 +35,6 @@ export const baseQueryWithReauth: BaseQueryFn = async (
 
   const error = result.error?.data as ServerError_T;
 
-  console.log({ error });
-
   if (error?.statusCode === 401) {
     Cookies.remove("accessToken");
     const refreshToken = Cookies.get("refreshToken");

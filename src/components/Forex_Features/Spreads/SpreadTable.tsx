@@ -1,10 +1,9 @@
 "use client";
 
 import { Table, TableBody } from "@/components/ui/table";
-import { companyDummyData, countriesAndCurrency } from "@/data";
+import { countriesAndCurrency } from "@/data";
 import { Pagination } from "@/components/Global/Pagination";
 import SortTableHeader from "@/components/Global/SortTableHeader";
-import Image from "next/image";
 import SpreadRow from "./SpreadRow";
 import AddSpreadModal from "./AddSpreadModal";
 import AddSymbolModal from "./AddSymbolModal";
@@ -14,15 +13,13 @@ import {
   useGetAllSpreadQuery,
   useGetAllSymbolQuery,
 } from "@/redux/api/spreadApi";
-import { Button } from "@/components/ui/button";
-import { Trash, Trash2 } from "lucide-react";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
-import { useState } from "react";
-import { toast } from "sonner";
-import LoadingSpin from "./LoadingSpin";
-import { TMeta } from "@/types";
+import { TMeta, TQueryParam } from "@/types";
 import { useSearchParams } from "next/navigation";
+import TableSkeleton from "@/components/Global/TableSkeleton";
+import SingleSymbolCell from "./SingleSymbolCell";
+import useGetParams from "@/hooks/useGetParams";
 
 export default function SpreadTable() {
   const t = useTranslations("Spread");
@@ -31,68 +28,81 @@ export default function SpreadTable() {
   const searchParams = useSearchParams();
   const page = searchParams.get("page") || "1";
   const category = searchParams.get("category") || "";
-
-  const queries = [
+  const {
+    countries,
+    paymentMethods,
+    payoutMethods,
+    yearsInOperation,
+    assets,
+    platforms,
+    programType,
+    range_maxAllocation,
+  } = useGetParams();
+  const queries: TQueryParam[] = [
     { name: "page", value: page },
     { name: "limit", value: 10 },
     { name: "type", value: category },
   ];
 
-  const { data: spreadData } = useGetAllSpreadQuery(queries);
-  const { data: symbolData } = useGetAllSymbolQuery();
-  const [deletingSymbolId, setDeletingSymbolId] = useState<string | null>(null);
-  const [deleteSymbol, { isLoading: isSymbolDeleting }] =
-    useDeleteSymbolMutation();
+  if (countries) {
+    queries.push({ name: "firm.oneItemArray_countries", value: countries });
+  }
+
+  if (paymentMethods) {
+    queries.push({
+      name: "firm.paymentMethods.oneItemArray_id",
+      value: paymentMethods,
+    });
+  }
+
+  if (payoutMethods) {
+    queries.push({
+      name: "firm.payoutMethods.oneItemArray_id",
+      value: payoutMethods,
+    });
+  }
+
+  if (yearsInOperation) {
+    queries.push({
+      name: "firm.range_yearsInOperation",
+      value: yearsInOperation,
+    });
+  }
+
+  if (assets) {
+    queries.push({ name: "firm.leverages.oneItemArray_assets", value: assets });
+  }
+
+  if (platforms) {
+    queries.push({ name: "firm.platforms.oneItemArray_id", value: platforms });
+  }
+
+  if (programType) {
+    queries.push({
+      name: "firm.oneItemArray_programTypes",
+      value: programType,
+    });
+  }
+
+  if (range_maxAllocation) {
+    queries.push({
+      name: "firm.range_maxAllocation",
+      value: range_maxAllocation,
+    });
+  }
+
+  const { data: spreadData, isLoading } = useGetAllSpreadQuery(queries);
+  const { data: symbolData, isLoading: isSymbolLoading } =
+    useGetAllSymbolQuery();
 
   const meta: TMeta = spreadData?.meta;
 
   const symbols = symbolData?.data || [];
   const currencies = countriesAndCurrency(symbols);
-  const handleDelete = async (id: string) => {
-    setDeletingSymbolId(id);
-    try {
-      const response = await deleteSymbol(id).unwrap();
-      toast.success(response?.message || t("toast.success"));
-    } catch (error: any) {
-      toast.error(error?.data?.message || t("toast.error"));
-    } finally {
-      setDeletingSymbolId(null);
-    }
-  };
 
   const currencyWithLabel = currencies.map((item) => {
     const components = (
-      <div className="flex gap-2 items-center">
-        <div className="flex flex-col justify-center items-center gap-1">
-          <div className="flex gap-1">
-            {item.countries.map((item) => (
-              <div
-                key={item.currency}
-                className="w-5 h-5 rounded-full overflow-hidden relative"
-              >
-                <Image
-                  src={item.flag}
-                  alt="image"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-          <p className="text-[11px]!">
-            {item.countries.map((i) => i.currency).join("/")}
-          </p>
-        </div>
-        {userRole === "SUPER_ADMIN" && (
-          <Button onClick={() => handleDelete(item.id)}>
-            {isSymbolDeleting && deletingSymbolId === item.id ? (
-              <LoadingSpin />
-            ) : (
-              <Trash2 />
-            )}
-          </Button>
-        )}
-      </div>
+      <SingleSymbolCell item={item} key={item.id} symbol={item.symbol} />
     );
     return {
       field: item.countries.map((i) => i.currency).join("_"),
@@ -100,6 +110,18 @@ export default function SpreadTable() {
       id: item.id,
     };
   });
+
+  if (isSymbolLoading || isLoading) {
+    return (
+      <TableSkeleton
+        headers={[
+          t("firm"),
+          t("platform"),
+          ...(currencyWithLabel || []).map((item) => item.field),
+        ]}
+      />
+    );
+  }
 
   const currencyIds = currencyWithLabel.map((item) => item.id);
   return (
@@ -113,16 +135,26 @@ export default function SpreadTable() {
               ...currencyWithLabel,
             ]}
           />
-          <TableBody colSpan={7}>
-            {(spreadData?.data || []).map((item: any) => (
-              <SpreadRow
-                currencyIds={currencyIds}
-                key={item.id}
-                spreadItem={item}
-                userRole={userRole}
-              />
-            ))}
-          </TableBody>
+          {isLoading || isSymbolLoading ? (
+            <TableSkeleton
+              headers={[
+                t("firm"),
+                t("platform"),
+                ...currencyWithLabel.map((item) => item.field),
+              ]}
+            />
+          ) : (
+            <TableBody colSpan={7}>
+              {(spreadData?.data || []).map((item: any) => (
+                <SpreadRow
+                  currencyIds={currencyIds}
+                  key={item.id}
+                  spreadItem={item}
+                  userRole={userRole}
+                />
+              ))}
+            </TableBody>
+          )}
         </Table>
         {userRole === "SUPER_ADMIN" && <AddSymbolModal />}
       </div>

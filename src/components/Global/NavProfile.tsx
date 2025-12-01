@@ -29,9 +29,7 @@ export default function NavProfile() {
   const token = useAppSelector(useCurrentToken);
   const { data, isLoading } = useGetMeQuery(undefined, { skip: !token });
 
-  const profileUrl = data?.data?.user?.profile
-    ? `${AppConfig.backendUrl}${data.data.user.profile}`
-    : undefined;
+  const profileUrl = data?.data?.user?.profile;
 
   const handleLogout = () => {
     dispatch(logout());
@@ -83,8 +81,11 @@ export default function NavProfile() {
 
         {data?.data?.user?.role === "SUPER_ADMIN" && (
           <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
-            <Link href="/user-management" className="flex items-center gap-2">
-              <LayoutDashboard size={16} /> {"UserManagement"}
+            <Link
+              href="/overview/user-management"
+              className="flex items-center gap-2"
+            >
+              <LayoutDashboard size={16} /> {"User Management"}
             </Link>
           </DropdownMenuItem>
         )}

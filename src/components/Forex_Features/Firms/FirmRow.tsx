@@ -11,7 +11,7 @@ import PlatformCell from "./PlatformCell";
 
 export default function FirmRow({ company }: { company: PropFirm_T }) {
   const country = countryData(company.country);
-
+  console.log(company.offers);
   return (
     <TableRow>
       <FirmCell
@@ -54,7 +54,17 @@ export default function FirmRow({ company }: { company: PropFirm_T }) {
         </p>
       </TableCell>
       <TableCell>
-        <DiscountCard discount={company.offers} />
+        {company.offerPercentage ? (
+          <DiscountCard
+            discount={{
+              code: company.offerCode,
+              description: company.offerCode,
+              offerPercentage: company.offerPercentage,
+            }}
+          />
+        ) : (
+          <p className="text-center font-bold text-base">N/A</p>
+        )}
       </TableCell>
     </TableRow>
   );

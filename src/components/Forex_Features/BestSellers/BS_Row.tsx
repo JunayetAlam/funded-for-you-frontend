@@ -32,7 +32,15 @@ import {
 } from "@/components/ui/dialog";
 import { useState } from "react";
 
-export default function BS_Row({ company }: { company: BestSeller }) {
+export default function BS_Row({
+  company,
+  prevCompany,
+  nextCompany,
+}: {
+  company: BestSeller;
+  prevCompany: BestSeller | null;
+  nextCompany: BestSeller | null;
+}) {
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const user = useAppSelector(useCurrentUser);
   const searchParams = useSearchParams();
@@ -68,12 +76,11 @@ export default function BS_Row({ company }: { company: BestSeller }) {
   const handleMoveTop = async () => {
     let newIndex =
       changeIndex === "monthly"
-        ? company.monthlyRank - 1
+        ? prevCompany?.monthlyRank || company.monthlyRank
         : changeIndex === "weekly"
-        ? company.weeklyRank - 1
-        : company.rank - 1;
+        ? prevCompany?.weeklyRank || company.weeklyRank
+        : prevCompany?.rank || company.rank;
     if (newIndex < 1) return;
-    console.log("newIndex", newIndex, changeIndex);
     const toastId = toast.loading("Moving...");
     try {
       if (changeIndex === "monthly") {
@@ -94,10 +101,10 @@ export default function BS_Row({ company }: { company: BestSeller }) {
   const handleMoveBottom = async () => {
     let newIndex =
       changeIndex === "monthly"
-        ? company.monthlyRank + 1
+        ? nextCompany?.monthlyRank || company.monthlyRank
         : changeIndex === "weekly"
-        ? company.weeklyRank + 1
-        : company.rank + 1;
+        ? nextCompany?.weeklyRank || company.weeklyRank
+        : nextCompany?.rank || company.rank;
     if (newIndex > 10) return;
     const toastId = toast.loading("Moving...");
     try {

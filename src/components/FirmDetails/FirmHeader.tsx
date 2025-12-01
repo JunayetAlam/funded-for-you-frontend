@@ -3,13 +3,15 @@ import { Button } from "@/components/ui/button";
 import { countryData } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
 import { ArrowLeft } from "lucide-react";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function FirmHeader({ company }: { company: SinglePropFirm }) {
-  const t = useTranslations("FirmHeader");
-  //   const country = countries[20];
+export default async function FirmHeader({
+  company,
+}: {
+  company: SinglePropFirm;
+}) {
+  const t = await getTranslations("FirmHeader");
 
   const country = countryData(company?.country);
 
@@ -25,7 +27,8 @@ export default function FirmHeader({ company }: { company: SinglePropFirm }) {
           variant="outline"
           size="default"
           className="rounded-full flex items-center gap-2"
-          linearClassName="w-max">
+          linearClassName="w-max"
+        >
           <Avatar className="w-5 h-5 aspect-square cursor-pointer border border-primary/60 bg-primary">
             <AvatarImage src={company?.logoUrl} alt="Profile" />
             <AvatarFallback>NA</AvatarFallback>
@@ -45,14 +48,14 @@ export default function FirmHeader({ company }: { company: SinglePropFirm }) {
               <AvatarFallback>NA</AvatarFallback>
             </Avatar>
             <h1 className="text-2xl sm:text-3xl font-bold block sm:hidden">
-              {t("companyName")}
+              {company?.title}
             </h1>
           </div>
 
           {/* Company Info */}
           <div className="flex flex-col gap-3">
             <h1 className="text-2xl sm:text-3xl font-bold hidden sm:block">
-              {t("companyName")}
+              {company?.title}
             </h1>
 
             {/* Details */}
@@ -120,6 +123,7 @@ export default function FirmHeader({ company }: { company: SinglePropFirm }) {
 }
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { getTranslations } from "next-intl/server";
 
 export function FirmHeaderSkeleton() {
   return (

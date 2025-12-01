@@ -12,6 +12,8 @@ export interface PropFirm_T {
   offers: Offer[];
   brokers: Broker[];
   platforms: any[];
+  offerPercentage: any;
+  offerCode: any;
   paymentMethods: PaymentMethod[];
   payoutMethods: PayoutMethod[];
   typeOfInstruments: string[];
@@ -57,6 +59,7 @@ export type SinglePropFirm = {
   platforms: any[];
   payoutMethods: PayoutMethod[];
   offerPercentage: any;
+  offerCode: any;
   typeOfInstruments: string[];
   countries: string[];
   leverages: any[];

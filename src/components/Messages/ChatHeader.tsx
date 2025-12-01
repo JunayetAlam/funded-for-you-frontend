@@ -37,7 +37,6 @@ const ChatHeader = () => {
   }
 
   const friendData = data?.data;
-  console.log(`${AppConfig.backendUrl}${friendData?.profile}`);
   return (
     <div className="border-b border-gray-200 p-4 flex items-center justify-between">
       <div className="flex items-center space-x-3">
@@ -46,10 +45,7 @@ const ChatHeader = () => {
         </Button>
         <div className="relative">
           <Avatar className="w-10 h-10 shadow-md">
-            <AvatarImage
-              src={`${AppConfig.backendUrl}${friendData?.profile}` || ""}
-              alt="profile"
-            />
+            <AvatarImage src={friendData?.profile || ""} alt="profile" />
             <AvatarFallback className="bg-linear-to-br from-primary to-primary/80 text-primary-foreground font-medium uppercase">
               {friendData?.fullName?.[0]}
             </AvatarFallback>

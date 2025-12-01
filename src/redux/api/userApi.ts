@@ -97,7 +97,7 @@ const userApi = baseApi.injectEndpoints({
       query: (args: TQueryParam[]) => {
         const params = new URLSearchParams();
         if (args)
-          args.forEach((item) =>
+          args.forEach((item: any) =>
             params.append(item.name, item.value as string)
           );
         return { url: "/users", method: "GET", params };
@@ -156,13 +156,13 @@ const userApi = baseApi.injectEndpoints({
       providesTags: ["User"],
     }),
     UpdateUserAdmin: builder.mutation({
-      query: ({id, data}) => ({
+      query: ({ id, data }) => ({
         url: `/users/${id}/status`,
         method: "PATCH",
-        body: data
+        body: data,
       }),
       invalidatesTags: ["User"],
-    })
+    }),
   }),
 });
 
@@ -182,5 +182,5 @@ export const {
   useUpdateProfileImgMutation,
   useRefreshAccessTokenMutation,
   useGetAllUserAdminQuery,
-  useUpdateUserAdminMutation
+  useUpdateUserAdminMutation,
 } = userApi;

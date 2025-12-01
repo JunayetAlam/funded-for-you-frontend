@@ -33,4 +33,8 @@ const firmApiApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetAllFirmsQuery , useGetAllOfferFirmsQuery} = firmApiApi;
+export const {
+  useGetAllFirmsQuery,
+  useGetAllOfferFirmsQuery,
+  useGetSingleFirmQuery,
+} = firmApiApi;

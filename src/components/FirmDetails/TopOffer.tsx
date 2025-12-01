@@ -1,16 +1,10 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { Offer } from "@/redux/api/offerApi";
+import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
 import { useEffect, useState } from "react";
 import SingleOffer from "../Forex_Features/Offers/SingleOffer";
 
-export default function TopOffer({
-  offers,
-  slug,
-}: {
-  offers: Offer[];
-  slug: string;
-}) {
+export default function TopOffer({ company }: { company: FirmWithOffers }) {
   const [showOffer, setShowOffer] = useState(false);
 
   useEffect(() => {
@@ -25,15 +19,16 @@ export default function TopOffer({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (offers.length === 0) return null;
+  if (company.offers.length === 0) return null;
 
   return (
     <div
       className={cn(
         "fixed z-30 lg:hidden top-22 w-full right-0 bg-background transition-all duration-300",
         !showOffer && "-top-20"
-      )}>
-      <SingleOffer hideBlackHoles slug={slug} onlyShowMatch />
+      )}
+    >
+      <SingleOffer hideBlackHoles data={company} onlyShowMatch />
     </div>
   );
 }

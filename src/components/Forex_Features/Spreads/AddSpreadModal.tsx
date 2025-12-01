@@ -14,33 +14,48 @@ import CustomSelect from "@/components/Forms/CustomSelect";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import {
-  useGetFirmsQuery,
   useGetPlatformsQuery,
   useCreateSpreadMutation,
 } from "@/redux/api/spreadApi";
 import { Plus } from "lucide-react";
+import CustomCombobox from "@/components/Forms/CustomCombobox";
+import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
+import useIsFutures from "@/hooks/useIsFutures";
 
 export interface IAddSpreadModalProps {}
 export default function AddSpreadModal({}: IAddSpreadModalProps) {
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm2, setSearchTerm2] = useState("");
+  const isFutures = useIsFutures();
+  const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery([
+    { name: "limit", value: 10 },
+    { name: "searchTerm", value: searchTerm },
+    {
+      name: "firmType",
+      value: isFutures ? "FUTURES" : "FOREX",
+    },
+  ]);
 
-  const { data: firmsData, isLoading: firmsLoading } = useGetFirmsQuery();
   const { data: platformsData, isLoading: platformsLoading } =
-    useGetPlatformsQuery([]);
+    useGetPlatformsQuery([
+      { name: "limit", value: 10 },
+      { name: "searchTerm", value: searchTerm2 },
+    ]);
+  console.log(platformsData);
   const [createSpread, { isLoading: creating }] = useCreateSpreadMutation();
 
-  const firms = firmsData?.data;
-  const platforms = platformsData?.data?.platforms;
-
-  const firmOptions = (firms || []).map((f: any) => ({
+  const firmOptions = (firmsData?.firms || []).map((f: any) => ({
     label: f.name ?? f.title ?? f.companyName ?? f.id,
     value: f.id,
   }));
 
-  const platformOptions = (platforms || []).map((p: any) => ({
-    label: p.name ?? p.title ?? p.id,
-    value: p.id,
-  }));
+  const platformOptions = (platformsData?.data?.platforms || []).map(
+    (p: any) => ({
+      label: p.name ?? p.title ?? p.id,
+      value: p.id,
+    })
+  );
 
   const typeOptions = [
     { label: "Popular", value: "POPULAR" },
@@ -79,22 +94,35 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
             defaultValues={{ firmId: "", platformId: "", type: "POPULAR" }}
           >
             <div className="space-y-4">
-              <CustomSelect
+              <CustomCombobox
                 name="firmId"
-                label="Firm"
+                label="Select Firm"
+                placeholder={
+                  isFirmsLoading ? "Loading firms..." : "Choose firm"
+                }
+                searchPlaceholder="Search firms..."
+                emptyMessage="No firms found."
                 options={firmOptions}
-                placeholder={firmsLoading ? "Loading firms..." : "Select firm"}
                 required
+                disabled={isFirmsLoading}
+                buttonClassName="h-11"
+                onSearchChange={setSearchTerm}
+                isSearching={isFirmsLoading}
               />
 
-              <CustomSelect
+              <CustomCombobox
                 name="platformId"
                 label="Platform"
-                options={platformOptions}
                 placeholder={
                   platformsLoading ? "Loading platforms..." : "Select platform"
                 }
+                searchPlaceholder="Search platforms..."
+                emptyMessage="No platforms found."
+                options={platformOptions}
                 required
+                buttonClassName="h-11"
+                onSearchChange={setSearchTerm2}
+                isSearching={platformsLoading}
               />
 
               <CustomSelect

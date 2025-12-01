@@ -38,7 +38,6 @@ export default function SignIn() {
       if (result?.data) {
         cookie.set("accessToken", result.data.accessToken);
         cookie.set("refreshToken", result.data.refreshToken);
-        console.log({ result });
         dispatch(
           setUser({ user: result.data.user, token: result.data.accessToken })
         );
@@ -58,7 +57,8 @@ export default function SignIn() {
       <CustomForm
         onSubmit={handleSubmit}
         defaultValues={defaultValues}
-        className="space-y-4">
+        className="space-y-4"
+      >
         {/* Email Field */}
         <CustomInput
           required
@@ -88,7 +88,8 @@ export default function SignIn() {
               type="button"
               variant="link"
               className="px-0 text-sm"
-              disabled={isLoading}>
+              disabled={isLoading}
+            >
               {t("forgotPassword")}
             </Button>
           </Link>
@@ -107,7 +108,8 @@ export default function SignIn() {
               type="button"
               variant="link"
               className="px-0 text-sm"
-              disabled={isLoading}>
+              disabled={isLoading}
+            >
               {t("signUpLink")}
             </Button>
           </Link>

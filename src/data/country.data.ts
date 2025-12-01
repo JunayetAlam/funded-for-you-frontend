@@ -1496,6 +1496,7 @@ export const countriesAndCurrency = (
   const newData: {
     id: string;
     countries: { flag: string; currency: string }[];
+    symbol: { id: string; countries: string[] };
   }[] = [];
 
   for (const group of currencies) {
@@ -1512,7 +1513,7 @@ export const countriesAndCurrency = (
     }
 
     if (groupData.length > 0) {
-      newData.push({ id: group.id, countries: groupData });
+      newData.push({ id: group.id, countries: groupData, symbol: group });
     }
   }
 

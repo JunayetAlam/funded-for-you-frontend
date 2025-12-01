@@ -40,8 +40,9 @@ export default function SortTableHeader({
           return (
             <TableHead
               key={header.field}
-              className="cursor-pointer select-none"
-              onClick={() => handleSort(header.field)}>
+              className="cursor-pointer select-none border relative"
+              onClick={() => handleSort(header.field)}
+            >
               <div className="flex items-center gap-2">
                 {header.label}
 

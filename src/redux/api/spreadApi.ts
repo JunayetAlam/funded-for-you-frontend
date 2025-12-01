@@ -71,6 +71,14 @@ const spreadApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Spreads"],
     }),
+    updateSymbol: builder.mutation({
+      query: ({ data, id }) => ({
+        url: `/spreads/symbol/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Symbol"],
+    }),
     updateSymbolValue: builder.mutation({
       query: ({ payload, id }) => ({
         url: `/spreads/symbol-value/${id}`,
@@ -95,6 +103,7 @@ export const {
   useCreateSpreadMutation,
   useCreateSymbolValueMutation,
   useUpdateSymbolValueMutation,
+  useUpdateSymbolMutation,
   useCreateSymbolMutation,
   useGetAllSymbolQuery,
   useGetAllSpreadQuery,

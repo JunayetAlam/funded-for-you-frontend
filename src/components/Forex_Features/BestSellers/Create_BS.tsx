@@ -20,6 +20,7 @@ import CustomSelect from "@/components/Forms/CustomSelect";
 import { FieldValues } from "react-hook-form";
 import { useCreateBestSellerMutation } from "@/redux/api/bestSellerApi";
 import { toast } from "sonner";
+import useIsFutures from "@/hooks/useIsFutures";
 
 const defaultValues = {
   firmId: "",
@@ -27,6 +28,7 @@ const defaultValues = {
 };
 
 export default function Create_BS() {
+  const isFutures = useIsFutures();
   const [open, setOpen] = useState(false);
   const [create, { isLoading }] = useCreateBestSellerMutation();
   const [searchTerm, setSearchTerm] = useState("");
@@ -35,6 +37,10 @@ export default function Create_BS() {
   const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery([
     { name: "limit", value: 50 },
     { name: "searchTerm", value: searchTerm },
+    {
+      name: "firmType",
+      value: isFutures ? "FUTURES" : "FOREX",
+    },
   ]);
 
   const firmOptions =

@@ -165,7 +165,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Instruments and Assets */}
           <section
             id="instruments-and-assets"
-            className="space-y-6 scroll-mt-[270px]">
+            className="space-y-6 scroll-mt-[270px]"
+          >
             <div className="font-bold text-lg md:text-xl">
               {t("sections.instrumentsAndAssets")}
             </div>
@@ -194,7 +195,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Leverage */}
           <section
             id="leverage"
-            className="overflow-x-auto space-y-6 scroll-mt-[270px]">
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
             <div className="font-bold text-lg md:text-xl">
               {t("sections.leverage")}
             </div>
@@ -243,7 +245,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 return (
                   <div
                     key={idx}
-                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border">
+                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
+                  >
                     <h4 className="text-foreground/80">{item.asset}</h4>
                     <p>{commissionArray.join(" | ")}</p>
                   </div>
@@ -257,7 +260,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Consistency Rules */}
           <section
             id="consistency-rules"
-            className="space-y-6 scroll-mt-[270px]">
+            className="space-y-6 scroll-mt-[270px]"
+          >
             <div className="font-bold text-lg md:text-xl">
               {t("sections.consistencyRules")}
             </div>
@@ -280,7 +284,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 <div className="space-y-3" key={idx}>
                   <p>{item.type}</p>
                   <ul className="space-y-1">
-                    {item.points.map((p, i) => (
+                    {item.points.map((p: string, i: number) => (
                       <div key={i} className="flex gap-2">
                         <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2"></div>
                         <li className="desc">{p}</li>
@@ -307,7 +311,8 @@ function BadgeList({ items }: { items: { title: string; logoUrl?: any }[] }) {
         <Badge
           key={i}
           variant={"secondary"}
-          className="px-3 py-1 gap-2 bg-primary/15">
+          className="px-3 py-1 gap-2 bg-primary/15"
+        >
           {item.logoUrl && (
             <Image
               src={item.logoUrl}

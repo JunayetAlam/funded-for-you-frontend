@@ -20,7 +20,6 @@ import NavLanguageChange from "./NavLanguageChange";
 const Navbar = () => {
   const t = useTranslations("Navbar");
   const userData = useAppSelector(useCurrentUser);
-  console.log({ userData });
   const isLogIn = userData?.id;
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -34,7 +33,8 @@ const Navbar = () => {
     <nav
       className={`fixed z-50 w-full top-0 shadow-sm transition-all duration-300 ${
         isScrolled ? "py-2 bg-background/80 backdrop-blur-sm" : "py-6"
-      }`}>
+      }`}
+    >
       <Container>
         <div className="hidden lg:block">
           <div className="grid grid-cols-3">
@@ -45,7 +45,8 @@ const Navbar = () => {
                   isScrolled
                     ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-8 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
 
@@ -68,7 +69,8 @@ const Navbar = () => {
                   !isScrolled
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 -translate-y-8 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
 
@@ -78,7 +80,8 @@ const Navbar = () => {
                   isScrolled
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-8 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <ForexFeatureToggle />
               </div>
             </div>
@@ -110,7 +113,8 @@ const Navbar = () => {
               !isScrolled
                 ? "opacity-100 max-h-20 mt-4 mb-4"
                 : "opacity-0 max-h-0"
-            }`}>
+            }`}
+          >
             <ForexFeatureToggle />
           </div>
 
@@ -128,7 +132,8 @@ const Navbar = () => {
                   isScrolled
                     ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-8 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
 
@@ -169,7 +174,8 @@ const Navbar = () => {
                   !isScrolled
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-90 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
 
@@ -179,7 +185,8 @@ const Navbar = () => {
                   isScrolled
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-90 absolute pointer-events-none"
-                }`}>
+                }`}
+              >
                 <ForexFeatureToggle />
               </div>
             </div>
@@ -195,7 +202,8 @@ const Navbar = () => {
           <div
             className={`flex justify-center items-center mt-4 transition-all duration-500 ease-in-out overflow-hidden ${
               !isScrolled ? "opacity-100 max-h-20" : "opacity-0 max-h-0"
-            }`}>
+            }`}
+          >
             <ForexFeatureToggle />
           </div>
         </div>

@@ -46,7 +46,6 @@ export default function EditOfferModal({
     { name: "limit", value: 50 },
     { name: "search", value: searchTerm },
   ]);
-  console.log(firmsData);
   const handleSubmit = async (data: FieldValues) => {
     try {
       const payload = {
@@ -56,10 +55,7 @@ export default function EditOfferModal({
         isExclusive: data.isExclusive === true || data.isExclusive === "true",
         endDate: new Date(data.endDate).toISOString(),
       };
-      console.log({
-        id: offer.id,
-        data: payload,
-      });
+
       const response = await updateOffer({
         id: offer.id,
         data: payload,
@@ -89,7 +85,6 @@ export default function EditOfferModal({
       ? new Date(offer.endDate).toISOString().split("T")[0]
       : "",
   };
-  console.log(defaultValues);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">

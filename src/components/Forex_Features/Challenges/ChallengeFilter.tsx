@@ -77,14 +77,14 @@ export default function ChallengeFilter({
         />
 
         <SelectOptions
-          name="steps"
+          name="in_steps"
           title={t("steps")}
           options={[
             { name: t("INSTANT"), value: "INSTANT" },
-            { name: t("STEP1"), value: "1" },
-            { name: t("STEP2"), value: "2" },
-            { name: t("STEP3"), value: "3" },
-            { name: t("STEP4"), value: "4" },
+            { name: t("STEP1"), value: "STEP1" },
+            { name: t("STEP2"), value: "STEP2" },
+            { name: t("STEP3"), value: "STEP3" },
+            { name: t("STEP4"), value: "STEP4" },
           ]}
           cols={2}
         />

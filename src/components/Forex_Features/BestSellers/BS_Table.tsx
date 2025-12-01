@@ -22,10 +22,10 @@ export default function BS_Table() {
     name: "firm.firmType",
     value: isFutures ? "FUTURES" : "FOREX",
   });
-  console.log("queryParams", queryParams, isFutures);
-  const { data, isLoading } = useGetAllBestSellersQuery(queryParams);
+  const { data, isLoading, isFetching } =
+    useGetAllBestSellersQuery(queryParams);
 
-  if (isLoading)
+  if (isLoading || isFetching)
     return (
       <div className="space-y-8">
         <OfferCardSkeleton />
@@ -38,7 +38,12 @@ export default function BS_Table() {
   return (
     <div className="space-y-8">
       {bestSellers?.map((item, idx) => (
-        <BS_Row company={item} key={idx} />
+        <BS_Row
+          company={item}
+          prevCompany={bestSellers[idx - 1] || null}
+          nextCompany={bestSellers[idx + 1] || null}
+          key={idx}
+        />
       ))}
       <Pagination totalPages={data?.meta?.totalPage || 0} />
     </div>

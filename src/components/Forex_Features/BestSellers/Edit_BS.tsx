@@ -22,12 +22,13 @@ import { useUpdateBestSellerMutation } from "@/redux/api/bestSellerApi";
 import { toast } from "sonner";
 import { BestSeller } from "@/types/best-seller.type";
 import { Pencil } from "lucide-react";
+import useIsFutures from "@/hooks/useIsFutures";
 
 export default function Edit_BS({ bestSeller }: { bestSeller: BestSeller }) {
   const [open, setOpen] = useState(false);
   const [update, { isLoading }] = useUpdateBestSellerMutation();
   const [searchTerm, setSearchTerm] = useState("");
-
+  const isFutures = useIsFutures();
   const defaultValues = {
     firmId: bestSeller.firmId,
     type: bestSeller.type,
@@ -37,6 +38,10 @@ export default function Edit_BS({ bestSeller }: { bestSeller: BestSeller }) {
   const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery([
     { name: "limit", value: 50 },
     { name: "searchTerm", value: searchTerm },
+    {
+      name: "firmType",
+      value: isFutures ? "FUTURES" : "FOREX",
+    },
   ]);
 
   const firmOptions =

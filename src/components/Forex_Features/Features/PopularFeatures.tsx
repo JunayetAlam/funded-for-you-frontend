@@ -21,7 +21,6 @@ type Company = {
 
 export default function PopularFeatures() {
   const { data: allOfferData } = useGetAllOfferFirmsQuery({});
-  console.log("this is dataxaxxaxaxaaxaxaxaxa", allOfferData?.data);
   const t = useTranslations("Features");
 
   return (
