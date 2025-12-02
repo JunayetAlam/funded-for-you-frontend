@@ -2,6 +2,8 @@
 import { BaseQueryApi } from "@reduxjs/toolkit/query";
 import { SVGProps } from "react";
 export * from "./message.type";
+export * from "./spread.types";
+export * from "./platform.type";
 
 export type IconSvgProps = SVGProps<SVGSVGElement> & {
   size?: number;

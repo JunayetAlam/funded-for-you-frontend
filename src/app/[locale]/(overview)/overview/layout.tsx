@@ -54,8 +54,8 @@ export default async function RootLayout({ children, params }: Props) {
                 <div className="h-max sticky top-0 z-50">
                   <Sidebar />
                 </div>
-                <Container className="w-full flex justify-center items-center pt-20">
-                  <div className="flex  flex-col gap-5  min-h-full w-full overflow-y-hidden">
+                <Container className="w-full flex justify-center items-center">
+                  <div className="flex  flex-col gap-5  min-h-full w-full overflow-y-hidden pt-20">
                     {children}
                   </div>
                 </Container>

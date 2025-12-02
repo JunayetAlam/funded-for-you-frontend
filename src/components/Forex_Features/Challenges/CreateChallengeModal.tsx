@@ -46,7 +46,7 @@ export default function CreateChallengeModal({
       maxLoss: "",
       maxLostType: "",
       profitSplit: "",
-      payouFrequency: "",
+      payoutFrequency: "",
       price: "",
       minTradingDays: "",
       timeLimit: "",
@@ -245,14 +245,17 @@ export default function CreateChallengeModal({
 
             <CustomSelect
               label="Payout Frequency"
-              name="payouFrequency"
+              name="payoutFrequency"
               options={[
                 { label: "On Demand", value: "ON_DEMAND" },
                 { label: "Every 7 Days", value: "DAYS_7" },
                 { label: "Every 7 Days", value: "DAYS_7" },
                 { label: "Every 21 Days", value: "DAYS_21" },
                 { label: "Immediate", value: "IMMEDIATE" },
-                { label: "On Demand Then Every 7 Days", value: "ON_DEMAND_THEN_EVERY_7_DAYS" },
+                {
+                  label: "On Demand Then Every 7 Days",
+                  value: "ON_DEMAND_THEN_EVERY_7_DAYS",
+                },
               ]}
             />
 

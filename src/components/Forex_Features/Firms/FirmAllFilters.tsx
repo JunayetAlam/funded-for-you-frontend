@@ -492,7 +492,7 @@ export default function FirmAllFilters() {
     <>
       <div
         className={cn(
-          "w-sm hidden lg:block pr-8 transition-all duration-300 space-y-4 rounded-lg bg-background text-white overflow-hidden",
+          "w-sm hidden lg:block pr-8 transition-all duration-300 space-y-4 rounded-lg bg-background text-foreground overflow-hidden",
           !filterOpen && "w-0 pr-0"
         )}
       >
@@ -500,7 +500,7 @@ export default function FirmAllFilters() {
       </div>
       {isMobile && (
         <Dialog open={filterOpen} onOpenChange={handleSetCategory}>
-          <DialogContent className="max-w-full! h-full p-4 overflow-auto bg-background text-white lg:hidden flex justify-center items-center">
+          <DialogContent className="max-w-full! h-full p-4 overflow-auto bg-background text-foreground lg:hidden flex justify-center items-center">
             <div className="w-full max-w-md max-h-[90vh] overflow-auto">
               {items}
             </div>

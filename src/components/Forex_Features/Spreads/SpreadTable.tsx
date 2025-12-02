@@ -15,7 +15,7 @@ import {
 } from "@/redux/api/spreadApi";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
-import { TMeta, TQueryParam } from "@/types";
+import { Spread, TMeta, TQueryParam } from "@/types";
 import { useSearchParams } from "next/navigation";
 import TableSkeleton from "@/components/Global/TableSkeleton";
 import SingleSymbolCell from "./SingleSymbolCell";
@@ -40,7 +40,7 @@ export default function SpreadTable() {
   } = useGetParams();
   const queries: TQueryParam[] = [
     { name: "page", value: page },
-    { name: "limit", value: 10 },
+    { name: "limit", value: 100 },
     { name: "type", value: category },
   ];
 
@@ -91,11 +91,11 @@ export default function SpreadTable() {
     });
   }
 
-  const { data: spreadData, isLoading } = useGetAllSpreadQuery(queries);
+  const { data, isLoading } = useGetAllSpreadQuery(queries);
   const { data: symbolData, isLoading: isSymbolLoading } =
     useGetAllSymbolQuery();
 
-  const meta: TMeta = spreadData?.meta;
+  const meta: TMeta = data?.meta;
 
   const symbols = symbolData?.data || [];
   const currencies = countriesAndCurrency(symbols);
@@ -105,7 +105,7 @@ export default function SpreadTable() {
       <SingleSymbolCell item={item} key={item.id} symbol={item.symbol} />
     );
     return {
-      field: item.countries.map((i) => i.currency).join("_"),
+      field: item.symbol.id,
       label: components,
       id: item.id,
     };
@@ -122,16 +122,42 @@ export default function SpreadTable() {
       />
     );
   }
+  const spreadData: Spread[] = data?.data || [];
 
   const currencyIds = currencyWithLabel.map((item) => item.id);
+
+  const sort = searchParams.get("sort") || "";
+  const sortSymbolId = sort[0] === "-" ? sort.slice(1) : sort;
+  const sortBy = sort[0] === "-" ? "desc" : "asc";
+  console.log(sortSymbolId, sortBy, spreadData);
+  const sortedData = sort
+    ? [...spreadData].sort((a, b) => {
+        const aData = a.spreadSymbolValues.find(
+          (item) => item.symbolId === sortSymbolId
+        );
+        const bData = b.spreadSymbolValues.find(
+          (item) => item.symbolId === sortSymbolId
+        );
+        const aValueDifferent = (aData?.maxValue || 0) - (aData?.minValue || 0);
+        const bValueDifferent = (bData?.maxValue || 0) - (bData?.minValue || 0);
+        if (aValueDifferent < bValueDifferent) {
+          return sortBy === "asc" ? -1 : 1;
+        }
+        if (aValueDifferent > bValueDifferent) {
+          return sortBy === "asc" ? 1 : -1;
+        }
+        return 0;
+      })
+    : spreadData;
+
   return (
     <div className="max-w-full w-full space-y-8 overflow-hidden">
       <div className="flex items-start gap-2">
         <Table>
           <SortTableHeader
             headers={[
-              { label: t("firm"), field: "firm" },
-              { label: t("platform"), field: "platform" },
+              { label: t("firm"), field: "firm", hideSort: true },
+              { label: t("platform"), field: "platform", hideSort: true },
               ...currencyWithLabel,
             ]}
           />
@@ -145,7 +171,7 @@ export default function SpreadTable() {
             />
           ) : (
             <TableBody colSpan={7}>
-              {(spreadData?.data || []).map((item: any) => (
+              {(sortedData || []).map((item: any) => (
                 <SpreadRow
                   currencyIds={currencyIds}
                   key={item.id}

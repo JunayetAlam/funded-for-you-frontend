@@ -1,5 +1,5 @@
-import AllUserShowAdmin from "@/components/AllUserAdmin/AllUserShowAdmin/AllUserShowAdmin";
+import UserManagement from "@/components/Overview/UserManagement/UserManagement";
 
 export default async function page() {
-  return <AllUserShowAdmin />;
+  return <UserManagement />;
 }

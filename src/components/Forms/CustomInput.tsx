@@ -10,6 +10,8 @@ import useIsArabic from "@/hooks/useIsArabic";
 type TInputProps = {
   type: string;
   name: string;
+  accept?: string;
+  ref?: any;
   label?: string;
   disabled?: boolean;
   required?: boolean;
@@ -17,10 +19,10 @@ type TInputProps = {
   className?: string; // container class
   labelClassName?: string;
   fieldClassName?: string; // input class
-  Icon?: JSX.Element
-  RightIcon?: JSX.Element
-  onRightIconClick?: () => void,
-  RightIconWidth?: number
+  Icon?: JSX.Element;
+  RightIcon?: JSX.Element;
+  onRightIconClick?: () => void;
+  RightIconWidth?: number;
 };
 
 const CustomInput = ({
@@ -28,6 +30,8 @@ const CustomInput = ({
   name,
   label,
   disabled,
+  ref,
+  accept,
   required,
   placeholder,
   className,
@@ -36,13 +40,13 @@ const CustomInput = ({
   RightIconWidth,
   Icon,
   RightIcon,
-  onRightIconClick
+  onRightIconClick,
 }: TInputProps) => {
   const {
     control,
     formState: { errors },
   } = useFormContext();
-  const isArabic = useIsArabic()
+  const isArabic = useIsArabic();
   useEffect(() => {
     if (type === "number") {
       const inputElement = document.getElementById(name);
@@ -55,57 +59,80 @@ const CustomInput = ({
   }, [name, type]);
   const handleRightClick = () => {
     if (onRightIconClick) {
-      onRightIconClick()
+      onRightIconClick();
     }
-  }
+  };
+
   return (
     <Controller
       name={name}
       control={control}
       rules={{ required: required ? "This field is required" : false }}
       render={({ field }) => {
-        return  <div className={cn("flex flex-col", className)}>
-          {label && (
-            <label
-              htmlFor={name}
-              className={cn("text-sm md:text-sm font-semibold pb-2", labelClassName)}
-            >
-              {label}
-            </label>
-          )}
-          <div className={`w-full  relative`}>
-            {
-              Icon && <div className="absolute text-lg w-8 h-full flex justify-end items-center z-10">{Icon}</div>
-            }
-            {
-              RightIcon && <div onClick={handleRightClick} className={cn('absolute z-10 text-sm h-full flex justify-end  items-center  cursor-pointer', isArabic ? 'left-0 pl-4' : 'right-0 pr-4')}
-                style={{
-                  width: (RightIconWidth || 32) + 'px'
-                }}
-              >{RightIcon}</div>
-            }
-            <Input
-              {...field}
-              type={type}
-              id={name}
-              placeholder={placeholder}
-              disabled={disabled}
-              min={type === "number" ? 0 : undefined}
-              step={type === "number" ? 0.01 : undefined}
-              className={cn("w-full text-sm  disabled:opacity-95",
-                fieldClassName, Icon && (isArabic ? 'pr-9': 'pl-9')
+        return (
+          <div className={cn("flex flex-col", className)}>
+            {label && (
+              <label
+                htmlFor={name}
+                className={cn(
+                  "text-sm md:text-sm font-semibold pb-2",
+                  labelClassName
+                )}
+              >
+                {label}
+              </label>
+            )}
+            <div className={`w-full  relative`}>
+              {Icon && (
+                <div className="absolute text-lg w-8 h-full flex justify-end items-center z-10">
+                  {Icon}
+                </div>
               )}
-              style={{
-                ...(RightIcon && { [isArabic ? 'paddingLeft' : 'paddingRight']: `${RightIconWidth || 32}px` })
-              }}
-            />
+              {RightIcon && (
+                <div
+                  onClick={handleRightClick}
+                  className={cn(
+                    "absolute z-10 text-sm h-full flex justify-end  items-center  cursor-pointer",
+                    isArabic ? "left-0 pl-4" : "right-0 pr-4"
+                  )}
+                  style={{
+                    width: (RightIconWidth || 32) + "px",
+                  }}
+                >
+                  {RightIcon}
+                </div>
+              )}
+              <Input
+                {...field}
+                {...(ref && { ref })}
+                {...(accept && { accept })}
+                type={type}
+                id={name}
+                placeholder={placeholder}
+                disabled={disabled}
+                min={type === "number" ? 0 : undefined}
+                step={type === "number" ? 0.01 : undefined}
+                className={cn(
+                  "w-full text-sm  disabled:opacity-95",
+                  fieldClassName,
+                  Icon && (isArabic ? "pr-9" : "pl-9")
+                )}
+                style={{
+                  ...(RightIcon && {
+                    [isArabic ? "paddingLeft" : "paddingRight"]: `${
+                      RightIconWidth || 32
+                    }px`,
+                  }),
+                }}
+              />
+            </div>
+            {errors?.[name] && (
+              <small className="text-red-500 text-sm mt-1">
+                {errors?.[name]?.message as string}
+              </small>
+            )}
           </div>
-          {errors?.[name] && (
-            <small className="text-red-500 text-sm mt-1">
-              {errors?.[name]?.message as string}
-            </small>
-          )}
-        </div>
+        );
       }}
     />
   );

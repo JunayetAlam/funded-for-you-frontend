@@ -1,6 +1,15 @@
 "use client";
 
-import { User, LogOut, ArrowLeft, Users, Home } from "lucide-react";
+import {
+  User,
+  LogOut,
+  ArrowLeft,
+  Users,
+  Home,
+  CreditCard,
+  Settings,
+  Layers,
+} from "lucide-react";
 import { useAppDispatch } from "@/redux/store";
 import { logout } from "@/redux/authSlice";
 import { useState } from "react";
@@ -20,9 +29,21 @@ const navigation = [
     roles: ["SUPER_ADMIN"],
   },
   {
-    label: "Manage Users",
-    route: "/overview/user-management",
-    icon: Users,
+    label: "Manage Pay Method",
+    route: "/overview/pay-method-management",
+    icon: CreditCard,
+    roles: ["SUPER_ADMIN"],
+  },
+  {
+    label: "Manage Platform",
+    route: "/overview/platform-management",
+    icon: Layers,
+    roles: ["SUPER_ADMIN"],
+  },
+  {
+    label: "Manage Broker",
+    route: "/overview/broker-management",
+    icon: Layers,
     roles: ["SUPER_ADMIN"],
   },
 

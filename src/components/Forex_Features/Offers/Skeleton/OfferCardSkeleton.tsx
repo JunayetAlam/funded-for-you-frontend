@@ -99,7 +99,7 @@ export const MobileOfferCardSkeleton = () => {
       </div>
 
       {/* Divider - Mobile */}
-      <div className="w-full border-b border-white/20 block lg:hidden"></div>
+      <div className="w-full border-b border-foreground/20 block lg:hidden"></div>
     </>
   );
 };

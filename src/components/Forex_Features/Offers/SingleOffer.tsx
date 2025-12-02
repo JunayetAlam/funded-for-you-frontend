@@ -214,7 +214,7 @@ const OfferCard = ({
     <CardContent
       className={cn(
         "px-0 flex gap-y-3 gap-x-12 flex-col lg:flex-row ",
-        !showTag && "border-t border-white/20 pt-8"
+        !showTag && "border-t border-foreground/20 pt-8"
       )}
     >
       <div className="flex justify-between items-center">
@@ -232,7 +232,7 @@ const OfferCard = ({
       </div>
       {!onlyShowMatch && (
         <>
-          <div className="w-full border-b border-white/20 block lg:hidden"></div>
+          <div className="w-full border-b border-foreground/20 block lg:hidden"></div>
           <div className="flex justify-between items-center w-full h-max ">
             <div className="hidden lg:block">{companyDataUi}</div>
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">

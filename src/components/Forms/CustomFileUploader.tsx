@@ -113,7 +113,7 @@ const CustomFileUploader = ({
           <button
             type="button"
             onClick={removeFiles}
-            className="mt-2 px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+            className="mt-2 px-3 py-1 text-sm bg-red-500 text-foreground rounded hover:bg-red-600"
           >
             Remove File{multiple && "s"}
           </button>

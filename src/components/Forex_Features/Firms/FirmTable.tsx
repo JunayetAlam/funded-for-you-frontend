@@ -42,10 +42,7 @@ export default function FirmTable({
   return (
     <div className="max-w-full w-full space-y-8 overflow-hidden">
       <Table>
-        <SortTableHeader
-          headers={headers}
-          skipSortOptionFor={["assets", "platforms", "discount"]}
-        />
+        <SortTableHeader headers={headers} />
         <TableBody colSpan={7}>
           {firms.map((item) => (
             <FirmRow key={item.id} company={item} />

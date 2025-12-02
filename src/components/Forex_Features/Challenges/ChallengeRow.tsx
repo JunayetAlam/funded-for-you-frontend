@@ -48,7 +48,7 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
         <TableCell>
           <BatteryIndicator percentage={challenge?.profitSplit} />
         </TableCell>
-        <TableCell>{challenge?.payouFrequency}</TableCell>
+        <TableCell>{challenge?.payoutFrequency}</TableCell>
         <TableCell>
           <div className="flex gap-0.5 items-center">
             <p className="w-17">{formatCurrencyShort(challenge?.price)}</p>

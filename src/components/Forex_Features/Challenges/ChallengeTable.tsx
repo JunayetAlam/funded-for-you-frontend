@@ -39,11 +39,21 @@ export default function ChallengeTable({
   const accountSizeRange = params.get("size_range") || "";
   const in_steps = params.get("in_steps") || "";
   const searchTerm = params.get("search") || "";
+
+  const sort = params.get("sort") || "";
   const queries: TQueryParam[] = [
     { name: "page", value: page },
     { name: "limit", value: 10 },
     { name: "searchTerm", value: searchTerm },
   ];
+
+  if (sort) {
+    let value = sort[0] === "-" ? sort.slice(1) : sort;
+    const valuePrefix = sort[0] === "-" ? "-" : "";
+    if (value === "firm") value = "firm.title";
+
+    queries.push({ name: "sort", value: valuePrefix + value });
+  }
 
   if (countries) {
     queries.push({ name: "firm.oneItemArray_countries", value: countries });
@@ -118,7 +128,9 @@ export default function ChallengeTable({
     { label: t("profitSplit"), field: "profitSplit" },
     { label: t("payoutFrequency"), field: "payoutFrequency" },
     { label: t("price"), field: "price" },
-    role === "SUPER_ADMIN" ? { label: "action", field: "action" } : null,
+    role === "SUPER_ADMIN"
+      ? { label: "action", field: "action", hideSort: true }
+      : null,
   ];
 
   const headers = _headers.filter(

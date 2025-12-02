@@ -31,13 +31,9 @@ export default function Firms() {
     searchParams.get("range_yearsInOperation") || "";
   const brokersArray_id = searchParams.get("brokers.array_id") || "";
   const platformsArray_id = searchParams.get("platforms") || "";
-  const sort = getParamsWithKey("sort");
+  const sort = searchParams.get("sort") || "";
   const category = getParamsWithKey("category");
-  const {
-    data: dataRaw,
-    isLoading,
-    isFetching,
-  } = useGetAllFirmsQuery([
+  const query = [
     searchTerm,
     page,
     limit,
@@ -50,13 +46,22 @@ export default function Firms() {
     { name: "range_yearsInOperation", value: range_yearsInOperation },
     { name: "brokers.array_id", value: brokersArray_id },
     { name: "platforms.array_id", value: platformsArray_id },
-    sort,
     category,
     {
       name: "firmType",
       value: isFuturesPage ? "FUTURES" : "FOREX",
     },
-  ]);
+  ];
+  if (sort) {
+    let value = sort[0] === "-" ? sort.slice(1) : sort;
+    const valuePrefix = sort[0] === "-" ? "-" : "";
+    if (value === "assets") value = "leverages._count";
+    if (value === "platforms") value = "platforms._count";
+    if (value === "discount") value = "offerPercentage";
+    query.push({ name: "sort", value: valuePrefix + value });
+  }
+
+  const { data: dataRaw, isLoading, isFetching } = useGetAllFirmsQuery(query);
 
   const firms = dataRaw?.firms || [];
   const firmsMeta = dataRaw?.meta || {};

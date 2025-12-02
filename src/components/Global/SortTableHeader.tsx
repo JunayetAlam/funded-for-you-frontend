@@ -10,16 +10,16 @@ export default function SortTableHeader({
   skipSort = false,
   skipSortOptionFor = [],
 }: {
-  headers: { label: string | ReactNode; field: string }[];
+  headers: { label: string | ReactNode; field: string; hideSort?: boolean }[];
   skipSort?: boolean;
   skipSortOptionFor?: string[];
 }) {
-  const searchParams = useSearchParams();
   const { setParam, getParam } = useQueryBuilder();
 
   const sortBy = getParam("sort") || "";
 
-  const handleSort = (field: string) => {
+  const handleSort = (field: string, hideSort?: boolean) => {
+    if (hideSort) return;
     let newSortBy = field;
 
     if (sortBy === field) {
@@ -41,12 +41,12 @@ export default function SortTableHeader({
             <TableHead
               key={header.field}
               className="cursor-pointer select-none border relative"
-              onClick={() => handleSort(header.field)}
+              onClick={() => handleSort(header.field, header.hideSort)}
             >
               <div className="flex items-center gap-2">
                 {header.label}
 
-                {!skipSort && !skipIcons && (
+                {!header.hideSort && !skipSort && !skipIcons && (
                   <>
                     {sortBy === header.field && <ChevronUp size={16} />}
                     {sortBy === `-${header.field}` && <ChevronDown size={16} />}

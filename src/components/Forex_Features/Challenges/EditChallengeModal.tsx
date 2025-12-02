@@ -25,7 +25,10 @@ type TCreateChallengeModalProps = {
   setOpen: (open: boolean) => void;
 };
 
-export default function EditChallengeModal({ open, setOpen }: TCreateChallengeModalProps) {
+export default function EditChallengeModal({
+  open,
+  setOpen,
+}: TCreateChallengeModalProps) {
   const params = useSearchParams();
   const id = params.get("id");
 
@@ -49,7 +52,7 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
       maxLoss: "",
       maxLostType: "",
       profitSplit: "",
-      payouFrequency: "",
+      payoutFrequency: "",
       price: "",
       minTradingDays: "",
       timeLimit: "",
@@ -97,7 +100,7 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
   };
 
   const onSubmit = async (data: any) => {
-      const payload = {
+    const payload = {
       ...data,
       accountSize: Number(data.accountSize),
       dailyLoss: Number(data.dailyLoss),
@@ -150,17 +153,26 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
               )}
             />
 
-            <CustomInput label="Title" type="text" name="title" placeholder="Pro Trader Challenge" />
+            <CustomInput
+              label="Title"
+              type="text"
+              name="title"
+              placeholder="Pro Trader Challenge"
+            />
 
             {/* Profit Target */}
             <div className="col-span-full">
-              <label className="block text-sm font-medium mb-1">Profit Target (%)</label>
+              <label className="block text-sm font-medium mb-1">
+                Profit Target (%)
+              </label>
 
               <input
                 type="number"
                 value={profitInput}
                 onChange={(e) =>
-                  setProfitInput(e.target.value === "" ? "" : Number(e.target.value))
+                  setProfitInput(
+                    e.target.value === "" ? "" : Number(e.target.value)
+                  )
                 }
                 onKeyDown={handleProfitKeyDown}
                 placeholder="Type a number and press Enter"
@@ -179,7 +191,9 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
                       onClick={() =>
                         setValue(
                           "profitTarget",
-                          getValues("profitTarget").filter((_pt: any, i: number) => i !== idx)
+                          getValues("profitTarget").filter(
+                            (_pt: any, i: number) => i !== idx
+                          )
                         )
                       }
                       className="text-red-500 font-bold ml-1"
@@ -201,7 +215,11 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
               ]}
             />
 
-            <CustomInput label="Account Size" name="accountSize" type="number" />
+            <CustomInput
+              label="Account Size"
+              name="accountSize"
+              type="number"
+            />
 
             <CustomSelect
               label="Steps"
@@ -227,11 +245,15 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
               ]}
             />
 
-            <CustomInput label="Profit Split (%)" name="profitSplit" type="number" />
+            <CustomInput
+              label="Profit Split (%)"
+              name="profitSplit"
+              type="number"
+            />
 
             <CustomSelect
               label="Payout Frequency"
-              name="payouFrequency"
+              name="payoutFrequency"
               options={[
                 { label: "Every 7 Days", value: "DAYS_7" },
                 { label: "Every 14 Days", value: "DAYS_14" },
@@ -241,9 +263,17 @@ export default function EditChallengeModal({ open, setOpen }: TCreateChallengeMo
 
             <CustomInput label="Price" name="price" type="number" />
 
-            <CustomInput label="Min Trading Days" name="minTradingDays" type="number" />
+            <CustomInput
+              label="Min Trading Days"
+              name="minTradingDays"
+              type="number"
+            />
 
-            <CustomInput label="Time Limit (Days)" name="timeLimit" type="number" />
+            <CustomInput
+              label="Time Limit (Days)"
+              name="timeLimit"
+              type="number"
+            />
 
             <CustomInput label="Max Leverage" name="maxLeverage" type="text" />
 
