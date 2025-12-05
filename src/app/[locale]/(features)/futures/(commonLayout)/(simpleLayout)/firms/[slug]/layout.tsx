@@ -22,6 +22,7 @@ export default async function RootLayout({
   const { data } = await serverApi.get<{ data: SinglePropFirm }>(
     `/firms/${slug}`
   );
+
   return (
     <div>
       <div className="space-y-12 relative">
