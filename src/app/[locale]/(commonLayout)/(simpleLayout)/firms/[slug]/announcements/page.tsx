@@ -1,9 +1,15 @@
-import Announcements from '@/components/Forex_Features/Announcements/Announcements';
+import Announcements from "@/components/Forex_Features/Announcements/Announcements";
 
-export default function page() {
+export default async function page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
   return (
     <>
-      <Announcements />
+      <Announcements firmId={slug} />
     </>
   );
 }
