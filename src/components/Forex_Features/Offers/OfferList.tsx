@@ -36,6 +36,7 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
       isExclusive?: boolean;
       isCurrentMonth?: boolean;
       firmType?: string;
+      slug?: string;
     } = {
       page: currentPage,
       limit: 10,
@@ -56,6 +57,10 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
     }
 
     params.firmType = isFutures ? "FUTURES" : "FOREX";
+
+    if (companySlug) {
+      params.slug = companySlug;
+    }
     return params;
   };
 

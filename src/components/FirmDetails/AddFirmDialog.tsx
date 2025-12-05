@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -94,6 +95,7 @@ export const defaultValues = {
 };
 
 export const AddFirmDialog = () => {
+  const t = useTranslations("FirmManagement");
   const [createFirm, { isLoading }] = useCreateFirmMutation();
   const isFutures = useIsFutures();
   const [leverages, setLeverages] = useState<Leverage[]>([]);
@@ -162,11 +164,11 @@ export const AddFirmDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>Add new Firm</Button>
+        <Button>{t("addFirm")}</Button>
       </DialogTrigger>
       <DialogContent className=" container! h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add New Firm</DialogTitle>
+          <DialogTitle>{t("addNewFirm")}</DialogTitle>
         </DialogHeader>
         <CustomForm
           onSubmit={handleSubmit}
@@ -176,7 +178,7 @@ export const AddFirmDialog = () => {
           {/* Basic Information Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Basic Information
+              {t("basicInfo")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="md:col-span-2">
@@ -184,50 +186,50 @@ export const AddFirmDialog = () => {
               </div>
               <CustomInput
                 type="text"
-                label="Firm Title"
+                label={t("firmTitle")}
                 name="title"
                 fieldClassName="h-11"
-                placeholder="Enter firm title"
+                placeholder={t("firmTitlePlaceholder")}
                 required
               />
               <CustomSelect
                 name="isPopular"
-                label="Mark as Popular"
-                placeholder="Select status"
+                label={t("markPopular")}
+                placeholder={t("selectStatus")}
                 options={[
-                  { value: "true", label: "Yes" },
-                  { value: "false", label: "No" },
+                  { value: "true", label: t("yes") },
+                  { value: "false", label: t("no") },
                 ]}
               />
               <CustomInput
                 type="text"
-                label="CEO"
+                label={t("ceo")}
                 name="ceo"
                 fieldClassName="h-11"
-                placeholder="Enter CEO name"
+                placeholder={t("ceoPlaceholder")}
                 required
               />
               <CustomInput
                 type="number"
-                label="Years in Operation"
+                label={t("yearsInOperation")}
                 name="yearsInOperation"
                 fieldClassName="h-11"
-                placeholder="Enter years"
+                placeholder={t("yearsPlaceholder")}
                 required
               />
               <CustomInput
                 type="date"
-                label="Date Established"
+                label={t("dateEstablished")}
                 name="dateEstablished"
                 fieldClassName="h-11"
-                placeholder="Select date"
+                placeholder={t("datePlaceholder")}
                 required
               />
               <CustomComboBoxMultiple
                 name="country"
                 mode="single"
-                label="Primary Country"
-                placeholder="Select country"
+                label={t("primaryCountry")}
+                placeholder={t("countryPlaceholder")}
                 options={countries.map((country) => ({
                   value: country.country,
                   name: country.country,
@@ -241,23 +243,23 @@ export const AddFirmDialog = () => {
           {/* Financial Information Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Financial Details
+              {t("financialDetails")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <CustomInput
                 type="number"
-                label="Max Allocation"
+                label={t("maxAllocation")}
                 name="maxAllocation"
                 fieldClassName="h-11"
-                placeholder="Enter max allocation"
+                placeholder={t("maxAllocationPlaceholder")}
                 required
               />
               <CustomInput
                 type="text"
-                label="Affiliate Link"
+                label={t("affiliateLink")}
                 name="affiliateLink"
                 fieldClassName="h-11"
-                placeholder="Enter affiliate link"
+                placeholder={t("affiliateLinkPlaceholder")}
                 required
               />
               <div className="md:col-span-2 space-y-3">
@@ -267,24 +269,24 @@ export const AddFirmDialog = () => {
                   variant="outline"
                   className="w-full justify-center"
                 >
-                  {showOffer ? "Hide Offer Details" : "Add Promotional Offer"}
+                  {showOffer ? t("hideOffer") : t("addOffer")}
                 </Toggle>
                 {showOffer && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/20 rounded-lg">
                     <CustomInput
                       type="number"
-                      label="Offer Percentage"
+                      label={t("offerPercentage")}
                       name="offerPercentage"
                       fieldClassName="h-11"
-                      placeholder="e.g., 10"
+                      placeholder={t("offerPercentagePlaceholder")}
                       required
                     />
                     <CustomInput
                       type="text"
-                      label="Offer Code"
+                      label={t("offerCode")}
                       name="offerCode"
                       fieldClassName="h-11"
-                      placeholder="e.g., SAVE10"
+                      placeholder={t("offerCodePlaceholder")}
                       required
                     />
                   </div>
@@ -296,28 +298,28 @@ export const AddFirmDialog = () => {
           {/* Trading Configuration Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Trading Configuration
+              {t("tradingConfig")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <CustomComboBoxMultiple
                 name="programTypes"
-                label="Program Types"
-                placeholder="Select program types"
+                label={t("programTypes")}
+                placeholder={t("programTypesPlaceholder")}
                 options={programTypes}
                 required
               />
               <CustomComboBoxMultiple
                 name="propFirmInstrumentTypes"
-                label="Instruments Available"
-                placeholder="Select instruments"
+                label={t("instruments")}
+                placeholder={t("instrumentsPlaceholder")}
                 options={propFirmInstrumentTypes}
                 required
               />
               <CustomComboBoxMultiple
                 name="platforms"
                 isLoading={isLoadingPlatforms}
-                label="Trading Platforms"
-                placeholder="Select platforms"
+                label={t("platforms")}
+                placeholder={t("platformsPlaceholder")}
                 options={allPlatforms.map((platform) => ({
                   value: platform.id,
                   image: platform.logoUrl,
@@ -328,8 +330,8 @@ export const AddFirmDialog = () => {
               <CustomComboBoxMultiple
                 name="brokers"
                 isLoading={isLoadingBrokers}
-                label="Brokers"
-                placeholder="Select brokers"
+                label={t("brokers")}
+                placeholder={t("brokersPlaceholder")}
                 options={allBrokers.map((broker) => ({
                   value: broker.id,
                   image: broker.logoUrl,
@@ -343,14 +345,14 @@ export const AddFirmDialog = () => {
           {/* Payment & Geographic Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Payment & Geographic Coverage
+              {t("paymentGeo")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <CustomComboBoxMultiple
                 name="paymentMethods"
                 isLoading={isLoadingPaymentMethods}
-                label="Payment Methods"
-                placeholder="Select payment methods"
+                label={t("paymentMethods")}
+                placeholder={t("paymentMethodsPlaceholder")}
                 options={allPaymentMethods.map((paymentMethod) => ({
                   value: paymentMethod.id,
                   name: paymentMethod.title,
@@ -361,8 +363,8 @@ export const AddFirmDialog = () => {
               <CustomComboBoxMultiple
                 name="payoutMethods"
                 isLoading={isLoadingPaymentMethods}
-                label="Payout Methods"
-                placeholder="Select payout methods"
+                label={t("payoutMethods")}
+                placeholder={t("payoutMethodsPlaceholder")}
                 options={allPaymentMethods.map((payoutMethod) => ({
                   value: payoutMethod.id,
                   name: payoutMethod.title,
@@ -372,8 +374,8 @@ export const AddFirmDialog = () => {
               />
               <CustomComboBoxMultiple
                 name="drawDowns"
-                label="Drawdowns"
-                placeholder="Select drawdowns"
+                label={t("drawdowns")}
+                placeholder={t("drawdownsPlaceholder")}
                 options={drawDowns.map((drawDown) => ({
                   value: drawDown.value,
                   name: drawDown.name,
@@ -382,8 +384,8 @@ export const AddFirmDialog = () => {
               />
               <CustomComboBoxMultiple
                 name="otherFeatures"
-                label="Other Features"
-                placeholder="Select other features"
+                label={t("otherFeatures")}
+                placeholder={t("otherFeaturesPlaceholder")}
                 options={otherFeatures.map((otherFeature) => ({
                   value: otherFeature.value,
                   name: otherFeature.name,
@@ -392,8 +394,8 @@ export const AddFirmDialog = () => {
               />
               <CustomComboBoxMultiple
                 name="countries"
-                label="Available Countries"
-                placeholder="Select countries"
+                label={t("availableCountries")}
+                placeholder={t("availableCountriesPlaceholder")}
                 options={countries.map((country) => ({
                   value: country.country,
                   name: country.country,
@@ -403,8 +405,8 @@ export const AddFirmDialog = () => {
               />
               <CustomComboBoxMultiple
                 name="restrictedCountries"
-                label="Restricted Countries"
-                placeholder="Select restricted countries"
+                label={t("restrictedCountries")}
+                placeholder={t("restrictedCountriesPlaceholder")}
                 options={countries.map((country) => ({
                   value: country.country,
                   name: country.country,
@@ -418,7 +420,7 @@ export const AddFirmDialog = () => {
           {/* Leverages Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Leverage Configuration
+              {t("leverageConfig")}
             </h3>
             <Leverages leverages={leverages} setLeverages={setLeverages} />
           </div>
@@ -426,23 +428,23 @@ export const AddFirmDialog = () => {
           {/* Policies & Rules Section */}
           <div className="space-y-4 grid grid-cols-1">
             <h3 className="text-sm font-semibold border-b pb-2">
-              Policies & Rules
+              {t("policiesRules")}
             </h3>
-            <RichTextEditor name="firmRules" label="Firm Rules" required />
+            <RichTextEditor name="firmRules" label={t("firmRules")} required />
             <RichTextEditor
               name="payoutPolicy"
-              label="Payout Policy"
+              label={t("payoutPolicy")}
               required
             />
             <RichTextEditor
               name="consistencyRules"
-              label="Consistency Rules"
+              label={t("consistencyRules")}
               required
             />
           </div>
 
           <Button disabled={isLoading} type="submit" className="w-full h-11">
-            {isLoading ? "Creating Firm..." : "Create Firm"}
+            {isLoading ? t("creatingFirm") : t("createFirm")}
           </Button>
         </CustomForm>
       </DialogContent>

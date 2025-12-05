@@ -78,6 +78,11 @@ export type SinglePropFirm = {
   assets: string[];
   paymentMethods: PaymentMethod[];
   offers: Offer[];
+  count: {
+    offers: number;
+    challenges: number;
+    announcements: number;
+  };
 };
 
 export type Leverage = {

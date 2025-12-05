@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { countryData } from "@/data";
+import { countryData, countryDataByCountry } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
@@ -13,7 +13,8 @@ export default async function FirmHeader({
 }) {
   const t = await getTranslations("FirmHeader");
 
-  const country = countryData(company?.country);
+  const country =
+    countryDataByCountry(company.country) || countryData(company.country);
 
   return (
     <div className="space-y-8">

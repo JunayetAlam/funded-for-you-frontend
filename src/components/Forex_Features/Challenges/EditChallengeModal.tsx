@@ -32,7 +32,7 @@ export default function EditChallengeModal({
   const params = useSearchParams();
   const id = params.get("id");
 
-  const t = useTranslations("Challenges");
+  const t = useTranslations("CHALLENGEMANAGEMENT");
   const { data: getAllFirms } = useGetFirmsQuery();
   const { data: getSingleData } = useGetSingleChallengeQuery(id as string);
 
@@ -115,10 +115,10 @@ export default function EditChallengeModal({
 
     try {
       await updateChallenge({ id, data: payload }).unwrap();
-      toast.success("Challenge updated successfully!");
+      toast.success(t("challengeUpdated"));
       setOpen(false);
     } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to update challenge");
+      toast.error(error?.data?.message || t("challengeUpdateFailed"));
     }
   };
 
@@ -126,7 +126,7 @@ export default function EditChallengeModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Edit Challenge</DialogTitle>
+          <DialogTitle>{t("editChallenge")}</DialogTitle>
         </DialogHeader>
 
         <FormProvider {...methods}>
@@ -141,7 +141,7 @@ export default function EditChallengeModal({
               render={({ field }) => (
                 <CustomSelect
                   {...field}
-                  label="Firm"
+                  label={t("firm")}
                   options={
                     getAllFirms?.data?.map((firm: any) => ({
                       label: firm.title,
@@ -149,24 +149,24 @@ export default function EditChallengeModal({
                     })) || []
                   }
                   required
+                  placeholder={t("selectFirm")}
                 />
               )}
             />
 
             <CustomInput
-              label="Title"
+              label={t("title")}
               type="text"
               name="title"
-              placeholder="Pro Trader Challenge"
+              placeholder={t("titlePlaceholder")}
             />
 
             {/* Profit Target */}
             <div className="col-span-full">
               <label className="block text-sm font-medium mb-1">
-                Profit Target (%)
+                {t("profitTarget")}
               </label>
 
-              {/* Input + Add Button */}
               <div className="flex gap-2">
                 <input
                   type="number"
@@ -177,7 +177,7 @@ export default function EditChallengeModal({
                     )
                   }
                   onKeyDown={handleProfitKeyDown}
-                  placeholder="Type a number"
+                  placeholder={t("profitTargetPlaceholder")}
                   className="w-full border rounded-3xl border-chart-1 px-3 py-2"
                 />
 
@@ -194,11 +194,10 @@ export default function EditChallengeModal({
                   }}
                   className="bg-primary1 text-foreground px-4 rounded-3xl"
                 >
-                  Add
+                  {t("add")}
                 </button>
               </div>
 
-              {/* Display Tags */}
               <div className="mt-2 flex flex-wrap gap-2">
                 {watch("profitTarget")?.map((pt: number, idx: number) => (
                   <span
@@ -226,23 +225,23 @@ export default function EditChallengeModal({
             </div>
 
             <CustomSelect
-              label="Reset Type"
+              label={t("resetType")}
               name="resetType"
               options={[
-                { label: "Daily", value: "Daily" },
-                { label: "Weekly", value: "Weekly" },
-                { label: "Monthly", value: "Monthly" },
+                { label: t("daily"), value: "Daily" },
+                { label: t("weekly"), value: "Weekly" },
+                { label: t("monthly"), value: "Monthly" },
               ]}
             />
 
             <CustomInput
-              label="Account Size"
+              label={t("accountSize")}
               name="accountSize"
               type="number"
             />
 
             <CustomSelect
-              label="Steps"
+              label={t("steps")}
               name="steps"
               options={[
                 { label: "STEP1", value: "STEP1" },
@@ -252,12 +251,16 @@ export default function EditChallengeModal({
               ]}
             />
 
-            <CustomInput label="Daily Loss" name="dailyLoss" type="number" />
+            <CustomInput
+              label={t("dailyLoss")}
+              name="dailyLoss"
+              type="number"
+            />
 
-            <CustomInput label="Max Loss" name="maxLoss" type="number" />
+            <CustomInput label={t("maxLoss")} name="maxLoss" type="number" />
 
             <CustomSelect
-              label="Max Loss Type"
+              label={t("maxLossType")}
               name="maxLostType"
               options={[
                 { label: "STATIC", value: "STATIC" },
@@ -266,40 +269,44 @@ export default function EditChallengeModal({
             />
 
             <CustomInput
-              label="Profit Split (%)"
+              label={t("profitSplit")}
               name="profitSplit"
               type="number"
             />
 
             <CustomSelect
-              label="Payout Frequency"
+              label={t("payoutFrequency")}
               name="payoutFrequency"
               options={[
-                { label: "Every 7 Days", value: "DAYS_7" },
-                { label: "Every 14 Days", value: "DAYS_14" },
-                { label: "Every 30 Days", value: "DAYS_30" },
+                { label: t("every7Days"), value: "DAYS_7" },
+                { label: t("every14Days"), value: "DAYS_14" },
+                { label: t("every30Days"), value: "DAYS_30" },
               ]}
             />
 
-            <CustomInput label="Price" name="price" type="number" />
+            <CustomInput label={t("price")} name="price" type="number" />
 
             <CustomInput
-              label="Min Trading Days"
+              label={t("minTradingDays")}
               name="minTradingDays"
               type="number"
             />
 
             <CustomInput
-              label="Time Limit (Days)"
+              label={t("timeLimit")}
               name="timeLimit"
               type="number"
             />
 
-            <CustomInput label="Max Leverage" name="maxLeverage" type="text" />
+            <CustomInput
+              label={t("maxLeverage")}
+              name="maxLeverage"
+              type="text"
+            />
 
             <div className="flex justify-end col-span-full mt-4">
               <Button type="submit" disabled={isLoading}>
-                {isLoading ? "Updating..." : "Update"}
+                {isLoading ? t("updating") : t("update")}
               </Button>
             </div>
           </form>

@@ -12,6 +12,7 @@ import { Button } from "../ui/button";
 import { Leverage } from "@/types/firm.types";
 import { Card, CardContent, CardHeader } from "../ui/card";
 import { X, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 type LeverageKeys =
   | "step1Limit"
@@ -34,6 +35,8 @@ export default function Leverages({
   leverages: Leverage[];
   setLeverages: React.Dispatch<React.SetStateAction<Leverage[]>>;
 }) {
+  const t = useTranslations("LevaragesManage"); // Initialize i18n
+
   const assetOptions = [
     "FX",
     "Energy",
@@ -79,14 +82,14 @@ export default function Leverages({
       {/* Header with Add Button */}
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-medium">Leverage Rules</h4>
+          <h4 className="text-sm font-medium">{t("leverageRules")}</h4>
           <p className="text-xs text-gray-500 mt-1">
-            Define leverage limits for different asset types and program steps
+            {t("defineLeverageRules")}
           </p>
         </div>
         <Button type="button" onClick={addLeverage} size="sm" className="gap-2">
           <Plus className="h-4 w-4" />
-          Add Leverage
+          {t("addLeverage")}
         </Button>
       </div>
 
@@ -94,9 +97,7 @@ export default function Leverages({
       {leverages.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <p className="text-sm text-gray-500 mb-4">
-              No leverage rules added yet
-            </p>
+            <p className="text-sm text-gray-500 mb-4">{t("noLeverageRules")}</p>
             <Button
               type="button"
               onClick={addLeverage}
@@ -105,7 +106,7 @@ export default function Leverages({
               className="gap-2"
             >
               <Plus className="h-4 w-4" />
-              Add First Leverage Rule
+              {t("addFirstLeverageRule")}
             </Button>
           </CardContent>
         </Card>
@@ -120,7 +121,7 @@ export default function Leverages({
                       {index + 1}
                     </span>
                     <span className="text-sm font-medium">
-                      {leverage.assets || "Asset not selected"}
+                      {leverage.assets || t("assetNotSelected")}
                     </span>
                   </div>
                   <Button
@@ -140,7 +141,7 @@ export default function Leverages({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor={`asset-${index}`}>
-                      Asset Type <span className="text-red-500">*</span>
+                      {t("assetType")} <span className="text-red-500">*</span>
                     </Label>
                     <Select
                       value={leverage.assets}
@@ -149,7 +150,7 @@ export default function Leverages({
                       }
                     >
                       <SelectTrigger className="w-full" id={`asset-${index}`}>
-                        <SelectValue placeholder="Select asset type" />
+                        <SelectValue placeholder={t("selectAssetType")} />
                       </SelectTrigger>
                       <SelectContent>
                         {assetOptions.map((option) => (
@@ -163,13 +164,15 @@ export default function Leverages({
 
                   <div className="space-y-2">
                     <Label htmlFor={`commission-${index}`}>
-                      Commission{" "}
-                      <span className="text-xs text-gray-500">(Optional)</span>
+                      {t("commission")}{" "}
+                      <span className="text-xs text-gray-500">
+                        ({t("optional")})
+                      </span>
                     </Label>
                     <Input
                       id={`commission-${index}`}
                       type="text"
-                      placeholder="e.g., $7 per lot"
+                      placeholder={t("commissionPlaceholder")}
                       value={leverage.commission}
                       onChange={(e) =>
                         updateLeverage(index, "commission", e.target.value)
@@ -181,8 +184,8 @@ export default function Leverages({
                 {/* Program Steps */}
                 <div className="space-y-4">
                   <div className="border-t pt-4">
-                    <h5 className="text-xs font-semibold  uppercase tracking-wide mb-4">
-                      Program Step Limits
+                    <h5 className="text-xs font-semibold uppercase tracking-wide mb-4">
+                      {t("programStepLimits")}
                     </h5>
                     <div className="grid gap-4">
                       {steps.map((step) => {
@@ -193,18 +196,18 @@ export default function Leverages({
                         return (
                           <div
                             key={step}
-                            className="bg-foreground/20  rounded-lg p-4 space-y-3"
+                            className="bg-foreground/20 rounded-lg p-4 space-y-3"
                           >
                             <Label className="text-sm font-medium">
-                              {step}
+                              {t(step)}
                             </Label>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                               <div className="space-y-1.5">
                                 <Label
                                   htmlFor={`${stepKey}-min-${index}`}
-                                  className="text-xs "
+                                  className="text-xs"
                                 >
-                                  Min Amount
+                                  {t("minAmount")}
                                 </Label>
                                 <Input
                                   id={`${stepKey}-min-${index}`}
@@ -225,9 +228,9 @@ export default function Leverages({
                               <div className="space-y-1.5">
                                 <Label
                                   htmlFor={`${stepKey}-limit-${index}`}
-                                  className="text-xs "
+                                  className="text-xs"
                                 >
-                                  Limit
+                                  {t("limit")}
                                 </Label>
                                 <Input
                                   id={`${stepKey}-limit-${index}`}

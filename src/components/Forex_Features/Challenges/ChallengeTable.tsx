@@ -66,6 +66,10 @@ export default function ChallengeTable({
     });
   }
 
+  if (companySlug) {
+    queries.push({ name: "firm.slug", value: companySlug });
+  }
+
   if (payoutMethods) {
     queries.push({
       name: "firm.payoutMethods.oneItemArray_id",

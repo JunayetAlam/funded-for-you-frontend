@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { useTranslations } from "next-intl";
 import { Controller, FormProvider, useForm } from "react-hook-form";
-
 import { useCreateChallengeMutation } from "@/redux/api/challenge";
 import { useGetFirmsQuery } from "@/redux/api/spreadApi";
 import { useState } from "react";
@@ -30,10 +29,10 @@ export default function CreateChallengeModal({
   firmOptions,
   firmsLoading,
 }: TCreateChallengeModalProps) {
-  const t = useTranslations("Challenges");
+  const t = useTranslations("CHALLENGEMANAGEMENT");
   const { data: getAllFirms } = useGetFirmsQuery();
-
   const [createChallenge, { isLoading }] = useCreateChallengeMutation();
+
   const methods = useForm({
     defaultValues: {
       firmId: "",
@@ -63,7 +62,6 @@ export default function CreateChallengeModal({
   });
 
   const { handleSubmit, watch, setValue, getValues } = methods;
-
   const [profitInput, setProfitInput] = useState<number | "">("");
 
   const handleProfitKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -92,10 +90,10 @@ export default function CreateChallengeModal({
 
     try {
       await createChallenge(payload).unwrap();
-      toast.success("Challenge created successfully!");
+      toast.success(t("challengeCreated"));
       setOpen(false);
     } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to create challenge");
+      toast.error(error?.data?.message || t("challengeCreateFailed"));
     }
   };
 
@@ -103,7 +101,7 @@ export default function CreateChallengeModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Create New Challenge</DialogTitle>
+          <DialogTitle>{t("createChallenge")}</DialogTitle>
         </DialogHeader>
 
         <FormProvider {...methods}>
@@ -111,14 +109,14 @@ export default function CreateChallengeModal({
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"
           >
-            {/* Firm Select with Search */}
+            {/* Firm Select */}
             <Controller
               name="firmId"
               control={methods.control}
               render={({ field }) => (
                 <CustomSelect
                   {...field}
-                  label="Firm"
+                  label={t("firm")}
                   options={
                     getAllFirms?.data?.map((firm: any) => ({
                       label: firm.title,
@@ -126,7 +124,7 @@ export default function CreateChallengeModal({
                     })) || []
                   }
                   placeholder={
-                    firmsLoading ? "Loading firms..." : "Select firm"
+                    firmsLoading ? t("loadingFirms") : t("selectFirm")
                   }
                   required
                 />
@@ -134,19 +132,18 @@ export default function CreateChallengeModal({
             />
 
             <CustomInput
-              label="Title"
+              label={t("title")}
               type="text"
               name="title"
-              placeholder="Pro Trader Challenge"
+              placeholder={t("titlePlaceholder")}
             />
 
-            {/* Profit Target Single Input */}
+            {/* Profit Target */}
             <div className="col-span-full">
               <label className="block text-sm font-medium mb-1">
-                Profit Target (%)
+                {t("profitTarget")}
               </label>
 
-              {/* Input + Add Button */}
               <div className="flex gap-2">
                 <input
                   type="number"
@@ -157,7 +154,7 @@ export default function CreateChallengeModal({
                     )
                   }
                   onKeyDown={handleProfitKeyDown}
-                  placeholder="Type a number"
+                  placeholder={t("profitTargetPlaceholder")}
                   className="w-full border rounded-3xl border-chart-1 px-3 py-2"
                 />
 
@@ -174,11 +171,10 @@ export default function CreateChallengeModal({
                   }}
                   className="bg-primary1 text-foreground px-4 rounded-3xl"
                 >
-                  Add
+                  {t("add")}
                 </button>
               </div>
 
-              {/* Display Tags */}
               <div className="mt-2 flex flex-wrap gap-2">
                 {watch("profitTarget")?.map((pt: number, idx: number) => (
                   <span
@@ -205,26 +201,26 @@ export default function CreateChallengeModal({
               </div>
             </div>
 
-            {/* Rest of the inputs */}
+            {/* Other Inputs */}
             <CustomSelect
-              label="Reset Type"
+              label={t("resetType")}
               name="resetType"
               options={[
-                { label: "Daily", value: "Daily" },
-                { label: "Weekly", value: "Weekly" },
-                { label: "Monthly", value: "Monthly" },
+                { label: t("daily"), value: "Daily" },
+                { label: t("weekly"), value: "Weekly" },
+                { label: t("monthly"), value: "Monthly" },
               ]}
             />
 
             <CustomInput
-              label="Account Size"
+              label={t("accountSize")}
               name="accountSize"
               type="number"
-              placeholder="10000"
+              placeholder={t("accountSizePlaceholder")}
             />
 
             <CustomSelect
-              label="Steps"
+              label={t("steps")}
               name="steps"
               options={[
                 { label: "STEP1", value: "STEP1" },
@@ -236,21 +232,21 @@ export default function CreateChallengeModal({
             />
 
             <CustomInput
-              label="Daily Loss"
+              label={t("dailyLoss")}
               name="dailyLoss"
               type="number"
-              placeholder="500"
+              placeholder={t("dailyLossPlaceholder")}
             />
 
             <CustomInput
-              label="Max Loss"
+              label={t("maxLoss")}
               name="maxLoss"
               type="number"
-              placeholder="1000"
+              placeholder={t("maxLossPlaceholder")}
             />
 
             <CustomSelect
-              label="Max Loss Type"
+              label={t("maxLossType")}
               name="maxLostType"
               options={[
                 { label: "STATIC", value: "STATIC" },
@@ -259,59 +255,54 @@ export default function CreateChallengeModal({
             />
 
             <CustomInput
-              label="Profit Split (%)"
+              label={t("profitSplit")}
               name="profitSplit"
               type="number"
-              placeholder="70"
+              placeholder={t("profitSplitPlaceholder")}
             />
 
             <CustomSelect
-              label="Payout Frequency"
+              label={t("payoutFrequency")}
               name="payoutFrequency"
               options={[
-                { label: "On Demand", value: "ON_DEMAND" },
-                { label: "Every 7 Days", value: "DAYS_7" },
-                { label: "Every 7 Days", value: "DAYS_7" },
-                { label: "Every 21 Days", value: "DAYS_21" },
-                { label: "Immediate", value: "IMMEDIATE" },
-                {
-                  label: "On Demand Then Every 7 Days",
-                  value: "ON_DEMAND_THEN_EVERY_7_DAYS",
-                },
+                { label: t("onDemand"), value: "ON_DEMAND" },
+                { label: t("every7Days"), value: "DAYS_7" },
+                { label: t("every21Days"), value: "DAYS_21" },
+                { label: t("immediate"), value: "IMMEDIATE" },
               ]}
             />
 
             <CustomInput
-              label="Price"
+              label={t("price")}
               name="price"
               type="number"
-              placeholder="199.99"
+              placeholder={t("pricePlaceholder")}
             />
 
             <CustomInput
-              label="Min Trading Days"
+              label={t("minTradingDays")}
               name="minTradingDays"
               type="number"
-              placeholder="5"
+              placeholder={t("minTradingDaysPlaceholder")}
             />
 
             <CustomInput
-              label="Time Limit (Days)"
+              label={t("timeLimit")}
               name="timeLimit"
               type="number"
-              placeholder="30"
+              placeholder={t("timeLimitPlaceholder")}
             />
 
             <CustomInput
-              label="Max Leverage"
-              type="text"
+              label={t("maxLeverage")}
               name="maxLeverage"
-              placeholder="1:100"
+              type="text"
+              placeholder={t("maxLeveragePlaceholder")}
             />
 
             <div className="flex justify-end col-span-full mt-4">
               <Button type="submit" disabled={isLoading}>
-                {isLoading ? "Creating..." : "Create"}
+                {isLoading ? t("creating") : t("create")}
               </Button>
             </div>
           </form>

@@ -30,7 +30,7 @@ export default async function RootLayout({
         <div className="lg:sticky lg:top-22.5 bg-background z-30">
           <SingleOffer hideBlackHoles data={data.data} />
         </div>
-        <FDTabs slug={slug} />
+        <FDTabs slug={slug} count={data?.data?.count} />
         <div>{children}</div>
       </div>
 

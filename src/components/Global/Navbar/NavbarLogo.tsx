@@ -1,5 +1,5 @@
-import { cn } from '@/lib/utils';
-import Logo from '@/utils/Logo';
+import { cn } from "@/lib/utils";
+import Logo from "@/utils/Logo";
 
 interface NavbarLogoProps {
   isScrolled: boolean;
@@ -14,10 +14,10 @@ export default function NavbarLogo({
 }: NavbarLogoProps) {
   return (
     <div>
-      <div className='w-max flex items-center' dir="ltr">
+      <div className="w-max flex items-center" dir="ltr">
         <div
           className={cn(
-            `aspect-8/9 ${isScrolled ? 'h-9' : 'h-12 md:h-16'} relative`,
+            `aspect-8/9 ${isScrolled ? "h-9" : "h-12 md:h-16"} relative`,
             logoClassName
           )}
         >
@@ -26,7 +26,7 @@ export default function NavbarLogo({
         {!isScrolled && (
           <h2
             className={cn(
-              'font-bold text-base sm:text-lg md:text-xl',
+              "font-bold text-base sm:text-lg md:text-xl",
               textClassName
             )}
           >
