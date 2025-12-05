@@ -71,9 +71,7 @@ export default function Firms() {
       <div className="flex items-center justify-between w-full">
         <FirmsFilter />
 
-        {user?.role === "SUPER_ADMIN" && (
-          <AddFirmDialog firmType={isFuturesPage ? "FUTURES" : "FOREX"} />
-        )}
+        {user?.role === "SUPER_ADMIN" && <AddFirmDialog />}
       </div>
 
       <div className="flex">
