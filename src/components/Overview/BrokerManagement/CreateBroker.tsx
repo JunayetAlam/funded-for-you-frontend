@@ -33,7 +33,6 @@ export default function CreateBroker() {
       toast.error("Please fill all the fields");
       return;
     }
-    console.log(data);
     const toastId = toast.loading("Creating Broker...");
     try {
       const formData = new FormData();

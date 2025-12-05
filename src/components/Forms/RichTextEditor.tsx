@@ -1,90 +1,110 @@
 "use client";
-import React from "react";
-import SunEditor from "suneditor-react";
-import "suneditor/dist/css/suneditor.min.css";
-import "katex/dist/katex.min.css";
-import katex from "katex";
 
-import "./RichTextEditorStyle.css";
+import { useFormContext, Controller } from "react-hook-form";
+import { SerializedEditorState } from "lexical";
+import { Editor } from "../blocks/editor-x/editor";
+import { cn } from "@/lib/utils";
 
-interface MYTextEditorProps {
+type TEditorFieldProps = {
   name: string;
-  label: string;
+  label?: string;
   required?: boolean;
-  content: string;
-  onChangeHandler: (content: string) => void;
-}
+  className?: string; // container class
+  labelClassName?: string;
+  editorClassName?: string; // editor wrapper class
+  placeholder?: string;
+};
 
-const RichTextEditor: React.FC<MYTextEditorProps> = ({
+// Default empty Lexical editor state
+const EMPTY_EDITOR_STATE = {
+  root: {
+    children: [
+      {
+        children: [],
+        direction: null,
+        format: "",
+        indent: 0,
+        type: "paragraph",
+        version: 1,
+      },
+    ],
+    direction: null,
+    format: "",
+    indent: 0,
+    type: "root",
+    version: 1,
+  },
+};
+
+const RichTextEditor = ({
   name,
   label,
   required,
-  content,
-  onChangeHandler,
-}) => {
+  className,
+  labelClassName,
+  editorClassName,
+  placeholder,
+}: TEditorFieldProps) => {
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+
   return (
-    <div className="text-editor-container">
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
-        {label} {required && <span style={{ color: "red" }}>*</span>}
-      </label>
+    <Controller
+      name={name}
+      control={control}
+      rules={{ required: required ? "This field is required" : false }}
+      render={({ field }) => {
+        // Parse the value or use empty editor state
+        let value;
+        try {
+          console.log(field.value);
+          value = field.value ? JSON.parse(field.value) : EMPTY_EDITOR_STATE;
 
-      <div>
-        <SunEditor
-          setContents={content}
-          onChange={(content) => onChangeHandler(content)}
-          setOptions={{
-            height: "100vh",
-            width: "100%",
-            buttonList: [
-              [
-                "undo",
-                "redo",
-                "bold",
-                "italic",
-                "underline",
-                "strike",
-                "subscript",
-                "superscript",
-              ],
-              ["list", "outdent", "indent"],
-              ["align"],
-              ["font", "fontSize", "formatBlock"],
-              ["fontColor", "hiliteColor"],
-              ["removeFormat"],
-              [
-                "link",
-                "audio",
-                "math",
-                "table",
-                "horizontalRule",
-                "blockquote",
-                "codeView",
-              ],
-              ["fullScreen", "showBlocks", "preview", "print"],
-              ["lineHeight", "paragraphStyle", "textStyle"],
-              ["dir_ltr", "dir_rtl"],
-            ],
-            font: [
-              "Arial",
-              "Comic Sans MS",
-              "Courier New",
-              "Impact",
-              "Georgia",
-              "Tahoma",
-              "Trebuchet MS",
-              "Verdana",
-              "Roboto",
-            ],
-            fontSize: [
-              8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48, 64, 72,
-            ],
+          // Validate that the parsed value has the required structure
+          if (!value?.root || !value.root.type) {
+            value = EMPTY_EDITOR_STATE;
+          }
+        } catch (error) {
+          console.error("Error parsing editor value:", error);
+          value = EMPTY_EDITOR_STATE;
+        }
 
-            katex: katex,
-          }}
-          placeholder="Enter description here..."
-        />
-      </div>
-    </div>
+        return (
+          <div className={cn("flex flex-col", className)}>
+            {label && (
+              <label
+                htmlFor={name}
+                className={cn("text-sm font-semibold pb-2", labelClassName)}
+              >
+                {label}
+              </label>
+            )}
+
+            <div
+              className={cn(
+                "border rounded p-2 min-h-[100px]",
+                editorClassName
+              )}
+            >
+              <Editor
+                editorSerializedState={value}
+                onSerializedChange={(val) =>
+                  field.onChange(JSON.stringify(val))
+                }
+              />
+            </div>
+
+            {errors?.[name] && (
+              <small className="text-red-500 text-sm mt-1">
+                {errors?.[name]?.message as string}
+              </small>
+            )}
+          </div>
+        );
+      }}
+    />
   );
 };
 

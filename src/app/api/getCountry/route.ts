@@ -7,7 +7,6 @@ export async function GET(req: Request) {
     const data = await res.json();
     return NextResponse.json({ country: data.country_name });
   } catch (err) {
-    console.log(err);
     return NextResponse.json({ country: null });
   }
 }

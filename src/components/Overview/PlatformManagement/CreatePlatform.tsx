@@ -33,7 +33,6 @@ export default function CreatePlatform() {
       toast.error("Please fill all the fields");
       return;
     }
-    console.log(data);
     const toastId = toast.loading("Creating Plaform...");
     try {
       const formData = new FormData();

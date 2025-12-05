@@ -30,6 +30,22 @@ const firmApiApi = baseApi.injectEndpoints({
 
       providesTags: ["Firms"],
     }),
+    createFirm: builder.mutation({
+      query: (data: FormData) => ({
+        url: `/firms`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Firms"],
+    }),
+    updateFirm: builder.mutation({
+      query: ({ id, data }: { id: string; data: FormData }) => ({
+        url: `/firms/${id}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["Firms"],
+    }),
   }),
 });
 
@@ -37,4 +53,6 @@ export const {
   useGetAllFirmsQuery,
   useGetAllOfferFirmsQuery,
   useGetSingleFirmQuery,
+  useCreateFirmMutation,
+  useUpdateFirmMutation,
 } = firmApiApi;

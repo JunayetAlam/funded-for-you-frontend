@@ -8,12 +8,15 @@ import { Separator } from "../ui/separator";
 import {
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
 import SideAnnouncements from "./SideAnnouncements";
+import { countries } from "@/data";
+import { Title } from "@radix-ui/react-dialog";
 
 export default function FirmOverview({ slug }: { slug: string }) {
   const t = useTranslations("FirmOverview");
@@ -22,97 +25,9 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
   const company = data?.data as SinglePropFirm;
 
-  // Company data stored in one object (kept dynamic as requested)
-  //   const company = {
-  //     brokers: [
-  //       { name: "ACG Markets", icon: defaultLogo },
-  //       { name: "XM Broker", icon: defaultLogo },
-  //       { name: "Exness", icon: defaultLogo },
-  //     ],
-
-  //     paymentMethods: [
-  //       { name: "Apple Pay", icon: defaultLogo },
-  //       { name: "Crypto", icon: defaultLogo },
-  //       { name: "credit/debit card", icon: defaultLogo },
-  //       { name: "Google pay", icon: defaultLogo },
-  //       { name: "Neteller", icon: defaultLogo },
-  //       { name: "Paypal", icon: defaultLogo },
-  //       { name: "Skrill", icon: defaultLogo },
-  //     ],
-
-  //     platforms: [
-  //       { name: "cTrader", icon: defaultLogo },
-  //       { name: "DXTrade", icon: defaultLogo },
-  //       { name: "MT5", icon: defaultLogo },
-  //       { name: "TradeLocker", icon: defaultLogo },
-  //     ],
-
-  //     payoutMethods: [
-  //       { name: "Crypto", icon: defaultLogo },
-  //       { name: "credit/debit card", icon: defaultLogo },
-  //       { name: "Skrill", icon: defaultLogo },
-  //     ],
-  //     instruments: [{ name: "CFD" }],
-  //     assets: ["FX", "Metals", "Indices", "Energy"].map((item) => ({
-  //       name: item,
-  //     })),
-  //     assetsData: [
-  //       {
-  //         Assets: "FX",
-  //         Instant: "n/a",
-  //         "1-Step": "1:30",
-  //         "2-Steps": "1:100",
-  //         "3-Steps": "1:50",
-  //       },
-  //       {
-  //         Assets: "FX",
-  //         Instant: "n/a",
-  //         "1-Step": "1:30",
-  //         "2-Steps": "1:100",
-  //         "3-Steps": "1:50",
-  //       },
-  //       {
-  //         Assets: "FX",
-  //         Instant: "n/a",
-  //         "1-Step": "1:30",
-  //         "2-Steps": "1:100",
-  //         "3-Steps": "1:50",
-  //       },
-  //       {
-  //         Assets: "FX",
-  //         Instant: "n/a",
-  //         "1-Step": "1:30",
-  //         "2-Steps": "1:100",
-  //         "3-Steps": "1:50",
-  //       },
-  //     ],
-  //     commissions: [
-  //       { asset: "FX", raw: "$5", standard: "$0" },
-  //       { asset: "Metals", raw: "$5", standard: "$0" },
-  //       { asset: "Indices", raw: null, standard: null },
-  //       { asset: "Energy", raw: "No Commissions", standard: null },
-  //     ],
-  //     consistencyRules: [
-  //       {
-  //         description:
-  //           "The on-demand payout option includes a 40% consistency rule requirement and a minimum of 2% gross profit.",
-  //       },
-  //     ],
-  //     firmRules: [
-  //       {
-  //         type: "Inactivity Rule",
-  //         points: [
-  //           "All accounts will be deactivated after 30 days of inactivity.",
-  //           "To avoid deactivation, log in and maintain an active connection.",
-  //           "Once deactivated, accounts cannot be restored.",
-  //         ],
-  //       },
-  //       {
-  //         type: "All or Nothing",
-  //         points: ["All or nothing practices are prohibited."],
-  //       },
-  //     ],
-  //   };
+  const SecTitle = ({ children }: { children: React.ReactNode }) => {
+    return <h2 className="font-bold text-xs md:text-2xl">{children}</h2>;
+  };
 
   return (
     <div>
@@ -128,27 +43,18 @@ export default function FirmOverview({ slug }: { slug: string }) {
         <div className="flex-1 space-y-6">
           {/* Firm Overview */}
           <section id="firm-overview" className="space-y-6 scroll-mt-[270px]">
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.firmOverview")}
-            </div>
-
+            <SecTitle>{t("sections.firmOverview")}</SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-sm font-medium mb-3">
-                  {t("labels.broker")}
-                </h3>
+                <SecTitle>{t("labels.broker")}</SecTitle>
                 <BadgeList items={company?.brokers} />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
-                  {t("labels.platform")}
-                </h3>
+                <SecTitle>{t("labels.platform")}</SecTitle>
                 <BadgeList items={company?.platforms} />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
-                  {t("labels.paymentMethods")}
-                </h3>
+                <SecTitle>{t("labels.paymentMethods")}</SecTitle>
                 <BadgeList items={company?.paymentMethods} />
               </div>
               <div>
@@ -167,14 +73,12 @@ export default function FirmOverview({ slug }: { slug: string }) {
             id="instruments-and-assets"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.instrumentsAndAssets")}
-            </div>
+            <SecTitle>{t("sections.instrumentsAndAssets")}</SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h2 className="text-sm font-medium mb-3">
                   {t("labels.instruments")}
-                </h3>
+                </h2>
                 <BadgeList
                   items={company?.typeOfInstruments?.map((instrument) => ({
                     title: instrument,
@@ -182,10 +86,14 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h2 className="text-sm font-medium mb-3">
                   {t("labels.assets")}
-                </h3>
-                {/* <BadgeList items={company.assets} /> */}
+                </h2>
+                <BadgeList
+                  items={(company?.leverages || []).map((leverage) => ({
+                    title: leverage.assets,
+                  }))}
+                />
               </div>
             </div>
           </section>
@@ -197,29 +105,39 @@ export default function FirmOverview({ slug }: { slug: string }) {
             id="leverage"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.leverage")}
-            </div>
+            <SecTitle>{t("sections.leverage")}</SecTitle>
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("tableHeaders.assets")}</TableHead>
-                  <TableHead>{t("tableHeaders.instant")}</TableHead>
+                  <TableHead>{t("tableHeaders.INSTANT")}</TableHead>
                   <TableHead>{t("tableHeaders.oneStep")}</TableHead>
                   <TableHead>{t("tableHeaders.twoSteps")}</TableHead>
                   <TableHead>{t("tableHeaders.threeSteps")}</TableHead>
+                  <TableHead>{t("tableHeaders.fourSteps")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody colSpan={5}>
-                {/* {company?.assetsData.map((item, index) => (
+                {company?.leverages.map((item, index) => (
                   <TableRow key={index}>
-                    <TableCell>{item.Assets}</TableCell>
-                    <TableCell>{item.Instant}</TableCell>
-                    <TableCell>{item["1-Step"]}</TableCell>
-                    <TableCell>{item["2-Steps"]}</TableCell>
-                    <TableCell>{item["3-Steps"]}</TableCell>
+                    <TableCell>{item.assets}</TableCell>
+                    <TableCell>
+                      {item.instantMin}-{item.instantLimit}
+                    </TableCell>
+                    <TableCell>
+                      {item.step1Min}-{item.step1Limit}
+                    </TableCell>
+                    <TableCell>
+                      {item.step2Min}-{item.step2Limit}
+                    </TableCell>
+                    <TableCell>
+                      {item.step3Min}-{item.step3Limit}
+                    </TableCell>
+                    <TableCell>
+                      {item.step4Min}-{item.step4Limit}
+                    </TableCell>
                   </TableRow>
-                ))} */}
+                ))}
               </TableBody>
             </Table>
           </section>
@@ -228,27 +146,16 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
           {/* Commissions */}
           <section id="commissions" className="space-y-6 scroll-mt-[270px]">
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.commissions")}
-            </div>
+            <SecTitle>{t("sections.commissions")}</SecTitle>
             <div className="grid grid-cols-2 gap-5">
-              {company?.commissions.map((item, idx) => {
-                const commissionArray = [];
-                if (item.raw)
-                  commissionArray.push(
-                    `${t("commissionTypes.raw")}: ${item.raw}`
-                  );
-                if (item.standard)
-                  commissionArray.push(
-                    `${t("commissionTypes.standard")}: ${item.standard}`
-                  );
+              {company?.leverages.map((item, idx) => {
                 return (
                   <div
                     key={idx}
                     className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
                   >
-                    <h4 className="text-foreground/80">{item.asset}</h4>
-                    <p>{commissionArray.join(" | ")}</p>
+                    <h4 className="text-foreground/80">{item.assets}</h4>
+                    <p>{item.commission || "-"}</p>
                   </div>
                 );
               })}
@@ -262,37 +169,77 @@ export default function FirmOverview({ slug }: { slug: string }) {
             id="consistency-rules"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.consistencyRules")}
-            </div>
-            <div className="text-sm md:text-base">
-              {company?.firmRules.map((item, idx) => (
-                <p key={idx}>{item.description}</p>
-              ))}
-            </div>
+            <SecTitle>{t("sections.consistencyRules")}</SecTitle>
+            {company?.firmRules && (
+              <div className="text-sm md:text-base">
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: company?.firmRules,
+                  }}
+                ></div>
+              </div>
+            )}
           </section>
 
           <Separator />
 
           {/* Firm Rules */}
           <section id="firm-rules" className="space-y-6 scroll-mt-[270px]">
-            <div className="font-bold text-lg md:text-xl">
-              {t("sections.firmRules")}
-            </div>
-            <div className="text-sm md:text-base space-y-5">
-              {company?.firmRules.map((item, idx) => (
-                <div className="space-y-3" key={idx}>
-                  <p>{item.type}</p>
-                  <ul className="space-y-1">
-                    {item.points.map((p: string, i: number) => (
-                      <div key={i} className="flex gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2"></div>
-                        <li className="desc">{p}</li>
+            <SecTitle>{t("sections.firmRules")}</SecTitle>
+            {company?.firmRules && (
+              <div className="text-sm md:text-base">
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: company?.firmRules,
+                  }}
+                ></div>
+              </div>
+            )}
+          </section>
+
+          {/* Payout Policy */}
+          <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.payoutPolicy")}</SecTitle>
+            {company?.payoutPolicy && (
+              <div className="text-sm md:text-base">
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: company?.payoutPolicy,
+                  }}
+                ></div>
+              </div>
+            )}
+          </section>
+          {/* //restricted Countries  */}
+          <section
+            id="restricted-countries"
+            className="space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.restrictedCountries")}</SecTitle>
+            <div className="flex flex-wrap gap-1 z-10">
+              {(company?.restrictedCountries || [])
+                .map((item) =>
+                  countries.find((country) => country.country === item)
+                )
+                .filter((item) => item !== undefined)
+                .map((item) => (
+                  <div
+                    key={item.country}
+                    className="flex items-center gap-1 bg-muted px-2 py-1.5 rounded text-xs"
+                  >
+                    {item.flag && (
+                      <div className="w-6 h-4 relative overflow-hidden">
+                        <Image
+                          src={item.flag}
+                          alt={item.country}
+                          width={24}
+                          height={16}
+                          className="object-cover"
+                        />
                       </div>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                    )}
+                  </div>
+                ))}
             </div>
           </section>
         </div>

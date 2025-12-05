@@ -6,6 +6,8 @@ import { TMeta } from "@/types";
 import { PropFirm_T } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
 import FirmRow from "./FirmRow";
+import { useAppSelector } from "@/redux/store";
+import { useCurrentUser } from "@/redux/authSlice";
 
 export default function FirmTable({
   firms = [],
@@ -19,7 +21,7 @@ export default function FirmTable({
   isLoading: boolean;
 }) {
   const t = useTranslations("Firms");
-
+  const user = useAppSelector(useCurrentUser);
   const headers = [
     { label: t("firm"), field: "title" },
     { label: t("country"), field: "country" },
@@ -28,6 +30,9 @@ export default function FirmTable({
     { label: t("platforms"), field: "platforms" },
     { label: t("maxAllocation"), field: "maxAllocation" },
     { label: t("discount"), field: "discount" },
+    ...(user?.role === "SUPER_ADMIN"
+      ? [{ label: "Action", field: "action", hideSort: true }]
+      : []),
   ];
 
   if (isLoading)

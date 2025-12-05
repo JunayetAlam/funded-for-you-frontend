@@ -3,213 +3,448 @@
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { FirmType_T, FirmTypeEnum } from "@/schema/firms.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { FirmTypeEnum, StepsEnum } from "@/schema/firms.schema";
+import { FieldValues } from "react-hook-form";
+import CustomForm from "../Forms/CustomForm";
+import CustomInput from "../Forms/CustomInput";
+import { countries } from "@/data";
+import CustomComboBoxMultiple from "../Forms/CustomComboBoxMultiple";
+import { useState } from "react";
+import { Toggle } from "../ui/toggle";
+import CustomSelect from "../Forms/CustomSelect";
+import { useGetAllPaymentMethodQuery } from "@/redux/api/paymentMethodApi";
+import { useGetAllPlatformQuery } from "@/redux/api/platformApi";
+import { useGetBrokersQuery } from "@/redux/api/brokerApi";
+import { Broker } from "@/types/broker.type";
+import { Platform } from "@/types";
+import { PaymentMethod } from "@/types/payment-method";
+import RichTextEditor from "../Forms/RichTextEditor";
+import Leverages from "./Leverages";
+import { Leverage } from "@/types/firm.types";
+import useIsFutures from "@/hooks/useIsFutures";
+import BMImageUpload from "../Overview/BrokerManagement/BMImageUpload";
+import { useCreateFirmMutation } from "@/redux/api/firms.api";
 import { toast } from "sonner";
-import { z } from "zod";
-import { AddEditBrokerDialog } from "./AddBrokerDialog";
-import { AddEditPaymentMethodDialog } from "./AddEditPaymentMethodDialog";
-import { AddEditPayoutMethodDialog } from "./AddEditPayoutMethodDialog";
-import { AddEditPlatformDialog } from "./AddEditPlatformDialog";
+import { handleRTKMutation } from "@/utils/handleRTKMutation";
 
-// --- Zod schema ---
-const LeverageSchema = z.array(
-  z.object({
-    asset: z.string().min(1, "Asset is required"),
-    instantLeverage: z.number().optional(),
-    firstStepLeverage: z.number().optional(),
-    secondStepLeverage: z.number().optional(),
-    thirdStepLeverage: z.number().optional(),
-  })
-);
+const programTypes = [
+  { name: "1 Step", value: "STEP1" },
+  { name: "2 Step", value: "STEP2" },
+  { name: "3 Step", value: "STEP3" },
+  { name: "4 Step", value: "STEP4" },
+  { name: "Instant", value: "INSTANT" },
+];
 
-const stringArray = (fieldName: string) =>
-  z.array(z.object({ id: z.uuid(), title: z.string().min(1) }));
+const drawDowns = [
+  { name: "Balance Based", value: "Balance Based" },
+  { name: "Equity Based", value: "Equity Based" },
+  { name: "Trailing EOD", value: "Trailing EOD" },
+  { name: "Trailing Intraday", value: "Trailing Intraday" },
+  { name: "Smart DD", value: "Smart DD" },
+];
 
-const createFirmSchema = z.object({
-  firmType: z.enum(FirmTypeEnum),
-  title: z.string().min(1, "Title is required"),
-  yearsInOperation: z.number().min(0, "Years in operation must be ≥ 0"),
-  brokers: stringArray("Broker"),
-  platforms: stringArray("Platform"),
-  leverage: LeverageSchema.optional(),
-  paymentMethods: stringArray("Payment method"),
-  // Added payoutMethods to schema since there's a dedicated component,
-  // otherwise, the setValue will fail or be meaningless for form submission.
-  payoutMethods: stringArray("Payout method"),
-});
+const otherFeatures = [
+  { name: "Expert Advisor", value: "Expert Advisor" },
+  { name: "News Trading", value: "News Trading" },
+  { name: "Overnight Holding", value: "Overnight Holding" },
+  { name: "Weekend Holding", value: "Weekend Holding" },
+  { name: "Swap Free Account", value: "Swap Free Account" },
+  { name: "Trade Copying", value: "Trade Copying" },
+];
 
-type FormValues = z.infer<typeof createFirmSchema>;
+const propFirmInstrumentTypes = [
+  { name: "Forex", value: "Forex" },
+  { name: "CFD", value: "CFD" },
+  { name: "Stocks", value: "Stocks" },
+  { name: "Futures", value: "Futures" },
+  { name: "Options", value: "Options" },
+  { name: "Cryptocurrencies", value: "Cryptocurrencies" },
+];
 
-export const AddFirmDialog = ({ firmType }: { firmType: FirmType_T }) => {
-  const {
-    control,
-    handleSubmit,
-    reset,
-    register,
-    formState,
-    setValue,
-    watch,
-  } = // Added setValue
-    useForm<FormValues>({
-      resolver: zodResolver(createFirmSchema),
-      defaultValues: {
-        firmType: firmType,
-        title: "",
-        yearsInOperation: 0,
-        brokers: [],
-        platforms: [],
-        leverage: [],
-        paymentMethods: [],
-        payoutMethods: [], // Added default for new field
-      },
-    });
+export const defaultValues = {
+  logoUrl: "",
+  firmType: FirmTypeEnum.FOREX,
+  title: "",
+  yearsInOperation: 0,
+  dateEstablished: undefined,
+  ceo: "",
+  offerPercentage: undefined,
+  offerCode: "",
+  isPopular: "false",
+  affiliateLink: "",
+  maxAllocation: 0,
+  country: "",
 
-  const onSubmit = (data: FormValues) => {
-    toast("Firm created!", {
-      description: (
-        <pre className="bg-code text-code-foreground mt-2 w-[320px] overflow-x-auto rounded-md p-4">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    });
-    reset();
+  brokers: [],
+  platforms: [],
+  paymentMethods: [],
+  payoutMethods: [],
+  restrictedCountries: [],
+  countries: [],
+  typeOfInstruments: [],
+  drawDowns: [],
+  otherFeatures: [],
+  firmRules: "",
+  programTypes: [StepsEnum.STEP1],
+};
+
+export const AddFirmDialog = () => {
+  const [createFirm, { isLoading }] = useCreateFirmMutation();
+  const isFutures = useIsFutures();
+  const [leverages, setLeverages] = useState<Leverage[]>([]);
+  const { data: paymentMethods, isLoading: isLoadingPaymentMethods } =
+    useGetAllPaymentMethodQuery([{ name: "limit", value: 1000 }]);
+  const { data: platforms, isLoading: isLoadingPlatforms } =
+    useGetAllPlatformQuery([{ name: "limit", value: 1000 }]);
+  const { data: brokers, isLoading: isLoadingBrokers } = useGetBrokersQuery([
+    { name: "limit", value: 1000 },
+  ]);
+  const [showOffer, setShowOffer] = useState(false);
+  const handleSubmit = async (data: FieldValues) => {
+    const formData = {
+      firmType: isFutures ? "FUTURES" : "FOREX",
+      title: data.title,
+      yearsInOperation: Number(data.yearsInOperation),
+      dateEstablished: new Date(data.dateEstablished),
+      ceo: data.ceo,
+      hidden: false,
+      brokers: data.brokers,
+      platforms: data.platforms,
+      paymentMethods: data.paymentMethods,
+      payoutMethods: data.payoutMethods,
+      restrictedCountries: data.restrictedCountries,
+      countries: data.countries,
+      typeOfInstruments: data.typeOfInstruments,
+      drawDowns: data.drawDowns,
+      otherFeatures: data.otherFeatures,
+      firmRules: data.firmRules,
+      programTypes: data.programTypes,
+      affiliateLink: data.affiliateLink,
+      maxAllocation: Number(data.maxAllocation),
+      payoutPolicy: data.payoutPolicy,
+      consistencyRules: data.consistencyRules,
+      country: data.country,
+      isPopular: data.isPopular === "true" ? true : false,
+      leverages: leverages.map((item) => ({
+        assets: item.assets,
+        commission: item.commission,
+        step1Min: Number(item.step1Min),
+        step1Limit: Number(item.step1Limit),
+        step2Min: Number(item.step2Min),
+        step2Limit: Number(item.step2Limit),
+        step3Min: Number(item.step3Min),
+        step3Limit: Number(item.step3Limit),
+        step4Min: Number(item.step4Min),
+        step4Limit: Number(item.step4Limit),
+        instantMin: Number(item.instantMin),
+        instantLimit: Number(item.instantLimit),
+      })),
+      ...(showOffer && {
+        offerPercentage: Number(data.offerPercentage) || 0,
+        offerCode: data.offerCode || "",
+      }),
+    };
+    const sendingData = new FormData();
+    sendingData.append("data", JSON.stringify(formData));
+    sendingData.append("logo", data.logoUrl);
+    console.log(data.logoUrl);
+    await handleRTKMutation(createFirm(sendingData));
   };
 
-  // Type for the data expected from the dialogs (array of strings)
-
+  const allBrokers: Broker[] = brokers?.data.brokers || [];
+  const allPlatforms: Platform[] = platforms?.data.platforms || [];
+  const allPaymentMethods: PaymentMethod[] = paymentMethods?.data || [];
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button>Add new Firm</Button>
       </DialogTrigger>
-      <DialogContent className="min-w-[90vw] max-w-2xl">
+      <DialogContent className=" container! h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add New Firm</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 p-2">
-          {/* Title */}
-          <div className="grid gap-1">
-            <Label htmlFor="title">Title</Label>
-            <Input {...register("title")} id="title" placeholder="Firm title" />
-            {formState.errors.title && (
-              <p className="text-red-600 text-sm">
-                {formState.errors.title.message}
-              </p>
-            )}
+        <CustomForm
+          onSubmit={handleSubmit}
+          defaultValues={defaultValues}
+          className="space-y-6 py-4"
+        >
+          {/* Basic Information Section */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Basic Information
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <BMImageUpload />
+              </div>
+              <CustomInput
+                type="text"
+                label="Firm Title"
+                name="title"
+                fieldClassName="h-11"
+                placeholder="Enter firm title"
+                required
+              />
+              <CustomSelect
+                name="isPopular"
+                label="Mark as Popular"
+                placeholder="Select status"
+                options={[
+                  { value: "true", label: "Yes" },
+                  { value: "false", label: "No" },
+                ]}
+              />
+              <CustomInput
+                type="text"
+                label="CEO"
+                name="ceo"
+                fieldClassName="h-11"
+                placeholder="Enter CEO name"
+                required
+              />
+              <CustomInput
+                type="number"
+                label="Years in Operation"
+                name="yearsInOperation"
+                fieldClassName="h-11"
+                placeholder="Enter years"
+                required
+              />
+              <CustomInput
+                type="date"
+                label="Date Established"
+                name="dateEstablished"
+                fieldClassName="h-11"
+                placeholder="Select date"
+                required
+              />
+              <CustomComboBoxMultiple
+                name="country"
+                mode="single"
+                label="Primary Country"
+                placeholder="Select country"
+                options={countries.map((country) => ({
+                  value: country.country,
+                  name: country.country,
+                  image: country?.flag,
+                }))}
+                required
+              />
+            </div>
           </div>
 
-          {/* Years */}
-          <div className="grid gap-1">
-            <Label htmlFor="yearsInOperation">Years in Operation</Label>
-            <Input
-              {...register("yearsInOperation", { valueAsNumber: true })}
-              id="yearsInOperation"
-              type="number"
+          {/* Financial Information Section */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Financial Details
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CustomInput
+                type="number"
+                label="Max Allocation"
+                name="maxAllocation"
+                fieldClassName="h-11"
+                placeholder="Enter max allocation"
+                required
+              />
+              <CustomInput
+                type="text"
+                label="Affiliate Link"
+                name="affiliateLink"
+                fieldClassName="h-11"
+                placeholder="Enter affiliate link"
+                required
+              />
+              <div className="md:col-span-2 space-y-3">
+                <Toggle
+                  pressed={showOffer}
+                  onPressedChange={setShowOffer}
+                  variant="outline"
+                  className="w-full justify-center"
+                >
+                  {showOffer ? "Hide Offer Details" : "Add Promotional Offer"}
+                </Toggle>
+                {showOffer && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/20 rounded-lg">
+                    <CustomInput
+                      type="number"
+                      label="Offer Percentage"
+                      name="offerPercentage"
+                      fieldClassName="h-11"
+                      placeholder="e.g., 10"
+                      required
+                    />
+                    <CustomInput
+                      type="text"
+                      label="Offer Code"
+                      name="offerCode"
+                      fieldClassName="h-11"
+                      placeholder="e.g., SAVE10"
+                      required
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Trading Configuration Section */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Trading Configuration
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CustomComboBoxMultiple
+                name="programTypes"
+                label="Program Types"
+                placeholder="Select program types"
+                options={programTypes}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="propFirmInstrumentTypes"
+                label="Instruments Available"
+                placeholder="Select instruments"
+                options={propFirmInstrumentTypes}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="platforms"
+                isLoading={isLoadingPlatforms}
+                label="Trading Platforms"
+                placeholder="Select platforms"
+                options={allPlatforms.map((platform) => ({
+                  value: platform.id,
+                  image: platform.logoUrl,
+                  name: platform.title,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="brokers"
+                isLoading={isLoadingBrokers}
+                label="Brokers"
+                placeholder="Select brokers"
+                options={allBrokers.map((broker) => ({
+                  value: broker.id,
+                  image: broker.logoUrl,
+                  name: broker.title,
+                }))}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Payment & Geographic Section */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Payment & Geographic Coverage
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CustomComboBoxMultiple
+                name="paymentMethods"
+                isLoading={isLoadingPaymentMethods}
+                label="Payment Methods"
+                placeholder="Select payment methods"
+                options={allPaymentMethods.map((paymentMethod) => ({
+                  value: paymentMethod.id,
+                  name: paymentMethod.title,
+                  image: paymentMethod.logoUrl,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="payoutMethods"
+                isLoading={isLoadingPaymentMethods}
+                label="Payout Methods"
+                placeholder="Select payout methods"
+                options={allPaymentMethods.map((payoutMethod) => ({
+                  value: payoutMethod.id,
+                  name: payoutMethod.title,
+                  image: payoutMethod.logoUrl,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="drawDowns"
+                label="Drawdowns"
+                placeholder="Select drawdowns"
+                options={drawDowns.map((drawDown) => ({
+                  value: drawDown.value,
+                  name: drawDown.name,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="otherFeatures"
+                label="Other Features"
+                placeholder="Select other features"
+                options={otherFeatures.map((otherFeature) => ({
+                  value: otherFeature.value,
+                  name: otherFeature.name,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="countries"
+                label="Available Countries"
+                placeholder="Select countries"
+                options={countries.map((country) => ({
+                  value: country.country,
+                  name: country.country,
+                  image: country?.flag,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="restrictedCountries"
+                label="Restricted Countries"
+                placeholder="Select restricted countries"
+                options={countries.map((country) => ({
+                  value: country.country,
+                  name: country.country,
+                  image: country?.flag,
+                }))}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Leverages Section */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Leverage Configuration
+            </h3>
+            <Leverages leverages={leverages} setLeverages={setLeverages} />
+          </div>
+
+          {/* Policies & Rules Section */}
+          <div className="space-y-4 grid grid-cols-1">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              Policies & Rules
+            </h3>
+            <RichTextEditor name="firmRules" label="Firm Rules" required />
+            <RichTextEditor
+              name="payoutPolicy"
+              label="Payout Policy"
+              required
             />
-            {formState.errors.yearsInOperation && (
-              <p className="text-red-600 text-sm">
-                {formState.errors.yearsInOperation.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <AddEditBrokerDialog
-              onSelect={(newBrokers) => {
-                const prev = watch("brokers") || [];
-                setValue("brokers", [...prev, newBrokers], {
-                  shouldValidate: true,
-                });
-              }}
+            <RichTextEditor
+              name="consistencyRules"
+              label="Consistency Rules"
+              required
             />
-
-            {watch("brokers") && watch("brokers").length > 0 && (
-              <ul className="mt-2 list-disc list-inside">
-                {watch("brokers").map((broker, index) => (
-                  <li key={index}>{broker.title}</li>
-                ))}
-              </ul>
-            )}
           </div>
 
-          <div>
-            <AddEditPlatformDialog
-              onSelect={(newPlatforms) => {
-                const prev = watch("platforms") || [];
-                setValue("platforms", [...prev, newPlatforms], {
-                  shouldValidate: true,
-                });
-              }}
-            />
-
-            {watch("platforms") && watch("platforms").length > 0 && (
-              <ul className="mt-2 list-disc list-inside">
-                {watch("platforms").map((platform, index) => (
-                  <li key={index}>{platform.title}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div>
-            <AddEditPaymentMethodDialog
-              onSelect={(newMethods) => {
-                const prev = watch("paymentMethods") || [];
-                setValue("paymentMethods", [...prev, newMethods], {
-                  shouldValidate: true,
-                });
-              }}
-            />
-
-            {watch("paymentMethods") && watch("paymentMethods").length > 0 && (
-              <ul className="mt-2 list-disc list-inside">
-                {watch("paymentMethods").map((method, index) => (
-                  <li key={index}>{method.title}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div>
-            <AddEditPayoutMethodDialog
-              onSelect={(newPayouts) => {
-                const prev = watch("payoutMethods") || [];
-                setValue("payoutMethods", [...prev, newPayouts], {
-                  shouldValidate: true,
-                });
-              }}
-            />
-            {watch("payoutMethods") && watch("payoutMethods").length > 0 && (
-              <ul className="mt-2 list-disc list-inside">
-                {watch("payoutMethods").map((payout, index) => (
-                  <li key={index}>{payout.title}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div></div>
-
-          <DialogFooter className="grid grid-cols-2 mt-3">
-            <DialogClose asChild>
-              <Button className="w-full" variant="outline">
-                Cancel
-              </Button>
-            </DialogClose>
-            <Button type="submit">Save Firm</Button>
-          </DialogFooter>
-        </form>
+          <Button disabled={isLoading} type="submit" className="w-full h-11">
+            {isLoading ? "Creating Firm..." : "Create Firm"}
+          </Button>
+        </CustomForm>
       </DialogContent>
     </Dialog>
   );

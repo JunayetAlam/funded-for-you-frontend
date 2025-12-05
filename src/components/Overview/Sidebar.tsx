@@ -9,6 +9,7 @@ import {
   CreditCard,
   Settings,
   Layers,
+  Handshake,
 } from "lucide-react";
 import { useAppDispatch } from "@/redux/store";
 import { logout } from "@/redux/authSlice";
@@ -43,7 +44,7 @@ const navigation = [
   {
     label: "Manage Broker",
     route: "/overview/broker-management",
-    icon: Layers,
+    icon: Handshake,
     roles: ["SUPER_ADMIN"],
   },
 

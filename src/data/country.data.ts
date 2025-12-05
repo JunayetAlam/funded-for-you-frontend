@@ -1483,6 +1483,9 @@ export const countries = [
 export const countryData = (code: string) => {
   return countries.find((item) => item.code === code);
 };
+export const countryDataByCountry = (country: string) => {
+  return countries.find((item) => item.country === country);
+};
 export const countriesByCode = (codes: string[]) => {
   return countries.filter((item) => codes.includes(item.code));
 };

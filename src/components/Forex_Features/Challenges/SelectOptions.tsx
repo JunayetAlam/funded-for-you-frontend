@@ -60,7 +60,6 @@ export default function SelectOptions({
       router
     );
   };
-  console.log(range);
   const showingText = isCustom
     ? `${custom?.identifier || "$"}${formatCurrencyShort(range[0], false)} - ${
         custom?.identifier || "$"
@@ -70,7 +69,6 @@ export default function SelectOptions({
     : categories.length === 1
     ? options.find((item) => item.value === categories[0])?.name
     : text("multiple");
-  console.log(showingText);
   const usableCols = cols
     ? cols
     : options.length < 6

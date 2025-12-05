@@ -129,7 +129,6 @@ export default function SpreadTable() {
   const sort = searchParams.get("sort") || "";
   const sortSymbolId = sort[0] === "-" ? sort.slice(1) : sort;
   const sortBy = sort[0] === "-" ? "desc" : "asc";
-  console.log(sortSymbolId, sortBy, spreadData);
   const sortedData = sort
     ? [...spreadData].sort((a, b) => {
         const aData = a.spreadSymbolValues.find(

@@ -166,19 +166,39 @@ export default function EditChallengeModal({
                 Profit Target (%)
               </label>
 
-              <input
-                type="number"
-                value={profitInput}
-                onChange={(e) =>
-                  setProfitInput(
-                    e.target.value === "" ? "" : Number(e.target.value)
-                  )
-                }
-                onKeyDown={handleProfitKeyDown}
-                placeholder="Type a number and press Enter"
-                className="w-full border rounded-3xl border-chart-1 px-3 py-2"
-              />
+              {/* Input + Add Button */}
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  value={profitInput}
+                  onChange={(e) =>
+                    setProfitInput(
+                      e.target.value === "" ? "" : Number(e.target.value)
+                    )
+                  }
+                  onKeyDown={handleProfitKeyDown}
+                  placeholder="Type a number"
+                  className="w-full border rounded-3xl border-chart-1 px-3 py-2"
+                />
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (profitInput !== "" && !isNaN(profitInput)) {
+                      setValue("profitTarget", [
+                        ...getValues("profitTarget"),
+                        profitInput,
+                      ]);
+                      setProfitInput("");
+                    }
+                  }}
+                  className="bg-primary1 text-foreground px-4 rounded-3xl"
+                >
+                  Add
+                </button>
+              </div>
+
+              {/* Display Tags */}
               <div className="mt-2 flex flex-wrap gap-2">
                 {watch("profitTarget")?.map((pt: number, idx: number) => (
                   <span
@@ -192,7 +212,7 @@ export default function EditChallengeModal({
                         setValue(
                           "profitTarget",
                           getValues("profitTarget").filter(
-                            (_pt: any, i: number) => i !== idx
+                            (_: any, i: number) => i !== idx
                           )
                         )
                       }

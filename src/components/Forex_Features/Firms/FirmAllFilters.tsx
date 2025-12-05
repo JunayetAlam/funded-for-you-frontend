@@ -68,7 +68,6 @@ export default function FirmAllFilters() {
   const paymentMethodsMeta = dataRaw?.data?.meta || {};
 
   const platforms = dataRawPlatforms?.data?.platforms || [];
-  console.log(dataRawPlatforms);
   const platformsMeta = dataRawPlatforms?.data?.meta || {};
 
   const countryList = [

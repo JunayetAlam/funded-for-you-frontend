@@ -28,6 +28,8 @@ import { TbTagFilled } from "react-icons/tb";
 import DeleteOfferModal from "./DeleteOfferModal";
 import EditOfferModal from "./EditOfferModal";
 import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
+import { Link } from "@/i18n/navigation";
+import useIsFutures from "@/hooks/useIsFutures";
 
 export default function SingleOffer({
   onlyShowMatch,
@@ -38,7 +40,6 @@ export default function SingleOffer({
   hideBlackHoles?: boolean;
   data: FirmWithOffers;
 }) {
-  console.log("hello", data);
   const offer = data?.offers ?? [];
   const companyData = {
     id: data.id,
@@ -55,6 +56,8 @@ export default function SingleOffer({
   const [editModalOpen, setEditModalOpen] = useState(false);
   const currUser = useAppSelector((state) => state.auth.user);
   const isAdmin = currUser ? currUser.role !== UserRole.USER : false;
+
+  if (!offerFirstData) return null;
 
   return (
     <Card
@@ -162,6 +165,7 @@ const OfferCard = ({
   onEdit?: () => void;
   onDelete?: () => void;
 }) => {
+  const isFutures = useIsFutures();
   const isArabic = useIsArabic();
   const { isCopied, copyToClipboard } = useCopyToClipboard({
     successMessage: t("codeCopied") || "Code copied to clipboard!",
@@ -193,21 +197,26 @@ const OfferCard = ({
   );
 
   const companyDataUi = (
-    <div className="flex items-center gap-1.5 md:gap-2.5">
-      <div className="bg-primary3 max-w-max p-1.5 md:p-2.5 rounded-full">
-        <div className="w-4 md:w-7 xl:w-9 aspect-square relative">
+    <Link
+      href={`${isFutures ? "/futures/" : "/"}firms/${
+        companyData.slug
+      }/exclusive-offers`}
+      className="flex items-center gap-2"
+    >
+      <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border">
+        <div className="w-8 xl:w-12 aspect-square relative">
           <Image
-            src={companyData?.logoUrl || defaultCompanyImg}
-            alt={t("companyImageAlt")}
+            src={companyData.logoUrl}
+            alt="image"
             fill
             className="object-cover"
           />
         </div>
       </div>
-      <h2 className="text-[12px] sm:text-sm md:text-base xl:text-lg font-semibold">
-        {companyData?.title}
+      <h2 className="text-base md:text-lg xl:text-xl font-semibold">
+        {companyData.title}
       </h2>
-    </div>
+    </Link>
   );
 
   return (

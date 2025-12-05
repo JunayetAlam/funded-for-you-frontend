@@ -45,10 +45,10 @@ export default function BMImageUpload({ logoUrl }: { logoUrl?: string }) {
       <Label className="text-sm font-medium">Logo</Label>
       <div className="space-y-3">
         {imagePreview ? (
-          <div className="relative">
+          <div className="relative w-max">
             <div
               onClick={handleImageClick}
-              className="relative w-full h-32 border-2 border-dashed border-foreground/70 rounded-lg overflow-hidden bg-foreground/10 cursor-pointer"
+              className="relative w-32 h-32 border-2 border-dashed border-primary/70 rounded-full overflow-hidden bg-foreground/10 cursor-pointer"
             >
               <Image
                 src={imagePreview}
@@ -71,14 +71,11 @@ export default function BMImageUpload({ logoUrl }: { logoUrl?: string }) {
           <button
             type="button"
             onClick={handleImageClick}
-            className="w-full h-32 border-2 border-dashed border-foreground/70 rounded-lg hover:border-foreground/70 transition-colors flex flex-col items-center justify-center gap-2"
+            className="w-32 rounded-full h-32 border-2 border-dashed border-primary/70 hover:border-foreground/70 transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer"
           >
-            <Upload className="h-8 w-8 text-foreground/70" />
-            <span className="text-sm text-foreground/70">
+            <Upload className="h-6 w-6 text-foreground/70" />
+            <span className="text-xs  text-foreground/70 px-3">
               Click to upload logo
-            </span>
-            <span className="text-xs text-foreground/70">
-              PNG, JPG, SVG up to 5MB
             </span>
           </button>
         )}

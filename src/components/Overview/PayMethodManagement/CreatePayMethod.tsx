@@ -34,7 +34,6 @@ export default function CreatePayMethod() {
       toast.error("Please fill all the fields");
       return;
     }
-    console.log(data);
     const toastId = toast.loading("Creating payment method...");
     try {
       const formData = new FormData();

@@ -42,7 +42,6 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
       { name: "limit", value: 10 },
       { name: "searchTerm", value: searchTerm2 },
     ]);
-  console.log(platformsData);
   const [createSpread, { isLoading: creating }] = useCreateSpreadMutation();
 
   const firmOptions = (firmsData?.firms || []).map((f: any) => ({

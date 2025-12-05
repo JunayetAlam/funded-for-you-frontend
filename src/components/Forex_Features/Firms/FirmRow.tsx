@@ -2,16 +2,20 @@ import DiscountCard from "@/components/Global/DiscountCard";
 import GaugeMeter from "@/components/Global/Icons/GaugeMeter";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { countryData } from "@/data";
+import { countryData, countryDataByCountry } from "@/data";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { PropFirm_T } from "@/types/firm.types";
 import Image from "next/image";
 import FirmCell from "./FirmCell";
 import PlatformCell from "./PlatformCell";
+import { EditFirmDialog } from "@/components/FirmDetails/EditFirmDialog";
+import { useAppSelector } from "@/redux/store";
+import { useCurrentUser } from "@/redux/authSlice";
 
 export default function FirmRow({ company }: { company: PropFirm_T }) {
-  const country = countryData(company.country);
-  console.log(company.offers);
+  const user = useAppSelector(useCurrentUser);
+  const country =
+    countryDataByCountry(company.country) || countryData(company.country);
   return (
     <TableRow>
       <FirmCell
@@ -66,6 +70,11 @@ export default function FirmRow({ company }: { company: PropFirm_T }) {
           <p className="text-center font-bold text-base">N/A</p>
         )}
       </TableCell>
+      {user?.role === "SUPER_ADMIN" && (
+        <TableCell>
+          <EditFirmDialog firmId={company.id} />
+        </TableCell>
+      )}
     </TableRow>
   );
 }

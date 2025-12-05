@@ -18,7 +18,6 @@ export default function TopOffer({ company }: { company: FirmWithOffers }) {
     // Cleanup correctly
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
   if (company.offers.length === 0) return null;
 
   return (

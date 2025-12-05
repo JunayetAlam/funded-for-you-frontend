@@ -589,7 +589,8 @@
       "leverage": "Leverage",
       "commissions": "Commissions",
       "consistencyRules": "Consistency Rules",
-      "firmRules": "Firm Rules"
+      "firmRules": "Firm Rules",
+      "restrictedCountries": "Restricted Countries"
     },
     "labels": {
       "broker": "Broker:",
@@ -601,10 +602,11 @@
     },
     "tableHeaders": {
       "assets": "Assets",
-      "INSTANT": "INSTANT",
+      "INSTANT": "Instant",
       "oneStep": "1-Step",
       "twoSteps": "2-Steps",
-      "threeSteps": "3-Steps"
+      "threeSteps": "3-Steps",
+      "fourSteps": "4-Steps"
     },
     "commissionTypes": {
       "raw": "Raw",

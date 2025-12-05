@@ -30,7 +30,6 @@ export default function PlatformManagement() {
   const { data, isLoading, error } = useGetAllPlatformQuery(query);
 
   const platforms: Platform[] = data?.data?.platforms || [];
-  console.log(platforms);
   return (
     <div>
       <div className="mb-8">

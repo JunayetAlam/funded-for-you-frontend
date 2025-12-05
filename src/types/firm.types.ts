@@ -1,4 +1,5 @@
 import { Offer } from "@/redux/api/offerApi";
+import { Platform } from "./platform.type";
 
 export interface PropFirm_T {
   id: string;
@@ -11,7 +12,7 @@ export interface PropFirm_T {
   yearsInOperation: number;
   offers: Offer[];
   brokers: Broker[];
-  platforms: any[];
+  platforms: Platform[];
   offerPercentage: any;
   offerCode: any;
   paymentMethods: PaymentMethod[];
@@ -56,19 +57,20 @@ export type SinglePropFirm = {
   dateEstablished: string;
   yearsInOperation: number;
   brokers: Broker[];
-  platforms: any[];
+  platforms: Platform[];
   payoutMethods: PayoutMethod[];
   offerPercentage: any;
   offerCode: any;
   typeOfInstruments: string[];
   countries: string[];
-  leverages: any[];
+  leverages: LeverageItem[];
   maxAllocation: number;
   country: string;
-  firmRules: any[];
+  firmRules: string;
   commissions: any[];
   instrumentType: any[];
-  privacyPolicy: string;
+  payoutPolicy: string;
+  consistencyRules: string;
   firmType: string;
   restrictedCountries: string[];
   spreads: any[];
@@ -76,4 +78,33 @@ export type SinglePropFirm = {
   assets: string[];
   paymentMethods: PaymentMethod[];
   offers: Offer[];
+};
+
+export type Leverage = {
+  assets: string;
+  step1Min: string;
+  step1Limit: string;
+  step2Min: string;
+  step2Limit: string;
+  step3Min: string;
+  step3Limit: string;
+  step4Min: string;
+  step4Limit: string;
+  instantMin: string;
+  instantLimit: string;
+  commission: string;
+};
+export type LeverageItem = {
+  assets: string;
+  step1Min: number;
+  step1Limit: number;
+  step2Min: number;
+  step2Limit: number;
+  step3Min: number;
+  step3Limit: number;
+  step4Min: number;
+  step4Limit: number;
+  instantMin: number;
+  instantLimit: number;
+  commission: number;
 };
