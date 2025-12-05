@@ -1,5 +1,6 @@
 "use client";
 import { Badge } from "@/components/ui/badge";
+import { countries } from "@/data";
 import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
 import { SinglePropFirm } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
@@ -15,8 +16,6 @@ import {
 } from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
 import SideAnnouncements from "./SideAnnouncements";
-import { countries } from "@/data";
-import { Title } from "@radix-ui/react-dialog";
 
 export default function FirmOverview({ slug }: { slug: string }) {
   const t = useTranslations("FirmOverview");
@@ -71,8 +70,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Instruments and Assets */}
           <section
             id="instruments-and-assets"
-            className="space-y-6 scroll-mt-[270px]"
-          >
+            className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.instrumentsAndAssets")}</SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -103,8 +101,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Leverage */}
           <section
             id="leverage"
-            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
-          >
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.leverage")}</SecTitle>
             <Table>
               <TableHeader>
@@ -152,8 +149,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 return (
                   <div
                     key={idx}
-                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
-                  >
+                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border">
                     <h4 className="text-foreground/80">{item.assets}</h4>
                     <p>{item.commission || "-"}</p>
                   </div>
@@ -167,16 +163,14 @@ export default function FirmOverview({ slug }: { slug: string }) {
           {/* Consistency Rules */}
           <section
             id="consistency-rules"
-            className="space-y-6 scroll-mt-[270px]"
-          >
+            className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.consistencyRules")}</SecTitle>
             {company?.firmRules && (
               <div className="text-sm md:text-base">
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.firmRules,
-                  }}
-                ></div>
+                  }}></div>
               </div>
             )}
           </section>
@@ -191,8 +185,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.firmRules,
-                  }}
-                ></div>
+                  }}></div>
               </div>
             )}
           </section>
@@ -205,16 +198,14 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.payoutPolicy,
-                  }}
-                ></div>
+                  }}></div>
               </div>
             )}
           </section>
           {/* //restricted Countries  */}
           <section
             id="restricted-countries"
-            className="space-y-6 scroll-mt-[270px]"
-          >
+            className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.restrictedCountries")}</SecTitle>
             <div className="flex flex-wrap gap-1 z-10">
               {(company?.restrictedCountries || [])
@@ -225,8 +216,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 .map((item) => (
                   <div
                     key={item.country}
-                    className="flex items-center gap-1 bg-muted px-2 py-1.5 rounded text-xs"
-                  >
+                    className="flex items-center gap-1 bg-muted px-2 py-1.5 rounded text-xs">
                     {item.flag && (
                       <div className="w-6 h-4 relative overflow-hidden">
                         <Image
@@ -258,8 +248,7 @@ function BadgeList({ items }: { items: { title: string; logoUrl?: any }[] }) {
         <Badge
           key={i}
           variant={"secondary"}
-          className="px-3 py-1 gap-2 bg-primary/15"
-        >
+          className="px-3 py-1 gap-2 bg-primary/15">
           {item.logoUrl && (
             <Image
               src={item.logoUrl}

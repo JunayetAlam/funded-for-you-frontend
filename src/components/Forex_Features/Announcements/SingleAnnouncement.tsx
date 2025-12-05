@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { useCurrentUser } from "@/redux/authSlice";
+import { useAppSelector } from "@/redux/store";
 import { Announcement_T } from "@/types/announcement.types";
 import { Calendar } from "lucide-react";
 import Link from "next/link";
@@ -15,6 +17,8 @@ export default function SingleAnnouncement({
   announcement: Announcement_T;
   smallVersion?: boolean;
 }) {
+  const user = useAppSelector(useCurrentUser);
+
   return (
     <Card className="w-full border-border relative">
       <CardHeader>
@@ -22,34 +26,35 @@ export default function SingleAnnouncement({
           {!smallVersion && (
             <div className="shrink-0">
               <img
-                src={announcement.thumbnailUrl}
-                alt={announcement.title}
+                src={announcement?.thumbnailUrl}
+                alt={announcement?.title}
                 className="w-full md:w-80 h-48 object-cover rounded-lg"
               />
             </div>
           )}
 
-          <div className="absolute top-2 right-2">
-            <AddEditAnnouncementDialog
-              firmId={announcement.firmId}
-              announcement={announcement}
-            />
-          </div>
+          {user?.role === "SUPER_ADMIN" && (
+            <div className="absolute top-2 right-2">
+              <AddEditAnnouncementDialog
+                firmId={announcement?.firmId}
+                announcement={announcement}
+              />
+            </div>
+          )}
 
           <div className="flex-1">
             <CardTitle
               className={cn(
                 "text-lg lg:text-2xl mb-4",
                 smallVersion && "text-base lg:text-lg"
-              )}
-            >
-              {announcement.title}
+              )}>
+              {announcement?.title}
             </CardTitle>
 
             {/* HTML CONTENT */}
             <div
               className="space-y-4 text-sm text-muted-foreground"
-              dangerouslySetInnerHTML={{ __html: announcement.description }}
+              dangerouslySetInnerHTML={{ __html: announcement?.description }}
             />
           </div>
         </div>
@@ -62,18 +67,16 @@ export default function SingleAnnouncement({
           className={cn(
             "flex sm:items-center justify-between flex-col sm:flex-row gap-3",
             smallVersion && "flex-col!"
-          )}
-        >
+          )}>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4" />
-            <span>{new Date(announcement.date).toLocaleDateString()}</span>
+            <span>{new Date(announcement?.date).toLocaleDateString()}</span>
           </div>
 
           <Link
-            href={announcement.redirectUrl || ""}
+            href={announcement?.redirectUrl || ""}
             target="_blank"
-            rel="noopener noreferrer"
-          >
+            rel="noopener noreferrer">
             <Button variant="outline" className="w-full">
               View
             </Button>
