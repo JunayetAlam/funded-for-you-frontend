@@ -590,7 +590,8 @@
       "commissions": "Commissions",
       "consistencyRules": "Consistency Rules",
       "firmRules": "Firm Rules",
-      "restrictedCountries": "Restricted Countries"
+      "restrictedCountries": "Restricted Countries",
+      "payoutPolicy": "Payout Policy"
     },
     "labels": {
       "broker": "Broker:",

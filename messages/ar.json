@@ -589,7 +589,8 @@
       "leverage": "الرافعة المالية",
       "commissions": "العمولات",
       "consistencyRules": "قواعد الثبات",
-      "firmRules": "قواعد الشركة"
+      "firmRules": "قواعد الشركة",
+      "payoutPolicy": "سياسة السحب"
     },
     "labels": {
       "broker": "الوسيط:",

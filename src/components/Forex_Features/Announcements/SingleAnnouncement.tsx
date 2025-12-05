@@ -41,7 +41,8 @@ export default function SingleAnnouncement({
               className={cn(
                 "text-lg lg:text-2xl mb-4",
                 smallVersion && "text-base lg:text-lg"
-              )}>
+              )}
+            >
               {announcement.title}
             </CardTitle>
 
@@ -61,16 +62,18 @@ export default function SingleAnnouncement({
           className={cn(
             "flex sm:items-center justify-between flex-col sm:flex-row gap-3",
             smallVersion && "flex-col!"
-          )}>
+          )}
+        >
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4" />
             <span>{new Date(announcement.date).toLocaleDateString()}</span>
           </div>
 
           <Link
-            href={announcement.redirectUrl}
+            href={announcement.redirectUrl || ""}
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+          >
             <Button variant="outline" className="w-full">
               View
             </Button>
