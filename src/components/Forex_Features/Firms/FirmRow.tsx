@@ -12,7 +12,13 @@ import { EditFirmDialog } from "@/components/FirmDetails/EditFirmDialog";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 
-export default function FirmRow({ company }: { company: PropFirm_T }) {
+export default function FirmRow({
+  company,
+  shortVersion,
+}: {
+  company: PropFirm_T;
+  shortVersion?: boolean;
+}) {
   const user = useAppSelector(useCurrentUser);
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
@@ -42,34 +48,38 @@ export default function FirmRow({ company }: { company: PropFirm_T }) {
       <TableCell>
         <GaugeMeter value={company.yearsInOperation} />
       </TableCell>
-      <TableCell>
-        <div className="flex flex-wrap gap-2 justify-center">
-          {company?.assets?.map((item) => (
-            <Badge variant={"secondary"} key={item}>
-              {item}
-            </Badge>
-          ))}
-        </div>
-      </TableCell>
-      <PlatformCell platforms={company.platforms} />
-      <TableCell>
-        <p className="text-center font-bold text-base">
-          {formatCurrencyShort(company.maxAllocation)}
-        </p>
-      </TableCell>
-      <TableCell>
-        {company.offerPercentage ? (
-          <DiscountCard
-            discount={{
-              code: company.offerCode,
-              description: company.offerCode,
-              offerPercentage: company.offerPercentage,
-            }}
-          />
-        ) : (
-          <p className="text-center font-bold text-base">N/A</p>
-        )}
-      </TableCell>
+      {!shortVersion && (
+        <>
+          <TableCell>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {company?.leverages?.map((item) => (
+                <Badge variant={"secondary"} key={item}>
+                  {item.assets}
+                </Badge>
+              ))}
+            </div>
+          </TableCell>
+          <PlatformCell platforms={company.platforms} />
+          <TableCell>
+            <p className="text-center font-bold text-base">
+              {formatCurrencyShort(company.maxAllocation)}
+            </p>
+          </TableCell>
+          <TableCell>
+            {company.offerPercentage ? (
+              <DiscountCard
+                discount={{
+                  code: company.offerCode,
+                  description: company.offerCode,
+                  offerPercentage: company.offerPercentage,
+                }}
+              />
+            ) : (
+              <p className="text-center font-bold text-base">N/A</p>
+            )}
+          </TableCell>
+        </>
+      )}
       {user?.role === "SUPER_ADMIN" && (
         <TableCell>
           <EditFirmDialog firmId={company.id} />

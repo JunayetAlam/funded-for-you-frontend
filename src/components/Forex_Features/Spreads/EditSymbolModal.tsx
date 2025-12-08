@@ -29,6 +29,7 @@ import { countries } from "@/data";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useUpdateSymbolMutation } from "@/redux/api/spreadApi";
+import { useTranslations } from "next-intl";
 
 export type TCountry = {
   country: string;
@@ -51,6 +52,8 @@ export default function EditSymbolModal({
   symbol,
   children,
 }: EditSymbolModalProps) {
+  const t = useTranslations("ManageSpread"); // translation namespace
+
   const [open, setOpen] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [selectedSymbol, setSelectedSymbol] = useState<TCountry[]>([]);
@@ -70,19 +73,18 @@ export default function EditSymbolModal({
 
   const handleSubmit = async () => {
     if (selectedSymbol.length === 0) {
-      toast.error("Please select at least one country");
+      toast.error(t("please_select_at_least_one_country"));
       return;
     }
 
     const payload = selectedSymbol.map((item) => item.country);
 
-    // Check if there are any changes
     const hasChanges =
       JSON.stringify(payload.sort()) !==
       JSON.stringify([...symbol.countries].sort());
 
     if (!hasChanges) {
-      toast.info("No changes detected");
+      toast.info(t("no_changes_detected"));
       setOpen(false);
       return;
     }
@@ -92,11 +94,11 @@ export default function EditSymbolModal({
         id: symbol.id,
         data: { countries: payload },
       }).unwrap();
-      toast.success("Symbol updated successfully");
+      toast.success(t("symbol_updated_successfully"));
       setOpen(false);
       setSearchValue("");
     } catch (err: any) {
-      const msg = err?.data?.message ?? "Failed to update symbol";
+      const msg = err?.data?.message ?? t("failed_to_update_symbol");
       toast.error(msg);
     }
   };
@@ -130,13 +132,12 @@ export default function EditSymbolModal({
       symbol.countries.includes(country.country)
     );
     setSelectedSymbol(originalSelected);
-    toast.info("Reset to original selection");
+    toast.info(t("reset_to_original_selection"));
   };
 
   const handleCancel = () => {
     setOpen(false);
     setSearchValue("");
-    // Reset to original when canceling
     const originalSelected = countries.filter((country) =>
       symbol.countries.includes(country.country)
     );
@@ -154,16 +155,15 @@ export default function EditSymbolModal({
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle>Edit Symbol</DialogTitle>
+          <DialogTitle>{t("edit_symbol")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex-1 space-y-4 overflow-hidden flex flex-col">
-          {/* Selected Countries Display */}
           {selectedSymbol.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-muted-foreground">
-                  Selected ({selectedSymbol.length})
+                  {t("selected")} ({selectedSymbol.length})
                 </p>
                 <div className="flex gap-2">
                   <Button
@@ -172,7 +172,7 @@ export default function EditSymbolModal({
                     onClick={resetToOriginal}
                     className="h-7 text-xs"
                   >
-                    Reset
+                    {t("reset")}
                   </Button>
                   <Button
                     variant="ghost"
@@ -180,7 +180,7 @@ export default function EditSymbolModal({
                     onClick={clearAll}
                     className="h-7 text-xs"
                   >
-                    Clear all
+                    {t("clear_all")}
                   </Button>
                 </div>
               </div>
@@ -219,9 +219,10 @@ export default function EditSymbolModal({
             </div>
           )}
 
-          {/* Searchable Select */}
           <div className="space-y-2">
-            <p className="text-sm font-medium">Search and select countries</p>
+            <p className="text-sm font-medium">
+              {t("search_and_select_countries")}
+            </p>
             <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
               <PopoverTrigger asChild>
                 <Button
@@ -231,7 +232,7 @@ export default function EditSymbolModal({
                   className="w-full justify-between"
                 >
                   <span className="text-muted-foreground">
-                    Search countries...
+                    {t("search_countries")}
                   </span>
                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
@@ -239,12 +240,12 @@ export default function EditSymbolModal({
               <PopoverContent className="w-full p-0" align="start">
                 <Command>
                   <CommandInput
-                    placeholder="Search by country, currency, or code..."
+                    placeholder={t("search_by_country_currency_or_code")}
                     value={searchValue}
                     onValueChange={setSearchValue}
                   />
                   <CommandList>
-                    <CommandEmpty>No country found.</CommandEmpty>
+                    <CommandEmpty>{t("no_country_found")}</CommandEmpty>
                     <CommandGroup className="max-h-64 overflow-auto">
                       {countries.map((country) => {
                         const isSelected = selectedSymbol.some(
@@ -295,7 +296,6 @@ export default function EditSymbolModal({
           </div>
         </div>
 
-        {/* Footer Actions */}
         <div className="flex gap-2 pt-4 border-t">
           <Button
             variant="outline"
@@ -303,7 +303,7 @@ export default function EditSymbolModal({
             className="flex-1"
             disabled={updating}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             onClick={handleSubmit}
@@ -311,8 +311,8 @@ export default function EditSymbolModal({
             className="flex-1"
           >
             {updating
-              ? "Updating..."
-              : `Update Symbol (${selectedSymbol.length})`}
+              ? t("updating")
+              : t("update_symbol", { count: selectedSymbol.length })}
           </Button>
         </div>
       </DialogContent>

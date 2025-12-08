@@ -42,29 +42,29 @@ const programTypes = [
 ];
 
 const drawDowns = [
-  { name: "Balance Based", value: "Balance Based" },
-  { name: "Equity Based", value: "Equity Based" },
-  { name: "Trailing EOD", value: "Trailing EOD" },
-  { name: "Trailing Intraday", value: "Trailing Intraday" },
-  { name: "Smart DD", value: "Smart DD" },
+  { name: "Balance Based", value: "balanceBased" },
+  { name: "Equity Based", value: "equityBased" },
+  { name: "Trailing EOD", value: "trailingEod" },
+  { name: "Trailing Intraday", value: "trailingIntraday" },
+  { name: "Smart DD", value: "smartDd" },
 ];
 
 const otherFeatures = [
-  { name: "Expert Advisor", value: "Expert Advisor" },
-  { name: "News Trading", value: "News Trading" },
-  { name: "Overnight Holding", value: "Overnight Holding" },
-  { name: "Weekend Holding", value: "Weekend Holding" },
-  { name: "Swap Free Account", value: "Swap Free Account" },
-  { name: "Trade Copying", value: "Trade Copying" },
+  { name: "Expert Advisor", value: "expertAdvisor" },
+  { name: "News Trading", value: "newsTrading" },
+  { name: "Overnight Holding", value: "overnightHolding" },
+  { name: "Weekend Holding", value: "weekendHolding" },
+  { name: "Swap Free Account", value: "swapFreeAccount" },
+  { name: "Trade Copying", value: "tradeCopying" },
 ];
 
 const propFirmInstrumentTypes = [
-  { name: "Forex", value: "Forex" },
-  { name: "CFD", value: "CFD" },
-  { name: "Stocks", value: "Stocks" },
-  { name: "Futures", value: "Futures" },
-  { name: "Options", value: "Options" },
-  { name: "Cryptocurrencies", value: "Cryptocurrencies" },
+  { name: "Forex", value: "forex" },
+  { name: "CFD", value: "cfd" },
+  { name: "Stocks", value: "stocks" },
+  { name: "Futures", value: "futures" },
+  { name: "Options", value: "options" },
+  { name: "Cryptocurrencies", value: "cryptocurrencies" },
 ];
 
 export const defaultValues = {

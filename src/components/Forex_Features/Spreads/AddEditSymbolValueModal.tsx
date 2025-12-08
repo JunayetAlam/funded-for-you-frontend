@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Dialog,
   DialogContent,
@@ -13,6 +15,7 @@ import {
   useCreateSymbolValueMutation,
   useUpdateSymbolValueMutation,
 } from "@/redux/api/spreadApi";
+import { useTranslations } from "next-intl";
 
 export interface IAddEditSymbolValueModalProps {
   open: boolean;
@@ -35,6 +38,8 @@ export default function AddEditSymbolValueModal({
   spreadId,
   initialValue = null,
 }: IAddEditSymbolValueModalProps) {
+  const t = useTranslations("ManageSpread"); // namespace for translations
+
   const [createSymbolValue, { isLoading: creating }] =
     useCreateSymbolValueMutation();
   const [updateSymbolValue, { isLoading: updating }] =
@@ -49,19 +54,19 @@ export default function AddEditSymbolValueModal({
       spreadId,
       symbolId,
     };
+
     try {
       if (isEdit) {
-        // include the existing value id when updating (flattened payload)
         await updateSymbolValue({ payload, id: initialValue?.id }).unwrap();
-        toast.success("Spread value updated");
+        toast.success(t("spread_value_updated"));
       } else {
         await createSymbolValue(payload).unwrap();
-        toast.success("Spread value created");
+        toast.success(t("spread_value_created"));
       }
       methods?.reset();
       setOpen(false);
     } catch (err: any) {
-      const msg = err?.data?.message ?? "Failed to save value";
+      const msg = err?.data?.message ?? t("failed_to_save_value");
       toast.error(msg);
     }
   };
@@ -71,7 +76,7 @@ export default function AddEditSymbolValueModal({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>
-            {isEdit ? "Edit Spread Value" : "Add Spread Value"}
+            {isEdit ? t("edit_spread_value") : t("add_spread_value")}
           </DialogTitle>
         </DialogHeader>
 
@@ -86,23 +91,23 @@ export default function AddEditSymbolValueModal({
             <CustomInput
               type="number"
               name="minValue"
-              label="Min Value"
+              label={t("min_value")}
               required
             />
             <CustomInput
               type="number"
               name="maxValue"
-              label="Max Value"
+              label={t("max_value")}
               required
             />
 
             <DialogFooter>
               <Button type="submit" disabled={creating || updating}>
                 {creating || updating
-                  ? "Saving..."
+                  ? t("saving")
                   : isEdit
-                  ? "Update"
-                  : "Create"}
+                  ? t("update")
+                  : t("create")}
               </Button>
             </DialogFooter>
           </div>

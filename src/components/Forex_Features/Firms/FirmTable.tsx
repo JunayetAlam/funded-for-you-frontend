@@ -14,22 +14,40 @@ export default function FirmTable({
   meta,
   isFuturesPage,
   isLoading,
+  shortVersion,
 }: {
   firms: PropFirm_T[];
   meta: TMeta;
   isFuturesPage: boolean;
   isLoading: boolean;
+  shortVersion?: boolean;
 }) {
   const t = useTranslations("Firms");
   const user = useAppSelector(useCurrentUser);
   const headers = [
-    { label: t("firm"), field: "title" },
-    { label: t("country"), field: "country" },
-    { label: t("yearsInOperation"), field: "yearsInOperation" },
-    { label: t("assets"), field: "assets" },
-    { label: t("platforms"), field: "platforms" },
-    { label: t("maxAllocation"), field: "maxAllocation" },
-    { label: t("discount"), field: "discount" },
+    { label: t("firm"), field: "title", hideSort: !!shortVersion },
+    { label: t("country"), field: "country", hideSort: !!shortVersion },
+    {
+      label: t("yearsInOperation"),
+      field: "yearsInOperation",
+      hideSort: !!shortVersion,
+    },
+    ...(shortVersion
+      ? []
+      : [
+          { label: t("assets"), field: "assets", hideSort: !!shortVersion },
+          {
+            label: t("platforms"),
+            field: "platforms",
+            hideSort: !!shortVersion,
+          },
+          {
+            label: t("maxAllocation"),
+            field: "maxAllocation",
+            hideSort: !!shortVersion,
+          },
+          { label: t("discount"), field: "discount", hideSort: !!shortVersion },
+        ]),
     ...(user?.role === "SUPER_ADMIN"
       ? [{ label: "Action", field: "action", hideSort: true }]
       : []),
@@ -48,9 +66,9 @@ export default function FirmTable({
     <div className="max-w-full w-full space-y-8 overflow-hidden">
       <Table>
         <SortTableHeader headers={headers} />
-        <TableBody colSpan={7}>
+        <TableBody colSpan={shortVersion ? 5 : 7}>
           {firms.map((item) => (
-            <FirmRow key={item.id} company={item} />
+            <FirmRow shortVersion={shortVersion} key={item.id} company={item} />
           ))}
         </TableBody>
       </Table>

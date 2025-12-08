@@ -21,20 +21,20 @@ import { Plus } from "lucide-react";
 import CustomCombobox from "@/components/Forms/CustomCombobox";
 import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import useIsFutures from "@/hooks/useIsFutures";
+import { useTranslations } from "next-intl";
 
 export interface IAddSpreadModalProps {}
 export default function AddSpreadModal({}: IAddSpreadModalProps) {
+  const t = useTranslations("ManageSpread"); // i18n namespace
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchTerm2, setSearchTerm2] = useState("");
   const isFutures = useIsFutures();
+
   const { data: firmsData, isLoading: isFirmsLoading } = useGetAllFirmsQuery([
     { name: "limit", value: 10 },
     { name: "searchTerm", value: searchTerm },
-    {
-      name: "firmType",
-      value: isFutures ? "FUTURES" : "FOREX",
-    },
+    { name: "firmType", value: isFutures ? "FUTURES" : "FOREX" },
   ]);
 
   const { data: platformsData, isLoading: platformsLoading } =
@@ -42,6 +42,7 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
       { name: "limit", value: 10 },
       { name: "searchTerm", value: searchTerm2 },
     ]);
+
   const [createSpread, { isLoading: creating }] = useCreateSpreadMutation();
 
   const firmOptions = (firmsData?.firms || []).map((f: any) => ({
@@ -57,20 +58,20 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
   );
 
   const typeOptions = [
-    { label: "Popular", value: "POPULAR" },
-    { label: "Forex", value: "FOREX" },
-    { label: "Crypto", value: "CRYPTO" },
-    { label: "Indices", value: "INDICES" },
-    { label: "Metals", value: "METALS" },
+    { label: t("popular"), value: "POPULAR" },
+    { label: t("forex"), value: "FOREX" },
+    { label: t("crypto"), value: "CRYPTO" },
+    { label: t("indices"), value: "INDICES" },
+    { label: t("metals"), value: "METALS" },
   ];
 
   const handleSubmit = async (data: any, _methods?: any) => {
     try {
       await createSpread(data).unwrap();
-      toast.success("Spread created");
+      toast.success(t("spread_created"));
       setOpen(false);
     } catch (err: any) {
-      const msg = err?.data?.message ?? "Failed to create spread";
+      const msg = err?.data?.message ?? t("failed_to_create_spread");
       toast.error(msg);
     }
   };
@@ -85,7 +86,7 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
         </DialogTrigger>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Add Spread</DialogTitle>
+            <DialogTitle>{t("add_spread")}</DialogTitle>
           </DialogHeader>
 
           <CustomForm
@@ -95,12 +96,12 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
             <div className="space-y-4">
               <CustomCombobox
                 name="firmId"
-                label="Select Firm"
+                label={t("select_firm")}
                 placeholder={
-                  isFirmsLoading ? "Loading firms..." : "Choose firm"
+                  isFirmsLoading ? t("loading_firms") : t("choose_firm")
                 }
-                searchPlaceholder="Search firms..."
-                emptyMessage="No firms found."
+                searchPlaceholder={t("search_firms")}
+                emptyMessage={t("no_firms_found")}
                 options={firmOptions}
                 required
                 disabled={isFirmsLoading}
@@ -111,12 +112,14 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
 
               <CustomCombobox
                 name="platformId"
-                label="Platform"
+                label={t("platform")}
                 placeholder={
-                  platformsLoading ? "Loading platforms..." : "Select platform"
+                  platformsLoading
+                    ? t("loading_platforms")
+                    : t("select_platform")
                 }
-                searchPlaceholder="Search platforms..."
-                emptyMessage="No platforms found."
+                searchPlaceholder={t("search_platforms")}
+                emptyMessage={t("no_platforms_found")}
                 options={platformOptions}
                 required
                 buttonClassName="h-11"
@@ -126,15 +129,15 @@ export default function AddSpreadModal({}: IAddSpreadModalProps) {
 
               <CustomSelect
                 name="type"
-                label="Type"
+                label={t("type")}
                 options={typeOptions}
-                placeholder="Select type"
+                placeholder={t("select_type")}
                 required
               />
 
               <DialogFooter>
                 <Button type="submit" disabled={creating}>
-                  {creating ? "Creating..." : "Create"}
+                  {creating ? t("creating") : t("create")}
                 </Button>
               </DialogFooter>
             </div>

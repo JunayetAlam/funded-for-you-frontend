@@ -32,6 +32,8 @@ export default function ChallengeTable({
     platforms,
     programType,
     range_maxAllocation,
+    drawdowns,
+    otherFeatures,
   } = useGetParams();
 
   const page = Number(params.get("page")) || 1;
@@ -103,6 +105,17 @@ export default function ChallengeTable({
     });
   }
 
+  if (drawdowns) {
+    queries.push({ name: "firm.oneItemArray_drawDowns", value: drawdowns });
+  }
+
+  if (otherFeatures) {
+    queries.push({
+      name: "firm.oneItemArray_otherFeatures",
+      value: otherFeatures,
+    });
+  }
+
   if (range_maxAllocation) {
     queries.push({
       name: "firm.range_maxAllocation",
@@ -118,7 +131,11 @@ export default function ChallengeTable({
     }
   }
 
-  const { data: totallBookings, isLoading } = useGetAllChallengesQuery(queries);
+  const {
+    data: totallBookings,
+    isLoading,
+    isFetching,
+  } = useGetAllChallengesQuery(queries);
 
   const totalPages = totallBookings?.meta?.totalPage || 1;
 
@@ -141,7 +158,7 @@ export default function ChallengeTable({
     (h): h is { label: string; field: string } => h !== null
   );
 
-  if (isLoading)
+  if (isLoading || isFetching)
     return (
       <TableSkeleton
         className="w-full"

@@ -33,8 +33,9 @@ export default function Firms() {
   const platformsArray_id = searchParams.get("platforms") || "";
   const sort = searchParams.get("sort") || "";
   const category = getParamsWithKey("category");
+  const drawdown = searchParams.get("drawdown") || "";
+  const otherFeatures = searchParams.get("otherFeatures") || "";
   const query = [
-    searchTerm,
     page,
     limit,
     { name: "leverages.array_assets", value: assets },
@@ -52,6 +53,12 @@ export default function Firms() {
       value: isFuturesPage ? "FUTURES" : "FOREX",
     },
   ];
+  if (drawdown) {
+    query.push({ name: "array_drawDowns", value: drawdown });
+  }
+  if (otherFeatures) {
+    query.push({ name: "array_otherFeatures", value: otherFeatures });
+  }
   if (sort) {
     let value = sort[0] === "-" ? sort.slice(1) : sort;
     const valuePrefix = sort[0] === "-" ? "-" : "";

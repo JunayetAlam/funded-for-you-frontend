@@ -11,6 +11,8 @@ export default function useGetParams() {
   const platforms = searchParams.get("platforms") || "";
   const programType = searchParams.get("programType") || "";
   const range_maxAllocation = searchParams.get("range_maxAllocation") || "";
+  const drawdowns = searchParams.get("drawdown") || "";
+  const otherFeatures = searchParams.get("otherFeatures") || "";
   return {
     countries,
     paymentMethods,
@@ -20,5 +22,7 @@ export default function useGetParams() {
     platforms,
     programType,
     range_maxAllocation,
+    drawdowns,
+    otherFeatures,
   };
 }

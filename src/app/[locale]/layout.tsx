@@ -8,7 +8,7 @@ import { getMessages } from "next-intl/server";
 import { Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Providers } from "./providers";
-
+import NextTopLoader from "nextjs-toploader";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -39,13 +39,15 @@ export default async function RootLayout({ children, params }: Props) {
     <html
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
-      suppressHydrationWarning>
+      suppressHydrationWarning
+    >
       <body className={`${montserrat.variable} relative`}>
         <TopGradient className="absolute top-0 left-0 w-full flex justify-center items-center z-10" />
         <ThemeProvider>
           <Providers>
             {/* Provide locale and messages */}
             <NextIntlClientProvider locale={locale} messages={messages}>
+              <NextTopLoader color="#fff" />
               {children}
             </NextIntlClientProvider>
             <SetTheme />

@@ -16,6 +16,7 @@ import NavProfile from "../NavProfile";
 import NavbarLogo from "./NavbarLogo";
 import NavItems from "./NavItems";
 import NavLanguageChange from "./NavLanguageChange";
+import NavSearch from "./NavSearch";
 
 const Navbar = () => {
   const t = useTranslations("Navbar");
@@ -54,10 +55,7 @@ const Navbar = () => {
               <div className="flex items-center gap-4 transition-all duration-500">
                 <BsGrid3X3Gap className="text-2xl" />
                 <div className="bg-border h-9 w-0.5"></div>
-                <Input
-                  placeholder={t("searchPlaceholder")}
-                  className="w-[200px]"
-                />
+                <NavSearch />
               </div>
             </div>
 

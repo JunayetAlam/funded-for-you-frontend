@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import Logo from "@/utils/Logo";
 
@@ -13,7 +14,7 @@ export default function NavbarLogo({
   textClassName,
 }: NavbarLogoProps) {
   return (
-    <div>
+    <Link href="/#top">
       <div className="w-max flex items-center" dir="ltr">
         <div
           className={cn(
@@ -34,6 +35,6 @@ export default function NavbarLogo({
           </h2>
         )}
       </div>
-    </div>
+    </Link>
   );
 }

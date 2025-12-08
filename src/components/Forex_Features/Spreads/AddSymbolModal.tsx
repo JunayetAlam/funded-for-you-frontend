@@ -29,6 +29,7 @@ import { Plus, X, Check, ChevronsUpDown } from "lucide-react";
 import { countries } from "@/data";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 export type TCountry = {
   country: string;
@@ -38,6 +39,7 @@ export type TCountry = {
 };
 
 export default function AddSymbolModal() {
+  const t = useTranslations("ManageSpread"); // 'common' namespace
   const [open, setOpen] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [selectedSymbol, setSelectedSymbol] = useState<TCountry[]>([]);
@@ -47,19 +49,19 @@ export default function AddSymbolModal() {
 
   const handleSubmit = async () => {
     if (selectedSymbol.length === 0) {
-      toast.error("Please select at least one country");
+      toast.error(t("please_select_at_least_one_country"));
       return;
     }
 
     const payload = selectedSymbol.map((item) => item.country);
     try {
       await createSymbol({ countries: payload }).unwrap();
-      toast.success("Symbol created successfully");
+      toast.success(t("symbol_created_successfully"));
       setSelectedSymbol([]);
       setOpen(false);
       setSearchValue("");
     } catch (err: any) {
-      const msg = err?.data?.message ?? "Failed to create symbol";
+      const msg = err?.data?.message ?? t("failed_to_create_symbol");
       toast.error(msg);
     }
   };
@@ -97,16 +99,15 @@ export default function AddSymbolModal() {
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle>Add Symbol</DialogTitle>
+          <DialogTitle>{t("add_symbol")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex-1 space-y-4 overflow-hidden flex flex-col">
-          {/* Selected Countries Display */}
           {selectedSymbol.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-muted-foreground">
-                  Selected ({selectedSymbol.length})
+                  {t("selected")} ({selectedSymbol.length})
                 </p>
                 <Button
                   variant="ghost"
@@ -114,7 +115,7 @@ export default function AddSymbolModal() {
                   onClick={clearAll}
                   className="h-7 text-xs"
                 >
-                  Clear all
+                  {t("clear_all")}
                 </Button>
               </div>
               <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-2 border rounded-md bg-muted/30">
@@ -152,9 +153,10 @@ export default function AddSymbolModal() {
             </div>
           )}
 
-          {/* Searchable Select */}
           <div className="space-y-2">
-            <p className="text-sm font-medium">Search and select countries</p>
+            <p className="text-sm font-medium">
+              {t("search_and_select_countries")}
+            </p>
             <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
               <PopoverTrigger asChild>
                 <Button
@@ -164,7 +166,7 @@ export default function AddSymbolModal() {
                   className="w-full justify-between"
                 >
                   <span className="text-muted-foreground">
-                    Search countries...
+                    {t("search_countries")}
                   </span>
                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
@@ -172,12 +174,12 @@ export default function AddSymbolModal() {
               <PopoverContent className="w-full p-0" align="start">
                 <Command>
                   <CommandInput
-                    placeholder="Search by country, currency, or code..."
+                    placeholder={t("search_by_country_currency_or_code")}
                     value={searchValue}
                     onValueChange={setSearchValue}
                   />
                   <CommandList>
-                    <CommandEmpty>No country found.</CommandEmpty>
+                    <CommandEmpty>{t("no_country_found")}</CommandEmpty>
                     <CommandGroup className="max-h-64 overflow-auto">
                       {countries.map((country) => {
                         const isSelected = selectedSymbol.some(
@@ -228,7 +230,6 @@ export default function AddSymbolModal() {
           </div>
         </div>
 
-        {/* Footer Actions */}
         <div className="flex gap-2 pt-4 border-t">
           <Button
             variant="outline"
@@ -239,7 +240,7 @@ export default function AddSymbolModal() {
             }}
             className="flex-1"
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             onClick={handleSubmit}
@@ -247,8 +248,8 @@ export default function AddSymbolModal() {
             className="flex-1"
           >
             {creating
-              ? "Creating..."
-              : `Create Symbol (${selectedSymbol.length})`}
+              ? t("creating")
+              : t("create_symbol", { count: selectedSymbol.length })}
           </Button>
         </div>
       </DialogContent>

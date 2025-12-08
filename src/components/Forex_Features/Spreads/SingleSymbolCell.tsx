@@ -7,14 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+
 import Image from "next/image";
 import React, { useState } from "react";
 import LoadingSpin from "./LoadingSpin";
@@ -24,6 +17,7 @@ import { useCurrentUser } from "@/redux/authSlice";
 import { toast } from "sonner";
 import { useDeleteSymbolMutation } from "@/redux/api/spreadApi";
 import EditSymbolModal from "./EditSymbolModal";
+import { useTranslations } from "next-intl";
 
 export default function SingleSymbolCell({
   item,
@@ -43,6 +37,7 @@ export default function SingleSymbolCell({
     countries: string[];
   };
 }) {
+  const t = useTranslations("ManageSpread");
   const currentUser = useAppSelector(useCurrentUser);
   const userRole = currentUser?.role;
   const [deleteSymbol, { isLoading: isSymbolDeleting }] =
@@ -52,10 +47,10 @@ export default function SingleSymbolCell({
   const handleDelete = async () => {
     try {
       const response = await deleteSymbol(item.id).unwrap();
-      toast.success(response?.message || "Symbol deleted successfully");
+      toast.success(response?.message || t("symbolDeletedSuccessfully"));
       setShowDeleteDialog(false);
     } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to delete symbol");
+      toast.error(error?.data?.message || t("failedToDeleteSymbol"));
     }
   };
 
@@ -118,15 +113,14 @@ export default function SingleSymbolCell({
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10">
                 <AlertTriangle className="h-5 w-5 text-destructive" />
               </div>
-              <DialogTitle>Delete Symbol</DialogTitle>
+              <DialogTitle>{t("deleteSymbol")}</DialogTitle>
             </div>
             <DialogDescription className="pt-3">
-              Are you sure you want to delete this symbol (
+              {t("delWarning")} (
               <span className="font-semibold">
                 {item.countries.map((i) => i.currency).join("/")}
               </span>
-              )? This action cannot be undone and will permanently remove the
-              symbol from the system.
+              )? {t("delWarningDes")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="space-x-2">
@@ -135,7 +129,7 @@ export default function SingleSymbolCell({
               onClick={() => setShowDeleteDialog(false)}
               disabled={isSymbolDeleting}
             >
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -145,12 +139,12 @@ export default function SingleSymbolCell({
               {isSymbolDeleting ? (
                 <>
                   <LoadingSpin />
-                  <span className="ml-2">Deleting...</span>
+                  <span className="ml-2">{t("deleting")}</span>
                 </>
               ) : (
                 <>
                   <Trash2 className="mr-2 h-4 w-4" />
-                  Delete Symbol
+                  {t("delete")}
                 </>
               )}
             </Button>

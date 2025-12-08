@@ -37,6 +37,8 @@ export default function SpreadTable() {
     platforms,
     programType,
     range_maxAllocation,
+    drawdowns,
+    otherFeatures,
   } = useGetParams();
   const queries: TQueryParam[] = [
     { name: "page", value: page },
@@ -71,6 +73,17 @@ export default function SpreadTable() {
 
   if (assets) {
     queries.push({ name: "firm.leverages.oneItemArray_assets", value: assets });
+  }
+
+  if (drawdowns) {
+    queries.push({ name: "firm.oneItemArray_drawDowns", value: drawdowns });
+  }
+
+  if (otherFeatures) {
+    queries.push({
+      name: "firm.oneItemArray_otherFeatures",
+      value: otherFeatures,
+    });
   }
 
   if (platforms) {
