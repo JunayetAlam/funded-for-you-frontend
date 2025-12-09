@@ -590,7 +590,9 @@
       "commissions": "العمولات",
       "consistencyRules": "قواعد الثبات",
       "firmRules": "قواعد الشركة",
-      "payoutPolicy": "سياسة السحب"
+      "payoutPolicy": "سياسة السحب",
+      "restrictedCountries": "الدول المقيدة",
+      "accountSizes": "حجوم الحسابات"
     },
     "labels": {
       "broker": "الوسيط:",
