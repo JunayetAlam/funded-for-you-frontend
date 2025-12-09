@@ -30,6 +30,7 @@ import EditOfferModal from "./EditOfferModal";
 import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
 import { Link } from "@/i18n/navigation";
 import useIsFutures from "@/hooks/useIsFutures";
+import DiscountText from "@/components/Global/DiscountText";
 
 export default function SingleOffer({
   onlyShowMatch,
@@ -166,7 +167,6 @@ const OfferCard = ({
   onDelete?: () => void;
 }) => {
   const isFutures = useIsFutures();
-  const isArabic = useIsArabic();
   const { isCopied, copyToClipboard } = useCopyToClipboard({
     successMessage: t("codeCopied") || "Code copied to clipboard!",
     errorMessage: t("copyFailed") || "Failed to copy code",
@@ -178,18 +178,12 @@ const OfferCard = ({
         <FaFire className="text-sm sm:text-base" />
       </Button>
       <h1 className="text-[11px] sm:text-[13px] lg:text-sm font-bold uppercase">
-        <span className="text-primary font-medium">
-          <NumberByLanguage>{offer?.offerPercentage}</NumberByLanguage>%
-        </span>{" "}
-        {t("off")}
+        <DiscountText className="text-primary" percentage={offer.offerPercentage} />
       </h1>
       <div className="px-2 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5">
         <GiftBox size={14} className="text-yellow-500" />+{" "}
         <h1 className="text-[11px] lg:text-[13px] font-medium uppercase">
-          <span className="text-primary">
-            <NumberByLanguage>{offer?.offerPercentage}</NumberByLanguage>%
-          </span>{" "}
-          {t("off")}
+          <DiscountText className="text-primary" percentage={offer.offerPercentage} />
         </h1>
         <IoMdInformationCircleOutline className="text-sm lg:text-base" />
       </div>
@@ -198,9 +192,8 @@ const OfferCard = ({
 
   const companyDataUi = (
     <Link
-      href={`${isFutures ? "/futures/" : "/"}firms/${
-        companyData.slug
-      }/exclusive-offers`}
+      href={`${isFutures ? "/futures/" : "/"}firms/${companyData.slug
+        }/exclusive-offers`}
       className="flex items-center gap-2"
     >
       <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border">
@@ -249,7 +242,7 @@ const OfferCard = ({
                 <AccordionTrigger hideArrow className="p-0">
                   <Button variant={"outline"}>
                     <TbTagFilled className="text-success rotate-y-180 text-sm" />
-                    <NumberByLanguage>{showingNumber}</NumberByLanguage>
+                    {showingNumber}
                     <ChevronDown className="text-sm" />
                   </Button>
                 </AccordionTrigger>

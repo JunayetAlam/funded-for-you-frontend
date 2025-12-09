@@ -42,7 +42,7 @@ export default function NavProfile() {
         {isLoading ? (
           <Skeleton className="h-11 w-11 rounded-full" />
         ) : (
-          <Avatar className="w-10 h-10 aspect-square cursor-pointer border-primary/60 border">
+          <Avatar className="w-9 h-9 md:w-10 md:h-10 aspect-square cursor-pointer border-primary/60 border">
             <AvatarImage
               className="object-cover"
               src={profileUrl || ""}
@@ -59,7 +59,7 @@ export default function NavProfile() {
 
       <DropdownMenuContent align="end" className="p-4">
         <div className="flex gap-3 items-center pb-4">
-          <Avatar className="w-9 md:w-11 h-9 md:h-11 aspect-square cursor-pointer">
+          <Avatar className="w-9 h-9 md:w-11 md:h-11 aspect-square cursor-pointer">
             <AvatarImage
               className="object-cover"
               src={profileUrl || ""}

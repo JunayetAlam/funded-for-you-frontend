@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
+import { Share } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -8,12 +9,28 @@ export default function FO_Sidebar() {
 
   const sidebarItems = [
     { label: t("items.firmOverview"), value: "firm-overview" },
-    { label: t("items.instrumentsAndAssets"), value: "instruments-and-assets" },
     { label: t("items.leverage"), value: "leverage" },
     { label: t("items.commissions"), value: "commissions" },
+    { label: t("items.accountSizes"), value: "account-sizes" },
+    { label: t("items.maxAllocation"), value: "max-allocation" },
+    { label: t("items.dailyMaximumLoss"), value: "daily-maximum-loss" },
+    { label: t("items.drawdown"), value: "drawdown" },
+    { label: t("items.riskManagement"), value: "risk-management" },
     { label: t("items.consistencyRules"), value: "consistency-rules" },
-    { label: t("items.firmRules"), value: "firm-rules" },
+    { label: t("items.minimumTradingDays"), value: "minimum-trading-days" },
+    { label: t("items.newsTrading"), value: "news-trading" },
+    {
+      label: t("items.overnightWeekendsHolding"),
+      value: "overnight-weekends-holding",
+    },
+    { label: t("items.copyTrading"), value: "copy-trading" },
+    { label: t("items.experts"), value: "experts" },
+    { label: t("items.vpnVps"), value: "vpn-vps" },
+    { label: t("items.profitShare"), value: "profit-share" },
     { label: t("items.payoutPolicy"), value: "payout-policy" },
+    { label: t("items.scaleUpPlan"), value: "scale-up-plan" },
+    { label: t("items.inactivityRules"), value: "inactivity-rules" },
+    { label: t("items.prohibitedStrategies"), value: "prohibited-strategies" },
     { label: t("items.restrictedCountries"), value: "restricted-countries" },
   ];
 
@@ -55,7 +72,8 @@ export default function FO_Sidebar() {
             "w-full block text-[13px] text-left px-4 py-2 lg:rounded-sm transition-all duration-200 hover:bg-accent text-muted-foreground min-w-max",
             activeId === item.value &&
               "border-b-2 lg:border-b-0 lg:bg-primary/20 lg:border-l-4 border-primary hover:bg-primary/20 text-foreground"
-          )}>
+          )}
+        >
           {item.label}
         </a>
       ))}

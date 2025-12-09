@@ -8,6 +8,8 @@ import useIsFutures from "@/hooks/useIsFutures";
 import { useSearchParams } from "next/navigation";
 import { handleSetSearchParams } from "@/lib/utils";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Search } from "lucide-react";
 
 export default function NavSearch() {
   const searchParams = useSearchParams();
@@ -41,11 +43,18 @@ export default function NavSearch() {
         onClick={() => setOpen(true)}
         className="flex items-center gap-2 cursor-pointer"
       >
-        <Input
-          disabled
-          placeholder={t("searchPlaceholder")}
-          className="w-[200px]"
-        />
+        <div className="md:hidden">
+          <Button variant="outline" size="icon" className="w-8 h-8">
+            <Search />
+          </Button>
+        </div>
+        <div className="hidden md:block">
+          <Input
+            disabled
+            placeholder={t("searchPlaceholder")}
+            className="w-[200px] "
+          />
+        </div>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="container! max-w-3xl! h-[60vh] overflow-y-auto justify-start! border-none flex flex-col gap-5 py-10">

@@ -1,14 +1,13 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
-import React from "react";
 import { FaTrophy } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 import LinearBorder from "@/components/Global/LinearBorder";
-import defaultCompanyImg from "@/assets/companyIcon.png";
 import { useGetAllOfferFirmsQuery } from "@/redux/api/firms.api";
+import DiscountText from "@/components/Global/DiscountText";
 
 type Company = {
   id: string;
@@ -21,6 +20,7 @@ type Company = {
 
 export default function PopularFeatures() {
   const { data: allOfferData } = useGetAllOfferFirmsQuery({});
+
   const t = useTranslations("Features");
 
   return (
@@ -34,7 +34,7 @@ export default function PopularFeatures() {
 
         <div className="flex flex-col gap-5">
           {allOfferData?.data?.map((item: any) => (
-            <CompanyCard key={item.id} item={item} offLabel={t("offLabel")} />
+            <CompanyCard key={item.id} item={item} />
           ))}
         </div>
       </CardContent>
@@ -44,10 +44,8 @@ export default function PopularFeatures() {
 
 const CompanyCard = ({
   item,
-  offLabel,
 }: {
   item: Company;
-  offLabel: string;
 }) => {
   return (
     <div className="border-primary border rounded-lg p-2.5 flex justify-between items-center">
@@ -74,9 +72,7 @@ const CompanyCard = ({
       </div>
       {item?.offerPercentage ? (
         <LinearBorder className="rounded-lg" className2="rounded-lg">
-          <div className="px-4 py-2">
-            {item.offerPercentage}% {offLabel}
-          </div>
+          <DiscountText percentage={item.offerPercentage} />
         </LinearBorder>
       ) : null}
     </div>

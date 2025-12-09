@@ -19,6 +19,7 @@ import GiftBox from '@/components/Global/Icons/GiftBox';
 import { Button } from '@/components/ui/button';
 import { useSearchParams } from 'next/navigation';
 import { useGetAllOfferdataQuery, useGetAllOffersQuery } from '@/redux/api/offerApi';
+import DiscountText from '@/components/Global/DiscountText';
 
 export type TOffer = {
     id: string;
@@ -38,7 +39,6 @@ export type TFirm = {
 
 export default function RecentFeatures() {
     const searchParams = useSearchParams();
-    const currentPage = Number(searchParams.get('page') || 1);
 
     const { data: getAllOders } = useGetAllOfferdataQuery({});
 
@@ -194,9 +194,7 @@ const CompanyCard = ({ firm }: { firm: TFirm }) => {
             </div>
 
             <LinearBorder className="rounded-lg" className2="rounded-lg">
-                <div className="px-4 py-2 text-sm xl:text-base">
-                    {bestOffer}% {t('offLabel')}
-                </div>
+                <DiscountText percentage={bestOffer} />
             </LinearBorder>
         </div>
     );

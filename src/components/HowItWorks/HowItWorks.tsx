@@ -48,7 +48,7 @@ export default async function HowItWorks() {
 
                         <LinearBorder className='max-h-max'>
                             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-background">
-                                <NumberByLanguage className="text-sm font-semibold">{step.number}</NumberByLanguage>
+                                <p className="text-sm font-semibold">{step.number}</p>
                             </div>
                         </LinearBorder>
                         <div className='flex gap-2 items-center'>

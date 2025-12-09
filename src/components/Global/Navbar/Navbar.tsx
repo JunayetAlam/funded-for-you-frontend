@@ -37,10 +37,10 @@ const Navbar = () => {
       }`}
     >
       <Container>
-        <div className="hidden lg:block">
+        <div className="">
           <div className="grid grid-cols-3">
             {/* Left Section */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <div
                 className={`transition-all duration-500 ease-in-out ${
                   isScrolled
@@ -52,9 +52,9 @@ const Navbar = () => {
               </div>
 
               {/* Search */}
-              <div className="flex items-center gap-4 transition-all duration-500">
-                <BsGrid3X3Gap className="text-2xl" />
-                <div className="bg-border h-9 w-0.5"></div>
+              <div className="flex items-center gap-2 sm:gap-4 transition-all duration-500">
+                <BsGrid3X3Gap className="text-xl sm:text-2xl" />
+                <div className="bg-border h-9 w-0.5 hidden sm:block"></div>
                 <NavSearch />
               </div>
             </div>
@@ -86,20 +86,52 @@ const Navbar = () => {
 
             {/* Right Actions */}
 
-            <div className="flex items-center justify-end gap-2 lg:gap-3">
+            <div className="flex items-center justify-end gap-1 md:gap-2 lg:gap-3">
               <NavLanguageChange />
+
               {isLogIn ? (
                 <NavProfile />
               ) : (
                 <>
-                  <Link href="/auth/sign-in">
-                    <Button variant="outline" className="h-9 px-4!">
-                      {t("signIn")}
-                    </Button>
-                  </Link>
-                  <Link href="/auth/sign-up">
-                    <Button className="h-9 px-4!">{t("signUp")}</Button>
-                  </Link>
+                  <div className="hidden md:flex items-center justify-end gap-2 lg:gap-3">
+                    <Link className="hidden sm:block" href="/auth/sign-in">
+                      <Button variant="outline" className="h-9 px-4!">
+                        {t("signIn")}
+                      </Button>
+                    </Link>
+                    <Link href="/auth/sign-up">
+                      <Button className="h-9 px-2 sm:px-4!">
+                        {t("signUp")}
+                      </Button>
+                    </Link>
+                  </div>
+                  <div className="md:hidden">
+                    <Sheet>
+                      <SheetTrigger asChild>
+                        <Button variant="ghost" size="sm">
+                          <Menu className="h-5 w-5" />
+                        </Button>
+                      </SheetTrigger>
+                      <SheetContent side="left" className="w-[280px] px-5">
+                        <div className="flex flex-col gap-6 mt-8">
+                          {!isLogIn && (
+                            <div className="flex flex-col gap-3 mt-4">
+                              <Link href="/auth/sign-in">
+                                <Button variant="outline" className="w-full">
+                                  {t("signIn")}
+                                </Button>
+                              </Link>
+                              <Link href="/auth/sign-up">
+                                <Button className="w-full">
+                                  {t("signUp")}
+                                </Button>
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+                      </SheetContent>
+                    </Sheet>
+                  </div>
                 </>
               )}
             </div>
@@ -116,94 +148,7 @@ const Navbar = () => {
             <ForexFeatureToggle />
           </div>
 
-          {/* Nav Items (Bottom Row) */}
           <NavItems />
-        </div>
-
-        {/* ================= Mobile View ================= */}
-        <div className="lg:hidden">
-          <div className="grid grid-cols-3 py-2">
-            {/* Mobile Menu + Logo */}
-            <div className="flex items-center">
-              <div
-                className={`transition-all duration-500 ease-in-out ${
-                  isScrolled
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-8 absolute pointer-events-none"
-                }`}
-              >
-                <NavbarLogo isScrolled={isScrolled} />
-              </div>
-
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="sm">
-                    <Menu className="h-5 w-5" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="w-[280px] px-5">
-                  <div className="flex flex-col gap-6 mt-8">
-                    {/* Mobile Nav Items */}
-                    <NavItems />
-
-                    {/* Mobile Auth Buttons */}
-                    {!isLogIn && (
-                      <div className="flex flex-col gap-3 mt-4">
-                        <Link href="/auth/sign-in">
-                          <Button variant="outline" className="w-full">
-                            {t("signIn")}
-                          </Button>
-                        </Link>
-                        <Link href="/auth/sign-up">
-                          <Button className="w-full">{t("signUp")}</Button>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                </SheetContent>
-              </Sheet>
-            </div>
-
-            {/* Center Animated */}
-            <div className="relative flex items-center justify-center min-h-10">
-              {/* Logo (Normal) */}
-              <div
-                className={`transition-all duration-500 ease-in-out ${
-                  !isScrolled
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-90 absolute pointer-events-none"
-                }`}
-              >
-                <NavbarLogo isScrolled={isScrolled} />
-              </div>
-
-              {/* Toggle (Scrolled) */}
-              <div
-                className={`transition-all duration-500 ease-in-out ${
-                  isScrolled
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-90 absolute pointer-events-none"
-                }`}
-              >
-                <ForexFeatureToggle />
-              </div>
-            </div>
-
-            {/* Right Actions (Language / Profile) */}
-            <div className="flex items-center justify-end gap-2">
-              <NavLanguageChange />
-              {isLogIn ? <NavProfile /> : ""}
-            </div>
-          </div>
-
-          {/* Mobile Toggle Below */}
-          <div
-            className={`flex justify-center items-center mt-4 transition-all duration-500 ease-in-out overflow-hidden ${
-              !isScrolled ? "opacity-100 max-h-20" : "opacity-0 max-h-0"
-            }`}
-          >
-            <ForexFeatureToggle />
-          </div>
         </div>
       </Container>
     </nav>

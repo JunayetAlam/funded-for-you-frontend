@@ -7,7 +7,7 @@
   },
   "HomePage": {
     "heroTitle": {
-      "title1": "Find the Best funnded for you For You, Get New & Exclusive Offers, Join the Traders Who",
+      "title1": "Find the Best funded for you For You, Get New & Exclusive Offers, Join the Traders Who",
       "title2": "Trust Our Platform"
     }
   },
@@ -591,7 +591,8 @@
       "consistencyRules": "Consistency Rules",
       "firmRules": "Firm Rules",
       "restrictedCountries": "Restricted Countries",
-      "payoutPolicy": "Payout Policy"
+      "payoutPolicy": "Payout Policy",
+      "accountSizes": "Account Sizes"
     },
     "labels": {
       "broker": "Broker:",
@@ -644,7 +645,22 @@
       "consistencyRules": "Consistency Rules",
       "firmRules": "Firm Rules",
       "payoutPolicy": "Payout Policy",
-      "restrictedCountries": "Restricted Countries"
+      "restrictedCountries": "Restricted Countries",
+      "drawdown": "Drawdown",
+      "riskManagement": "Risk Management",
+      "minimumTradingDays": "Minimum Trading Days",
+      "newsTrading": "News Trading",
+      "overnightWeekendsHolding": "Overnight & Weekends Holding",
+      "copyTrading": "Copy Trading",
+      "experts": "Experts",
+      "vpnVps": "VPN/VPS",
+      "profitShare": "Profit Share",
+      "scaleUpPlan": "Scale Up Plan",
+      "inactivityRules": "Inactivity Rules",
+      "prohibitedStrategies": "Prohibited Strategies",
+      "accountSizes": "Account Sizes",
+      "maxAllocation": "Max Allocation",
+      "dailyMaximumLoss": "Daily & Maximum Loss"
     }
   },
   "SideAnnouncements": {

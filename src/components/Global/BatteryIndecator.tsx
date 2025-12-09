@@ -21,8 +21,8 @@ const BatteryIndicator: React.FC<BatteryIndicatorProps> =  ({
   // Determine color based on battery level
   const getColor = (): string => {
     if (level <= 20) return "bg-red-500";
-    if (level <= 50) return "bg-yellow-500";
-    return "bg-emerald-400";
+    if (level <= 50) return "bg-orange-500";
+    return "bg-primary";
   };
 
   const filledBars: number = Math.ceil((level / 100) * 10);
@@ -31,7 +31,7 @@ const BatteryIndicator: React.FC<BatteryIndicatorProps> =  ({
     <div className="flex items-center gap-2">
       {/* Percentage Display */}
       <div className="text-sm font-bold">
-        <NumberByLanguage percent>{level}</NumberByLanguage>
+       {level}
       </div>
 
       <Tooltip>

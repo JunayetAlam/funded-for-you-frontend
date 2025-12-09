@@ -35,15 +35,13 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
         </TableCell>
         <TableCell>{challenge?.steps}</TableCell>
         <TableCell>
-          <NumberByLanguage percent>
-            {challenge?.profitTarget?.join(", ")}
-          </NumberByLanguage>
+          {challenge?.profitTarget?.join(", ")}%
         </TableCell>
         <TableCell>
-          <NumberByLanguage percent>{challenge?.dailyLoss}</NumberByLanguage>
+          {challenge?.dailyLoss}%
         </TableCell>
         <TableCell>
-          <NumberByLanguage percent>{challenge?.maxLoss}</NumberByLanguage>
+          {challenge?.maxLoss}%
         </TableCell>
         <TableCell>
           <BatteryIndicator percentage={challenge?.profitSplit} />

@@ -23,7 +23,7 @@ export default function NavItems() {
 
   const linkClass = (path: string) => {
     return cn(
-      "text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all text-[13px] duration-100",
+      "text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all text-[13px] duration-100 min-w-30",
       isActive(path, isFutures ? ["/futures"] : ["/"]) &&
         "border-b-3 border-primary hover:border-primary"
     );
@@ -31,26 +31,17 @@ export default function NavItems() {
   return (
     <>
       <div
-        className="lg:grid grid-cols-5 hidden"
+        className="flex md:grid grid-cols-5 w-full overflow-x-auto"
         style={{
           gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
-        }}>
+        }}
+      >
         {navItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className={cn(linkClass(item.href))}>
-            {item.name}
-          </Link>
-        ))}
-      </div>
-
-      <div className="flex lg:hidden flex-col gap-6 mt-8">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="text-lg text-foreground/80 hover:text-foreground transition-colors">
+            className={cn(linkClass(item.href))}
+          >
             {item.name}
           </Link>
         ))}

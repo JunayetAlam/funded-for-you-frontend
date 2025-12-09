@@ -28,7 +28,7 @@ export default function FDTabs({
           {t("tabs.challenges")}{" "}
           {count.challenges > 0 && (
             <>
-              (<NumberByLanguage>{count.challenges}</NumberByLanguage>)
+             {count.challenges}
             </>
           )}
         </div>
@@ -41,7 +41,7 @@ export default function FDTabs({
           {t("tabs.offers")}{" "}
           {count.offers > 0 && (
             <>
-              (<NumberByLanguage>{count.offers}</NumberByLanguage>)
+              ({count.offers})
             </>
           )}
         </div>
@@ -54,7 +54,7 @@ export default function FDTabs({
           {t("tabs.announcements")}{" "}
           {count.announcements > 0 && (
             <>
-              (<NumberByLanguage>{count.announcements}</NumberByLanguage>)
+              ({count.announcements})
             </>
           )}
         </div>

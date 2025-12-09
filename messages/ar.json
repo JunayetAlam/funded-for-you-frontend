@@ -30,9 +30,9 @@
     "profileImage": "صورة الملف"
   },
   "Features": {
-    "title": "عروض أكتوبر للعقود الآجلة",
-    "mostPopularTitle": "أكثر شركات العقود الآجلة شعبية",
-    "bonusText": "حساب مجاني إضافي بنفس الحجم عند الدفع",
+    "title": "عروض أكتوبر فيوتشرز",
+    "mostPopularTitle": "أكثر شركات  فيوتشرز شعبية",
+    "bonusText": "حساب مجاني إضافي بنفس الحجم عند سحب الأرباح",
     "useCode": "استخدم الكود",
     "offLabel": "خصم"
   },
@@ -201,7 +201,7 @@
     "faq": "الأسئلة الشائعة",
     "socialLinks": "روابط التواصل الاجتماعي",
     "description": "توفر شركات التداول للمتداولين حسابات ممولة من الشركة للتداول في الأسواق المالية باستخدام مهاراتهم. يحتفظ المتداولون بجزء من الأرباح التي يحققونها بينما تغطي الشركة الخسائر.",
-    "copyright": "© 2026Funded For You.جميع الحقوق محفوظة"
+    "copyright": "© 2026 Funded For You.جميع الحقوق محفوظة"
   },
   "Subscribe": {
     "stayConnected": "ابق على تواصل",
@@ -642,7 +642,22 @@
       "consistencyRules": "قواعد الثبات",
       "firmRules": "قواعد الشركة",
       "payoutPolicy": "سياسة السحب",
-      "restrictedCountries": "الدول المقيدة"
+      "restrictedCountries": "الدول المقيدة",
+      "drawdown": "التراجع (Drawdown)",
+      "riskManagement": "إدارة المخاطر",
+      "minimumTradingDays": "أدنى عدد لأيام التداول",
+      "newsTrading": "تداول الأخبار",
+      "overnightWeekendsHolding": "الاحتفاظ الصباحي وعطلة نهاية الأسبوع",
+      "copyTrading": "نسخ التداول",
+      "experts": "الخبراء",
+      "vpnVps": "VPN/VPS",
+      "profitShare": "تقسيم الأرباح",
+      "scaleUpPlan": "خطة التدرج",
+      "inactivityRules": "قواعد عدم النشاط",
+      "prohibitedStrategies": "الاستراتيجيات المحظورة",
+      "accountSizes": "حجوم الحسابات",
+      "maxAllocation": "أقصى تخصيص",
+      "dailyMaximumLoss": "الخسارة اليومية والقصوى"
     }
   },
   "SideAnnouncements": {

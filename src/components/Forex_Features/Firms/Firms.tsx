@@ -75,7 +75,7 @@ export default function Firms() {
 
   return (
     <div className="space-y-8 pb-20 md:pb-30">
-      <div className="flex items-center justify-between w-full">
+      <div className="flex flex-wrap items-center justify-between w-full gap-5">
         <FirmsFilter />
 
         {user?.role === "SUPER_ADMIN" && <AddFirmDialog />}

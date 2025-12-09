@@ -31,7 +31,7 @@ export default function FFT_Buttons() {
     <div className="border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10">
       {/* Forex Button */}
       <Button
-        className="px-3! text-xs sm:text-sm h-8"
+        className="px-2! sm:px-4! h-8 sm:h-9"
         variant={isFutures ? "ghost" : "default"}
         onClick={() => handleChange("/")}
       >
@@ -50,7 +50,7 @@ export default function FFT_Buttons() {
 
       {/* Futures Button */}
       <Button
-        className="px-3! text-xs sm:text-sm h-8"
+        className="px-2! sm:px-4! h-8 sm:h-9"
         variant={isFutures ? "default" : "ghost"}
         onClick={() => handleChange("/futures")}
       >

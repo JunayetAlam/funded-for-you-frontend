@@ -18,7 +18,7 @@ export default function NavbarLogo({
       <div className="w-max flex items-center" dir="ltr">
         <div
           className={cn(
-            `aspect-8/9 ${isScrolled ? "h-9" : "h-12 md:h-16"} relative`,
+            `aspect-8/9 ${isScrolled ? "h-6 md:h-9" : "h-12 md:h-16"} relative`,
             logoClassName
           )}
         >
@@ -27,7 +27,7 @@ export default function NavbarLogo({
         {!isScrolled && (
           <h2
             className={cn(
-              "font-bold text-base sm:text-lg md:text-xl",
+              "font-bold text-sm sm:text-base md:text-lg md:text-xl",
               textClassName
             )}
           >

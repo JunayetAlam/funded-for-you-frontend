@@ -15,7 +15,6 @@ import {
   TableRow,
 } from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
-import SideAnnouncements from "./SideAnnouncements";
 
 export default function FirmOverview({ slug }: { slug: string }) {
   const t = useTranslations("FirmOverview");
@@ -67,41 +66,11 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
           <Separator />
 
-          {/* Instruments and Assets */}
-          <section
-            id="instruments-and-assets"
-            className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.instrumentsAndAssets")}</SecTitle>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h2 className="text-sm font-medium mb-3">
-                  {t("labels.instruments")}
-                </h2>
-                <BadgeList
-                  items={company?.typeOfInstruments?.map((instrument) => ({
-                    title: instrument,
-                  }))}
-                />
-              </div>
-              <div>
-                <h2 className="text-sm font-medium mb-3">
-                  {t("labels.assets")}
-                </h2>
-                <BadgeList
-                  items={(company?.leverages || []).map((leverage) => ({
-                    title: leverage.assets,
-                  }))}
-                />
-              </div>
-            </div>
-          </section>
-
-          <Separator />
-
           {/* Leverage */}
           <section
             id="leverage"
-            className="overflow-x-auto space-y-6 scroll-mt-[270px]">
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
             <SecTitle>{t("sections.leverage")}</SecTitle>
             <Table>
               <TableHeader>
@@ -149,7 +118,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 return (
                   <div
                     key={idx}
-                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border">
+                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
+                  >
                     <h4 className="text-foreground/80">{item.assets}</h4>
                     <p>{item.commission || "-"}</p>
                   </div>
@@ -160,19 +130,62 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
           <Separator />
 
+          {/* Account Sizes */}
+          <section
+            id="account-sizes"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.accountSizes")}</SecTitle>
+          </section>
+          <Separator />
+
           {/* Consistency Rules */}
           <section
             id="consistency-rules"
-            className="space-y-6 scroll-mt-[270px]">
+            className="space-y-6 scroll-mt-[270px]"
+          >
             <SecTitle>{t("sections.consistencyRules")}</SecTitle>
             {company?.firmRules && (
               <div className="text-sm md:text-base">
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.firmRules,
-                  }}></div>
+                  }}
+                ></div>
               </div>
             )}
+          </section>
+
+          <Separator />
+
+          {/* Instruments and Assets */}
+          <section
+            id="instruments-and-assets"
+            className="space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.instrumentsAndAssets")}</SecTitle>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h2 className="text-sm font-medium mb-3">
+                  {t("labels.instruments")}
+                </h2>
+                <BadgeList
+                  items={company?.typeOfInstruments?.map((instrument) => ({
+                    title: instrument,
+                  }))}
+                />
+              </div>
+              <div>
+                <h2 className="text-sm font-medium mb-3">
+                  {t("labels.assets")}
+                </h2>
+                <BadgeList
+                  items={(company?.leverages || []).map((leverage) => ({
+                    title: leverage.assets,
+                  }))}
+                />
+              </div>
+            </div>
           </section>
 
           <Separator />
@@ -185,10 +198,13 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.firmRules,
-                  }}></div>
+                  }}
+                ></div>
               </div>
             )}
           </section>
+
+          <Separator />
 
           {/* Payout Policy */}
           <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
@@ -198,14 +214,19 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 <div
                   dangerouslySetInnerHTML={{
                     __html: company?.payoutPolicy,
-                  }}></div>
+                  }}
+                ></div>
               </div>
             )}
           </section>
+
+          <Separator />
+
           {/* //restricted Countries  */}
           <section
             id="restricted-countries"
-            className="space-y-6 scroll-mt-[270px]">
+            className="space-y-6 scroll-mt-[270px]"
+          >
             <SecTitle>{t("sections.restrictedCountries")}</SecTitle>
             <div className="flex flex-wrap gap-1 z-10">
               {(company?.restrictedCountries || [])
@@ -216,7 +237,8 @@ export default function FirmOverview({ slug }: { slug: string }) {
                 .map((item) => (
                   <div
                     key={item.country}
-                    className="flex items-center gap-1 bg-muted px-2 py-1.5 rounded text-xs">
+                    className="flex items-center gap-1 bg-muted px-2 py-1.5 rounded text-xs"
+                  >
                     {item.flag && (
                       <div className="w-6 h-4 relative overflow-hidden">
                         <Image
@@ -233,9 +255,6 @@ export default function FirmOverview({ slug }: { slug: string }) {
             </div>
           </section>
         </div>
-        <div className="lg:sticky lg:top-60 h-max bg-background z-20">
-          <SideAnnouncements slug={slug} />
-        </div>
       </div>
     </div>
   );
@@ -248,7 +267,8 @@ function BadgeList({ items }: { items: { title: string; logoUrl?: any }[] }) {
         <Badge
           key={i}
           variant={"secondary"}
-          className="px-3 py-1 gap-2 bg-primary/15">
+          className="px-3 py-1 gap-2 bg-primary/15"
+        >
           {item.logoUrl && (
             <Image
               src={item.logoUrl}

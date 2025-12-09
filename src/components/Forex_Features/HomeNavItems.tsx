@@ -44,7 +44,7 @@ export default function HomeNavItems() {
           const isActive = checkActive(item.value, isFutures ? ['/futures'] : ['/'])
           return (
             <Link key={item.value} href={item.value}>
-              <Button variant={isActive ? 'default' : 'outline'}>
+              <Button size={'xl'} variant={isActive ? 'default' : 'outline'}>
                 {item.name}
               </Button>
             </Link>

@@ -12,6 +12,7 @@ import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import useGetParams from "@/hooks/useGetParams";
 import { TQueryParam } from "@/types";
+import useIsFutures from "@/hooks/useIsFutures";
 
 export default function ChallengeTable({
   companySlug,
@@ -35,7 +36,7 @@ export default function ChallengeTable({
     drawdowns,
     otherFeatures,
   } = useGetParams();
-
+  const isFutures = useIsFutures();
   const page = Number(params.get("page")) || 1;
   const accounsSize = params.get("size") || "";
   const accountSizeRange = params.get("size_range") || "";
@@ -47,6 +48,10 @@ export default function ChallengeTable({
     { name: "page", value: page },
     { name: "limit", value: 10 },
     { name: "searchTerm", value: searchTerm },
+    {
+      name: "firm.firmType",
+      value: isFutures ? "FUTURES" : "FOREX",
+    },
   ];
 
   if (sort) {
