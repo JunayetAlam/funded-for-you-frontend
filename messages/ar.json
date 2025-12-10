@@ -805,6 +805,14 @@
     "instant": "فوري"
   },
   "CHALLENGEMANAGEMENT": {
+    "deleteChallenge": "حذف التحدي",
+    "areYouSureYouWantToDeleteThisChallenge": "هل أنت متأكد من حذف هذا التحدي؟ هذه الخطوة لا يمكن التراجع عنها.",
+    "challengeDeletedSuccessfully": "تم حذف التحدي بنجاح!",
+    "failedToDeleteChallenge": "فشل في حذف التحدي",
+    "deleting": "جارٍ الحذف...",
+    "delete": "حذف",
+    "cancel": "إلغاء",
+
     "createChallenge": "إنشاء تحدي جديد",
     "challengeCreated": "تم إنشاء التحدي بنجاح!",
     "challengeCreateFailed": "فشل في إنشاء التحدي",
@@ -872,6 +880,9 @@
     "create_symbol": "إنشاء رمز ({count})",
 
     "add_spread_value": "إضافة قيمة السبريد",
+    "edit_spread": "تعديل السبريد",
+    "spread_updated": "تم تحديث السبريد",
+    "failed_to_update_spread": "فشل في تحديث السبريد",
     "edit_spread_value": "تعديل قيمة السبريد",
     "min_value": "القيمة الدنيا",
     "max_value": "القيمة القصوى",
@@ -881,6 +892,12 @@
     "create": "إنشاء",
     "update": "تحديث",
     "saving": "جارٍ الحفظ...",
+
+    "delete_spread": "حذف السبريد",
+    "delete_warning": "هل أنت متأكد من حذف هذا السبريد؟ هذه الخطوة لا يمكن التراجع عنها.",
+    "no_id_found": "لم يتم العثور على ID!",
+    "deleted_successfully": "تم حذف السبريد بنجاح!",
+    "failed_to_delete": "فشل في حذف السبريد",
 
     "add_spread": "إضافة سبريد",
     "spread_created": "تم إنشاء السبريد",

@@ -99,6 +99,7 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
       <DeleteModal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
+        id={challenge.id}
       />
     </>
   );

@@ -5,6 +5,12 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import AddEditSymbolValueModal from "./AddEditSymbolValueModal";
 import { useState } from "react";
+import { useAppSelector } from "@/redux/store";
+import { useCurrentUser } from "@/redux/authSlice";
+import { Button } from "@/components/ui/button";
+import { Edit, Trash } from "lucide-react";
+import EditSpread from "./EditSpread";
+import DeleteSpread from "./DeleteSpread";
 
 export default function SpreadRow({
   spreadItem,
@@ -15,6 +21,10 @@ export default function SpreadRow({
   currencyIds: string[];
   userRole?: string | null;
 }) {
+  const [openModal, setOpenModal] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const user = useAppSelector(useCurrentUser);
+  const role = user?.role;
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [symbolId, setSymbolId] = useState("");
   const [selectedValue, setSelectedValue] = useState<any>(null);
@@ -37,7 +47,7 @@ export default function SpreadRow({
     setSelectedValue(spreadObj?.spread ?? null);
     setIsAddModalOpen(true);
   };
-
+  console.log(spreadItem);
   return (
     <>
       <TableRow>
@@ -85,6 +95,32 @@ export default function SpreadRow({
             <SpreadCell spread={item} />
           </TableCell>
         ))}
+        {role === "SUPER_ADMIN" && (
+          <TableCell className="flex gap-2">
+            <Button
+              onClick={() => {
+                setOpenModal(true);
+              }}
+              variant="outline"
+              className=" w-9 h-9"
+              size={"icon"}
+              linearClassName="w-max"
+            >
+              <Edit className="w-4 h-4" />
+            </Button>
+            <Button
+              onClick={() => {
+                setIsDeleteModalOpen(true);
+              }}
+              variant="outline"
+              className=" w-9 h-9"
+              size={"icon"}
+              linearClassName="w-max"
+            >
+              <Trash className="w-4 h-4" />
+            </Button>
+          </TableCell>
+        )}
       </TableRow>
       <AddEditSymbolValueModal
         open={isAddModalOpen}
@@ -92,6 +128,12 @@ export default function SpreadRow({
         symbolId={symbolId}
         spreadId={spreadItem?.id}
         initialValue={selectedValue}
+      />
+      <EditSpread spread={spreadItem} open={openModal} setOpen={setOpenModal} />
+      <DeleteSpread
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        id={spreadItem?.id}
       />
     </>
   );

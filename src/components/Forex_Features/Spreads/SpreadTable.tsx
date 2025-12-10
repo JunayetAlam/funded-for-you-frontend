@@ -171,6 +171,9 @@ export default function SpreadTable() {
               { label: t("firm"), field: "firm", hideSort: true },
               { label: t("platform"), field: "platform", hideSort: true },
               ...currencyWithLabel,
+              ...(userRole === "SUPER_ADMIN"
+                ? [{ label: "action", field: "action", hideSort: true }]
+                : []),
             ]}
           />
           {isLoading || isSymbolLoading ? (
@@ -179,6 +182,7 @@ export default function SpreadTable() {
                 t("firm"),
                 t("platform"),
                 ...currencyWithLabel.map((item) => item.field),
+                ...(userRole === "SUPER_ADMIN" ? ["action"] : []),
               ]}
             />
           ) : (

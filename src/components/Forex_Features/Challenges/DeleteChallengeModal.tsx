@@ -12,16 +12,16 @@ import { Button } from "@/components/ui/button";
 import { useSearchParams } from "next/navigation";
 import { useDeleteChallengeMutation } from "@/redux/api/challenge";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 interface DeleteModalProps {
   isOpen: boolean;
   onClose: () => void;
+  id: string;
 }
 
-const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
-  const params = useSearchParams();
-  const id = params.get("id");
-
+const DeleteModal = ({ isOpen, onClose, id }: DeleteModalProps) => {
+  const t = useTranslations("CHALLENGEMANAGEMENT");
   const [deleteChallange, { isLoading: isDeleting }] =
     useDeleteChallengeMutation();
 
@@ -30,9 +30,9 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
 
     try {
       await deleteChallange(id).unwrap();
-      toast.success("Challenge deleted successfully");
+      toast.success(t("challengeDeletedSuccessfully"));
     } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to delete challenge");
+      toast.error(error?.data?.message || t("failedToDeleteChallenge"));
     } finally {
       onClose();
     }
@@ -42,22 +42,21 @@ const DeleteModal = ({ isOpen, onClose }: DeleteModalProps) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
-          <DialogTitle>Delete Challenge</DialogTitle>
+          <DialogTitle>{t("deleteChallenge")}</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground mt-2">
-          Are you sure you want to delete this challenge? This action cannot be
-          undone.
+          {t("areYouSureYouWantToDeleteThisChallenge")}
         </p>
         <DialogFooter className="mt-4 flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose} disabled={isDeleting}>
-            Cancel
+            {t("cancel")}
           </Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
             disabled={isDeleting}
           >
-            {isDeleting ? "Deleting..." : "Delete"}
+            {isDeleting ? t("deleting") : t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

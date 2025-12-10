@@ -55,6 +55,23 @@ const spreadApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Spreads"],
     }),
+
+    updateSpread: builder.mutation({
+      query: (payload: { id: string; data: any }) => ({
+        url: `/spreads/${payload.id}`,
+        method: "PATCH",
+        body: payload.data,
+      }),
+      invalidatesTags: ["Spreads"],
+    }),
+    deleteSpread: builder.mutation({
+      query: (id: string) => ({
+        url: `/spreads/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Spreads"],
+    }),
+
     createSymbol: builder.mutation({
       query: (payload) => ({
         url: "/spreads/symbol",
@@ -109,4 +126,6 @@ export const {
   useGetAllSpreadQuery,
   useDeleteSymbolMutation,
   useCreatePlatformsMutation,
+  useUpdateSpreadMutation,
+  useDeleteSpreadMutation,
 } = spreadApi;
