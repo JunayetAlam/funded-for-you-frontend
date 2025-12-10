@@ -311,14 +311,14 @@
     "price": "السعر",
     "winning": "جارٍ الفوز...",
     "buy": "شراء",
-    "immediate": "فوري",
-    "7days": "7 أيام",
-    "14days": "14 يومًا",
-    "21days": "21 يومًا",
-    "30days": "30 يومًا",
-    "biWeekly": "مرة كل أسبوعين",
-    "onDemand": "عند الطلب",
-    "payoutOnDemandThen7Days": "السحب عند الطلب، بعدها كل 7 أيام"
+    "IMMEDIATE": "فوري",
+    "DAYS_7": "7 أيام",
+    "DAYS_14": "14 يومًا",
+    "DAYS_21": "21 يومًا",
+    "DAYS_30": "30 يومًا",
+    "BI_WEEKLY": "مرة كل أسبوعين",
+    "ON_DEMAND": "عند الطلب",
+    "ON_DEMAND_THEN_EVERY_7_DAYS": "السحب عند الطلب، بعدها كل 7 أيام"
   },
   "SelectOption": {
     "selectOneOrMultiple": "اختر خيارًا واحدًا أو عدة خيارات",
@@ -592,7 +592,8 @@
       "firmRules": "قواعد الشركة",
       "payoutPolicy": "سياسة السحب",
       "restrictedCountries": "الدول المقيدة",
-      "accountSizes": "حجوم الحسابات"
+      "accountSizes": "حجوم الحسابات",
+      "drawdown": "Drawdown"
     },
     "labels": {
       "broker": "الوسيط:",
@@ -607,7 +608,8 @@
       "INSTANT": "فوري",
       "oneStep": "خطوة واحدة",
       "twoSteps": "خطوتان",
-      "threeSteps": "ثلاث خطوات"
+      "threeSteps": "ثلاث خطوات",
+      "fourSteps": "أربع خطوات"
     },
     "commissionTypes": {
       "raw": "خام",
@@ -829,10 +831,18 @@
     "profitSplit": "نسبة الربح (%)",
     "profitSplitPlaceholder": "70",
     "payoutFrequency": "تكرار الدفع",
-    "onDemand": "حسب الطلب",
-    "every7Days": "كل 7 أيام",
-    "every21Days": "كل 21 يومًا",
-    "immediate": "فوري",
+    "affiliateLink": "رابط الملاك",
+    "affiliateLinkPlaceholder": "أدخل رابط الملاك",
+
+    "IMMEDIATE": "فوري",
+    "DAYS_7": "7 أيام",
+    "DAYS_14": "14 يومًا",
+    "DAYS_21": "21 يومًا",
+    "DAYS_30": "30 يومًا",
+    "BI_WEEKLY": "مرة كل أسبوعين",
+    "ON_DEMAND": "عند الطلب",
+    "ON_DEMAND_THEN_EVERY_7_DAYS": "السحب عند الطلب، بعدها كل 7 أيام",
+
     "price": "السعر",
     "pricePlaceholder": "199.99",
     "minTradingDays": "أدنى عدد أيام التداول",

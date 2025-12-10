@@ -12,10 +12,12 @@ import { useRouter } from "next/navigation";
 import DeleteModal from "./DeleteChallengeModal";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
   const router = useRouter();
-
+  const t = useTranslations("Challenges");
   const user = useAppSelector(useCurrentUser);
   const role = user?.role;
   const [openModal, setOpenModal] = useState(false);
@@ -33,24 +35,29 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
         <TableCell>
           {formatCurrencyShort(challenge.accountSize, false)}
         </TableCell>
-        <TableCell>{challenge?.steps}</TableCell>
+        <TableCell>{t(challenge?.steps)}</TableCell>
         <TableCell>
-          {challenge?.profitTarget?.join(", ")}%
+          <div>
+            {challenge?.profitTarget.length > 0
+              ? challenge.profitTarget.map((item) => item + "%").join(", ")
+              : "-"}
+          </div>
         </TableCell>
+        <TableCell>{challenge?.dailyLoss}%</TableCell>
+        <TableCell>{challenge?.maxLoss}%</TableCell>
         <TableCell>
-          {challenge?.dailyLoss}%
+          <BatteryIndicator
+            tooltip={challenge.title}
+            percentage={challenge?.profitSplit}
+          />
         </TableCell>
-        <TableCell>
-          {challenge?.maxLoss}%
-        </TableCell>
-        <TableCell>
-          <BatteryIndicator percentage={challenge?.profitSplit} />
-        </TableCell>
-        <TableCell>{challenge?.payoutFrequency}</TableCell>
+        <TableCell>{t(challenge?.payoutFrequency)}</TableCell>
         <TableCell>
           <div className="flex gap-0.5 items-center">
             <p className="w-17">{formatCurrencyShort(challenge?.price)}</p>
-            <Button>{"buy"}</Button>
+            <Link href={challenge.affiliateLink} target="_blank">
+              <Button>{t("buy")}</Button>
+            </Link>
           </div>
         </TableCell>
         {role === "SUPER_ADMIN" && (
@@ -83,7 +90,11 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
         )}
       </TableRow>
 
-      <EditChallengeModal open={openModal} setOpen={setOpenModal} />
+      <EditChallengeModal
+        open={openModal}
+        setOpen={setOpenModal}
+        challenge={challenge}
+      />
 
       <DeleteModal
         isOpen={isDeleteModalOpen}

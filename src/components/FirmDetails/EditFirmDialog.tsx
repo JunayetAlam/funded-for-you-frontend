@@ -12,7 +12,13 @@ import { FirmTypeEnum, StepsEnum } from "@/schema/firms.schema";
 import { FieldValues } from "react-hook-form";
 import CustomForm from "../Forms/CustomForm";
 import CustomInput from "../Forms/CustomInput";
-import { countries } from "@/data";
+import {
+  countries,
+  drawDowns,
+  otherFeatures,
+  programTypes,
+  propFirmInstrumentTypes,
+} from "@/data";
 import CustomComboBoxMultiple from "../Forms/CustomComboBoxMultiple";
 import { useEffect, useState } from "react";
 import { Toggle } from "../ui/toggle";
@@ -27,9 +33,7 @@ import RichTextEditor from "../Forms/RichTextEditor";
 import Leverages from "./Leverages";
 import { Leverage } from "@/types/firm.types";
 import useIsFutures from "@/hooks/useIsFutures";
-import BMImageUpload from "../Overview/BrokerManagement/BMImageUpload";
 
-import { toast } from "sonner";
 import { handleRTKMutation } from "@/utils/handleRTKMutation";
 import { Pencil } from "lucide-react";
 import {
@@ -37,40 +41,6 @@ import {
   useUpdateFirmMutation,
 } from "@/redux/api/firms.api";
 import { htmlToLexical } from "@/lib/htmlToLexical";
-
-const programTypes = [
-  { name: "1 Step", value: "STEP1" },
-  { name: "2 Step", value: "STEP2" },
-  { name: "3 Step", value: "STEP3" },
-  { name: "4 Step", value: "STEP4" },
-  { name: "Instant", value: "INSTANT" },
-];
-
-const drawDowns = [
-  { name: "Balance Based", value: "balanceBased" },
-  { name: "Equity Based", value: "equityBased" },
-  { name: "Trailing EOD", value: "trailingEod" },
-  { name: "Trailing Intraday", value: "trailingIntraday" },
-  { name: "Smart DD", value: "smartDd" },
-];
-
-const otherFeatures = [
-  { name: "Expert Advisor", value: "expertAdvisor" },
-  { name: "News Trading", value: "newsTrading" },
-  { name: "Overnight Holding", value: "overnightHolding" },
-  { name: "Weekend Holding", value: "weekendHolding" },
-  { name: "Swap Free Account", value: "swapFreeAccount" },
-  { name: "Trade Copying", value: "tradeCopying" },
-];
-
-const propFirmInstrumentTypes = [
-  { name: "Forex", value: "forex" },
-  { name: "CFD", value: "cfd" },
-  { name: "Stocks", value: "stocks" },
-  { name: "Futures", value: "futures" },
-  { name: "Options", value: "options" },
-  { name: "Cryptocurrencies", value: "cryptocurrencies" },
-];
 
 interface EditFirmDialogProps {
   firmId: string;

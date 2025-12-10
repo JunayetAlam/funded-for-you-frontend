@@ -28,7 +28,8 @@ export default async function FirmHeader({
           variant="outline"
           size="default"
           className="rounded-full flex items-center gap-2"
-          linearClassName="w-max">
+          linearClassName="w-max"
+        >
           <Avatar className="w-5 h-5 aspect-square cursor-pointer border border-primary/60 bg-primary">
             <AvatarImage src={company?.logoUrl} alt="Profile" />
             <AvatarFallback>NA</AvatarFallback>
@@ -43,7 +44,7 @@ export default async function FirmHeader({
         <div className="flex items-start flex-col sm:flex-row gap-4 sm:gap-6">
           {/* Company Avatar */}
           <div className="flex gap-2 items-center">
-            <Avatar className="w-10 h-10 sm:w-16 sm:h-16 lg:w-20 lg:h-20 border border-primary/60 bg-primary p-2">
+            <Avatar className="w-10 h-10 sm:w-16 sm:h-16 lg:w-20 lg:h-20 border-2 border-foreground/60  rounded-lg">
               <AvatarImage src={company?.logoUrl} alt="Profile" />
               <AvatarFallback>NA</AvatarFallback>
             </Avatar>

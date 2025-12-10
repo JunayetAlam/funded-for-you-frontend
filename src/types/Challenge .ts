@@ -24,6 +24,7 @@ export type TChallenge = {
   title: string;
   updatedAt: string;
   firmId: string;
+  affiliateLink: string;
 
   firm: {
     id: string;

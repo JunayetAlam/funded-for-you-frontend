@@ -79,12 +79,9 @@ export default function CreateChallengeModal({
       accountSize: Number(data.accountSize),
       dailyLoss: Number(data.dailyLoss),
       maxLoss: Number(data.maxLoss),
-      maxLostType: data.maxLostType,
       minTradingDays: Number(data.minTradingDays),
       price: Number(data.price),
       profitSplit: Number(data.profitSplit),
-      profitTarget: data.profitTarget,
-      refundableFee: data.refundableFee,
       timeLimit: Number(data.timeLimit),
     };
 
@@ -137,6 +134,14 @@ export default function CreateChallengeModal({
               name="title"
               placeholder={t("titlePlaceholder")}
             />
+            <div className="col-span-full">
+              <CustomInput
+                label={t("affiliateLink")}
+                type="text"
+                name="affiliateLink"
+                placeholder={t("affiliateLinkPlaceholder")}
+              />
+            </div>
 
             {/* Profit Target */}
             <div className="col-span-full">
@@ -265,10 +270,17 @@ export default function CreateChallengeModal({
               label={t("payoutFrequency")}
               name="payoutFrequency"
               options={[
-                { label: t("onDemand"), value: "ON_DEMAND" },
-                { label: t("every7Days"), value: "DAYS_7" },
-                { label: t("every21Days"), value: "DAYS_21" },
-                { label: t("immediate"), value: "IMMEDIATE" },
+                { label: t("ON_DEMAND"), value: "ON_DEMAND" },
+                { label: t("DAYS_7"), value: "DAYS_7" },
+                { label: t("DAYS_14"), value: "DAYS_14" },
+                { label: t("DAYS_21"), value: "DAYS_21" },
+                { label: t("DAYS_30"), value: "DAYS_30" },
+                { label: t("BI_WEEKLY"), value: "BI_WEEKLY" },
+                { label: t("IMMEDIATE"), value: "IMMEDIATE" },
+                {
+                  label: t("ON_DEMAND_THEN_EVERY_7_DAYS"),
+                  value: "ON_DEMAND_THEN_EVERY_7_DAYS",
+                },
               ]}
             />
 

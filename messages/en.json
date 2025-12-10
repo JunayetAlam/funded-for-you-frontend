@@ -311,14 +311,14 @@
     "price": "Price",
     "winning": "winning...",
     "buy": "Buy",
-    "immediate": "Immediate",
-    "7days": "7 Days",
-    "14days": "14 Days",
-    "21days": "21 Days",
-    "30days": "30 Days",
-    "biWeekly": "Bi-Weekly",
-    "onDemand": "On-Demand",
-    "payoutOnDemandThen7Days": "Payout on Demand, then every 7 Days"
+    "IMMEDIATE": "Immediate",
+    "DAYS_7": "7 Days",
+    "DAYS_14": "14 Days",
+    "DAYS_21": "21 Days",
+    "DAYS_30": "30 Days",
+    "BI_WEEKLY": "Bi-Weekly",
+    "ON_DEMAND": "On-Demand",
+    "ON_DEMAND_THEN_EVERY_7_DAYS": "Payout on Demand, then every 7 Days"
   },
   "SelectOption": {
     "selectOneOrMultiple": "Select One or Multiple Options",
@@ -592,7 +592,8 @@
       "firmRules": "Firm Rules",
       "restrictedCountries": "Restricted Countries",
       "payoutPolicy": "Payout Policy",
-      "accountSizes": "Account Sizes"
+      "accountSizes": "Account Sizes",
+      "drawdown": "Drawdown"
     },
     "labels": {
       "broker": "Broker:",
@@ -830,10 +831,18 @@
     "profitSplit": "Profit Split (%)",
     "profitSplitPlaceholder": "70",
     "payoutFrequency": "Payout Frequency",
-    "onDemand": "On Demand",
-    "every7Days": "Every 7 Days",
-    "every21Days": "Every 21 Days",
-    "immediate": "Immediate",
+    "affiliateLink": "Affiliate Link",
+    "affiliateLinkPlaceholder": "Enter affiliate link",
+
+    "ON_DEMAND": "On Demand",
+    "DAYS_7": "Every 7 Days",
+    "DAYS_14": "Every 14 Days",
+    "DAYS_21": "Every 21 Days",
+    "DAYS_30": "Every 30 Days",
+    "BI_WEEKLY": "Bi-Weekly",
+    "IMMEDIATE": "Immediate",
+    "ON_DEMAND_THEN_EVERY_7_DAYS": "On Demand, then every 7 Days",
+
     "price": "Price",
     "pricePlaceholder": "199.99",
     "minTradingDays": "Min Trading Days",

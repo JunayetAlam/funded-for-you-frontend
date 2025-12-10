@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
@@ -10,10 +9,12 @@ import { useTranslations } from "next-intl";
 
 interface BatteryIndicatorProps {
   percentage?: number;
+  tooltip?: string;
 }
 
-const BatteryIndicator: React.FC<BatteryIndicatorProps> =  ({
+const BatteryIndicator: React.FC<BatteryIndicatorProps> = ({
   percentage = 80,
+  tooltip,
 }) => {
   useTranslations("BatteryIndicator");
   const level: number = Math.min(Math.max(percentage, 0), 100);
@@ -30,16 +31,14 @@ const BatteryIndicator: React.FC<BatteryIndicatorProps> =  ({
   return (
     <div className="flex items-center gap-2">
       {/* Percentage Display */}
-      <div className="text-sm font-bold">
-       {level}
-      </div>
+      <div className="text-sm font-bold">{level}</div>
 
       <Tooltip>
         <TooltipTrigger asChild>
           <Info size={16} />
         </TooltipTrigger>
         <TooltipContent className="">
-          <p className="font-semibold text-sm max-w-sm">{("tooltip")}</p>
+          <p className="font-semibold text-sm max-w-sm">{tooltip || ""}</p>
         </TooltipContent>
       </Tooltip>
 

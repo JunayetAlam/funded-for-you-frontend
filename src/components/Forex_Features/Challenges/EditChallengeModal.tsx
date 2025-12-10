@@ -23,20 +23,20 @@ import { useSearchParams } from "next/navigation";
 type TCreateChallengeModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
+  challenge: any;
 };
 
 export default function EditChallengeModal({
   open,
   setOpen,
+  challenge,
 }: TCreateChallengeModalProps) {
   const params = useSearchParams();
-  const id = params.get("id");
 
   const t = useTranslations("CHALLENGEMANAGEMENT");
   const { data: getAllFirms } = useGetFirmsQuery();
-  const { data: getSingleData } = useGetSingleChallengeQuery(id as string);
 
-  const singleData = getSingleData?.data;
+  const singleData = challenge;
 
   const [updateChallenge, { isLoading }] = useUpdateChallengeMutation();
 
@@ -64,6 +64,7 @@ export default function EditChallengeModal({
       overnightHolding: true,
       stopLossRequired: true,
       refundableFee: false,
+      affiliateLink: "",
     },
   });
 
@@ -86,6 +87,7 @@ export default function EditChallengeModal({
         price: rest.price?.toString(),
         profitSplit: rest.profitSplit?.toString(),
         timeLimit: rest.timeLimit?.toString(),
+        affiliateLink: rest.affiliateLink,
       });
     }
   }, [singleData, reset]);
@@ -111,10 +113,11 @@ export default function EditChallengeModal({
       timeLimit: Number(data.timeLimit),
       profitTarget: data.profitTarget,
       firmId: data.firmId,
+      affiliateLink: data.affiliateLink,
     };
 
     try {
-      await updateChallenge({ id, data: payload }).unwrap();
+      await updateChallenge({ id: challenge.id, data: payload }).unwrap();
       toast.success(t("challengeUpdated"));
       setOpen(false);
     } catch (error: any) {
@@ -160,6 +163,15 @@ export default function EditChallengeModal({
               name="title"
               placeholder={t("titlePlaceholder")}
             />
+
+            <div className="col-span-full">
+              <CustomInput
+                label={t("affiliateLink")}
+                type="text"
+                name="affiliateLink"
+                placeholder={t("affiliateLinkPlaceholder")}
+              />
+            </div>
 
             {/* Profit Target */}
             <div className="col-span-full">
@@ -278,9 +290,17 @@ export default function EditChallengeModal({
               label={t("payoutFrequency")}
               name="payoutFrequency"
               options={[
-                { label: t("every7Days"), value: "DAYS_7" },
-                { label: t("every14Days"), value: "DAYS_14" },
-                { label: t("every30Days"), value: "DAYS_30" },
+                { label: t("ON_DEMAND"), value: "ON_DEMAND" },
+                { label: t("DAYS_7"), value: "DAYS_7" },
+                { label: t("DAYS_14"), value: "DAYS_14" },
+                { label: t("DAYS_21"), value: "DAYS_21" },
+                { label: t("DAYS_30"), value: "DAYS_30" },
+                { label: t("BI_WEEKLY"), value: "BI_WEEKLY" },
+                { label: t("IMMEDIATE"), value: "IMMEDIATE" },
+                {
+                  label: t("ON_DEMAND_THEN_EVERY_7_DAYS"),
+                  value: "ON_DEMAND_THEN_EVERY_7_DAYS",
+                },
               ]}
             />
 

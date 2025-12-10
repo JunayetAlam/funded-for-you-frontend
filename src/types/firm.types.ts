@@ -77,6 +77,7 @@ export type SinglePropFirm = {
   programTypes: string[];
   assets: string[];
   paymentMethods: PaymentMethod[];
+  drawDowns: string[];
   offers: Offer[];
   count: {
     offers: number;

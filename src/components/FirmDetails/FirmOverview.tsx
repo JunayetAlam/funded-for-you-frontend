@@ -1,6 +1,6 @@
 "use client";
 import { Badge } from "@/components/ui/badge";
-import { countries } from "@/data";
+import { countries, drawDowns } from "@/data";
 import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
 import { SinglePropFirm } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
@@ -131,11 +131,25 @@ export default function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Account Sizes */}
-          <section
+          {/* <section
             id="account-sizes"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.accountSizes")}</SecTitle>
+          </section>
+          <Separator /> */}
+
+          {/* Draw down */}
+          <section
+            id="drawdown"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.drawdown")}</SecTitle>
+            <BadgeList
+              items={company?.drawDowns?.map((d) => ({
+                title: drawDowns.find((dd) => dd.value === d)?.name || "",
+              }))}
+            />
           </section>
           <Separator />
 
@@ -148,8 +162,10 @@ export default function FirmOverview({ slug }: { slug: string }) {
             {company?.firmRules && (
               <div className="text-sm md:text-base">
                 <div
+                  className="danger-html"
+                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.firmRules,
+                    __html: company?.consistencyRules,
                   }}
                 ></div>
               </div>
@@ -190,28 +206,14 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
           <Separator />
 
-          {/* Firm Rules */}
-          <section id="firm-rules" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.firmRules")}</SecTitle>
-            {company?.firmRules && (
-              <div className="text-sm md:text-base">
-                <div
-                  dangerouslySetInnerHTML={{
-                    __html: company?.firmRules,
-                  }}
-                ></div>
-              </div>
-            )}
-          </section>
-
-          <Separator />
-
           {/* Payout Policy */}
           <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.payoutPolicy")}</SecTitle>
             {company?.payoutPolicy && (
               <div className="text-sm md:text-base">
                 <div
+                  className="danger-html"
+                  dir="ltr"
                   dangerouslySetInnerHTML={{
                     __html: company?.payoutPolicy,
                   }}
@@ -250,6 +252,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
                         />
                       </div>
                     )}
+                    <span className="font-semibold">{item.country}</span>
                   </div>
                 ))}
             </div>

@@ -48,7 +48,7 @@ export default function FO_Sidebar() {
       for (let item of sidebarItems) {
         const section = document.getElementById(item.value);
         if (section) {
-          const top = section.offsetTop + screenHeight - 465;
+          const top = section.offsetTop + screenHeight - 665;
           if (scrollPosition >= top) {
             currentSection = item.value;
           }

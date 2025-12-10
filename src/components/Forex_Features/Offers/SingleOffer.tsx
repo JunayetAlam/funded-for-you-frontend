@@ -173,17 +173,24 @@ const OfferCard = ({
   });
 
   const percantCard = (
-    <Card className="h-12 sm:h-16 lg:h-20 aspect-5/2 flex flex-col justify-center items-center gap-y-1 bg-transparent relative rounded-2xl">
+    <Card className="h-18 sm:h-20 lg:h-25 aspect-4/2  md:aspect-5/2 flex flex-col justify-center items-center gap-y-1 bg-transparent relative rounded-2xl">
       <Button className="rounded-bl-none! rounded-tr-none! rounded-tl-xl! rounded-br-2xl! absolute top-0 left-0 h-5 w-5 sm:w-7 sm:h-7">
         <FaFire className="text-sm sm:text-base" />
       </Button>
       <h1 className="text-[11px] sm:text-[13px] lg:text-sm font-bold uppercase">
-        <DiscountText className="text-primary" percentage={offer.offerPercentage} />
+        <DiscountText
+          className="text-primary"
+          percentage={offer.offerPercentage}
+        />
       </h1>
-      <div className="px-2 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5">
+      <div className="px-2 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5 ">
         <GiftBox size={14} className="text-yellow-500" />+{" "}
         <h1 className="text-[11px] lg:text-[13px] font-medium uppercase">
-          <DiscountText className="text-primary" percentage={offer.offerPercentage} />
+          <DiscountText
+            className="text-primary"
+            percentage={offer.offerPercentage}
+            mainClassName="px-0! py-0!"
+          />
         </h1>
         <IoMdInformationCircleOutline className="text-sm lg:text-base" />
       </div>
@@ -192,8 +199,9 @@ const OfferCard = ({
 
   const companyDataUi = (
     <Link
-      href={`${isFutures ? "/futures/" : "/"}firms/${companyData.slug
-        }/exclusive-offers`}
+      href={`${isFutures ? "/futures/" : "/"}firms/${
+        companyData.slug
+      }/exclusive-offers`}
       className="flex items-center gap-2"
     >
       <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border">
