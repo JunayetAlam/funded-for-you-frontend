@@ -344,7 +344,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
                   required
                 />
                 <CustomComboBoxMultiple
-                  name="propFirmInstrumentTypes"
+                  name="typeOfInstruments"
                   label={t("instruments")}
                   placeholder={t("instrumentsPlaceholder")}
                   options={propFirmInstrumentTypes}
