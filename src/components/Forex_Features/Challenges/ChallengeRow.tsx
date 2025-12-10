@@ -55,7 +55,7 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
         <TableCell>
           <div className="flex gap-0.5 items-center">
             <p className="w-17">{formatCurrencyShort(challenge?.price)}</p>
-            <Link href={challenge.affiliateLink} target="_blank">
+            <Link href={challenge.affiliateLink || ""} target="_blank">
               <Button>{t("buy")}</Button>
             </Link>
           </div>
