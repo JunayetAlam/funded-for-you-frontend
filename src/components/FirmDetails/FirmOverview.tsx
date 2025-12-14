@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
+import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 
 export default function FirmOverview({ slug }: { slug: string }) {
   const t = useTranslations("FirmOverview");
@@ -33,7 +34,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
       <div className="flex gap-8 relative flex-col lg:flex-row">
         {/* Sidebar Navigation */}
-        <div className="sticky top-37 lg:top-1/3 h-max bg-background z-20">
+        <div className="sticky top-37 h-max bg-background z-20">
           <FO_Sidebar />
         </div>
 
@@ -44,15 +45,21 @@ export default function FirmOverview({ slug }: { slug: string }) {
             <SecTitle>{t("sections.firmOverview")}</SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <SecTitle>{t("labels.broker")}</SecTitle>
+                <h3 className="text-sm font-medium mb-3">
+                  {t("labels.broker")}
+                </h3>
                 <BadgeList items={company?.brokers} />
               </div>
               <div>
-                <SecTitle>{t("labels.platform")}</SecTitle>
+                <h3 className="text-sm font-medium mb-3">
+                  {t("labels.platform")}
+                </h3>
                 <BadgeList items={company?.platforms} />
               </div>
               <div>
-                <SecTitle>{t("labels.paymentMethods")}</SecTitle>
+                <h3 className="text-sm font-medium mb-3">
+                  {t("labels.paymentMethods")}
+                </h3>
                 <BadgeList items={company?.paymentMethods} />
               </div>
               <div>
@@ -60,6 +67,26 @@ export default function FirmOverview({ slug }: { slug: string }) {
                   {t("labels.payoutMethods")}
                 </h3>
                 <BadgeList items={company?.payoutMethods} />
+              </div>
+              <div>
+                <h2 className="text-sm font-medium mb-3">
+                  {t("labels.instruments")}
+                </h2>
+                <BadgeList
+                  items={company?.typeOfInstruments?.map((instrument) => ({
+                    title: instrument,
+                  }))}
+                />
+              </div>
+              <div>
+                <h2 className="text-sm font-medium mb-3">
+                  {t("labels.assets")}
+                </h2>
+                <BadgeList
+                  items={(company?.leverages || []).map((leverage) => ({
+                    title: leverage.assets,
+                  }))}
+                />
               </div>
             </div>
           </section>
@@ -131,13 +158,69 @@ export default function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Account Sizes */}
-          {/* <section
+          <section
             id="account-sizes"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.accountSizes")}</SecTitle>
+            <ul className="space-y-2">
+              {company?.accountSizes.map((item, idx) => {
+                return (
+                  <li className="list-disc" key={idx}>
+                    {item.type}: {formatCurrencyShort(item.min)} -{" "}
+                    {formatCurrencyShort(item.max)}
+                  </li>
+                );
+              })}
+            </ul>
           </section>
-          <Separator /> */}
+          <Separator />
+
+          {/* Max Allocation */}
+          <section
+            id="max-allocation"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.maxAllocation")}</SecTitle>
+            <div>
+              <ul className="space-y-2">
+                <li className="list-disc">
+                  You can merge your accounts up to{" "}
+                  {formatCurrencyShort(company?.maxAllocation || 0)}
+                </li>
+                {company?.allocationRules && (
+                  <div className="text-sm md:text-base">
+                    <div
+                      className="danger-html"
+                      dir="ltr"
+                      dangerouslySetInnerHTML={{
+                        __html: company?.allocationRules,
+                      }}
+                    ></div>
+                  </div>
+                )}
+              </ul>
+            </div>
+          </section>
+          <Separator />
+
+          {/* dailyMaxLoss */}
+          <section
+            id="daily-maximum-loss"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.dailyMaxLoss")}</SecTitle>
+            <ul className="space-y-2">
+              {company?.dailyMaxLoss.map((item, idx) => {
+                return (
+                  <li className="list-disc" key={idx}>
+                    {item.type}: {formatCurrencyShort(item.dailyLoss)} -{" "}
+                    {formatCurrencyShort(item.maxLoss)}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           {/* Draw down */}
           <section
@@ -153,13 +236,31 @@ export default function FirmOverview({ slug }: { slug: string }) {
           </section>
           <Separator />
 
+          {/* Risk Management */}
+          <section id="risk-management" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.riskManagement")}</SecTitle>
+            {company?.riskManagement && (
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.riskManagement,
+                  }}
+                ></div>
+              </div>
+            )}
+          </section>
+
+          <Separator />
+
           {/* Consistency Rules */}
           <section
             id="consistency-rules"
             className="space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.consistencyRules")}</SecTitle>
-            {company?.firmRules && (
+            {company?.consistencyRules && (
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -174,36 +275,161 @@ export default function FirmOverview({ slug }: { slug: string }) {
 
           <Separator />
 
-          {/* Instruments and Assets */}
+          {/* Minimum Trading days */}
           <section
-            id="instruments-and-assets"
+            id="minimum-trading-days"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.instrumentsAndAssets")}</SecTitle>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h2 className="text-sm font-medium mb-3">
-                  {t("labels.instruments")}
-                </h2>
-                <BadgeList
-                  items={company?.typeOfInstruments?.map((instrument) => ({
-                    title: instrument,
-                  }))}
-                />
+            <SecTitle>{t("sections.minimumTradingDays")}</SecTitle>
+            {company?.minimumTradingDays && (
+              <ul className="space-y-2">
+                {company?.minimumTradingDays.map((item, idx) => {
+                  return (
+                    <li className="list-disc" key={idx}>
+                      {item.type}: {item.days ? item.days + " Days" : "N/A"}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <Separator />
+
+          {/* news Trading */}
+          <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.newsTrading")}</SecTitle>
+            <div>
+              <h2 className="text-lg font-semibold">Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.newsTradingAllowedRules,
+                  }}
+                ></div>
               </div>
-              <div>
-                <h2 className="text-sm font-medium mb-3">
-                  {t("labels.assets")}
-                </h2>
-                <BadgeList
-                  items={(company?.leverages || []).map((leverage) => ({
-                    title: leverage.assets,
-                  }))}
-                />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.newsTradingNotAllowedRules,
+                  }}
+                ></div>
               </div>
             </div>
           </section>
 
+          <Separator />
+
+          {/* overnightAndWeekendsHolding */}
+          <section
+            id="overnight-weekends-holding"
+            className="space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.overnightWeekendsHolding")}</SecTitle>
+            <div
+              className="danger-html"
+              dir="ltr"
+              dangerouslySetInnerHTML={{
+                __html: company?.overnightAndWeekendsHolding,
+              }}
+            ></div>
+          </section>
+
+          <Separator />
+
+          {/* Copy Trading */}
+          <section id="copy-trading" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.copyTrading")}</SecTitle>
+            <div>
+              <h2 className="text-lg font-semibold">Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.copyTradingAllowedRules,
+                  }}
+                ></div>
+              </div>
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.copyTradingNotAllowedRules,
+                  }}
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* Experts */}
+          <section id="experts" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.experts")}</SecTitle>
+            <div>
+              <h2 className="text-lg font-semibold">Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.expertsAllowedRules,
+                  }}
+                ></div>
+              </div>
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.expertsNotAllowedRules,
+                  }}
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <Separator />
+
+          {/* vpn-vps */}
+          <section id="vpn-vps" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.vpnVps")}</SecTitle>
+            <div
+              className="danger-html"
+              dir="ltr"
+              dangerouslySetInnerHTML={{
+                __html: company?.vpnVps,
+              }}
+            ></div>
+          </section>
+          <Separator />
+
+          {/* profite-share */}
+          <section id="profit-share" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.profitShare")}</SecTitle>
+            <div
+              className="danger-html"
+              dir="ltr"
+              dangerouslySetInnerHTML={{
+                __html: company?.profitShare,
+              }}
+            ></div>
+          </section>
           <Separator />
 
           {/* Payout Policy */}
@@ -222,6 +448,68 @@ export default function FirmOverview({ slug }: { slug: string }) {
             )}
           </section>
 
+          <Separator />
+
+          {/* Scale up plan */}
+          <section id="scale-up-plan" className="space-y-6 scroll-mt-[270px]">
+            <SecTitle>{t("sections.scaleUpPlan")}</SecTitle>
+            <div className="space-y-5">
+              {company?.scaleupPlans.map((item, idx) => {
+                return (
+                  <div key={idx} className="space-y-2">
+                    <h4>{item.type}</h4>
+                    <div
+                      className="danger-html"
+                      dir="ltr"
+                      dangerouslySetInnerHTML={{
+                        __html: item.rules,
+                      }}
+                    ></div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+          <Separator />
+
+          {/* inatctivity rules*/}
+          <section
+            id="inactivity-rules"
+            className="space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.inactivityRules")}</SecTitle>
+            {company?.inactivityRules && (
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.inactivityRules,
+                  }}
+                ></div>
+              </div>
+            )}
+          </section>
+          <Separator />
+
+          {/* prohabited strategies*/}
+          <section
+            id="prohibited-strategies"
+            className="space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle>{t("sections.prohibitedStrategies")}</SecTitle>
+            {company?.prohibitedStrategies && (
+              <div className="text-sm md:text-base">
+                <div
+                  className="danger-html"
+                  dir="ltr"
+                  dangerouslySetInnerHTML={{
+                    __html: company?.prohibitedStrategies,
+                  }}
+                ></div>
+              </div>
+            )}
+          </section>
           <Separator />
 
           {/* //restricted Countries  */}

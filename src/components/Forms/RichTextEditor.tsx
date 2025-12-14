@@ -59,7 +59,6 @@ const RichTextEditor = ({
         // Parse the value or use empty editor state
         let value;
         try {
-          console.log(field.value);
           value = field.value ? JSON.parse(field.value) : EMPTY_EDITOR_STATE;
 
           // Validate that the parsed value has the required structure

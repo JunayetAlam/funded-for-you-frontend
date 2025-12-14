@@ -49,18 +49,23 @@ function Button({
   asChild = false,
   isLoading = false,
   linearClassName,
+  linearClassName2,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     isLoading?: boolean | string;
     linearClassName?: string;
+    linearClassName2?: string;
   }) {
   const Comp = asChild ? Slot : "button";
 
   if (variant === "outline") {
     return (
-      <LinearBorder className={cn("max-w-full", linearClassName)}>
+      <LinearBorder
+        className2={cn("", linearClassName2)}
+        className={cn("max-w-full", linearClassName)}
+      >
         <Comp
           {...props}
           data-slot="button"

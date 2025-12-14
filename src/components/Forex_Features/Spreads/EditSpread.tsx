@@ -83,7 +83,6 @@ export default function EditSpread({
       toast.error(msg);
     }
   };
-  console.log(spread);
   return (
     <div>
       <Dialog open={open} onOpenChange={setOpen}>

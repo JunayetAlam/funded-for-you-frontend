@@ -62,8 +62,6 @@ export const AddEditAnnouncementDialog = ({
   const [updateAnnouncement, { isLoading: isUpdating }] =
     useUpdateAnnouncementMutation();
 
-  console.log({ dsfsadfsdfsd: announcement?.date });
-
   const form = useForm<AnnouncementFormValues>({
     resolver: zodResolver(announcementSchema),
     defaultValues: {
@@ -212,7 +210,8 @@ export const AddEditAnnouncementDialog = ({
                 }}
                 variant="destructive-outline"
                 size="icon"
-                className="absolute top-1 right-1">
+                className="absolute top-1 right-1"
+              >
                 <RiDeleteBin6Line />
               </Button>
             </div>

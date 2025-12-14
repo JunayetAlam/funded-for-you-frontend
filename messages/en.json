@@ -589,7 +589,6 @@
       "leverage": "Leverage",
       "commissions": "Commissions",
       "consistencyRules": "Consistency Rules",
-      "firmRules": "Firm Rules",
       "restrictedCountries": "Restricted Countries",
       "payoutPolicy": "Payout Policy",
       "accountSizes": "Account Sizes",
@@ -644,7 +643,6 @@
       "leverage": "Leverage",
       "commissions": "Commissions",
       "consistencyRules": "Consistency Rules",
-      "firmRules": "Firm Rules",
       "payoutPolicy": "Payout Policy",
       "restrictedCountries": "Restricted Countries",
       "drawdown": "Drawdown",
@@ -779,7 +777,6 @@
     "availableCountriesPlaceholder": "Select countries",
     "restrictedCountries": "Restricted Countries",
     "restrictedCountriesPlaceholder": "Select restricted countries",
-    "firmRules": "Firm Rules",
     "payoutPolicy": "Payout Policy",
     "consistencyRules": "Consistency Rules"
   },
@@ -798,11 +795,11 @@
     "programStepLimits": "Program Step Limits",
     "minAmount": "Min Amount",
     "limit": "Limit",
-    "step 1": "Step 1",
-    "step 2": "Step 2",
-    "step 3": "Step 3",
-    "step 4": "Step 4",
-    "instant": "Instant"
+    "STEP1": "Step 1",
+    "STEP2": "Step 2",
+    "STEP3": "Step 3",
+    "STEP4": "Step 4",
+    "INSTANT": "Instant"
   },
   "CHALLENGEMANAGEMENT": {
     "deleteChallenge": "Delete Challenge",

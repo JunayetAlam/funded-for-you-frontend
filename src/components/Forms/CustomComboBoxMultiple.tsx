@@ -133,10 +133,12 @@ export default function CustomComboBoxMultiple({
                   aria-expanded={open}
                   disabled={disabled}
                   className={cn(
-                    "w-full justify-between min-h-[42px]",
+                    "w-full justify-between min-h-[42px] h-max rounded-[24px]!",
                     selectedValues.length === 0 && "text-muted-foreground",
                     buttonClassName
                   )}
+                  linearClassName="rounded-[24px]"
+                  linearClassName2="rounded-[24px]"
                 >
                   {selectedValues.length ? (
                     <div className="flex flex-wrap gap-1 z-10">

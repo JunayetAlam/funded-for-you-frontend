@@ -66,7 +66,6 @@ export type SinglePropFirm = {
   leverages: LeverageItem[];
   maxAllocation: number;
   country: string;
-  firmRules: string;
   commissions: any[];
   instrumentType: any[];
   payoutPolicy: string;
@@ -79,11 +78,28 @@ export type SinglePropFirm = {
   paymentMethods: PaymentMethod[];
   drawDowns: string[];
   offers: Offer[];
+  accountSizes: AccountSize[];
+  dailyMaxLoss: DailyMaxLoss[];
+  minimumTradingDays: MinimumTradingDaysType[];
+  scaleupPlans: ScaleupPlans[];
   count: {
     offers: number;
     challenges: number;
     announcements: number;
   };
+  allocationRules: string;
+  newsTradingAllowedRules: string;
+  newsTradingNotAllowedRules: string;
+  overnightAndWeekendsHolding: string;
+  copyTradingAllowedRules: string;
+  copyTradingNotAllowedRules: string;
+  expertsAllowedRules: string;
+  expertsNotAllowedRules: string;
+  riskManagement: string;
+  vpnVps: string;
+  profitShare: string;
+  inactivityRules: string;
+  prohibitedStrategies: string;
 };
 
 export type Leverage = {
@@ -113,4 +129,30 @@ export type LeverageItem = {
   instantMin: number;
   instantLimit: number;
   commission: number;
+};
+
+export type AccountSize = {
+  id: string;
+  type: string;
+  min: number;
+  max: number;
+};
+
+export type DailyMaxLoss = {
+  id: string;
+  type: string;
+  dailyLoss: number;
+  maxLoss: number;
+};
+
+export type MinimumTradingDaysType = {
+  id: string;
+  type: string;
+  days: number;
+};
+
+export type ScaleupPlans = {
+  id: string;
+  type: string;
+  rules: string;
 };

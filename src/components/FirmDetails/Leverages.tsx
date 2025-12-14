@@ -26,7 +26,7 @@ type LeverageKeys =
   | "step4Min"
   | "instantMin";
 
-const steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Instant"];
+const steps = ["INSTANT", "STEP1", "STEP2", "STEP3", "STEP4"];
 
 export default function Leverages({
   leverages,

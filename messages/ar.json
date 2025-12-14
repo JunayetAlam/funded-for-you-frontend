@@ -589,7 +589,6 @@
       "leverage": "الرافعة المالية",
       "commissions": "العمولات",
       "consistencyRules": "قواعد الثبات",
-      "firmRules": "قواعد الشركة",
       "payoutPolicy": "سياسة السحب",
       "restrictedCountries": "الدول المقيدة",
       "accountSizes": "حجوم الحسابات",
@@ -644,7 +643,6 @@
       "leverage": "الرافعة المالية",
       "commissions": "العمولات",
       "consistencyRules": "قواعد الثبات",
-      "firmRules": "قواعد الشركة",
       "payoutPolicy": "سياسة السحب",
       "restrictedCountries": "الدول المقيدة",
       "drawdown": "التراجع (Drawdown)",
@@ -779,7 +777,6 @@
     "availableCountriesPlaceholder": "اختر الدول",
     "restrictedCountries": "الدول المقيدة",
     "restrictedCountriesPlaceholder": "اختر الدول المقيدة",
-    "firmRules": "قواعد الشركة",
     "payoutPolicy": "سياسة السحب",
     "consistencyRules": "قواعد الثبات"
   },

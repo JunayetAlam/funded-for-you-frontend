@@ -70,7 +70,6 @@ const createFirm = z
     countries: stringArray("Country"),
     typeOfInstruments: stringArray("Instrument type"),
     commissions: stringArray("Commission"),
-    firmRules: stringArray("Firm rule"),
     offers: stringArray("Offer"),
     affiliateLink: z
       .string("Affiliate link cannot be empty")

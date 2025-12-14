@@ -32,12 +32,22 @@ import { Platform } from "@/types";
 import { PaymentMethod } from "@/types/payment-method";
 import RichTextEditor from "../Forms/RichTextEditor";
 import Leverages from "./Leverages";
-import { Leverage } from "@/types/firm.types";
+import {
+  AccountSize,
+  DailyMaxLoss,
+  Leverage,
+  MinimumTradingDaysType,
+} from "@/types/firm.types";
 import useIsFutures from "@/hooks/useIsFutures";
 import BMImageUpload from "../Overview/BrokerManagement/BMImageUpload";
 import { useCreateFirmMutation } from "@/redux/api/firms.api";
-import { toast } from "sonner";
 import { handleRTKMutation } from "@/utils/handleRTKMutation";
+import {
+  AccountSizes,
+  DailyMaxLosses,
+  MinimumTradingDays,
+  ScaleupPlans,
+} from "./ExtraField";
 
 export const defaultValues = {
   logoUrl: "",
@@ -62,8 +72,26 @@ export const defaultValues = {
   typeOfInstruments: [],
   drawDowns: [],
   otherFeatures: [],
-  firmRules: "",
   programTypes: [StepsEnum.STEP1],
+
+  accountSizes: [],
+  dailyMaxLoss: [],
+  minimumTradingDays: [],
+  scaleupPlans: [],
+
+  allocationRules: "",
+  newsTradingAllowedRules: "",
+  newsTradingNotAllowedRules: "",
+  overnightAndWeekendsHolding: "",
+  copyTradingAllowedRules: "",
+  copyTradingNotAllowedRules: "",
+  expertsAllowedRules: "",
+  expertsNotAllowedRules: "",
+  riskManagement: "",
+  vpnVps: "",
+  profitShare: "",
+  inactivityRules: "",
+  prohibitedStrategies: "",
 };
 
 export const AddFirmDialog = () => {
@@ -79,6 +107,7 @@ export const AddFirmDialog = () => {
     { name: "limit", value: 1000 },
   ]);
   const [showOffer, setShowOffer] = useState(false);
+
   const handleSubmit = async (data: FieldValues) => {
     const formData = {
       firmType: isFutures ? "FUTURES" : "FOREX",
@@ -96,7 +125,6 @@ export const AddFirmDialog = () => {
       typeOfInstruments: data.typeOfInstruments,
       drawDowns: data.drawDowns,
       otherFeatures: data.otherFeatures,
-      firmRules: data.firmRules,
       programTypes: data.programTypes,
       affiliateLink: data.affiliateLink,
       maxAllocation: Number(data.maxAllocation),
@@ -122,23 +150,59 @@ export const AddFirmDialog = () => {
         offerPercentage: Number(data.offerPercentage) || 0,
         offerCode: data.offerCode || "",
       }),
+      accountSizes: (data.accountSizes as AccountSize[]).map((item) => {
+        return {
+          ...item,
+          min: Number(item.min),
+          max: Number(item.max),
+        };
+      }),
+      dailyMaxLoss: (data.dailyMaxLoss as DailyMaxLoss[]).map((item) => {
+        return {
+          ...item,
+          dailyLoss: Number(item.dailyLoss),
+          maxLoss: Number(item.maxLoss),
+        };
+      }),
+      minimumTradingDays: (
+        data.minimumTradingDays as MinimumTradingDaysType[]
+      ).map((item) => {
+        return {
+          ...item,
+          days: Number(item.days),
+        };
+      }),
+      scaleupPlans: data.scaleupPlans,
+      allocationRules: data.allocationRules,
+      newsTradingAllowedRules: data.newsTradingAllowedRules,
+      newsTradingNotAllowedRules: data.newsTradingNotAllowedRules,
+      overnightAndWeekendsHolding: data.overnightAndWeekendsHolding,
+      copyTradingAllowedRules: data.copyTradingAllowedRules,
+      copyTradingNotAllowedRules: data.copyTradingNotAllowedRules,
+      expertsAllowedRules: data.expertsAllowedRules,
+      expertsNotAllowedRules: data.expertsNotAllowedRules,
+      riskManagement: data.riskManagement,
+      vpnVps: data.vpnVps,
+      profitShare: data.profitShare,
+      inactivityRules: data.inactivityRules,
+      prohibitedStrategies: data.prohibitedStrategies,
     };
     const sendingData = new FormData();
     sendingData.append("data", JSON.stringify(formData));
     sendingData.append("logo", data.logoUrl);
-    console.log(data.logoUrl);
     await handleRTKMutation(createFirm(sendingData));
   };
 
   const allBrokers: Broker[] = brokers?.data.brokers || [];
   const allPlatforms: Platform[] = platforms?.data.platforms || [];
   const allPaymentMethods: PaymentMethod[] = paymentMethods?.data || [];
+
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button>{t("addFirm")}</Button>
       </DialogTrigger>
-      <DialogContent className=" container! h-[85vh] overflow-y-auto">
+      <DialogContent className="container! h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("addNewFirm")}</DialogTitle>
         </DialogHeader>
@@ -152,10 +216,8 @@ export const AddFirmDialog = () => {
             <h3 className="text-sm font-semibold border-b pb-2">
               {t("basicInfo")}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="md:col-span-2">
-                <BMImageUpload />
-              </div>
+            <BMImageUpload />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <CustomInput
                 type="text"
                 label={t("firmTitle")}
@@ -217,7 +279,7 @@ export const AddFirmDialog = () => {
             <h3 className="text-sm font-semibold border-b pb-2">
               {t("financialDetails")}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <CustomInput
                 type="number"
                 label={t("maxAllocation")}
@@ -234,36 +296,45 @@ export const AddFirmDialog = () => {
                 placeholder={t("affiliateLinkPlaceholder")}
                 required
               />
-              <div className="md:col-span-2 space-y-3">
-                <Toggle
-                  pressed={showOffer}
-                  onPressedChange={setShowOffer}
-                  variant="outline"
-                  className="w-full justify-center"
-                >
-                  {showOffer ? t("hideOffer") : t("addOffer")}
-                </Toggle>
-                {showOffer && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/20 rounded-lg">
-                    <CustomInput
-                      type="number"
-                      label={t("offerPercentage")}
-                      name="offerPercentage"
-                      fieldClassName="h-11"
-                      placeholder={t("offerPercentagePlaceholder")}
-                      required
-                    />
-                    <CustomInput
-                      type="text"
-                      label={t("offerCode")}
-                      name="offerCode"
-                      fieldClassName="h-11"
-                      placeholder={t("offerCodePlaceholder")}
-                      required
-                    />
-                  </div>
-                )}
-              </div>
+            </div>
+            <div className="grid grid-cols-1">
+              <RichTextEditor
+                name="allocationRules"
+                label={t("allocationRules")}
+                required
+              />
+            </div>
+
+            {/* Offer Section */}
+            <div className="space-y-3">
+              <Toggle
+                pressed={showOffer}
+                onPressedChange={setShowOffer}
+                variant="outline"
+                className="w-full justify-center"
+              >
+                {showOffer ? t("hideOffer") : t("addOffer")}
+              </Toggle>
+              {showOffer && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/5 rounded-lg border">
+                  <CustomInput
+                    type="number"
+                    label={t("offerPercentage")}
+                    name="offerPercentage"
+                    fieldClassName="h-11"
+                    placeholder={t("offerPercentagePlaceholder")}
+                    required
+                  />
+                  <CustomInput
+                    type="text"
+                    label={t("offerCode")}
+                    name="offerCode"
+                    fieldClassName="h-11"
+                    placeholder={t("offerCodePlaceholder")}
+                    required
+                  />
+                </div>
+              )}
             </div>
           </div>
 
@@ -272,7 +343,7 @@ export const AddFirmDialog = () => {
             <h3 className="text-sm font-semibold border-b pb-2">
               {t("tradingConfig")}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <CustomComboBoxMultiple
                 name="programTypes"
                 label={t("programTypes")}
@@ -311,6 +382,26 @@ export const AddFirmDialog = () => {
                 }))}
                 required
               />
+              <CustomComboBoxMultiple
+                name="drawDowns"
+                label={t("drawdowns")}
+                placeholder={t("drawdownsPlaceholder")}
+                options={drawDowns.map((drawDown) => ({
+                  value: drawDown.value,
+                  name: drawDown.name,
+                }))}
+                required
+              />
+              <CustomComboBoxMultiple
+                name="otherFeatures"
+                label={t("otherFeatures")}
+                placeholder={t("otherFeaturesPlaceholder")}
+                options={otherFeatures.map((otherFeature) => ({
+                  value: otherFeature.value,
+                  name: otherFeature.name,
+                }))}
+                required
+              />
             </div>
           </div>
 
@@ -319,7 +410,7 @@ export const AddFirmDialog = () => {
             <h3 className="text-sm font-semibold border-b pb-2">
               {t("paymentGeo")}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <CustomComboBoxMultiple
                 name="paymentMethods"
                 isLoading={isLoadingPaymentMethods}
@@ -341,26 +432,6 @@ export const AddFirmDialog = () => {
                   value: payoutMethod.id,
                   name: payoutMethod.title,
                   image: payoutMethod.logoUrl,
-                }))}
-                required
-              />
-              <CustomComboBoxMultiple
-                name="drawDowns"
-                label={t("drawdowns")}
-                placeholder={t("drawdownsPlaceholder")}
-                options={drawDowns.map((drawDown) => ({
-                  value: drawDown.value,
-                  name: drawDown.name,
-                }))}
-                required
-              />
-              <CustomComboBoxMultiple
-                name="otherFeatures"
-                label={t("otherFeatures")}
-                placeholder={t("otherFeaturesPlaceholder")}
-                options={otherFeatures.map((otherFeature) => ({
-                  value: otherFeature.value,
-                  name: otherFeature.name,
                 }))}
                 required
               />
@@ -389,6 +460,12 @@ export const AddFirmDialog = () => {
             </div>
           </div>
 
+          {/* Account Configuration */}
+          <AccountSizes />
+          <DailyMaxLosses />
+          <MinimumTradingDays />
+          <ScaleupPlans />
+
           {/* Leverages Section */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold border-b pb-2">
@@ -397,12 +474,73 @@ export const AddFirmDialog = () => {
             <Leverages leverages={leverages} setLeverages={setLeverages} />
           </div>
 
-          {/* Policies & Rules Section */}
-          <div className="space-y-4 grid grid-cols-1">
+          {/* News Trading Rules */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              {t("newsTradingRules")}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <RichTextEditor
+                name="newsTradingAllowedRules"
+                label={t("newsTradingAllowedRules")}
+                required
+              />
+              <RichTextEditor
+                name="newsTradingNotAllowedRules"
+                label={t("newsTradingNotAllowedRules")}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Copy Trading Rules */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              {t("copyTradingRules")}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <RichTextEditor
+                name="copyTradingAllowedRules"
+                label={t("copyTradingAllowedRules")}
+                required
+              />
+              <RichTextEditor
+                name="copyTradingNotAllowedRules"
+                label={t("copyTradingNotAllowedRules")}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Experts Rules */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold border-b pb-2">
+              {t("expertsRules")}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <RichTextEditor
+                name="expertsAllowedRules"
+                label={t("expertsAllowedRules")}
+                required
+              />
+              <RichTextEditor
+                name="expertsNotAllowedRules"
+                label={t("expertsNotAllowedRules")}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Additional Policies & Rules */}
+          <div className="space-y-4 grid grid-cols-1 gap-4">
             <h3 className="text-sm font-semibold border-b pb-2">
               {t("policiesRules")}
             </h3>
-            <RichTextEditor name="firmRules" label={t("firmRules")} required />
+            <RichTextEditor
+              name="overnightAndWeekendsHolding"
+              label={t("overnightAndWeekendsHolding")}
+              required
+            />
             <RichTextEditor
               name="payoutPolicy"
               label={t("payoutPolicy")}
@@ -411,6 +549,27 @@ export const AddFirmDialog = () => {
             <RichTextEditor
               name="consistencyRules"
               label={t("consistencyRules")}
+              required
+            />
+            <RichTextEditor
+              name="riskManagement"
+              label={t("riskManagement")}
+              required
+            />
+            <RichTextEditor name="vpnVps" label={t("vpnVps")} required />
+            <RichTextEditor
+              name="profitShare"
+              label={t("profitShare")}
+              required
+            />
+            <RichTextEditor
+              name="inactivityRules"
+              label={t("inactivityRules")}
+              required
+            />
+            <RichTextEditor
+              name="prohibitedStrategies"
+              label={t("prohibitedStrategies")}
               required
             />
           </div>

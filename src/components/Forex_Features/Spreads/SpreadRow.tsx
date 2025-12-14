@@ -47,7 +47,6 @@ export default function SpreadRow({
     setSelectedValue(spreadObj?.spread ?? null);
     setIsAddModalOpen(true);
   };
-  console.log(spreadItem);
   return (
     <>
       <TableRow>
