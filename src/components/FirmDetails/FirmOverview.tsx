@@ -1,9 +1,6 @@
-"use client";
 import { Badge } from "@/components/ui/badge";
 import { countries, drawDowns } from "@/data";
-import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
 import { SinglePropFirm } from "@/types/firm.types";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Separator } from "../ui/separator";
 import {
@@ -16,11 +13,14 @@ import {
 } from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
+import { serverApi } from "@/lib/serverAxios";
+import { getTranslations } from "next-intl/server";
 
-export default function FirmOverview({ slug }: { slug: string }) {
-  const t = useTranslations("FirmOverview");
-
-  const { data } = useGetSingleFirmQuery(slug);
+export default async function FirmOverview({ slug }: { slug: string }) {
+  const t = await getTranslations("FirmOverview");
+  const { data } = await serverApi.get<{ data: SinglePropFirm }>(
+    `/firms/${slug}?formData=true`
+  );
 
   const company = data?.data as SinglePropFirm;
 
@@ -163,7 +163,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.accountSizes")}</SecTitle>
-            <ul className="space-y-2">
+            <ul dir="ltr" className="space-y-2 pl-5">
               {company?.accountSizes.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
@@ -183,9 +183,9 @@ export default function FirmOverview({ slug }: { slug: string }) {
           >
             <SecTitle>{t("sections.maxAllocation")}</SecTitle>
             <div>
-              <ul className="space-y-2">
-                <li className="list-disc">
-                  You can merge your accounts up to{" "}
+              <ul className="space-y-2 pl-5">
+                <li dir="ltr">
+                  {t("sections.allocationText")}{" "}
                   {formatCurrencyShort(company?.maxAllocation || 0)}
                 </li>
                 {company?.allocationRules && (
@@ -210,7 +210,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.dailyMaxLoss")}</SecTitle>
-            <ul className="space-y-2">
+            <ul dir="ltr" className="space-y-2 pl-5">
               {company?.dailyMaxLoss.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
@@ -282,7 +282,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           >
             <SecTitle>{t("sections.minimumTradingDays")}</SecTitle>
             {company?.minimumTradingDays && (
-              <ul className="space-y-2">
+              <ul dir="ltr" className="space-y-2 pl-5">
                 {company?.minimumTradingDays.map((item, idx) => {
                   return (
                     <li className="list-disc" key={idx}>
@@ -300,7 +300,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.newsTrading")}</SecTitle>
             <div>
-              <h2 className="text-lg font-semibold">Allowed</h2>
+              <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -312,7 +312,9 @@ export default function FirmOverview({ slug }: { slug: string }) {
               </div>
             </div>
             <div>
-              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <h2 className="text-lg font-semibold">
+                {t("sections.notAllowed")}
+              </h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -348,7 +350,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           <section id="copy-trading" className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.copyTrading")}</SecTitle>
             <div>
-              <h2 className="text-lg font-semibold">Allowed</h2>
+              <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -360,7 +362,9 @@ export default function FirmOverview({ slug }: { slug: string }) {
               </div>
             </div>
             <div>
-              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <h2 className="text-lg font-semibold">
+                {t("sections.notAllowed")}
+              </h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -379,7 +383,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
           <section id="experts" className="space-y-6 scroll-mt-[270px]">
             <SecTitle>{t("sections.experts")}</SecTitle>
             <div>
-              <h2 className="text-lg font-semibold">Allowed</h2>
+              <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -391,7 +395,9 @@ export default function FirmOverview({ slug }: { slug: string }) {
               </div>
             </div>
             <div>
-              <h2 className="text-lg font-semibold">Not Allowed</h2>
+              <h2 className="text-lg font-semibold">
+                {t("sections.notAllowed")}
+              </h2>
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
@@ -457,7 +463,7 @@ export default function FirmOverview({ slug }: { slug: string }) {
               {company?.scaleupPlans.map((item, idx) => {
                 return (
                   <div key={idx} className="space-y-2">
-                    <h4>{item.type}</h4>
+                    <h4 dir="ltr">{item.type}</h4>
                     <div
                       className="danger-html"
                       dir="ltr"

@@ -592,7 +592,25 @@
       "restrictedCountries": "Restricted Countries",
       "payoutPolicy": "Payout Policy",
       "accountSizes": "Account Sizes",
-      "drawdown": "Drawdown"
+      "drawdown": "Drawdown",
+
+      "allocationText": "You can merge your accounts up to",
+      "allowed": "Allowed",
+      "notAllowed": "Not Allowed",
+      "maxAllocation": "Max Allocation",
+      "dailyMaxLoss": "Daily Max Loss",
+      "riskManagement": "Risk Management",
+      "minimumTradingDays": "Minimum Trading Days",
+      "newsTrading": "News Trading",
+      "overnightWeekendsHolding": "Overnight Weekends Holding",
+      "copyTrading": "Copy Trading",
+      "experts": "Experts",
+      "vpnVps": "VPN/VPS",
+      "profitShare": "Profit Share",
+      "scaleUpPlan": "Scale Up Plan",
+      "inactivityRules": "Inactivity Rules",
+      "prohibitedStrategies": "Prohibited Strategies",
+      "days": "Days"
     },
     "labels": {
       "broker": "Broker:",

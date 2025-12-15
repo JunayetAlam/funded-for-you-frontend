@@ -546,13 +546,13 @@ export const countries = [
     currency: "CDF",
   },
   {
-    country: "Korea, Democratic People's Republic of",
+    country: "North Korea",
     code: "KP",
     flag: "https://www.worldometers.info//img/flags/small/tn_kn-flag.gif",
     currency: "KPW",
   },
   {
-    country: "Korea, Republic of",
+    country: "South Korea",
     code: "KR",
     flag: "https://www.worldometers.info//img/flags/small/tn_ks-flag.gif",
     currency: "KRW",

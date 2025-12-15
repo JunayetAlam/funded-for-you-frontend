@@ -24,8 +24,15 @@ const firmApiApi = baseApi.injectEndpoints({
       providesTags: ["Firms"],
     }),
     getSingleFirm: builder.query({
-      query: (id) => ({
+      query: ({
+        id,
+        queryParams,
+      }: {
+        id: string;
+        queryParams: TQueryParam[];
+      }) => ({
         url: `/firms/${id}`,
+        params: generateParams(queryParams),
       }),
 
       providesTags: ["Firms"],

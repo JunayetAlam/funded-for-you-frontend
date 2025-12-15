@@ -15,7 +15,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
-import { useGetSingleFirmQuery } from "@/redux/api/firms.api";
 import { useAppSelector } from "@/redux/store";
 import { UserRole } from "@/types";
 import { Check, ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";

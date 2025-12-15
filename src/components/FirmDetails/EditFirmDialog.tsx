@@ -64,7 +64,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   const [open, setOpen] = useState(false);
   const [updateFirm, { isLoading: isUpdating }] = useUpdateFirmMutation();
   const { data: firmData, isLoading: isFetchingFirm } = useGetSingleFirmQuery(
-    firmId,
+    { id: firmId, queryParams: [{ name: "formData", value: "true" }] },
     { skip: !open }
   );
 

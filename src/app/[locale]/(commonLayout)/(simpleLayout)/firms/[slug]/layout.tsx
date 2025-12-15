@@ -20,7 +20,7 @@ export default async function RootLayout({
 }>) {
   const { slug } = await params;
   const { data } = await serverApi.get<{ data: SinglePropFirm }>(
-    `/firms/${slug}`
+    `/firms/${slug}?header=true`
   );
   return (
     <div>

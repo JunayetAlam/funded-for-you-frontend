@@ -592,7 +592,25 @@
       "payoutPolicy": "سياسة السحب",
       "restrictedCountries": "الدول المقيدة",
       "accountSizes": "حجوم الحسابات",
-      "drawdown": "Drawdown"
+      "drawdown": "الخسارة المسموح بها",
+
+      "allocationText": "يمكنك دمج حساباتك حتى",
+      "allowed": "مسموح",
+      "notAllowed": "غير مسموح",
+      "maxAllocation": "أقصى مبلغ",
+      "dailyMaxLoss": "أقصى خسارة يومية",
+      "riskManagement": "إدارة المخاطر",
+      "minimumTradingDays": "أدنى عدد أيام التداول",
+      "newsTrading": "تداول الأخبار",
+      "overnightWeekendsHolding": "الاحتفاظ بين الليالي وعطلات نهاية الأسبوع",
+      "copyTrading": "نسخ التداول",
+      "experts": "الخبراء",
+      "vpnVps": "VPN/VPS",
+      "profitShare": "حصة الأرباح",
+      "scaleUpPlan": "خطة التوسع",
+      "inactivityRules": "قواعد عدم النشاط",
+      "prohibitedStrategies": "استراتيجيات ممنوعة",
+      "days": "أيام"
     },
     "labels": {
       "broker": "الوسيط:",
