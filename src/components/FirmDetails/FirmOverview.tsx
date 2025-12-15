@@ -15,6 +15,12 @@ import FO_Sidebar from "./FO_Sidebar";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { serverApi } from "@/lib/serverAxios";
 import { getTranslations } from "next-intl/server";
+import {
+  MinimumTradingDays,
+  ProfitShare,
+  RiskManagement,
+  ScaleUpPlan,
+} from "./FuturesHiddenParts";
 
 export default async function FirmOverview({ slug }: { slug: string }) {
   const t = await getTranslations("FirmOverview");
@@ -25,7 +31,9 @@ export default async function FirmOverview({ slug }: { slug: string }) {
   const company = data?.data as SinglePropFirm;
 
   const SecTitle = ({ children }: { children: React.ReactNode }) => {
-    return <h2 className="font-bold text-xs md:text-2xl">{children}</h2>;
+    return (
+      <h2 className="font-bold text-xs md:text-2xl text-primary">{children}</h2>
+    );
   };
 
   return (
@@ -34,7 +42,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
 
       <div className="flex gap-8 relative flex-col lg:flex-row">
         {/* Sidebar Navigation */}
-        <div className="sticky top-37 h-max bg-background z-20">
+        <div className="sticky top-37 lg:top-65 h-max bg-background z-20">
           <FO_Sidebar />
         </div>
 
@@ -237,22 +245,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Risk Management */}
-          <section id="risk-management" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.riskManagement")}</SecTitle>
-            {company?.riskManagement && (
-              <div className="text-sm md:text-base">
-                <div
-                  className="danger-html"
-                  dir="ltr"
-                  dangerouslySetInnerHTML={{
-                    __html: company?.riskManagement,
-                  }}
-                ></div>
-              </div>
-            )}
-          </section>
-
-          <Separator />
+          <RiskManagement company={company} />
 
           {/* Consistency Rules */}
           <section
@@ -276,25 +269,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Minimum Trading days */}
-          <section
-            id="minimum-trading-days"
-            className="space-y-6 scroll-mt-[270px]"
-          >
-            <SecTitle>{t("sections.minimumTradingDays")}</SecTitle>
-            {company?.minimumTradingDays && (
-              <ul dir="ltr" className="space-y-2 pl-5">
-                {company?.minimumTradingDays.map((item, idx) => {
-                  return (
-                    <li className="list-disc" key={idx}>
-                      {item.type}: {item.days ? item.days + " Days" : "N/A"}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-
-          <Separator />
+          <MinimumTradingDays company={company} />
 
           {/* news Trading */}
           <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
@@ -426,17 +401,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* profite-share */}
-          <section id="profit-share" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.profitShare")}</SecTitle>
-            <div
-              className="danger-html"
-              dir="ltr"
-              dangerouslySetInnerHTML={{
-                __html: company?.profitShare,
-              }}
-            ></div>
-          </section>
-          <Separator />
+          <ProfitShare company={company} />
 
           {/* Payout Policy */}
           <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
@@ -457,26 +422,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Scale up plan */}
-          <section id="scale-up-plan" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.scaleUpPlan")}</SecTitle>
-            <div className="space-y-5">
-              {company?.scaleupPlans.map((item, idx) => {
-                return (
-                  <div key={idx} className="space-y-2">
-                    <h4 dir="ltr">{item.type}</h4>
-                    <div
-                      className="danger-html"
-                      dir="ltr"
-                      dangerouslySetInnerHTML={{
-                        __html: item.rules,
-                      }}
-                    ></div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-          <Separator />
+          <ScaleUpPlan company={company} />
 
           {/* inatctivity rules*/}
           <section

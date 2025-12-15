@@ -165,14 +165,14 @@ export const AddFirmDialog = () => {
         };
       }),
       minimumTradingDays: (
-        data.minimumTradingDays as MinimumTradingDaysType[]
+        (data.minimumTradingDays || []) as MinimumTradingDaysType[]
       ).map((item) => {
         return {
           ...item,
           days: Number(item.days),
         };
       }),
-      scaleupPlans: data.scaleupPlans,
+      scaleupPlans: data.scaleupPlans || [],
       allocationRules: data.allocationRules,
       newsTradingAllowedRules: data.newsTradingAllowedRules,
       newsTradingNotAllowedRules: data.newsTradingNotAllowedRules,
@@ -181,9 +181,9 @@ export const AddFirmDialog = () => {
       copyTradingNotAllowedRules: data.copyTradingNotAllowedRules,
       expertsAllowedRules: data.expertsAllowedRules,
       expertsNotAllowedRules: data.expertsNotAllowedRules,
-      riskManagement: data.riskManagement,
+      riskManagement: data.riskManagement || "",
       vpnVps: data.vpnVps,
-      profitShare: data.profitShare,
+      profitShare: data.profitShare || "",
       inactivityRules: data.inactivityRules,
       prohibitedStrategies: data.prohibitedStrategies,
     };
@@ -202,7 +202,7 @@ export const AddFirmDialog = () => {
       <DialogTrigger asChild>
         <Button>{t("addFirm")}</Button>
       </DialogTrigger>
-      <DialogContent className="container! h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-full md:container! h-[85vh] overflow-y-auto  ">
         <DialogHeader>
           <DialogTitle>{t("addNewFirm")}</DialogTitle>
         </DialogHeader>
@@ -463,8 +463,8 @@ export const AddFirmDialog = () => {
           {/* Account Configuration */}
           <AccountSizes />
           <DailyMaxLosses />
-          <MinimumTradingDays />
-          <ScaleupPlans />
+          {!isFutures && <MinimumTradingDays />}
+          {!isFutures && <ScaleupPlans />}
 
           {/* Leverages Section */}
           <div className="space-y-4">
@@ -551,17 +551,21 @@ export const AddFirmDialog = () => {
               label={t("consistencyRules")}
               required
             />
-            <RichTextEditor
-              name="riskManagement"
-              label={t("riskManagement")}
-              required
-            />
+            {!isFutures && (
+              <RichTextEditor
+                name="riskManagement"
+                label={t("riskManagement")}
+                required
+              />
+            )}
             <RichTextEditor name="vpnVps" label={t("vpnVps")} required />
-            <RichTextEditor
-              name="profitShare"
-              label={t("profitShare")}
-              required
-            />
+            {!isFutures && (
+              <RichTextEditor
+                name="profitShare"
+                label={t("profitShare")}
+                required
+              />
+            )}
             <RichTextEditor
               name="inactivityRules"
               label={t("inactivityRules")}

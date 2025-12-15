@@ -122,49 +122,101 @@ export function Plugins({}) {
     <div className="relative">
       <ToolbarPlugin>
         {({ blockType }) => (
-          <div className="vertical-align-middle sticky top-0 z-10 flex items-center gap-2 overflow-auto border-b p-1">
-            <HistoryToolbarPlugin />
-            <Separator orientation="vertical" className="!h-7" />
-            <BlockFormatDropDown>
-              <FormatParagraph />
-              <FormatHeading levels={["h1", "h2", "h3"]} />
-              <FormatNumberedList />
-              <FormatBulletedList />
-              <FormatCheckList />
-              <FormatCodeBlock />
-              <FormatQuote />
-            </BlockFormatDropDown>
-            {blockType === "code" ? (
-              <CodeLanguageToolbarPlugin />
-            ) : (
-              <>
-                <FontFamilyToolbarPlugin />
-                <FontSizeToolbarPlugin />
-                <Separator orientation="vertical" className="!h-7" />
-                <FontFormatToolbarPlugin />
-                <Separator orientation="vertical" className="!h-7" />
-                <SubSuperToolbarPlugin />
-                <LinkToolbarPlugin setIsLinkEditMode={setIsLinkEditMode} />
-                <Separator orientation="vertical" className="!h-7" />
-                <ClearFormattingToolbarPlugin />
-                <Separator orientation="vertical" className="!h-7" />
-                <FontColorToolbarPlugin />
-                <FontBackgroundToolbarPlugin />
-                <Separator orientation="vertical" className="!h-7" />
-                <ElementFormatToolbarPlugin />
-                <Separator orientation="vertical" className="!h-7" />
-                <BlockInsertPlugin>
-                  <InsertHorizontalRule />
-                  <InsertImage />
-                  <InsertTable />
-                  <InsertColumnsLayout />
-                  <InsertEmbeds />
-                </BlockInsertPlugin>
-              </>
-            )}
+          <div className="vertical-align-middle sticky top-0 z-10 flex flex-wrap items-center gap-1 sm:gap-2 overflow-hidden lg:overflow-auto border-b p-1 sm:p-2 bg-background">
+            {/* Primary toolbar row - always visible */}
+            <div className="flex w-full flex-wrap items-center gap-1 sm:gap-2">
+              <HistoryToolbarPlugin />
+              <Separator
+                orientation="vertical"
+                className="!h-5 sm:!h-7 hidden sm:block"
+              />
+              <BlockFormatDropDown>
+                <FormatParagraph />
+                <FormatHeading levels={["h1", "h2", "h3"]} />
+                <FormatNumberedList />
+                <FormatBulletedList />
+                <FormatCheckList />
+                <FormatCodeBlock />
+                <FormatQuote />
+              </BlockFormatDropDown>
+
+              {blockType === "code" ? (
+                <CodeLanguageToolbarPlugin />
+              ) : (
+                <>
+                  {/* Desktop: Show all tools in one row */}
+                  <div className="hidden lg:flex items-center gap-2 flex-1">
+                    <FontFamilyToolbarPlugin />
+                    <FontSizeToolbarPlugin />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <FontFormatToolbarPlugin />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <SubSuperToolbarPlugin />
+                    <LinkToolbarPlugin setIsLinkEditMode={setIsLinkEditMode} />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <ClearFormattingToolbarPlugin />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <FontColorToolbarPlugin />
+                    <FontBackgroundToolbarPlugin />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <ElementFormatToolbarPlugin />
+                    <Separator orientation="vertical" className="!h-7" />
+                    <BlockInsertPlugin>
+                      <InsertHorizontalRule />
+                      <InsertImage />
+                      <InsertTable />
+                      <InsertColumnsLayout />
+                      <InsertEmbeds />
+                    </BlockInsertPlugin>
+                  </div>
+
+                  {/* Mobile/Tablet: Split into multiple rows */}
+                  <div className="flex lg:hidden w-full flex-col gap-1">
+                    {/* Row 1: Font controls */}
+                    <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1">
+                      <FontFamilyToolbarPlugin />
+                      <FontSizeToolbarPlugin />
+                      <Separator
+                        orientation="vertical"
+                        className="!h-5 sm:!h-7"
+                      />
+                      <FontFormatToolbarPlugin />
+                    </div>
+
+                    {/* Row 2: Additional formatting */}
+                    <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+                      <SubSuperToolbarPlugin />
+                      <LinkToolbarPlugin
+                        setIsLinkEditMode={setIsLinkEditMode}
+                      />
+                      <ClearFormattingToolbarPlugin />
+                      <Separator
+                        orientation="vertical"
+                        className="!h-5 sm:!h-7"
+                      />
+                      <FontColorToolbarPlugin />
+                      <FontBackgroundToolbarPlugin />
+                      <Separator
+                        orientation="vertical"
+                        className="!h-5 sm:!h-7"
+                      />
+                      <ElementFormatToolbarPlugin />
+                      <BlockInsertPlugin>
+                        <InsertHorizontalRule />
+                        <InsertImage />
+                        <InsertTable />
+                        <InsertColumnsLayout />
+                        <InsertEmbeds />
+                      </BlockInsertPlugin>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         )}
       </ToolbarPlugin>
+
       <div className="relative">
         <AutoFocusPlugin />
         <RichTextPlugin
@@ -173,7 +225,7 @@ export function Plugins({}) {
               <div className="" ref={onRef}>
                 <ContentEditable
                   placeholder={placeholder}
-                  className="ContentEditable__root relative block  min-h-100 max-h-140 overflow-auto px-8 py-4 focus:outline-none"
+                  className="ContentEditable__root relative block min-h-[300px] sm:min-h-[400px] lg:min-h-100 max-h-[500px] sm:max-h-[600px] lg:max-h-140 overflow-auto px-3 py-3 sm:px-6 sm:py-4 lg:px-8 focus:outline-none text-sm sm:text-base"
                 />
               </div>
             </div>
@@ -266,16 +318,20 @@ export function Plugins({}) {
 
         <ListMaxIndentLevelPlugin />
       </div>
+
       <ActionsPlugin>
-        <div className="clear-both flex items-center justify-between gap-2 overflow-auto border-t p-1">
-          <div className="flex flex-1 justify-start">
+        <div className="clear-both flex flex-col sm:flex-row items-center justify-between gap-2 overflow-auto border-t p-2 sm:p-1 bg-background">
+          {/* Mobile: Stack vertically */}
+          <div className="flex w-full sm:w-auto flex-1 justify-start items-center gap-2 order-2 sm:order-1">
             <MaxLengthPlugin maxLength={maxLength} />
             <CharacterLimitPlugin maxLength={maxLength} charset="UTF-16" />
           </div>
-          <div>
+
+          <div className="order-1 sm:order-2">
             <CounterCharacterPlugin charset="UTF-16" />
           </div>
-          <div className="flex flex-1 justify-end">
+
+          <div className="flex w-full sm:w-auto flex-1 justify-end items-center gap-1 flex-wrap order-3">
             <SpeechToTextPlugin />
             <ShareContentPlugin />
             <ImportExportPlugin />

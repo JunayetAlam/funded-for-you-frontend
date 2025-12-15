@@ -28,7 +28,7 @@ export default async function RootLayout({
         <FirmDetails data={data.data} />
 
         <div className="lg:sticky lg:top-22.5 bg-background z-30">
-          <SingleOffer hideBlackHoles data={data.data} />
+          {/* <SingleOffer hideBlackHoles data={data.data} /> */}
         </div>
         <FDTabs slug={slug} count={data?.data?.count} />
         <div>{children}</div>

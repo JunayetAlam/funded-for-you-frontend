@@ -1,4 +1,5 @@
 "use client";
+import useIsFutures from "@/hooks/useIsFutures";
 import { cn } from "@/lib/utils";
 import { Share } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -6,7 +7,7 @@ import { useEffect, useState } from "react";
 
 export default function FO_Sidebar() {
   const t = useTranslations("FOSidebar");
-
+  const isFutures = useIsFutures();
   const sidebarItems = [
     { label: t("items.firmOverview"), value: "firm-overview" },
     { label: t("items.leverage"), value: "leverage" },
@@ -15,9 +16,18 @@ export default function FO_Sidebar() {
     { label: t("items.maxAllocation"), value: "max-allocation" },
     { label: t("items.dailyMaximumLoss"), value: "daily-maximum-loss" },
     { label: t("items.drawdown"), value: "drawdown" },
-    { label: t("items.riskManagement"), value: "risk-management" },
+    ...(!isFutures
+      ? [{ label: t("items.riskManagement"), value: "risk-management" }]
+      : []), //hide on futures
     { label: t("items.consistencyRules"), value: "consistency-rules" },
-    { label: t("items.minimumTradingDays"), value: "minimum-trading-days" },
+    ...(!isFutures
+      ? [
+          {
+            label: t("items.minimumTradingDays"),
+            value: "minimum-trading-days",
+          },
+        ]
+      : []), //hide on futures
     { label: t("items.newsTrading"), value: "news-trading" },
     {
       label: t("items.overnightWeekendsHolding"),
@@ -26,9 +36,13 @@ export default function FO_Sidebar() {
     { label: t("items.copyTrading"), value: "copy-trading" },
     { label: t("items.experts"), value: "experts" },
     { label: t("items.vpnVps"), value: "vpn-vps" },
-    { label: t("items.profitShare"), value: "profit-share" },
+    ...(!isFutures
+      ? [{ label: t("items.profitShare"), value: "profit-share" }]
+      : []), //hide on futures
     { label: t("items.payoutPolicy"), value: "payout-policy" },
-    { label: t("items.scaleUpPlan"), value: "scale-up-plan" },
+    ...(!isFutures
+      ? [{ label: t("items.scaleUpPlan"), value: "scale-up-plan" }]
+      : []), //hide on futures
     { label: t("items.inactivityRules"), value: "inactivity-rules" },
     { label: t("items.prohibitedStrategies"), value: "prohibited-strategies" },
     { label: t("items.restrictedCountries"), value: "restricted-countries" },
@@ -38,32 +52,28 @@ export default function FO_Sidebar() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-
+      const triggerPoint = 300;
       let currentSection = sidebarItems[0]?.value;
-      const screenHeight = window.innerHeight;
 
       for (let item of sidebarItems) {
         const section = document.getElementById(item.value);
         if (section) {
-          const top = section.offsetTop + screenHeight - 865;
-          if (scrollPosition >= top) {
+          const sectionTop = section.getBoundingClientRect().top;
+
+          if (sectionTop <= triggerPoint) {
             currentSection = item.value;
           }
         }
       }
       setActiveId(currentSection);
     };
-
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // initial check
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, [sidebarItems]);
-
   return (
-    <aside className="w-full lg:w-64 space-y-2 flex flex-row lg:flex-col overflow-auto">
+    <aside className="w-full lg:w-64 space-y-1 flex flex-row lg:flex-col overflow-auto">
       {sidebarItems.map((item, index) => (
         <a
           key={index}

@@ -270,7 +270,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
           <Pencil className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="container! h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-full! md:container! h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("editFirm")}</DialogTitle>
         </DialogHeader>
@@ -538,9 +538,12 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
               {/* Account Configuration */}
               <AccountSizes />
               <DailyMaxLosses />
-              <MinimumTradingDays />
-              <ScaleupPlans />
-
+              {!isFutures && (
+                <>
+                  <MinimumTradingDays />
+                  <ScaleupPlans />
+                </>
+              )}
               {/* Leverages Section */}
               <div className="space-y-4">
                 <h3 className="text-sm font-semibold border-b pb-2">
@@ -627,17 +630,21 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
                   label={t("consistencyRules")}
                   required
                 />
-                <RichTextEditor
-                  name="riskManagement"
-                  label={t("riskManagement")}
-                  required
-                />
+                {!isFutures && (
+                  <RichTextEditor
+                    name="riskManagement"
+                    label={t("riskManagement")}
+                    required
+                  />
+                )}
                 <RichTextEditor name="vpnVps" label={t("vpnVps")} required />
-                <RichTextEditor
-                  name="profitShare"
-                  label={t("profitShare")}
-                  required
-                />
+                {!isFutures && (
+                  <RichTextEditor
+                    name="profitShare"
+                    label={t("profitShare")}
+                    required
+                  />
+                )}
                 <RichTextEditor
                   name="inactivityRules"
                   label={t("inactivityRules")}

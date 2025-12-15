@@ -12,8 +12,10 @@ import { Button } from "../ui/button";
 import { Minus, Plus } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
 import RichTextEditorWithoutFormControl from "../Forms/ReachTextEditorWithoutFormControl";
+import { useTranslations } from "next-intl";
 
 export function AccountSizes() {
+  const t = useTranslations("FirmManagement");
   const {
     control,
     formState: { errors },
@@ -41,7 +43,7 @@ export function AccountSizes() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>Account Sizes</h2>
+              <h2>{t("accountSizes")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -74,11 +76,11 @@ export function AccountSizes() {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center gap-2">
-                      <Label>Type</Label>
+                      <Label>{t("type")}</Label>
                     </div>
                     <Input
                       type="text"
-                      placeholder="Type"
+                      placeholder={t("type")}
                       value={account.type}
                       onChange={(e) =>
                         handleChangeValue(index, "type", e.target.value)
@@ -87,10 +89,10 @@ export function AccountSizes() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>Min</Label>
+                      <Label>{t("min")}</Label>
                       <Input
                         type="number"
-                        placeholder="ex: 1000"
+                        placeholder={t("minPlaceholder")}
                         value={account.min}
                         onChange={(e) =>
                           handleChangeValue(index, "min", e.target.value)
@@ -98,10 +100,10 @@ export function AccountSizes() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Max</Label>
+                      <Label>{t("max")}</Label>
                       <Input
                         type="number"
-                        placeholder="ex: 1000"
+                        placeholder={t("maxPlaceholder")}
                         value={account.max}
                         onChange={(e) =>
                           handleChangeValue(index, "max", e.target.value)
@@ -120,6 +122,7 @@ export function AccountSizes() {
 }
 
 export function DailyMaxLosses() {
+  const t = useTranslations("FirmManagement");
   const {
     control,
     formState: { errors },
@@ -146,7 +149,7 @@ export function DailyMaxLosses() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>Daily Max Losses</h2>
+              <h2>{t("dailyMaxLosses")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -181,11 +184,11 @@ export function DailyMaxLosses() {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center gap-2">
-                      <Label>Type</Label>
+                      <Label>{t("type")}</Label>
                     </div>
                     <Input
                       type="text"
-                      placeholder="Type"
+                      placeholder={t("type")}
                       value={dailyMaxLoss.type}
                       onChange={(e) =>
                         handleChangeValue(index, "type", e.target.value)
@@ -194,10 +197,10 @@ export function DailyMaxLosses() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>Daily Loss</Label>
+                      <Label>{t("dailyLoss")}</Label>
                       <Input
                         type="number"
-                        placeholder="ex: 1000"
+                        placeholder={t("dailyLossPlaceholder")}
                         value={dailyMaxLoss.dailyLoss}
                         onChange={(e) =>
                           handleChangeValue(index, "dailyLoss", e.target.value)
@@ -205,10 +208,10 @@ export function DailyMaxLosses() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Max Loss</Label>
+                      <Label>{t("maxLoss")}</Label>
                       <Input
                         type="number"
-                        placeholder="ex: 1000"
+                        placeholder={t("maxLossPlaceholder")}
                         value={dailyMaxLoss.maxLoss}
                         onChange={(e) =>
                           handleChangeValue(index, "maxLoss", e.target.value)
@@ -227,6 +230,7 @@ export function DailyMaxLosses() {
 }
 
 export function MinimumTradingDays() {
+  const t = useTranslations("FirmManagement");
   const {
     control,
     formState: { errors },
@@ -253,7 +257,7 @@ export function MinimumTradingDays() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>Minimum Trading Days</h2>
+              <h2>{t("minimumTradingDays")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -287,11 +291,11 @@ export function MinimumTradingDays() {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center gap-2">
-                      <Label>Type</Label>
+                      <Label>{t("type")}</Label>
                     </div>
                     <Input
                       type="text"
-                      placeholder="Type"
+                      placeholder={t("type")}
                       value={minimumTradingDay.type}
                       onChange={(e) =>
                         handleChangeValue(index, "type", e.target.value)
@@ -300,10 +304,10 @@ export function MinimumTradingDays() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>Days</Label>
+                      <Label>{t("days")}</Label>
                       <Input
                         type="number"
-                        placeholder="ex: 1000"
+                        placeholder={t("daysPlaceholder")}
                         value={minimumTradingDay.days}
                         onChange={(e) =>
                           handleChangeValue(index, "days", e.target.value)
@@ -322,6 +326,7 @@ export function MinimumTradingDays() {
 }
 
 export function ScaleupPlans() {
+  const t = useTranslations("FirmManagement");
   const {
     control,
     formState: { errors },
@@ -348,7 +353,7 @@ export function ScaleupPlans() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>Scaleup Plans</h2>
+              <h2>{t("scaleupPlans")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -382,11 +387,11 @@ export function ScaleupPlans() {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center gap-2">
-                      <Label>Type</Label>
+                      <Label>{t("type")}</Label>
                     </div>
                     <Input
                       type="text"
-                      placeholder="Type"
+                      placeholder={t("type")}
                       value={scaleupPlan.type}
                       onChange={(e) =>
                         handleChangeValue(index, "type", e.target.value)
@@ -395,7 +400,7 @@ export function ScaleupPlans() {
                   </div>
                   <div className="grid grid-cols-1">
                     <RichTextEditorWithoutFormControl
-                      label="Rules"
+                      label={t("rules")}
                       value={scaleupPlan.rules}
                       onChange={(value) =>
                         handleChangeValue(index, "rules", value)

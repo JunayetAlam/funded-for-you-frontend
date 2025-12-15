@@ -53,6 +53,13 @@ const firmApiApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Firms"],
     }),
+    deleteFirm: builder.mutation({
+      query: (id: string) => ({
+        url: `/firms/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Firms"],
+    }),
   }),
 });
 
@@ -62,4 +69,5 @@ export const {
   useGetSingleFirmQuery,
   useCreateFirmMutation,
   useUpdateFirmMutation,
+  useDeleteFirmMutation,
 } = firmApiApi;

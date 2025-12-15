@@ -11,6 +11,7 @@ import PlatformCell from "./PlatformCell";
 import { EditFirmDialog } from "@/components/FirmDetails/EditFirmDialog";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
+import DeleteFirmDialog from "@/components/FirmDetails/DeleteFirmDialog";
 
 export default function FirmRow({
   company,
@@ -82,7 +83,10 @@ export default function FirmRow({
       )}
       {user?.role === "SUPER_ADMIN" && (
         <TableCell>
-          <EditFirmDialog firmId={company.id} />
+          <div className="flex gap-2">
+            <EditFirmDialog firmId={company.id} />
+            <DeleteFirmDialog id={company.id} />
+          </div>
         </TableCell>
       )}
     </TableRow>
