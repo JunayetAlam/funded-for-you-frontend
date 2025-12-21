@@ -4,12 +4,14 @@ import { useTranslations } from "next-intl";
 import { Button } from "../ui/button";
 import SwitchIcon from "./Icons/SwitchIcon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function FFT_Buttons() {
-  const t = useTranslations("Navbar"); // 👈 translations from your "Navbar" namespace
+  const t = useTranslations("Navbar");
   const pathname = usePathname();
   const router = useRouter();
-  // Extract path after second slash
+  const isArabic = useIsArabic();
   const isFutures = pathname.startsWith("/futures");
 
   const handleChange = (value: "/" | "/futures") => {
@@ -31,7 +33,10 @@ export default function FFT_Buttons() {
     <div className="border max-w-max p-0.5 flex justify-center items-center gap-1 sm:gap-2 rounded-full bg-primary/10">
       {/* Forex Button */}
       <Button
-        className="px-2! sm:px-4! h-8 sm:h-9"
+        className={cn(
+          "px-2! sm:px-4! h-8 sm:h-9",
+          isArabic && "text-base md:text-lg"
+        )}
         variant={isFutures ? "ghost" : "default"}
         onClick={() => handleChange("/")}
       >
@@ -50,7 +55,10 @@ export default function FFT_Buttons() {
 
       {/* Futures Button */}
       <Button
-        className="px-2! sm:px-4! h-8 sm:h-9"
+        className={cn(
+          "px-2! sm:px-4! h-8 sm:h-9",
+          isArabic && "text-base md:text-lg"
+        )}
         variant={isFutures ? "default" : "ghost"}
         onClick={() => handleChange("/futures")}
       >

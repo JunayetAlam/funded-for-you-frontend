@@ -3,14 +3,6 @@ import { countries, drawDowns } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
 import Image from "next/image";
 import { Separator } from "../ui/separator";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../ui/table";
 import FO_Sidebar from "./FO_Sidebar";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { serverApi } from "@/lib/serverAxios";
@@ -21,18 +13,37 @@ import {
   RiskManagement,
   ScaleUpPlan,
 } from "./FuturesHiddenParts";
+import FO_Leverages from "./FO_Leverages";
+import { visibleText } from "@/utils/visibleText";
+import { Info } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
-export default async function FirmOverview({ slug }: { slug: string }) {
+export default async function FirmOverview({
+  slug,
+  locale,
+  type,
+}: {
+  slug: string;
+  locale: string;
+  type: string;
+}) {
   const t = await getTranslations("FirmOverview");
   const { data } = await serverApi.get<{ data: SinglePropFirm }>(
     `/firms/${slug}?formData=true`
   );
-
   const company = data?.data as SinglePropFirm;
-
+  const isArabic = locale === "ar";
+  const isFutures = type === "futures";
   const SecTitle = ({ children }: { children: React.ReactNode }) => {
     return (
-      <h2 className="font-bold text-xs md:text-2xl text-primary">{children}</h2>
+      <div className="flex gap-2">
+        <h2 className="font-bold text-xl md:text-2xl text-primary">
+          {children}
+        </h2>
+        <Link href="/faq">
+          <Info size={20} className="mt-0.5" />
+        </Link>
+      </div>
     );
   };
 
@@ -102,46 +113,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Leverage */}
-          <section
-            id="leverage"
-            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
-          >
-            <SecTitle>{t("sections.leverage")}</SecTitle>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("tableHeaders.assets")}</TableHead>
-                  <TableHead>{t("tableHeaders.INSTANT")}</TableHead>
-                  <TableHead>{t("tableHeaders.oneStep")}</TableHead>
-                  <TableHead>{t("tableHeaders.twoSteps")}</TableHead>
-                  <TableHead>{t("tableHeaders.threeSteps")}</TableHead>
-                  <TableHead>{t("tableHeaders.fourSteps")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody colSpan={5}>
-                {company?.leverages.map((item, index) => (
-                  <TableRow key={index}>
-                    <TableCell>{item.assets}</TableCell>
-                    <TableCell>
-                      {item.instantMin}-{item.instantLimit}
-                    </TableCell>
-                    <TableCell>
-                      {item.step1Min}-{item.step1Limit}
-                    </TableCell>
-                    <TableCell>
-                      {item.step2Min}-{item.step2Limit}
-                    </TableCell>
-                    <TableCell>
-                      {item.step3Min}-{item.step3Limit}
-                    </TableCell>
-                    <TableCell>
-                      {item.step4Min}-{item.step4Limit}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </section>
+          <FO_Leverages leverages={company.leverages} />
 
           <Separator />
 
@@ -150,13 +122,18 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             <SecTitle>{t("sections.commissions")}</SecTitle>
             <div className="grid grid-cols-2 gap-5">
               {company?.leverages.map((item, idx) => {
+                const visibleCommision = visibleText(
+                  isArabic,
+                  item.commission,
+                  item.commissionArabic
+                );
                 return (
                   <div
                     key={idx}
                     className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
                   >
                     <h4 className="text-foreground/80">{item.assets}</h4>
-                    <p>{item.commission || "-"}</p>
+                    <p>{visibleCommision}</p>
                   </div>
                 );
               })}
@@ -171,11 +148,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.accountSizes")}</SecTitle>
-            <ul dir="ltr" className="space-y-2 pl-5">
+            <ul className="space-y-2 pl-5">
               {company?.accountSizes.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
-                    {item.type}: {formatCurrencyShort(item.min)} -{" "}
+                    {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
+                    {formatCurrencyShort(item.min)} -{" "}
                     {formatCurrencyShort(item.max)}
                   </li>
                 );
@@ -192,7 +170,7 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             <SecTitle>{t("sections.maxAllocation")}</SecTitle>
             <div>
               <ul className="space-y-2 pl-5">
-                <li dir="ltr">
+                <li>
                   {t("sections.allocationText")}{" "}
                   {formatCurrencyShort(company?.maxAllocation || 0)}
                 </li>
@@ -200,9 +178,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
                   <div className="text-sm md:text-base">
                     <div
                       className="danger-html"
-                      dir="ltr"
                       dangerouslySetInnerHTML={{
-                        __html: company?.allocationRules,
+                        __html: visibleText(
+                          isArabic,
+                          company?.allocationRules,
+                          company?.allocationRulesArabic
+                        ),
                       }}
                     ></div>
                   </div>
@@ -218,11 +199,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
             <SecTitle>{t("sections.dailyMaxLoss")}</SecTitle>
-            <ul dir="ltr" className="space-y-2 pl-5">
+            <ul className="space-y-2 pl-5">
               {company?.dailyMaxLoss.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
-                    {item.type}: {formatCurrencyShort(item.dailyLoss)} -{" "}
+                    {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
+                    {formatCurrencyShort(item.dailyLoss)} -{" "}
                     {formatCurrencyShort(item.maxLoss)}
                   </li>
                 );
@@ -245,7 +227,11 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Risk Management */}
-          <RiskManagement company={company} />
+          <RiskManagement
+            isFutures={isFutures}
+            company={company}
+            isArabic={isArabic}
+          />
 
           {/* Consistency Rules */}
           <section
@@ -257,9 +243,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.consistencyRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.consistencyRules,
+                      company?.consistencyRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -269,7 +258,11 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Minimum Trading days */}
-          <MinimumTradingDays company={company} />
+          <MinimumTradingDays
+            isFutures={isFutures}
+            company={company}
+            isArabic={isArabic}
+          />
 
           {/* news Trading */}
           <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
@@ -279,9 +272,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.newsTradingAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.newsTradingAllowedRules,
+                      company?.newsTradingAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -293,9 +289,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.newsTradingNotAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.newsTradingNotAllowedRules,
+                      company?.newsTradingNotAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -312,9 +311,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             <SecTitle>{t("sections.overnightWeekendsHolding")}</SecTitle>
             <div
               className="danger-html"
-              dir="ltr"
               dangerouslySetInnerHTML={{
-                __html: company?.overnightAndWeekendsHolding,
+                __html: visibleText(
+                  isArabic,
+                  company?.overnightAndWeekendsHolding,
+                  company?.overnightAndWeekendsHoldingArabic
+                ),
               }}
             ></div>
           </section>
@@ -329,9 +331,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.copyTradingAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.copyTradingAllowedRules,
+                      company?.copyTradingAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -343,9 +348,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.copyTradingNotAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.copyTradingNotAllowedRules,
+                      company?.copyTradingNotAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -362,9 +370,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.expertsAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.expertsAllowedRules,
+                      company?.expertsAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -376,9 +387,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.expertsNotAllowedRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.expertsNotAllowedRules,
+                      company?.expertsNotAllowedRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -392,16 +406,23 @@ export default async function FirmOverview({ slug }: { slug: string }) {
             <SecTitle>{t("sections.vpnVps")}</SecTitle>
             <div
               className="danger-html"
-              dir="ltr"
               dangerouslySetInnerHTML={{
-                __html: company?.vpnVps,
+                __html: visibleText(
+                  isArabic,
+                  company?.vpnVps,
+                  company?.vpnVpsArabic
+                ),
               }}
             ></div>
           </section>
           <Separator />
 
           {/* profite-share */}
-          <ProfitShare company={company} />
+          <ProfitShare
+            isFutures={isFutures}
+            company={company}
+            isArabic={isArabic}
+          />
 
           {/* Payout Policy */}
           <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
@@ -410,9 +431,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.payoutPolicy,
+                    __html: visibleText(
+                      isArabic,
+                      company?.payoutPolicy,
+                      company?.payoutPolicyArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -422,7 +446,11 @@ export default async function FirmOverview({ slug }: { slug: string }) {
           <Separator />
 
           {/* Scale up plan */}
-          <ScaleUpPlan company={company} />
+          <ScaleUpPlan
+            isFutures={isFutures}
+            company={company}
+            isArabic={isArabic}
+          />
 
           {/* inatctivity rules*/}
           <section
@@ -434,9 +462,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.inactivityRules,
+                    __html: visibleText(
+                      isArabic,
+                      company?.inactivityRules,
+                      company?.inactivityRulesArabic
+                    ),
                   }}
                 ></div>
               </div>
@@ -454,9 +485,12 @@ export default async function FirmOverview({ slug }: { slug: string }) {
               <div className="text-sm md:text-base">
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: company?.prohibitedStrategies,
+                    __html: visibleText(
+                      isArabic,
+                      company?.prohibitedStrategies,
+                      company?.prohibitedStrategiesArabic
+                    ),
                   }}
                 ></div>
               </div>

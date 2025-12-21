@@ -30,6 +30,8 @@ import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
 import { Link } from "@/i18n/navigation";
 import useIsFutures from "@/hooks/useIsFutures";
 import DiscountText from "@/components/Global/DiscountText";
+import { visibleText } from "@/utils/visibleText";
+import { Separator } from "@/components/ui/separator";
 
 export default function SingleOffer({
   onlyShowMatch,
@@ -51,9 +53,6 @@ export default function SingleOffer({
   const isArabic = useIsArabic();
   const offerFirstData = offer[0];
   const offersOtherData = offer?.slice(1) as Offer[];
-
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [editModalOpen, setEditModalOpen] = useState(false);
   const currUser = useAppSelector((state) => state.auth.user);
   const isAdmin = currUser ? currUser.role !== UserRole.USER : false;
 
@@ -87,8 +86,6 @@ export default function SingleOffer({
             t={t}
             onlyShowMatch={onlyShowMatch}
             isAdmin={isAdmin}
-            onEdit={() => setEditModalOpen(true)}
-            onDelete={() => setDeleteModalOpen(true)}
           />
           <AccordionContent>
             <div className="flex flex-col gap-8 mt-8 ">
@@ -99,42 +96,12 @@ export default function SingleOffer({
                   companyData={companyData}
                   t={t}
                   isAdmin={isAdmin}
-                  onEdit={() => setEditModalOpen(true)}
-                  onDelete={() => setDeleteModalOpen(true)}
                 />
               ))}
             </div>
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-
-      {/* Edit and Delete Modals */}
-      {isAdmin && offerFirstData && (
-        <>
-          <EditOfferModal
-            open={editModalOpen}
-            onOpenChange={setEditModalOpen}
-            offer={{
-              id: offerFirstData.id,
-              firmId: data.id || "",
-              code: offerFirstData.code,
-              offerPercentage:
-                offerFirstData.offerPercentage ||
-                offerFirstData.offerPercentage,
-              isExclusive: offerFirstData.isExclusive || false,
-              endDate:
-                offerFirstData.endDate ||
-                new Date().toISOString().split("T")[0],
-            }}
-          />
-          <DeleteOfferModal
-            open={deleteModalOpen}
-            onOpenChange={setDeleteModalOpen}
-            offerId={offerFirstData.id}
-            offerCode={offerFirstData.code}
-          />
-        </>
-      )}
     </Card>
   );
 }
@@ -147,8 +114,6 @@ const OfferCard = ({
   t,
   onlyShowMatch,
   isAdmin,
-  onEdit,
-  onDelete,
 }: {
   offer: Offer;
   companyData: {
@@ -162,61 +127,76 @@ const OfferCard = ({
   t: any;
   onlyShowMatch?: boolean;
   isAdmin?: boolean;
-  onEdit?: () => void;
-  onDelete?: () => void;
 }) => {
+  const isArabic = useIsArabic();
   const isFutures = useIsFutures();
   const { isCopied, copyToClipboard } = useCopyToClipboard({
     successMessage: t("codeCopied") || "Code copied to clipboard!",
     errorMessage: t("copyFailed") || "Failed to copy code",
   });
 
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+
   const percantCard = (
     <Card className="h-18 sm:h-20 lg:h-25 aspect-4/2  md:aspect-5/2 flex flex-col justify-center items-center gap-y-1 bg-transparent relative rounded-2xl">
       <Button className="rounded-bl-none! rounded-tr-none! rounded-tl-xl! rounded-br-2xl! absolute top-0 left-0 h-5 w-5 sm:w-7 sm:h-7">
         <FaFire className="text-sm sm:text-base" />
       </Button>
-      <h1 className="text-[11px] sm:text-[13px] lg:text-sm font-bold uppercase">
+      <h1 className="text-base sm:text-lg lg:text-lg font-bold uppercase py-0 leading-1">
         <DiscountText
           className="text-primary"
           percentage={offer.offerPercentage}
         />
       </h1>
-      <div className="px-2 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5 ">
-        <GiftBox size={14} className="text-yellow-500" />+{" "}
-        <h1 className="text-[11px] lg:text-[13px] font-medium uppercase">
+      <div className="px-3 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5 ">
+        {offer.showGift && (
+          <>
+            <GiftBox size={14} className="text-yellow-500" />+{" "}
+          </>
+        )}
+        <h1 className="text-sm lg:text-base font-medium uppercase">
           <DiscountText
             className="text-primary"
             percentage={offer.offerPercentage}
             mainClassName="px-0! py-0!"
           />
         </h1>
-        <IoMdInformationCircleOutline className="text-sm lg:text-base" />
       </div>
     </Card>
   );
 
   const companyDataUi = (
-    <Link
-      href={`${isFutures ? "/futures/" : "/"}firms/${
-        companyData.slug
-      }/exclusive-offers`}
-      className="flex items-center gap-2"
-    >
-      <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border">
-        <div className="w-8 xl:w-12 aspect-square relative">
-          <Image
-            src={companyData.logoUrl}
-            alt="image"
-            fill
-            className="object-cover"
-          />
+    <div className="">
+      <Link
+        href={`${isFutures ? "/futures/" : "/"}firms/${
+          companyData.slug
+        }/exclusive-offers`}
+        className="flex items-center gap-2"
+      >
+        <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border">
+          <div className="w-8 xl:w-12 aspect-square relative">
+            <Image
+              src={companyData.logoUrl}
+              alt="image"
+              fill
+              className="object-cover"
+            />
+          </div>
         </div>
-      </div>
-      <h2 className="text-base md:text-lg xl:text-xl font-semibold">
-        {companyData.title}
-      </h2>
-    </Link>
+        <h2 className="text-base md:text-lg xl:text-xl font-semibold">
+          {companyData.title}
+        </h2>
+      </Link>
+      {offer.text || offer.textArabic ? (
+        <>
+          <Separator className="my-2 w-full" />
+          <p className="font-medium text-sm">
+            {visibleText(isArabic, offer.text, offer.textArabic)}
+          </p>
+        </>
+      ) : null}
+    </div>
   );
 
   return (
@@ -226,13 +206,13 @@ const OfferCard = ({
         !showTag && "border-t border-foreground/20 pt-8"
       )}
     >
-      <div className="flex justify-between items-center">
-        <div className="block lg:hidden">{companyDataUi}</div>
+      <div className="flex justify-between items-center gap-x-3">
+        <div className="block lg:hidden w-full">{companyDataUi}</div>
         {onlyShowMatch ? (
           <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
             <span className="text-primary font-normal">{t("code")}</span>
             <p className="h-6 border-r border-foreground/20"></p>
-            <span className="font-semibold uppercase">{t("match")}</span>
+            <span className="font-semibold uppercase">{offer?.code}</span>
             <Copy size={14} />
           </button>
         ) : (
@@ -242,8 +222,8 @@ const OfferCard = ({
       {!onlyShowMatch && (
         <>
           <div className="w-full border-b border-foreground/20 block lg:hidden"></div>
-          <div className="flex justify-between items-center w-full h-max ">
-            <div className="hidden lg:block">{companyDataUi}</div>
+          <div className="flex justify-between items-center w-full h-max  gap-x-3">
+            <div className="hidden lg:block w-full">{companyDataUi}</div>
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
                 <AccordionTrigger hideArrow className="p-0">
@@ -257,12 +237,10 @@ const OfferCard = ({
 
               <div className="flex flex-col gap-3 lg:gap-4 ml-0 lg:ml-4">
                 <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
-                  <span className="text-primary font-normal">
-                    {offer?.code}
-                  </span>
+                  <span className="text-primary font-normal">{t("code")}</span>
                   {/* <span className="text-primary font-normal">{t("code")}</span> */}
                   <p className="h-6 border-r border-foreground/20"></p>
-                  <span className="font-semibold uppercase">{t("match")}</span>
+                  <span className="font-semibold uppercase">{offer?.code}</span>
                   {isCopied ? (
                     <Check
                       size={14}
@@ -283,7 +261,9 @@ const OfferCard = ({
                       <Button
                         variant={"outline"}
                         size={"sm"}
-                        onClick={onEdit}
+                        onClick={() => {
+                          setEditModalOpen(true);
+                        }}
                         className="gap-1.5"
                       >
                         <Pencil size={14} />
@@ -292,7 +272,9 @@ const OfferCard = ({
                       <Button
                         variant={"destructive"}
                         size={"sm"}
-                        onClick={onDelete}
+                        onClick={() => {
+                          setDeleteModalOpen(true);
+                        }}
                         className="gap-1.5"
                       >
                         <Trash2 size={14} />
@@ -304,6 +286,17 @@ const OfferCard = ({
               </div>
             </div>
           </div>
+          <EditOfferModal
+            open={editModalOpen}
+            onOpenChange={setEditModalOpen}
+            offer={offer}
+          />
+          <DeleteOfferModal
+            open={deleteModalOpen}
+            onOpenChange={setDeleteModalOpen}
+            offerId={offer.id}
+            offerCode={offer.code}
+          />
         </>
       )}
     </CardContent>

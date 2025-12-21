@@ -4,14 +4,22 @@ import useIsFutures from "@/hooks/useIsFutures";
 import { SinglePropFirm } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
 import { Separator } from "../ui/separator";
+import { visibleText } from "@/utils/visibleText";
 
 const SecTitle = ({ children }: { children: React.ReactNode }) => {
   return (
     <h2 className="font-bold text-xs md:text-2xl text-primary">{children}</h2>
   );
 };
-export function RiskManagement({ company }: { company: SinglePropFirm }) {
-  const isFutures = useIsFutures();
+export function RiskManagement({
+  company,
+  isArabic,
+  isFutures,
+}: {
+  company: SinglePropFirm;
+  isArabic: boolean;
+  isFutures: boolean;
+}) {
   const t = useTranslations("FirmOverview");
   if (isFutures) {
     return null;
@@ -24,9 +32,12 @@ export function RiskManagement({ company }: { company: SinglePropFirm }) {
           <div className="text-sm md:text-base">
             <div
               className="danger-html"
-              dir="ltr"
               dangerouslySetInnerHTML={{
-                __html: company?.riskManagement,
+                __html: visibleText(
+                  isArabic,
+                  company?.riskManagement,
+                  company?.riskManagementArabic
+                ),
               }}
             ></div>
           </div>
@@ -37,9 +48,16 @@ export function RiskManagement({ company }: { company: SinglePropFirm }) {
   );
 }
 
-export function MinimumTradingDays({ company }: { company: SinglePropFirm }) {
+export function MinimumTradingDays({
+  company,
+  isArabic,
+  isFutures,
+}: {
+  company: SinglePropFirm;
+  isArabic: boolean;
+  isFutures: boolean;
+}) {
   const t = useTranslations("FirmOverview");
-  const isFutures = useIsFutures();
   if (isFutures) {
     return null;
   }
@@ -51,11 +69,12 @@ export function MinimumTradingDays({ company }: { company: SinglePropFirm }) {
       >
         <SecTitle>{t("sections.minimumTradingDays")}</SecTitle>
         {company?.minimumTradingDays && (
-          <ul dir="ltr" className="space-y-2 pl-5">
+          <ul className="space-y-2 pl-5">
             {company?.minimumTradingDays.map((item, idx) => {
               return (
                 <li className="list-disc" key={idx}>
-                  {item.type}: {item.days ? item.days + " Days" : "N/A"}
+                  {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
+                  {item.days ? item.days + " Days" : "N/A"}
                 </li>
               );
             })}
@@ -67,9 +86,16 @@ export function MinimumTradingDays({ company }: { company: SinglePropFirm }) {
   );
 }
 
-export function ProfitShare({ company }: { company: SinglePropFirm }) {
+export function ProfitShare({
+  company,
+  isArabic,
+  isFutures,
+}: {
+  company: SinglePropFirm;
+  isArabic: boolean;
+  isFutures: boolean;
+}) {
   const t = useTranslations("FirmOverview");
-  const isFutures = useIsFutures();
   if (isFutures) {
     return null;
   }
@@ -79,9 +105,12 @@ export function ProfitShare({ company }: { company: SinglePropFirm }) {
         <SecTitle>{t("sections.profitShare")}</SecTitle>
         <div
           className="danger-html"
-          dir="ltr"
           dangerouslySetInnerHTML={{
-            __html: company?.profitShare,
+            __html: visibleText(
+              isArabic,
+              company?.profitShare,
+              company?.profitShareArabic
+            ),
           }}
         ></div>
       </section>
@@ -90,9 +119,16 @@ export function ProfitShare({ company }: { company: SinglePropFirm }) {
   );
 }
 
-export function ScaleUpPlan({ company }: { company: SinglePropFirm }) {
+export function ScaleUpPlan({
+  company,
+  isArabic,
+  isFutures,
+}: {
+  company: SinglePropFirm;
+  isArabic: boolean;
+  isFutures: boolean;
+}) {
   const t = useTranslations("FirmOverview");
-  const isFutures = useIsFutures();
   if (isFutures) {
     return null;
   }
@@ -104,12 +140,11 @@ export function ScaleUpPlan({ company }: { company: SinglePropFirm }) {
           {company?.scaleupPlans.map((item, idx) => {
             return (
               <div key={idx} className="space-y-2">
-                <h4 dir="ltr">{item.type}</h4>
+                <h4>{visibleText(isArabic, item.type, item.typeArabic)}</h4>
                 <div
                   className="danger-html"
-                  dir="ltr"
                   dangerouslySetInnerHTML={{
-                    __html: item.rules,
+                    __html: visibleText(isArabic, item.rules, item.rulesArabic),
                   }}
                 ></div>
               </div>

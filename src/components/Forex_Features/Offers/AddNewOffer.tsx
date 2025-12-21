@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import { useCreateOfferMutation } from "@/redux/api/offerApi";
+import { useCurrentUser } from "@/redux/authSlice";
+import { useAppSelector } from "@/redux/store";
 import { Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -22,6 +24,8 @@ import { FieldValues } from "react-hook-form";
 import { toast } from "sonner";
 
 export default function AddNewOffer() {
+  const user = useAppSelector(useCurrentUser);
+  const role = user?.role;
   const t = useTranslations("Offers");
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -40,7 +44,9 @@ export default function AddNewOffer() {
         code: data.code,
         offerPercentage: Number(data.offerPercentage),
         isExclusive: data.isExclusive === true || data.isExclusive === "true",
-        endDate: new Date(data.endDate).toISOString(),
+        showGift: data.showGift === true || data.showGift === "true",
+        text: data.text,
+        textArabic: data.textArabic,
       };
 
       const response = await createOffer(payload).unwrap();
@@ -66,8 +72,14 @@ export default function AddNewOffer() {
     code: "",
     offerPercentage: "",
     isExclusive: false,
-    endDate: "",
+    showGift: false,
+    text: "",
+    textArabic: "",
   };
+
+  if (role !== "SUPER_ADMIN") {
+    return null;
+  }
 
   return (
     <>
@@ -104,23 +116,46 @@ export default function AddNewOffer() {
             />
 
             {/* Offer Code */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <CustomInput
+                type="text"
+                name="code"
+                label={t("offerCode")}
+                placeholder={t("offerCodePlaceholder")}
+                required
+                fieldClassName="h-11"
+              />
+
+              {/* Offer Percentage */}
+              <CustomInput
+                type="number"
+                name="offerPercentage"
+                label={t("discountPercentage")}
+                placeholder={t("discountPlaceholder")}
+                required
+                fieldClassName="h-11"
+              />
+            </div>
             <CustomInput
               type="text"
-              name="code"
-              label={t("offerCode")}
-              placeholder={t("offerCodePlaceholder")}
+              name="text"
+              label={t("text")}
+              placeholder={t("textPlaceholder")}
               required
               fieldClassName="h-11"
             />
-
-            {/* Offer Percentage */}
             <CustomInput
-              type="number"
-              name="offerPercentage"
-              label={t("discountPercentage")}
-              placeholder={t("discountPlaceholder")}
+              type="textArabic"
+              name="textArabic"
+              label={t("textArabic")}
+              placeholder={t("textArabicPlaceholder")}
               required
               fieldClassName="h-11"
+            />
+            <CustomYesNoToggle
+              name="showGift"
+              label={t("showGift")}
+              //   required
             />
 
             {/* Is Exclusive Toggle */}
@@ -128,16 +163,6 @@ export default function AddNewOffer() {
               name="isExclusive"
               label={t("offerType")}
               //   required
-            />
-
-            {/* End Date */}
-            <CustomInput
-              type="date"
-              name="endDate"
-              label={t("endDate")}
-              placeholder={t("selectEndDate")}
-              required
-              fieldClassName="h-11"
             />
 
             <DialogFooter className="mt-6">

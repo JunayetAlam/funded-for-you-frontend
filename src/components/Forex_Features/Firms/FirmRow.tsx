@@ -24,7 +24,7 @@ export default function FirmRow({
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
   return (
-    <TableRow>
+    <TableRow className="relative md:static">
       <FirmCell
         company={{
           image: company.logoUrl,
@@ -54,7 +54,7 @@ export default function FirmRow({
           <TableCell>
             <div className="flex flex-wrap gap-2 justify-center">
               {company?.leverages?.map((item) => (
-                <Badge variant={"secondary"} key={item}>
+                <Badge variant={"secondary"} key={item.assets}>
                   {item.assets}
                 </Badge>
               ))}

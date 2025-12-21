@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
-import { useUpdateOfferMutation } from "@/redux/api/offerApi";
+import { Offer, useUpdateOfferMutation } from "@/redux/api/offerApi";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -24,14 +24,7 @@ import { toast } from "sonner";
 interface EditOfferModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  offer: {
-    id: string;
-    firmId: string;
-    code: string;
-    offerPercentage: number;
-    isExclusive: boolean;
-    endDate: string;
-  };
+  offer: Offer;
 }
 
 export default function EditOfferModal({
@@ -53,8 +46,11 @@ export default function EditOfferModal({
         code: data.code,
         offerPercentage: Number(data.offerPercentage),
         isExclusive: data.isExclusive === true || data.isExclusive === "true",
-        endDate: new Date(data.endDate).toISOString(),
+        showGift: data.showGift === true || data.showGift === "true",
+        text: data.text,
+        textArabic: data.textArabic,
       };
+      console.log({ payload, data });
 
       const response = await updateOffer({
         id: offer.id,
@@ -81,10 +77,11 @@ export default function EditOfferModal({
     code: offer.code,
     offerPercentage: offer.offerPercentage.toString(),
     isExclusive: offer.isExclusive,
-    endDate: offer.endDate
-      ? new Date(offer.endDate).toISOString().split("T")[0]
-      : "",
+    text: offer.text,
+    textArabic: offer.textArabic,
+    showGift: offer.showGift,
   };
+  console.log(offer);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
@@ -98,6 +95,7 @@ export default function EditOfferModal({
           defaultValues={defaultValues}
           className="space-y-4"
         >
+          {/* Firm Selection */}
           <CustomCombobox
             name="firmId"
             label={t("selectFirm")}
@@ -110,36 +108,58 @@ export default function EditOfferModal({
             buttonClassName="h-11"
             onSearchChange={setSearchTerm}
             isSearching={isFirmsLoading}
-          />{" "}
+          />
+
+          {/* Offer Code */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <CustomInput
+              type="text"
+              name="code"
+              label={t("offerCode")}
+              placeholder={t("offerCodePlaceholder")}
+              required
+              fieldClassName="h-11"
+            />
+
+            {/* Offer Percentage */}
+            <CustomInput
+              type="number"
+              name="offerPercentage"
+              label={t("discountPercentage")}
+              placeholder={t("discountPlaceholder")}
+              required
+              fieldClassName="h-11"
+            />
+          </div>
           <CustomInput
             type="text"
-            name="code"
-            label={t("offerCode")}
-            placeholder={t("offerCodePlaceholder")}
+            name="text"
+            label={t("text")}
+            placeholder={t("textPlaceholder")}
             required
             fieldClassName="h-11"
           />
           <CustomInput
-            type="number"
-            name="offerPercentage"
-            label={t("discountPercentage")}
-            placeholder={t("discountPlaceholder")}
+            type="textArabic"
+            name="textArabic"
+            label={t("textArabic")}
+            placeholder={t("textArabicPlaceholder")}
             required
             fieldClassName="h-11"
           />
           <CustomYesNoToggle
+            name="showGift"
+            label={t("showGift")}
+            //   required
+          />
+
+          {/* Is Exclusive Toggle */}
+          <CustomYesNoToggle
             name="isExclusive"
             label={t("offerType")}
-            required
+            //   required
           />
-          <CustomInput
-            type="date"
-            name="endDate"
-            label={t("endDate")}
-            placeholder={t("selectEndDate")}
-            required
-            fieldClassName="h-11"
-          />
+
           <DialogFooter className="mt-6">
             <Button
               type="button"

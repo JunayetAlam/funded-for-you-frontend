@@ -30,8 +30,8 @@
     "profileImage": "Profile Image"
   },
   "Features": {
-    "title": "October Futures Offers",
-    "mostPopularTitle": "Most Popular Futures prof firms",
+    "title": "Exclusive Forex Offers",
+    "mostPopularTitle": "Most Popular Forex prof firms",
     "bonusText": "AN ADDITIONAL FREE SAME-SIZED ACCOUNT AT PAYOUT",
     "useCode": "USE CODE",
     "offLabel": "OFF"
@@ -286,7 +286,13 @@
     "offerDeleteFailed": "Failed to delete offer. Please try again.",
     "edit": "Edit",
     "codeCopied": "Code copied to clipboard!",
-    "copyFailed": "Failed to copy code"
+    "copyFailed": "Failed to copy code",
+
+    "text": "Text",
+    "textArabic": "Text Arabic",
+    "showGift": "Show Gift",
+    "textPlaceholder": "Write text",
+    "textArabicPlaceholder": "Write text in arabic"
   },
   "Challenges": {
     "filter": "Filter",
@@ -386,7 +392,28 @@
     "q8": {
       "question": "Are all the funded for you listed reliable?",
       "answer": "We conduct due diligence before listing firms, but users should research as well..."
-    }
+    },
+    "addFaq": "Add FAQ",
+    "addNewFaq": "Add New FAQ",
+    "fillFaqDetails": "Fill FAQ Details",
+    "question": "Question",
+    "questionPlaceholder": "Enter question",
+    "questionArabicPlaceholder": "Enter question in arabic",
+    "answerPlaceholder": "Enter answer",
+    "answerArabicPlaceholder": "Enter answer in arabic",
+    "create": "Create",
+    "cancel": "Cancel",
+    "editFaq": "Edit FAQ",
+    "update": "Update",
+    "answer": "Answer",
+    "answerArabic": "Answer Arabic",
+    "deleteConfirmTitle": "Delete Confirm",
+    "deleteConfirm": "Are you sure you want to delete this FAQ?",
+    "delete": "Delete",
+    "creating": "Creating...",
+    "updating": "Updating...",
+    "deleting": "Deleting...",
+    "questionArabic": "Question Arabic"
   },
   "Contact": {
     "title": "Contact",
@@ -837,11 +864,36 @@
     "deleting": "Deleting...",
     "no_id_found": "No ID found",
     "failed_to_delete": "Failed to delete",
-    "deleted_successfully": "Deleted successfully"
+    "deleted_successfully": "Deleted successfully",
+
+    "allocationRulesArabic": "Allocation Rules",
+    "typeArabic": "Type Arabic",
+    "rulesArabic": "Rules Arabic",
+
+    "newsTradingAllowedRulesArabic": "News Trading Allowed Rules Arabic",
+    "newsTradingNotAllowedRulesArabic": "News Trading Not Allowed Rules Arabic",
+    "copyTradingAllowedRulesArabic": "Copy Trading Allowed Rules Arabic",
+    "copyTradingNotAllowedRulesArabic": "Copy Trading Not Allowed Rules Arabic",
+    "expertsAllowedRulesArabic": "Experts Allowed Rules Arabic",
+    "expertsNotAllowedRulesArabic": "Experts Not Allowed Rules Arabic",
+    "overnightAndWeekendsHoldingArabic": "Overnight and Weekends Holding Arabic",
+    "ayoutPolicyArabic": "ayout Policy Arabic",
+    "consistencyRulesArabic": "Consistency Rules Arabic",
+    "riskManagementArabic": "Risk Management Arabic",
+    "vpnVpsArabic": "VPN VPS Arabic",
+    "profitShareArabic": "Profit Share Arabic",
+    "inactivityRulesArabic": "Inactivity Rules Arabic",
+    "prohibitedStrategiesArabic": "Prohibited Strategies Arabic",
+    "payoutPolicyArabic": "Payout Policy Arabic",
+    "year": "Year",
+    "month": "Month",
+    "selectYear": "Select Year",
+    "selectMonth": "Select Month"
   },
   "LevaragesManage": {
     "leverageRules": "Leverage Rules",
     "defineLeverageRules": "Define leverage limits for different asset types and program steps",
+    "commissionArabic": "Commission Arabic",
     "addLeverage": "Add Leverage",
     "noLeverageRules": "No leverage rules added yet",
     "addFirstLeverageRule": "Add First Leverage Rule",

@@ -11,6 +11,7 @@ export type Offer = {
   endDate?: string;
   isExclusive?: boolean;
   firmId?: string;
+  showGift?: boolean;
 };
 export interface OfferCardData {
   firmId?: string;

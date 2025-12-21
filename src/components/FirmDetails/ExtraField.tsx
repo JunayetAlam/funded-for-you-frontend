@@ -13,6 +13,14 @@ import { Minus, Plus } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
 import RichTextEditorWithoutFormControl from "../Forms/ReachTextEditorWithoutFormControl";
 import { useTranslations } from "next-intl";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { updateDate } from "@/utils/updateDate";
 
 export function AccountSizes() {
   const t = useTranslations("FirmManagement");
@@ -74,18 +82,33 @@ export function AccountSizes() {
                       <Minus />
                     </Button>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center gap-2">
-                      <Label>{t("type")}</Label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("type")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("type")}
+                        value={account.type}
+                        onChange={(e) =>
+                          handleChangeValue(index, "type", e.target.value)
+                        }
+                      />
                     </div>
-                    <Input
-                      type="text"
-                      placeholder={t("type")}
-                      value={account.type}
-                      onChange={(e) =>
-                        handleChangeValue(index, "type", e.target.value)
-                      }
-                    />
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("typeArabic")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("typeArabic")}
+                        value={account.typeArabic}
+                        onChange={(e) =>
+                          handleChangeValue(index, "typeArabic", e.target.value)
+                        }
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
@@ -182,18 +205,33 @@ export function DailyMaxLosses() {
                       <Minus />
                     </Button>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center gap-2">
-                      <Label>{t("type")}</Label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("type")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("type")}
+                        value={dailyMaxLoss.type}
+                        onChange={(e) =>
+                          handleChangeValue(index, "type", e.target.value)
+                        }
+                      />
                     </div>
-                    <Input
-                      type="text"
-                      placeholder={t("type")}
-                      value={dailyMaxLoss.type}
-                      onChange={(e) =>
-                        handleChangeValue(index, "type", e.target.value)
-                      }
-                    />
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("typeArabic")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("typeArabic")}
+                        value={dailyMaxLoss.typeArabic}
+                        onChange={(e) =>
+                          handleChangeValue(index, "typeArabic", e.target.value)
+                        }
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
@@ -289,18 +327,33 @@ export function MinimumTradingDays() {
                       <Minus />
                     </Button>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center gap-2">
-                      <Label>{t("type")}</Label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("type")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("type")}
+                        value={minimumTradingDay.type}
+                        onChange={(e) =>
+                          handleChangeValue(index, "type", e.target.value)
+                        }
+                      />
                     </div>
-                    <Input
-                      type="text"
-                      placeholder={t("type")}
-                      value={minimumTradingDay.type}
-                      onChange={(e) =>
-                        handleChangeValue(index, "type", e.target.value)
-                      }
-                    />
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("typeArabic")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("typeArabic")}
+                        value={minimumTradingDay.typeArabic}
+                        onChange={(e) =>
+                          handleChangeValue(index, "typeArabic", e.target.value)
+                        }
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
@@ -338,6 +391,7 @@ export function ScaleupPlans() {
       rules={{ required: "This field is required" }}
       render={({ field }) => {
         const scaleupPlans = field.value as ScaleupPlansType[];
+        console.log(scaleupPlans);
         const handleChangeValue = (
           index: number,
           key: keyof ScaleupPlansType,
@@ -385,25 +439,49 @@ export function ScaleupPlans() {
                       <Minus />
                     </Button>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center gap-2">
-                      <Label>{t("type")}</Label>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("type")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("type")}
+                        value={scaleupPlan.type}
+                        onChange={(e) =>
+                          handleChangeValue(index, "type", e.target.value)
+                        }
+                      />
                     </div>
-                    <Input
-                      type="text"
-                      placeholder={t("type")}
-                      value={scaleupPlan.type}
-                      onChange={(e) =>
-                        handleChangeValue(index, "type", e.target.value)
-                      }
-                    />
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center gap-2">
+                        <Label>{t("typeArabic")}</Label>
+                      </div>
+                      <Input
+                        type="text"
+                        placeholder={t("typeArabic")}
+                        value={scaleupPlan.typeArabic}
+                        onChange={(e) =>
+                          handleChangeValue(index, "typeArabic", e.target.value)
+                        }
+                      />
+                    </div>
                   </div>
-                  <div className="grid grid-cols-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <RichTextEditorWithoutFormControl
                       label={t("rules")}
                       value={scaleupPlan.rules}
                       onChange={(value) =>
                         handleChangeValue(index, "rules", value)
+                      }
+                    />
+
+                    <RichTextEditorWithoutFormControl
+                      label={t("rulesArabic")}
+                      value={scaleupPlan.rulesArabic}
+                      onChange={(value) =>
+                        handleChangeValue(index, "rulesArabic", value)
                       }
                     />
                   </div>
@@ -414,5 +492,114 @@ export function ScaleupPlans() {
         );
       }}
     />
+  );
+}
+
+export function MonthAndYear() {
+  const t = useTranslations("FirmManagement");
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+
+  const currentYear = new Date().getFullYear();
+  const years = Array.from(
+    { length: currentYear - 2000 + 1 },
+    (_, i) => currentYear - i
+  ).map((year) => ({
+    value: year.toString(),
+    label: year.toString(),
+  }));
+  const months = [
+    { label: "January", value: "01" },
+    { label: "February", value: "02" },
+    { label: "March", value: "03" },
+    { label: "April", value: "04" },
+    { label: "May", value: "05" },
+    { label: "June", value: "06" },
+    { label: "July", value: "07" },
+    { label: "August", value: "08" },
+    { label: "September", value: "09" },
+    { label: "October", value: "10" },
+    { label: "November", value: "11" },
+    { label: "December", value: "12" },
+  ];
+  return (
+    <>
+      <Controller
+        name="dateEstablished"
+        control={control}
+        rules={{ required: "This field is required" }}
+        render={({ field }) => {
+          const dateEstablished = field.value as string | null;
+          console.log(dateEstablished);
+          const year = dateEstablished?.split("-")[0] || "";
+          return (
+            <div className="space-y-4">
+              <Label>{t("year")}</Label>
+              <Select
+                value={year}
+                onValueChange={(value) =>
+                  field.onChange(
+                    updateDate({
+                      date: dateEstablished || undefined,
+                      year: value,
+                    })
+                  )
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder={t("selectYear")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {years.map((opt) => (
+                    <SelectItem key={opt.label} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          );
+        }}
+      />
+      <Controller
+        name="dateEstablished"
+        control={control}
+        rules={{ required: "This field is required" }}
+        render={({ field }) => {
+          const dateEstablished = field.value as string | null;
+          console.log(dateEstablished);
+          const year = dateEstablished?.split("-")[0] || "";
+          return (
+            <div className="space-y-4">
+              <Label>{t("month")}</Label>
+              <Select
+                value={dateEstablished?.split("-")[1] || ""}
+                onValueChange={(value) =>
+                  field.onChange(
+                    updateDate({
+                      date: dateEstablished || undefined,
+                      month: value,
+                    })
+                  )
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder={t("selectMonth")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {months.map((opt) => (
+                    <SelectItem key={opt.label} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          );
+        }}
+      />
+    </>
   );
 }

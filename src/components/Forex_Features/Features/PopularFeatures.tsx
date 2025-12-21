@@ -6,7 +6,10 @@ import { useTranslations } from "next-intl";
 import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 import LinearBorder from "@/components/Global/LinearBorder";
-import { useGetAllOfferFirmsQuery } from "@/redux/api/firms.api";
+import {
+  useGetAllFirmsQuery,
+  useGetAllOfferFirmsQuery,
+} from "@/redux/api/firms.api";
 import DiscountText from "@/components/Global/DiscountText";
 
 type Company = {
@@ -19,7 +22,11 @@ type Company = {
 };
 
 export default function PopularFeatures() {
-  const { data: allOfferData } = useGetAllOfferFirmsQuery({});
+  const { data: allOfferData } = useGetAllFirmsQuery([
+    { name: "category", value: "POPULAR" },
+    { name: "firmType", value: "FOREX" },
+    { name: "limit", value: "3" },
+  ]);
 
   const t = useTranslations("Features");
 
@@ -33,7 +40,7 @@ export default function PopularFeatures() {
         </div>
 
         <div className="flex flex-col gap-5">
-          {allOfferData?.data?.map((item: any) => (
+          {allOfferData?.firms?.map((item: any) => (
             <CompanyCard key={item.id} item={item} />
           ))}
         </div>
@@ -42,11 +49,7 @@ export default function PopularFeatures() {
   );
 }
 
-const CompanyCard = ({
-  item,
-}: {
-  item: Company;
-}) => {
+const CompanyCard = ({ item }: { item: Company }) => {
   return (
     <div className="border-primary border rounded-lg p-2.5 flex justify-between items-center">
       <div className="flex items-center gap-2">

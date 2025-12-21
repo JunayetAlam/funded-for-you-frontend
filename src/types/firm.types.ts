@@ -100,9 +100,26 @@ export type SinglePropFirm = {
   profitShare: string;
   inactivityRules: string;
   prohibitedStrategies: string;
+
+  payoutPolicyArabic?: string;
+  consistencyRulesArabic?: string;
+  allocationRulesArabic?: string;
+  newsTradingAllowedRulesArabic?: string;
+  newsTradingNotAllowedRulesArabic?: string;
+  overnightAndWeekendsHoldingArabic?: string;
+  copyTradingAllowedRulesArabic?: string;
+  copyTradingNotAllowedRulesArabic?: string;
+  expertsAllowedRulesArabic?: string;
+  expertsNotAllowedRulesArabic?: string;
+  riskManagementArabic?: string;
+  vpnVpsArabic?: string;
+  profitShareArabic?: string;
+  inactivityRulesArabic?: string;
+  prohibitedStrategiesArabic?: string;
 };
 
 export type Leverage = {
+  id?: string;
   assets: string;
   step1Min: string;
   step1Limit: string;
@@ -115,6 +132,7 @@ export type Leverage = {
   instantMin: string;
   instantLimit: string;
   commission: string;
+  commissionArabic: string;
 };
 export type LeverageItem = {
   assets: string;
@@ -128,12 +146,14 @@ export type LeverageItem = {
   step4Limit: number;
   instantMin: number;
   instantLimit: number;
-  commission: number;
+  commission: string;
+  commissionArabic: string;
 };
 
 export type AccountSize = {
   id: string;
   type: string;
+  typeArabic: string;
   min: number;
   max: number;
 };
@@ -141,6 +161,7 @@ export type AccountSize = {
 export type DailyMaxLoss = {
   id: string;
   type: string;
+  typeArabic: string;
   dailyLoss: number;
   maxLoss: number;
 };
@@ -148,11 +169,14 @@ export type DailyMaxLoss = {
 export type MinimumTradingDaysType = {
   id: string;
   type: string;
+  typeArabic: string;
   days: number;
 };
 
 export type ScaleupPlans = {
   id: string;
   type: string;
+  typeArabic: string;
   rules: string;
+  rulesArabic: string;
 };

@@ -4,6 +4,7 @@ import { SVGProps } from "react";
 export * from "./message.type";
 export * from "./spread.types";
 export * from "./platform.type";
+export * from "./faq.type";
 
 export type IconSvgProps = SVGProps<SVGSVGElement> & {
   size?: number;

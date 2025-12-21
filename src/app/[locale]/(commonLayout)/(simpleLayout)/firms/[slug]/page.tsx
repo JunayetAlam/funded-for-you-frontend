@@ -5,13 +5,13 @@ import FirmOverview from "@/components/FirmDetails/FirmOverview";
 export default async function Page({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string; type: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale, type } = await params;
 
   return (
     <>
-      <FirmOverview slug={slug} />
+      <FirmOverview slug={slug} locale={locale} type={type} />
     </>
   );
 }

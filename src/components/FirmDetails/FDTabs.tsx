@@ -26,11 +26,7 @@ export default function FDTabs({
       name: (
         <div>
           {t("tabs.challenges")}{" "}
-          {count.challenges > 0 && (
-            <>
-             {count.challenges}
-            </>
-          )}
+          {count.challenges > 0 && <>({count.challenges})</>}
         </div>
       ),
       value: "challenges",
@@ -38,12 +34,7 @@ export default function FDTabs({
     {
       name: (
         <div>
-          {t("tabs.offers")}{" "}
-          {count.offers > 0 && (
-            <>
-              ({count.offers})
-            </>
-          )}
+          {t("tabs.offers")} {count.offers > 0 && <>({count.offers})</>}
         </div>
       ),
       value: "exclusive-offers",
@@ -52,11 +43,7 @@ export default function FDTabs({
       name: (
         <div>
           {t("tabs.announcements")}{" "}
-          {count.announcements > 0 && (
-            <>
-              ({count.announcements})
-            </>
-          )}
+          {count.announcements > 0 && <>({count.announcements})</>}
         </div>
       ),
       value: "announcements",

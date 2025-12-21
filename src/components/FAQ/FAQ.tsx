@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { Pencil, Trash2 } from "lucide-react";
 import SectionTitle from "../Global/SectionTitle";
 import {
   Accordion,
@@ -6,65 +6,35 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+import { Button } from "@/components/ui/button";
 import LinearBorder from "../Global/LinearBorder";
-import { useGetAllFaqsQuery } from "@/redux/api/faq";
+import { FAQ } from "@/types";
+import { AddFaq, DeleteFaq, EditFaq } from "./FAQForms";
+import { getTranslations } from "next-intl/server";
+import { serverApi } from "@/lib/serverAxios";
+import { visibleText } from "@/utils/visibleText";
 
-export default async function FAQ() {
+export default async function FAQComponent({ locale }: { locale?: string }) {
+  const isArabic = locale === "ar";
   const t = await getTranslations("FAQ");
-  //   const { data: AllFaqData } = useGetAllFaqsQuery({});
-
-  // Prepare data from translations
-  const questions = [
-    {
-      id: "item-1",
-      question: t("q1.question"),
-      answer: t("q1.answer"),
-    },
-    {
-      id: "item-2",
-      question: t("q2.question"),
-      answer: t("q2.answer"),
-    },
-    {
-      id: "item-3",
-      question: t("q3.question"),
-      answer: t("q3.answer"),
-    },
-    {
-      id: "item-4",
-      question: t("q4.question"),
-      answer: t("q4.answer"),
-    },
-    {
-      id: "item-5",
-      question: t("q5.question"),
-      answer: t("q5.answer"),
-    },
-    {
-      id: "item-6",
-      question: t("q6.question"),
-      answer: t("q6.answer"),
-    },
-    {
-      id: "item-7",
-      question: t("q7.question"),
-      answer: t("q7.answer"),
-    },
-    {
-      id: "item-8",
-      question: t("q8.question"),
-      answer: t("q8.answer"),
-    },
-  ];
+  const { data } = await serverApi.get<{ data: FAQ[] }>(`/faqs`);
+  const allFaqData = data?.data || [];
 
   return (
     <div className="space-y-12">
-      <SectionTitle
-        title={t("title")}
-        subtitle={t("subtitle")}
-        subtitleClass="max-w-xl"
-      />
-
+      <div>
+        <div className="flex items-center w-full justify-center">
+          <SectionTitle
+            title={t("title")}
+            subtitle={t("subtitle")}
+            subtitleClass="max-w-xl"
+          />
+        </div>
+      </div>
+      <div className="flex items-center w-full justify-end max-w-3xl mx-auto">
+        <AddFaq />
+      </div>
       <LinearBorder
         className="rounded-xl w-full max-w-3xl mx-auto overflow-visible"
         className2="rounded-xl relative overflow-visible"
@@ -76,18 +46,50 @@ export default async function FAQ() {
             {t("commonQuestions")}
           </h2>
 
-          <Accordion type="single" collapsible className="w-full space-y-3">
-            {questions.map((item) => (
-              <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger className="text-left">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent>{item.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          {allFaqData.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              No FAQs available
+            </div>
+          ) : (
+            <Accordion type="single" collapsible className="w-full space-y-3">
+              {allFaqData.map((item) => (
+                <SingleQuestion isArabic={isArabic} key={item.id} faq={item} />
+              ))}
+            </Accordion>
+          )}
         </div>
       </LinearBorder>
     </div>
   );
 }
+
+const SingleQuestion = ({ faq, isArabic }: { faq: FAQ; isArabic: boolean }) => {
+  return (
+    <AccordionItem value={faq.question} className="border rounded-lg px-4">
+      <div className="flex items-center gap-2">
+        <AccordionTrigger className="text-left flex-1 hover:no-underline">
+          {visibleText(isArabic, faq.question, faq.questionArabic)}
+        </AccordionTrigger>
+        <div className="flex gap-2">
+          <EditFaq faq={faq}>
+            <Button variant="ghost" size="icon" className="h-8 w-8">
+              <Pencil className="h-4 w-4" />
+            </Button>
+          </EditFaq>
+          <DeleteFaq faq={faq}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-destructive hover:text-destructive"
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </DeleteFaq>
+        </div>
+      </div>
+      <AccordionContent>
+        {visibleText(isArabic, faq.answer, faq.answerArabic)}
+      </AccordionContent>
+    </AccordionItem>
+  );
+};

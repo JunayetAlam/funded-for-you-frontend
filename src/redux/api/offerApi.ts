@@ -1,14 +1,20 @@
-import { TMeta, TResponse } from "@/types";
+import { TMeta, TQueryParam, TResponse } from "@/types";
 import { baseApi } from "./baseApi";
+import { PropFirm_T } from "@/types/firm.types";
+import { generateParams } from "@/hooks/usePagination";
 
 // Single offer type
 export type Offer = {
   offerPercentage: number;
-  endDate: string;
   id: string;
   code: string;
   isExclusive?: boolean;
   createdAt?: string;
+  text?: string;
+  textArabic?: string;
+  firmId?: string;
+  showGift?: boolean;
+  firm?: PropFirm_T;
 };
 
 // Firm with offers type (as received from API)
@@ -22,10 +28,11 @@ export type FirmWithOffers = {
 
 export type CreateOfferInput = {
   offerPercentage: number;
-  endDate: string;
   code: string;
   firmId: string;
   isExclusive?: boolean;
+  text?: string;
+  textArabic?: string;
 };
 
 export type UpdateOfferInput = Partial<CreateOfferInput>;
@@ -119,9 +126,10 @@ const offerApi = baseApi.injectEndpoints({
       ],
     }),
     getAllOfferdata: builder.query({
-      query: () => ({
-        url: "/offers?isCurrentMonth=true&limit=5",
+      query: (params: TQueryParam[]) => ({
+        url: "/offers/all",
         method: "GET",
+        params: generateParams(params),
       }),
     }),
   }),

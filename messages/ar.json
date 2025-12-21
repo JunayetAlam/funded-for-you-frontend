@@ -30,8 +30,8 @@
     "profileImage": "صورة الملف"
   },
   "Features": {
-    "title": "عروض أكتوبر فيوتشرز",
-    "mostPopularTitle": "أكثر شركات  فيوتشرز شعبية",
+    "title": "عروض الفوركس الحصرية",
+    "mostPopularTitle": "أكثر شركات الفوركس شعبية",
     "bonusText": "حساب مجاني إضافي بنفس الحجم عند سحب الأرباح",
     "useCode": "استخدم الكود",
     "offLabel": "خصم"
@@ -286,7 +286,13 @@
     "offerDeleteFailed": "فشل حذف العرض. يرجى المحاولة مرة أخرى.",
     "edit": "تعديل",
     "codeCopied": "تم نسخ الرمز إلى الحافظة!",
-    "copyFailed": "فشل نسخ الرمز"
+    "copyFailed": "فشل نسخ الرمز",
+
+    "text": "نص",
+    "textArabic": "نص عربي",
+    "showGift": "عرض الهدايا",
+    "textPlaceholder": "اكتب النص",
+    "textArabicPlaceholder": "اكتب النص بالعربية"
   },
   "Challenges": {
     "filter": "تصفية",
@@ -386,7 +392,28 @@
     "q8": {
       "question": "هل جميع شركات التداول المدرجة على موقعكم موثوقة؟",
       "answer": "نقوم بإجراء تدقيق شامل لجميع الشركات قبل إدراجها في منصتنا. ومع ذلك، نوصي المستخدمين أيضًا بإجراء بحثهم الخاص. اقرأ المراجعات، تحقق من سجل الشركة، اطلع على الشروط والأحكام، وابدأ بحسابات صغيرة إذا كنت غير متأكد. نحن نسعى لإدراج الشركات الموثوقة فقط، لكن التداول يحمل دائمًا مخاطره."
-    }
+    },
+    "addFaq": "إضافة سؤال",
+    "addNewFaq": "إضافة سؤال جديد",
+    "fillFaqDetails": "إكمال تفاصيل السؤال",
+    "question": "سؤال",
+    "questionPlaceholder": "أدخل السؤال",
+    "questionArabicPlaceholder": "أدخل السؤال بالعربية",
+    "answerPlaceholder": "أدخل الإجابة",
+    "answerArabicPlaceholder": "أدخل الإجابة بالعربية",
+    "create": "إنشاء",
+    "cancel": "إلغاء",
+    "editFaq": "تعديل سؤال",
+    "update": "تحديث",
+    "answer": "إجابة",
+    "answerArabic": "إجابة بالعربية",
+    "deleteConfirmTitle": "تأكيد الحذف",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا السؤال؟",
+    "delete": "حذف",
+    "creating": "إنشاء...",
+    "updating": "تحديث...",
+    "deleting": "حذف...",
+    "questionArabic": "سؤال بالعربية"
   },
   "Contact": {
     "title": "تواصل معنا",
@@ -837,7 +864,31 @@
     "deleting": "حذف...",
     "no_id_found": "لم يتم العثور على ID",
     "failed_to_delete": "فشل في الحذف",
-    "deleted_successfully": "تم الحذف بنجاح"
+    "deleted_successfully": "تم الحذف بنجاح",
+
+    "allocationRulesArabic": "قواعد التخصيص",
+    "typeArabic": "النوع",
+    "rulesArabic": "القواعد",
+
+    "newsTradingAllowedRulesArabic": "قواعد السماح بالتداول وقت الأخبار",
+    "newsTradingNotAllowedRulesArabic": "قواعد منع التداول وقت الأخبار",
+    "copyTradingAllowedRulesArabic": "قواعد السماح بنسخ التداول",
+    "copyTradingNotAllowedRulesArabic": "قواعد منع نسخ التداول",
+    "expertsAllowedRulesArabic": "قواعد السماح باستخدام الإكسبرتات",
+    "expertsNotAllowedRulesArabic": "قواعد منع استخدام الإكسبرتات",
+    "overnightAndWeekendsHoldingArabic": "الاحتفاظ بالصفقات طوال الليل وعطلة نهاية الأسبوع",
+    "ayoutPolicyArabic": "سياسة السحب",
+    "consistencyRulesArabic": "قواعد الاستمرارية",
+    "riskManagementArabic": "إدارة المخاطر",
+    "vpnVpsArabic": "استخدام VPN و VPS",
+    "profitShareArabic": "نسبة مشاركة الأرباح",
+    "inactivityRulesArabic": "قواعد عدم النشاط",
+    "prohibitedStrategiesArabic": "الاستراتيجيات المحظورة",
+    "payoutPolicyArabic": "سياسة السحب",
+    "year": "السنة",
+    "month": "الشهر",
+    "selectYear": "اختر السنة",
+    "selectMonth": "اختر الشهر"
   },
   "LevaragesManage": {
     "leverageRules": "قواعد الرافعة المالية",

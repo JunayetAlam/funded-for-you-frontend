@@ -1,5 +1,6 @@
 "use client";
 import useIsActive from "@/hooks/useIsActive";
+import useIsArabic from "@/hooks/useIsArabic";
 import useIsFutures from "@/hooks/useIsFutures";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -8,6 +9,7 @@ export default function NavItems() {
   const t = useTranslations("Navbar");
   const isActive = useIsActive();
   const isFutures = useIsFutures();
+  const isArabic = useIsArabic();
   const navItems = [
     { name: t("home"), href: "/", part: 1 },
     { name: t("offers"), href: "/exclusive-offers", part: 1 },
@@ -25,13 +27,14 @@ export default function NavItems() {
     return cn(
       "text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all text-[13px] duration-100 min-w-30",
       isActive(path, isFutures ? ["/futures"] : ["/"]) &&
-        "border-b-3 border-primary hover:border-primary"
+        "border-b-3 border-primary hover:border-primary",
+      isArabic && "text-base md:text-lg"
     );
   };
   return (
     <>
       <div
-        className="flex md:grid grid-cols-5 w-full overflow-x-auto"
+        className={cn("flex md:grid grid-cols-5 w-full overflow-x-auto")}
         style={{
           gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
         }}
