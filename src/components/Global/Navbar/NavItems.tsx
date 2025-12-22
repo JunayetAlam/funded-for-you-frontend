@@ -28,7 +28,7 @@ export default function NavItems() {
       "text-foreground/80 hover:text-foreground transition-colors text-center pb-1 hover:border-b-3 hover:border-primary/20 transition-all text-[13px] duration-100 min-w-30",
       isActive(path, isFutures ? ["/futures"] : ["/"]) &&
         "border-b-3 border-primary hover:border-primary",
-      isArabic && "text-base md:text-lg"
+      isArabic && "text-base md:text-lg font-semibold"
     );
   };
   return (

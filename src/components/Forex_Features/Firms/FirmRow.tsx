@@ -24,7 +24,7 @@ export default function FirmRow({
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
   return (
-    <TableRow className="relative md:static">
+    <TableRow className="relative">
       <FirmCell
         company={{
           image: company.logoUrl,

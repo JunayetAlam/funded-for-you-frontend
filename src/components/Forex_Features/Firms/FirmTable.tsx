@@ -49,7 +49,7 @@ export default function FirmTable({
           { label: t("discount"), field: "discount", hideSort: !!shortVersion },
         ]),
     ...(user?.role === "SUPER_ADMIN"
-      ? [{ label: "Action", field: "action", hideSort: true }]
+      ? [{ label: t("action"), field: "action", hideSort: true }]
       : []),
   ];
 

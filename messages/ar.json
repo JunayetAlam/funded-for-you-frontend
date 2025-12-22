@@ -161,7 +161,8 @@
     "assets": "الأصول",
     "platforms": "المنصات",
     "maxAllocation": "أقصى مبلغ",
-    "discount": "خصم"
+    "discount": "خصم",
+    "action": "الإجراءات"
   },
   "Pagination": {
     "previous": "السابق",
@@ -324,7 +325,8 @@
     "DAYS_30": "30 يومًا",
     "BI_WEEKLY": "مرة كل أسبوعين",
     "ON_DEMAND": "عند الطلب",
-    "ON_DEMAND_THEN_EVERY_7_DAYS": "السحب عند الطلب، بعدها كل 7 أيام"
+    "ON_DEMAND_THEN_EVERY_7_DAYS": "السحب عند الطلب، بعدها كل 7 أيام",
+    "action": "الإجراءات"
   },
   "SelectOption": {
     "selectOneOrMultiple": "اختر خيارًا واحدًا أو عدة خيارات",

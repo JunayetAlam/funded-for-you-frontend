@@ -155,7 +155,7 @@ export default function ChallengeTable({
     { label: t("payoutFrequency"), field: "payoutFrequency" },
     { label: t("price"), field: "price" },
     role === "SUPER_ADMIN"
-      ? { label: "action", field: "action", hideSort: true }
+      ? { label: t("action"), field: "action", hideSort: true }
       : null,
   ];
 
