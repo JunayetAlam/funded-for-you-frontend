@@ -14,6 +14,7 @@ import { AddFaq, DeleteFaq, EditFaq } from "./FAQForms";
 import { getTranslations } from "next-intl/server";
 import { serverApi } from "@/lib/serverAxios";
 import { visibleText } from "@/utils/visibleText";
+import FAQAction from "./FAQAction";
 
 export default async function FAQComponent({ locale }: { locale?: string }) {
   const isArabic = locale === "ar";
@@ -70,22 +71,7 @@ const SingleQuestion = ({ faq, isArabic }: { faq: FAQ; isArabic: boolean }) => {
         <AccordionTrigger className="text-left flex-1 hover:no-underline">
           {visibleText(isArabic, faq.question, faq.questionArabic)}
         </AccordionTrigger>
-        <div className="flex gap-2">
-          <EditFaq faq={faq}>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
-              <Pencil className="h-4 w-4" />
-            </Button>
-          </EditFaq>
-          <DeleteFaq faq={faq}>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 text-destructive hover:text-destructive"
-            >
-              <Trash2 className="h-4 w-4" />
-            </Button>
-          </DeleteFaq>
-        </div>
+        <FAQAction faq={faq} />
       </div>
       <AccordionContent>
         {visibleText(isArabic, faq.answer, faq.answerArabic)}

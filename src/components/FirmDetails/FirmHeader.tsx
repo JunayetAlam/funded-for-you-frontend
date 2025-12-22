@@ -4,25 +4,28 @@ import { countryData, countryDataByCountry } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 export default async function FirmHeader({
   company,
 }: {
   company: SinglePropFirm;
 }) {
+  const headersList = await headers();
+  const referer = headersList.get("referer") || "/";
   const t = await getTranslations("FirmHeader");
 
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
-
+  console.log(company?.logoUrl);
   return (
     <div className="space-y-8">
       {/* Top Row */}
       <div className="flex items-center gap-2">
-        <Button variant="outline2" size="icon" className="rounded-full">
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
+        <Link href={referer}>
+          <Button variant="outline2" size="icon" className="rounded-full">
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+        </Link>
 
         <Button
           variant="outline"
@@ -30,10 +33,14 @@ export default async function FirmHeader({
           className="rounded-full flex items-center gap-2"
           linearClassName="w-max"
         >
-          <Avatar className="w-5 h-5 aspect-square cursor-pointer border border-primary/60 bg-primary">
-            <AvatarImage src={company?.logoUrl} alt="Profile" />
-            <AvatarFallback>NA</AvatarFallback>
-          </Avatar>
+          <div className="w-5 h-5 aspect-square cursor-pointer border border-primary/60 bg-primary relative overflow-hidden rounded-full">
+            <Image
+              src={company?.logoUrl || "/placeholder.png"}
+              alt="Profile"
+              fill
+              className="object-cover"
+            />
+          </div>
           {t("companyName")}
         </Button>
       </div>
@@ -44,10 +51,14 @@ export default async function FirmHeader({
         <div className="flex items-start flex-col sm:flex-row gap-4 sm:gap-6">
           {/* Company Avatar */}
           <div className="flex gap-2 items-center">
-            <Avatar className="w-10 h-10 sm:w-16 sm:h-16 lg:w-20 lg:h-20 border-2 border-foreground/60  rounded-lg">
-              <AvatarImage src={company?.logoUrl} alt="Profile" />
-              <AvatarFallback>NA</AvatarFallback>
-            </Avatar>
+            <div className="w-10 h-10 sm:w-16 sm:h-16 lg:w-20 lg:h-20 border-2 border-foreground/60  rounded-lg relative overflow-hidden">
+              <Image
+                src={company?.logoUrl || "/placeholder.png"}
+                alt="Profile"
+                fill
+                className="object-cover"
+              />
+            </div>
             <h1 className="text-2xl sm:text-3xl font-bold block sm:hidden">
               {company?.title}
             </h1>
@@ -127,6 +138,8 @@ export default async function FirmHeader({
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
+import { Link } from "@/i18n/navigation";
 
 export function FirmHeaderSkeleton() {
   return (

@@ -900,6 +900,7 @@
     "assetType": "نوع الأصل",
     "selectAssetType": "اختر نوع الأصل",
     "commission": "العمولة",
+    "commissionArabic": "العمولة باللغة العربية",
     "optional": "اختياري",
     "commissionPlaceholder": "مثال: 7$ لكل عقد",
     "programStepLimits": "حدود خطوات البرنامج",
