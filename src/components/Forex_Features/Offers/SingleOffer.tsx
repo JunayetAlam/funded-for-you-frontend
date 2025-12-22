@@ -236,7 +236,10 @@ const OfferCard = ({
               )}
 
               <div className="flex flex-col gap-3 lg:gap-4 ml-0 lg:ml-4">
-                <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
+                <button
+                  onClick={() => copyToClipboard(offer?.code)}
+                  className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm"
+                >
                   <span className="text-primary font-normal">{t("code")}</span>
                   {/* <span className="text-primary font-normal">{t("code")}</span> */}
                   <p className="h-6 border-r border-foreground/20"></p>
@@ -248,7 +251,6 @@ const OfferCard = ({
                     />
                   ) : (
                     <Copy
-                      onClick={() => copyToClipboard(offer?.code)}
                       size={14}
                       className="cursor-pointer hover:text-primary transition-colors"
                     />

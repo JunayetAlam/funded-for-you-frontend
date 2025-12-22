@@ -391,7 +391,7 @@ export function ScaleupPlans() {
       rules={{ required: "This field is required" }}
       render={({ field }) => {
         const scaleupPlans = field.value as ScaleupPlansType[];
-        console.log(scaleupPlans);
+        scaleupPlans;
         const handleChangeValue = (
           index: number,
           key: keyof ScaleupPlansType,
@@ -532,7 +532,6 @@ export function MonthAndYear() {
         rules={{ required: "This field is required" }}
         render={({ field }) => {
           const dateEstablished = field.value as string | null;
-          console.log(dateEstablished);
           const year = dateEstablished?.split("-")[0] || "";
           return (
             <div className="space-y-4">
@@ -569,7 +568,6 @@ export function MonthAndYear() {
         rules={{ required: "This field is required" }}
         render={({ field }) => {
           const dateEstablished = field.value as string | null;
-          console.log(dateEstablished);
           const year = dateEstablished?.split("-")[0] || "";
           return (
             <div className="space-y-4">

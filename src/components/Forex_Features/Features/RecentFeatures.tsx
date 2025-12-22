@@ -52,7 +52,6 @@ export default function RecentFeatures() {
   ]);
   const isArabic = useIsArabic();
   const offers: Offer[] = getAllOders?.data || [];
-  console.log(offers);
   const t = useTranslations("Features");
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
@@ -101,7 +100,6 @@ export default function RecentFeatures() {
   };
 
   const currentOffer = offers[current];
-  console.log(currentOffer);
   return (
     <Card className="h-full">
       <CardContent className="flex flex-col justify-between pb-1 h-full gap-8">

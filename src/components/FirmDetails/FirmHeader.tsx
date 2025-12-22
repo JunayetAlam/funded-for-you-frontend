@@ -16,7 +16,6 @@ export default async function FirmHeader({
 
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
-  console.log(company?.logoUrl);
   return (
     <div className="space-y-8">
       {/* Top Row */}

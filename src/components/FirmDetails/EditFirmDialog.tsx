@@ -53,7 +53,6 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   useEffect(() => {
     if (firmData?.data) {
       const firm = firmData.data;
-      console.log(JSON.stringify(firm));
 
       // Check if offer exists
       if (firm.offerPercentage || firm.offerCode) {

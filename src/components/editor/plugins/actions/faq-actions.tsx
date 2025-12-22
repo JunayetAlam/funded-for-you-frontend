@@ -73,7 +73,6 @@ export async function deleteFaqAction(id: string) {
   try {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
-    console.log("accessToken", accessToken);
     const response = await serverApi.delete(`/faqs/${id}`, {
       headers: {
         authorization: `${accessToken}`,

@@ -50,7 +50,6 @@ export default function EditOfferModal({
         text: data.text,
         textArabic: data.textArabic,
       };
-      console.log({ payload, data });
 
       const response = await updateOffer({
         id: offer.id,
@@ -81,7 +80,6 @@ export default function EditOfferModal({
     textArabic: offer.textArabic,
     showGift: offer.showGift,
   };
-  console.log(offer);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
