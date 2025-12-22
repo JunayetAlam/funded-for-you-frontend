@@ -80,9 +80,10 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
       code: offer.code,
       // Preserve original offer data for editing
       offerPercentage: offer.offerPercentage,
-      endDate: offer.endDate,
       isExclusive: offer.isExclusive,
       firmId: firm.id,
+      text: offer.text,
+      textArabic: offer.textArabic,
     })),
   });
 

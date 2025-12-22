@@ -8,10 +8,11 @@ export type Offer = {
   code: string;
   // Fields for editing
   offerPercentage?: number;
-  endDate?: string;
   isExclusive?: boolean;
   firmId?: string;
   showGift?: boolean;
+  text?: string;
+  textArabic?: string;
 };
 export interface OfferCardData {
   firmId?: string;

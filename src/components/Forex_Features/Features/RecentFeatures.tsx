@@ -33,8 +33,9 @@ export type TOffer = {
   id: string;
   code: string;
   createdAt?: string;
-  endDate: string;
   offerPercentage: number;
+  text: string;
+  textArabic: string;
 };
 
 export type TFirm = {
