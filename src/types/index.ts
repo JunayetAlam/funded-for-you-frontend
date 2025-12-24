@@ -26,6 +26,11 @@ export interface User {
   phoneNumber: number | null;
   createdAt: string;
   updatedAt: string;
+  tookChallenge: string;
+  tradingExperience: string;
+  assetsTraded: string[];
+  country: string;
+  hasTakenSurvey: boolean;
 }
 export type TQueryParam =
   | {

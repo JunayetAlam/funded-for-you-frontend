@@ -722,6 +722,8 @@
   },
   "Onboarding": {
     "success": "Onboarding completed",
+    "error": "Onboarding failed",
+    "loading": "Onboarding in progress",
     "country": {
       "title": "Your Country",
       "subtitle": "Let us know your country and we will customize the tables based on the country that you selected",

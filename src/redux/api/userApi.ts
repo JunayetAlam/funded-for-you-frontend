@@ -163,6 +163,21 @@ const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["User"],
     }),
+    completeSurvey: builder.mutation({
+      query: ({ data }) => ({
+        url: `/users/survey`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
+    getSurveyUser: builder.query({
+      query: () => ({ url: `/users/survey/data`, method: "GET" }),
+      transformResponse: (response: TResponseRedux<User>) => ({
+        data: response.data,
+      }),
+      providesTags: ["User"],
+    }),
   }),
 });
 
@@ -183,4 +198,6 @@ export const {
   useRefreshAccessTokenMutation,
   useGetAllUserAdminQuery,
   useUpdateUserAdminMutation,
+  useCompleteSurveyMutation,
+  useGetSurveyUserQuery,
 } = userApi;
