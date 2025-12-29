@@ -25,7 +25,24 @@ export default function FirmTable({
   const t = useTranslations("Firms");
   const user = useAppSelector(useCurrentUser);
   const headers = [
-    { label: t("firm"), field: "title", hideSort: !!shortVersion },
+    {
+      label: t("firm"),
+      field: "title",
+      hideSort: !!shortVersion,
+      className: "hidden md:table-cell",
+    },
+    {
+      label: t("firm"),
+      field: "title",
+      hideSort: true,
+      className: "table-cell md:hidden",
+    },
+    {
+      label: t("name"),
+      field: "title",
+      hideSort: !!shortVersion,
+      className: "table-cell md:hidden",
+    },
     { label: t("country"), field: "country", hideSort: !!shortVersion },
     {
       label: t("yearsInOperation"),

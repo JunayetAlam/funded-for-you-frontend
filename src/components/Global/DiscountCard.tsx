@@ -43,9 +43,9 @@ export default function DiscountCard({
   return (
     <div
       onClick={handleCopy}
-      className="px-2 py-1 rounded-xl bg-linear-to-t from-primary1 to-primary2 space-y-1 cursor-pointer select-none"
+      className="px-2 py-0.5 md:py-1 rounded-xl bg-linear-to-t from-primary1 to-primary2  cursor-pointer select-none"
     >
-      <h1 className="font-semibold text-sm sm:text-base md:text-lg text-center">
+      <h1 className="font-semibold text-sm sm:text-base md:text-lg text-center leading-none">
         <DiscountText percentage={discount.offerPercentage} />
       </h1>
 

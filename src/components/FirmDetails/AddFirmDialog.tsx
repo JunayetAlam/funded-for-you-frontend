@@ -3,12 +3,12 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { FirmTypeEnum, StepsEnum } from "@/schema/firms.schema";
 import { FieldValues } from "react-hook-form";
 import CustomForm from "../Forms/CustomForm";
@@ -22,10 +22,10 @@ import {
 } from "@/types/firm.types";
 import useIsFutures from "@/hooks/useIsFutures";
 import { useCreateFirmMutation } from "@/redux/api/firms.api";
-import { handleRTKMutation } from "@/utils/handleRTKMutation";
+import { toast } from "sonner";
 
 import FirmForm from "./FirmForm";
-import { toast } from "sonner";
+import { X } from "lucide-react";
 
 export const defaultValues = {
   logoUrl: "",
@@ -120,7 +120,7 @@ export const AddFirmDialog = () => {
       payoutPolicy: data.payoutPolicy,
       consistencyRules: data.consistencyRules,
       country: data.country,
-      isPopular: data.isPopular === "true" ? true : false,
+      isPopular: data.isPopular === "true",
       leverages: (data.leverages || []).map((item: Leverage) => ({
         assets: item.assets,
         commission: item.commission,
@@ -140,28 +140,22 @@ export const AddFirmDialog = () => {
         offerPercentage: Number(data.offerPercentage) || 0,
         offerCode: data.offerCode || "",
       }),
-      accountSizes: (data.accountSizes as AccountSize[]).map((item) => {
-        return {
-          ...item,
-          min: Number(item.min),
-          max: Number(item.max),
-        };
-      }),
-      dailyMaxLoss: (data.dailyMaxLoss as DailyMaxLoss[]).map((item) => {
-        return {
-          ...item,
-          dailyLoss: Number(item.dailyLoss),
-          maxLoss: Number(item.maxLoss),
-        };
-      }),
+      accountSizes: (data.accountSizes as AccountSize[]).map((item) => ({
+        ...item,
+        min: Number(item.min),
+        max: Number(item.max),
+      })),
+      dailyMaxLoss: (data.dailyMaxLoss as DailyMaxLoss[]).map((item) => ({
+        ...item,
+        dailyLoss: Number(item.dailyLoss),
+        maxLoss: Number(item.maxLoss),
+      })),
       minimumTradingDays: (
         (data.minimumTradingDays || []) as MinimumTradingDaysType[]
-      ).map((item) => {
-        return {
-          ...item,
-          days: Number(item.days),
-        };
-      }),
+      ).map((item) => ({
+        ...item,
+        days: Number(item.days),
+      })),
       scaleupPlans: data.scaleupPlans || [],
       allocationRules: data.allocationRules,
       newsTradingAllowedRules: data.newsTradingAllowedRules,
@@ -193,6 +187,7 @@ export const AddFirmDialog = () => {
       inactivityRulesArabic: data.inactivityRulesArabic,
       prohibitedStrategiesArabic: data.prohibitedStrategiesArabic,
     };
+
     const sendingData = new FormData();
     sendingData.append("data", JSON.stringify(formData));
     sendingData.append("logo", data.logoUrl);
@@ -207,14 +202,24 @@ export const AddFirmDialog = () => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
         <Button>{t("addFirm")}</Button>
-      </DialogTrigger>
-      <DialogContent className="max-w-full md:container! h-[85vh] overflow-y-auto  ">
-        <DialogHeader>
-          <DialogTitle>{t("addNewFirm")}</DialogTitle>
-        </DialogHeader>
+      </AlertDialogTrigger>
+      <AlertDialogContent className="max-w-full md:container! h-[85vh] overflow-y-auto pt-0">
+        <div className="flex justify-between items-center sticky top-0 right-0 bg-background z-50 py-4">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("addNewFirm")}</AlertDialogTitle>
+          </AlertDialogHeader>
+          <Button
+            size={"icon"}
+            variant={"outline2"}
+            onClick={() => setOpen(false)}
+            className=""
+          >
+            <X />
+          </Button>
+        </div>
         <CustomForm
           onSubmit={handleSubmit}
           defaultValues={defaultValues}
@@ -229,7 +234,7 @@ export const AddFirmDialog = () => {
             {isLoading ? t("creatingFirm") : t("createFirm")}
           </Button>
         </CustomForm>
-      </DialogContent>
-    </Dialog>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 };

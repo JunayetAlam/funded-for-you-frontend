@@ -36,6 +36,7 @@ import {
 } from "../editor/plugins/actions/faq-actions";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
+import RichTextEditor2 from "../Forms/RichTextEditor2";
 
 export function AddFaq() {
   const role = useAppSelector(useCurrentUser)?.role;
@@ -80,7 +81,7 @@ export function AddFaq() {
           {t("addFaq")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px]">
+      <DialogContent className="sm:max-w-[1000px]!">
         <DialogHeader>
           <DialogTitle>{t("addNewFaq")}</DialogTitle>
           <DialogDescription>{t("fillFaqDetails")}</DialogDescription>
@@ -161,7 +162,7 @@ export function EditFaq({
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px]">
+      <DialogContent className="sm:max-w-[1000px]! max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("editFaq")}</DialogTitle>
           <DialogDescription>{t("fillFaqDetails")}</DialogDescription>
@@ -273,20 +274,20 @@ const Form = () => {
         required
         fieldClassName="h-11"
       />
-      <CustomTextarea
-        name="answer"
-        label={t("answer")}
-        placeholder={t("answerPlaceholder")}
-        required
-        fieldClassName="h-11"
-      />
-      <CustomTextarea
-        name="answerArabic"
-        label={t("answerArabic")}
-        placeholder={t("answerArabicPlaceholder")}
-        required
-        fieldClassName="h-11"
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <RichTextEditor2
+          name="answer"
+          label={t("answer")}
+          placeholder={t("answerPlaceholder")}
+          required
+        />
+        <RichTextEditor2
+          name="answerArabic"
+          label={t("answerArabic")}
+          placeholder={t("answerArabicPlaceholder")}
+          required
+        />
+      </div>
     </>
   );
 };

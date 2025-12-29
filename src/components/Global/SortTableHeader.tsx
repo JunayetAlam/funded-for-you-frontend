@@ -4,13 +4,19 @@ import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { ReactNode } from "react";
 import { TableHead, TableHeader, TableRow } from "../ui/table";
+import { cn } from "@/lib/utils";
 
 export default function SortTableHeader({
   headers,
   skipSort = false,
   skipSortOptionFor = [],
 }: {
-  headers: { label: string | ReactNode; field: string; hideSort?: boolean }[];
+  headers: {
+    label: string | ReactNode;
+    field: string;
+    hideSort?: boolean;
+    className?: string;
+  }[];
   skipSort?: boolean;
   skipSortOptionFor?: string[];
 }) {
@@ -40,7 +46,10 @@ export default function SortTableHeader({
           return (
             <TableHead
               key={header.field}
-              className="cursor-pointer select-none border relative"
+              className={cn(
+                "cursor-pointer select-none border relative",
+                header.className
+              )}
               onClick={() => handleSort(header.field, header.hideSort)}
             >
               <div className="flex items-center gap-2">

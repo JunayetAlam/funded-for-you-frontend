@@ -1,14 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+
 import { StepsEnum } from "@/schema/firms.schema";
 import { FieldValues } from "react-hook-form";
 import CustomForm from "../Forms/CustomForm";
@@ -25,7 +18,7 @@ import {
 } from "@/types/firm.types";
 import useIsFutures from "@/hooks/useIsFutures";
 import { handleRTKMutation } from "@/utils/handleRTKMutation";
-import { Pencil } from "lucide-react";
+import { Pencil, X } from "lucide-react";
 import {
   useGetSingleFirmQuery,
   useUpdateFirmMutation,
@@ -33,6 +26,14 @@ import {
 import { htmlToLexical } from "@/lib/htmlToLexical";
 import FirmForm from "./FirmForm";
 import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../ui/alert-dialog";
 
 interface EditFirmDialogProps {
   firmId: string;
@@ -268,18 +269,28 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
         <Button linearClassName="w-9 h-9" variant="outline" size="icon">
           <Pencil className="h-4 w-4" />
         </Button>
-      </DialogTrigger>
-      <DialogContent className="max-w-full! md:container! h-[85vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{t("editFirm")}</DialogTitle>
-        </DialogHeader>
+      </AlertDialogTrigger>
+      <AlertDialogContent className="max-w-full md:container! h-[85vh] overflow-y-auto pt-0">
+        <div className="flex justify-between items-center sticky top-0 right-0 bg-background z-50 py-4">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("editFirm")}</AlertDialogTitle>
+          </AlertDialogHeader>
+          <Button
+            size={"icon"}
+            variant={"outline2"}
+            onClick={() => setOpen(false)}
+            className=""
+          >
+            <X />
+          </Button>
+        </div>
 
-        <DialogDescription>
+        <AlertDialogDescription>
           {isFetchingFirm ? (
             <div className="flex items-center justify-center py-8">
               <p>Loading firm data...</p>
@@ -305,8 +316,8 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
               </Button>
             </CustomForm>
           ) : null}
-        </DialogDescription>
-      </DialogContent>
-    </Dialog>
+        </AlertDialogDescription>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 };

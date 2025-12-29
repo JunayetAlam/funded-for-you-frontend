@@ -145,7 +145,22 @@ export default function ChallengeTable({
   const totalPages = totallBookings?.meta?.totalPage || 1;
 
   const _headers = [
-    { label: t("firm"), field: "firm" },
+    {
+      label: t("firm"),
+      field: "title",
+      className: "hidden md:table-cell",
+    },
+    {
+      label: t("firm"),
+      field: "title",
+      hideSort: true,
+      className: "table-cell md:hidden",
+    },
+    {
+      label: t("name"),
+      field: "title",
+      className: "table-cell md:hidden",
+    },
     { label: t("accountSize"), field: "accountSize" },
     { label: t("steps"), field: "steps" },
     { label: t("profitTarget"), field: "profitTarget" },

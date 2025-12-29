@@ -33,11 +33,11 @@ export default async function FAQComponent({ locale }: { locale?: string }) {
           />
         </div>
       </div>
-      <div className="flex items-center w-full justify-end max-w-3xl mx-auto">
+      <div className="flex items-center w-full justify-end max-w-5xl mx-auto">
         <AddFaq />
       </div>
       <LinearBorder
-        className="rounded-xl w-full max-w-3xl mx-auto overflow-visible"
+        className="rounded-xl w-full max-w-5xl mx-auto overflow-visible"
         className2="rounded-xl relative overflow-visible"
       >
         <div className="p-5 bg-background relative rounded-xl">
@@ -74,7 +74,13 @@ const SingleQuestion = ({ faq, isArabic }: { faq: FAQ; isArabic: boolean }) => {
         <FAQAction faq={faq} />
       </div>
       <AccordionContent>
-        {visibleText(isArabic, faq.answer, faq.answerArabic)}
+        <div
+          className="danger-html"
+          dangerouslySetInnerHTML={{
+            __html: visibleText(isArabic, faq.answer, faq.answerArabic),
+          }}
+        />
+        {/* {visibleText(isArabic, faq.answer, faq.answerArabic)} */}
       </AccordionContent>
     </AccordionItem>
   );

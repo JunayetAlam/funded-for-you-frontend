@@ -52,7 +52,7 @@ export default function FirmRow({
       {!shortVersion && (
         <>
           <TableCell>
-            <div className="flex flex-wrap gap-2 justify-center">
+            <div className="flex flex-wrap gap-2 w-[200px]">
               {company?.leverages?.map((item) => (
                 <Badge variant={"secondary"} key={item.assets}>
                   {item.assets}
