@@ -63,7 +63,6 @@ const RichTextEditor2 = ({
           value = field.value
             ? JSON.parse(htmlToLexical(field.value || ""))
             : EMPTY_EDITOR_STATE;
-          console.log(field.value);
           // Validate that the parsed value has the required structure
           if (!value?.root || !value.root.type) {
             value = EMPTY_EDITOR_STATE;
@@ -93,7 +92,6 @@ const RichTextEditor2 = ({
               <Editor
                 editorSerializedState={value}
                 onSerializedChange={(val) => {
-                  console.log(JSON.stringify(val));
                   field.onChange(lexicalToHtml(JSON.stringify(val)));
                 }}
               />

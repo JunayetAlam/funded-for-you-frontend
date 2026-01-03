@@ -8,10 +8,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
-import { handleSetSearchParams } from "@/lib/utils";
+import { cn, handleSetSearchParams } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import useIsArabic from "@/hooks/useIsArabic";
 
 type PropType = {
   cols?: number;
@@ -34,6 +35,7 @@ export default function SelectOptions({
   custom,
 }: PropType) {
   const text = useTranslations("SelectOption");
+  const isArabic = useIsArabic();
   const searchParams = useSearchParams();
   const categoriesText = searchParams.get(name) || "";
   const categories = categoriesText ? categoriesText.split(",") : [];
@@ -81,7 +83,10 @@ export default function SelectOptions({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <div>
-          <Button variant={"outline"}>
+          <Button
+            className={cn(isArabic && "font-semibold")}
+            variant={"outline"}
+          >
             {title}: <span>{showingText}</span> <ChevronDown />
           </Button>
         </div>
@@ -101,7 +106,7 @@ export default function SelectOptions({
               return (
                 <Button
                   onClick={() => handleSetCategory(item.value)}
-                  className="w-full"
+                  className={cn("w-full", isArabic && "font-semibold")}
                   variant={isExist ? "outline" : "outline2"}
                   key={item.value}
                 >
@@ -119,7 +124,7 @@ export default function SelectOptions({
                   )
                 }
                 size={"lg"}
-                className="w-full"
+                className={cn("w-full", isArabic && "font-semibold")}
                 variant={isCustom ? "outline" : "outline2"}
               >
                 {text("custom")}

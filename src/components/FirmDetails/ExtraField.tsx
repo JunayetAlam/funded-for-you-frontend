@@ -5,9 +5,18 @@ import useIsArabic from "@/hooks/useIsArabic";
 import {
   AccountSize,
   DailyMaxLoss,
+  DrawDownText,
   MinimumTradingDaysType,
   ScaleupPlans as ScaleupPlansType,
 } from "@/types/firm.types";
+const drawDowns = {
+  balanceBased: "Balance Based",
+  equityBased: "Equity Based",
+  trailingEod: "Trailing EOD",
+  trailingIntraday: "Trailing Intraday",
+  smartDd: "Smart DD",
+} as const;
+type DrawDownKey = keyof typeof drawDowns;
 import { Button } from "../ui/button";
 import { Minus, Plus } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
@@ -24,6 +33,7 @@ import { updateDate } from "@/utils/updateDate";
 
 export function AccountSizes() {
   const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
   const {
     control,
     formState: { errors },
@@ -51,7 +61,7 @@ export function AccountSizes() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>{t("accountSizes")}</h2>
+              <h2>{tSidebar("items.accountSizes")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -89,6 +99,7 @@ export function AccountSizes() {
                       </div>
                       <Input
                         type="text"
+                        dir="ltr"
                         placeholder={t("type")}
                         value={account.type}
                         onChange={(e) =>
@@ -102,6 +113,7 @@ export function AccountSizes() {
                       </div>
                       <Input
                         type="text"
+                        dir="rtl"
                         placeholder={t("typeArabic")}
                         value={account.typeArabic}
                         onChange={(e) =>
@@ -112,24 +124,30 @@ export function AccountSizes() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>{t("min")}</Label>
+                      <Label>English Text</Label>
                       <Input
-                        type="number"
-                        placeholder={t("minPlaceholder")}
-                        value={account.min}
+                        type="text"
+                        dir="ltr"
+                        placeholder={"English Text"}
+                        value={account.englishText}
                         onChange={(e) =>
-                          handleChangeValue(index, "min", e.target.value)
+                          handleChangeValue(
+                            index,
+                            "englishText",
+                            e.target.value
+                          )
                         }
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>{t("max")}</Label>
+                      <Label>Arabic Text</Label>
                       <Input
-                        type="number"
-                        placeholder={t("maxPlaceholder")}
-                        value={account.max}
+                        type="text"
+                        dir="rtl"
+                        placeholder={"Arabic Text"}
+                        value={account.arabicText}
                         onChange={(e) =>
-                          handleChangeValue(index, "max", e.target.value)
+                          handleChangeValue(index, "arabicText", e.target.value)
                         }
                       />
                     </div>
@@ -146,6 +164,7 @@ export function AccountSizes() {
 
 export function DailyMaxLosses() {
   const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
   const {
     control,
     formState: { errors },
@@ -172,7 +191,7 @@ export function DailyMaxLosses() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>{t("dailyMaxLosses")}</h2>
+              <h2>{tSidebar("items.dailyMaximumLoss")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -212,6 +231,7 @@ export function DailyMaxLosses() {
                       </div>
                       <Input
                         type="text"
+                        dir="ltr"
                         placeholder={t("type")}
                         value={dailyMaxLoss.type}
                         onChange={(e) =>
@@ -225,6 +245,7 @@ export function DailyMaxLosses() {
                       </div>
                       <Input
                         type="text"
+                        dir="rtl"
                         placeholder={t("typeArabic")}
                         value={dailyMaxLoss.typeArabic}
                         onChange={(e) =>
@@ -235,24 +256,30 @@ export function DailyMaxLosses() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>{t("dailyLoss")}</Label>
+                      <Label>English Text</Label>
                       <Input
-                        type="number"
-                        placeholder={t("dailyLossPlaceholder")}
-                        value={dailyMaxLoss.dailyLoss}
+                        type="text"
+                        dir="ltr"
+                        placeholder={"English Text"}
+                        value={dailyMaxLoss.englishText}
                         onChange={(e) =>
-                          handleChangeValue(index, "dailyLoss", e.target.value)
+                          handleChangeValue(
+                            index,
+                            "englishText",
+                            e.target.value
+                          )
                         }
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>{t("maxLoss")}</Label>
+                      <Label>Arabic Text</Label>
                       <Input
-                        type="number"
-                        placeholder={t("maxLossPlaceholder")}
-                        value={dailyMaxLoss.maxLoss}
+                        type="text"
+                        dir="rtl"
+                        placeholder={"Arabic Text"}
+                        value={dailyMaxLoss.arabicText}
                         onChange={(e) =>
-                          handleChangeValue(index, "maxLoss", e.target.value)
+                          handleChangeValue(index, "arabicText", e.target.value)
                         }
                       />
                     </div>
@@ -269,6 +296,7 @@ export function DailyMaxLosses() {
 
 export function MinimumTradingDays() {
   const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
   const {
     control,
     formState: { errors },
@@ -295,7 +323,7 @@ export function MinimumTradingDays() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>{t("minimumTradingDays")}</h2>
+              <h2>{tSidebar("items.minimumTradingDays")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -334,6 +362,7 @@ export function MinimumTradingDays() {
                       </div>
                       <Input
                         type="text"
+                        dir="ltr"
                         placeholder={t("type")}
                         value={minimumTradingDay.type}
                         onChange={(e) =>
@@ -347,6 +376,7 @@ export function MinimumTradingDays() {
                       </div>
                       <Input
                         type="text"
+                        dir="rtl"
                         placeholder={t("typeArabic")}
                         value={minimumTradingDay.typeArabic}
                         onChange={(e) =>
@@ -357,13 +387,30 @@ export function MinimumTradingDays() {
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label>{t("days")}</Label>
+                      <Label>English Text</Label>
                       <Input
-                        type="number"
+                        type="text"
+                        dir="ltr"
                         placeholder={t("daysPlaceholder")}
-                        value={minimumTradingDay.days}
+                        value={minimumTradingDay.englishText}
                         onChange={(e) =>
-                          handleChangeValue(index, "days", e.target.value)
+                          handleChangeValue(
+                            index,
+                            "englishText",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Arabic Text</Label>
+                      <Input
+                        type="text"
+                        dir="rtl"
+                        placeholder={t("daysPlaceholder")}
+                        value={minimumTradingDay.arabicText}
+                        onChange={(e) =>
+                          handleChangeValue(index, "arabicText", e.target.value)
                         }
                       />
                     </div>
@@ -380,6 +427,7 @@ export function MinimumTradingDays() {
 
 export function ScaleupPlans() {
   const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
   const {
     control,
     formState: { errors },
@@ -407,7 +455,7 @@ export function ScaleupPlans() {
         return (
           <div className="space-y-4">
             <div className="flex justify-between items-center gap-2">
-              <h2>{t("scaleupPlans")}</h2>
+              <h2>{tSidebar("items.scaleUpPlan")}</h2>
               <Button
                 onClick={() =>
                   field.onChange([
@@ -599,5 +647,88 @@ export function MonthAndYear() {
         }}
       />
     </>
+  );
+}
+
+export function DrawDownTexts() {
+  const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+
+  return (
+    <Controller
+      name="drawDownTexts"
+      control={control}
+      rules={{ required: "This field is required" }}
+      render={({ field }) => {
+        const drawDownTexts = field.value as DrawDownText[];
+        const handleChangeValue = (
+          index: number,
+          key: keyof DrawDownText,
+          newValue: string
+        ) => {
+          const newDrawDownTexts = [...drawDownTexts];
+          newDrawDownTexts[index] = {
+            ...newDrawDownTexts[index],
+            [key]: newValue,
+          };
+          field.onChange(newDrawDownTexts);
+        };
+        return (
+          <div className="space-y-4">
+            <Label>{tSidebar("items.drawdownTexts")}</Label>
+            <div className="space-y-4">
+              {drawDownTexts.map((drawDownText, index) => (
+                <Card key={index}>
+                  <CardContent className="space-y-4 relative pt-3">
+                    <div className="flex justify-between items-center gap-2">
+                      <Label className="font-semibold">
+                        {drawDowns[drawDownText.drawdown as DrawDownKey]}
+                      </Label>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      <div className="space-y-2">
+                        <Label>English Text</Label>
+                        <Input
+                          type="text"
+                          placeholder="English Text"
+                          value={drawDownText.englishText}
+                          onChange={(e) =>
+                            handleChangeValue(
+                              index,
+                              "englishText",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Arabic Text</Label>
+                        <Input
+                          type="text"
+                          placeholder="Arabic Text"
+                          value={drawDownText.arabicText}
+                          onChange={(e) =>
+                            handleChangeValue(
+                              index,
+                              "arabicText",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+      }}
+    />
   );
 }

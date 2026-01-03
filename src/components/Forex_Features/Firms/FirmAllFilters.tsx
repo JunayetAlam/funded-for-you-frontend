@@ -10,6 +10,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
 import { useGetAllPaymentMethodQuery } from "@/redux/api/paymentMethodApi";
 import { useGetPlatformsQuery } from "@/redux/api/spreadApi";
@@ -49,7 +50,7 @@ export default function FirmAllFilters() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const filterOpen = searchParams.get("filterOpen") === "true" ? true : false;
-
+  const isArabic = useIsArabic();
   const { data: dataRaw } = useGetAllPaymentMethodQuery([
     {
       name: "limit",
@@ -65,10 +66,8 @@ export default function FirmAllFilters() {
   ]);
 
   const paymentMethods = dataRaw?.data || [];
-  const paymentMethodsMeta = dataRaw?.data?.meta || {};
 
   const platforms = dataRawPlatforms?.data?.platforms || [];
-  const platformsMeta = dataRawPlatforms?.data?.meta || {};
 
   const countryList = [
     { name: t("afghanistan"), value: "Afghanistan" },

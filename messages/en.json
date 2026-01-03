@@ -708,7 +708,8 @@
       "prohibitedStrategies": "Prohibited Strategies",
       "accountSizes": "Account Sizes",
       "maxAllocation": "Max Allocation",
-      "dailyMaximumLoss": "Daily & Maximum Loss"
+      "dailyMaximumLoss": "Daily & Maximum Loss",
+      "drawdownTexts": "Drawdown Texts"
     }
   },
   "SideAnnouncements": {

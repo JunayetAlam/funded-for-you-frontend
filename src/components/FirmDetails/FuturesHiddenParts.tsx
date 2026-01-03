@@ -5,10 +5,17 @@ import { SinglePropFirm } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
 import { Separator } from "../ui/separator";
 import { visibleText } from "@/utils/visibleText";
+import { Link } from "@/i18n/navigation";
+import { Info } from "lucide-react";
 
 const SecTitle = ({ children }: { children: React.ReactNode }) => {
   return (
-    <h2 className="font-bold text-xs md:text-2xl text-primary">{children}</h2>
+    <div className="flex gap-2">
+      <h2 className="font-bold text-xl md:text-2xl text-primary">{children}</h2>
+      <Link href="/faq">
+        <Info size={20} className="mt-0.5" />
+      </Link>
+    </div>
   );
 };
 export function RiskManagement({
@@ -20,6 +27,7 @@ export function RiskManagement({
   isArabic: boolean;
   isFutures: boolean;
 }) {
+  const tSidebar = useTranslations("FOSidebar");
   const t = useTranslations("FirmOverview");
   if (isFutures) {
     return null;
@@ -27,7 +35,7 @@ export function RiskManagement({
   return (
     <>
       <section id="risk-management" className="space-y-6 scroll-mt-[270px]">
-        <SecTitle>{t("sections.riskManagement")}</SecTitle>
+        <SecTitle>{tSidebar("items.riskManagement")}</SecTitle>
         {company?.riskManagement && (
           <div className="text-sm md:text-base">
             <div
@@ -57,6 +65,7 @@ export function MinimumTradingDays({
   isArabic: boolean;
   isFutures: boolean;
 }) {
+  const tSidebar = useTranslations("FOSidebar");
   const t = useTranslations("FirmOverview");
   if (isFutures) {
     return null;
@@ -67,14 +76,14 @@ export function MinimumTradingDays({
         id="minimum-trading-days"
         className="space-y-6 scroll-mt-[270px]"
       >
-        <SecTitle>{t("sections.minimumTradingDays")}</SecTitle>
+        <SecTitle>{tSidebar("items.minimumTradingDays")}</SecTitle>
         {company?.minimumTradingDays && (
           <ul className="space-y-2 pl-5">
             {company?.minimumTradingDays.map((item, idx) => {
               return (
                 <li className="list-disc" key={idx}>
                   {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
-                  {item.days ? item.days + " Days" : "N/A"}
+                  {isArabic ? item.arabicText : item.englishText}
                 </li>
               );
             })}
@@ -96,13 +105,14 @@ export function ProfitShare({
   isFutures: boolean;
 }) {
   const t = useTranslations("FirmOverview");
+  const tSidebar = useTranslations("FOSidebar");
   if (isFutures) {
     return null;
   }
   return (
     <>
       <section id="profit-share" className="space-y-6 scroll-mt-[270px]">
-        <SecTitle>{t("sections.profitShare")}</SecTitle>
+        <SecTitle>{tSidebar("items.profitShare")}</SecTitle>
         <div
           className="danger-html"
           dangerouslySetInnerHTML={{
@@ -128,14 +138,14 @@ export function ScaleUpPlan({
   isArabic: boolean;
   isFutures: boolean;
 }) {
-  const t = useTranslations("FirmOverview");
+  const tSidebar = useTranslations("FOSidebar");
   if (isFutures) {
     return null;
   }
   return (
     <>
       <section id="scale-up-plan" className="space-y-6 scroll-mt-[270px]">
-        <SecTitle>{t("sections.scaleUpPlan")}</SecTitle>
+        <SecTitle>{tSidebar("items.scaleUpPlan")}</SecTitle>
         <div className="space-y-5">
           {company?.scaleupPlans.map((item, idx) => {
             return (

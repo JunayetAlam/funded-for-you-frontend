@@ -5,21 +5,15 @@ import { cn, handleSetSearchParams } from "@/lib/utils";
 import { useRouter, useSearchParams } from "next/navigation";
 import { IconType } from "react-icons/lib";
 import { useTranslations } from "next-intl";
-import { IoCreate } from "react-icons/io5";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+
 import Create_BS from "./Create_BS";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function BS_Filter() {
   const t = useTranslations("BestSellers");
   const searchParams = useSearchParams();
   const router = useRouter();
+  const isArabic = useIsArabic();
 
   const categories: { name: string; value: string; icon?: IconType }[] = [
     { name: t("all"), value: "" },
@@ -47,7 +41,10 @@ export default function BS_Filter() {
           return (
             <Button
               key={item.value}
-              className="px-3! sm:px-6! text-xs sm:text-sm"
+              className={cn(
+                "px-3! sm:px-6! text-xs sm:text-sm",
+                isArabic && "font-semibold"
+              )}
               onClick={() => handleSetUrl({ type: item.value })}
               variant={isActive ? "outline" : "outline2"}
             >
@@ -68,7 +65,10 @@ export default function BS_Filter() {
           return (
             <Button
               key={item.value}
-              className="px-3! sm:px-6! text-xs sm:text-sm"
+              className={cn(
+                "px-3! sm:px-6! text-xs sm:text-sm",
+                isArabic && "font-semibold"
+              )}
               onClick={() => handleSetUrl({ sort: item.value })}
               variant={isActive ? "outline" : "outline2"}
             >

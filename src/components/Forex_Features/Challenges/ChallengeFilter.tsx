@@ -2,7 +2,7 @@
 
 import SearchForm from "@/components/Forms/SearchForm";
 import { Button } from "@/components/ui/button";
-import { handleSetSearchParams } from "@/lib/utils";
+import { cn, handleSetSearchParams } from "@/lib/utils";
 import { ListFilter, Plus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import SelectOptions from "./SelectOptions";
@@ -11,6 +11,7 @@ import { useState } from "react";
 import CreateChallengeModal from "./CreateChallengeModal";
 import { useCurrentUser } from "@/redux/authSlice";
 import { useAppSelector } from "@/redux/store";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function ChallengeFilter({
   hideAllFilter,
@@ -21,6 +22,7 @@ export default function ChallengeFilter({
   const searchParams = useSearchParams();
   const router = useRouter();
   const filterOpen = searchParams.get("filterOpen") === "true";
+  const isArabic = useIsArabic();
 
   const [openModal, setOpenModal] = useState(false);
 
@@ -36,7 +38,10 @@ export default function ChallengeFilter({
       <div className="flex gap-2 md:gap-4 items-center">
         {!hideAllFilter && (
           <Button
-            className="px-3! sm:px-6! text-xs sm:text-sm"
+            className={cn(
+              "px-3! sm:px-6! text-xs sm:text-sm",
+              isArabic && "font-semibold"
+            )}
             onClick={() => {
               handleSetCategory({ filterOpen: filterOpen ? "" : "true" });
             }}

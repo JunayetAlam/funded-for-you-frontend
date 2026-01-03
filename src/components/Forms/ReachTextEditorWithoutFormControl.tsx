@@ -1,7 +1,9 @@
 "use client";
 
+import { lexicalToHtml } from "@/lib/lexicalToHtml";
 import { Editor } from "../blocks/editor-x/editor";
 import { cn } from "@/lib/utils";
+import { htmlToLexical } from "@/lib/htmlToLexical";
 
 type TEditorFieldProps = {
   label?: string;
@@ -43,7 +45,9 @@ const RichTextEditorWithoutFormControl = ({
 }: TEditorFieldProps) => {
   let parsedValue;
   try {
-    parsedValue = value ? JSON.parse(value) : EMPTY_EDITOR_STATE;
+    parsedValue = value
+      ? JSON.parse(htmlToLexical(value || ""))
+      : EMPTY_EDITOR_STATE;
 
     // Validate that the parsed value has the required structure
     if (!parsedValue?.root || !parsedValue.root.type) {
@@ -65,7 +69,9 @@ const RichTextEditorWithoutFormControl = ({
       <div className={cn("border rounded p-2 min-h-[100px]", editorClassName)}>
         <Editor
           editorSerializedState={parsedValue}
-          onSerializedChange={(val) => onChange(JSON.stringify(val))}
+          onSerializedChange={(val) =>
+            onChange(lexicalToHtml(JSON.stringify(val)))
+          }
         />
       </div>
     </div>

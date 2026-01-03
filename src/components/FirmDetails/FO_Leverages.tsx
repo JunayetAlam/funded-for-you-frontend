@@ -9,16 +9,26 @@ import {
 } from "../ui/table";
 import { LeverageItem, SinglePropFirm } from "@/types/firm.types";
 import { getTranslations } from "next-intl/server";
+import { Info } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 export default async function FO_Leverages({
   leverages,
 }: {
   leverages: LeverageItem[];
 }) {
+  const tSidebar = await getTranslations("FOSidebar");
   const t = await getTranslations("FirmOverview");
   const SecTitle = ({ children }: { children: React.ReactNode }) => {
     return (
-      <h2 className="font-bold text-xl md:text-2xl text-primary">{children}</h2>
+      <div className="flex gap-2">
+        <h2 className="font-bold text-xl md:text-2xl text-primary">
+          {children}
+        </h2>
+        <Link href="/faq">
+          <Info size={20} className="mt-0.5" />
+        </Link>
+      </div>
     );
   };
   const isInstantVisible = leverages.some((item) => {
@@ -55,28 +65,41 @@ export default async function FO_Leverages({
   return (
     <section
       id="leverage"
-      dir="ltr"
       className="overflow-x-auto space-y-6 scroll-mt-[270px]"
     >
-      <SecTitle>{t("sections.leverage")}</SecTitle>
+      <SecTitle>{tSidebar("items.leverage")}</SecTitle>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>{t("tableHeaders.assets")}</TableHead>
+            <TableHead>
+              <p className="text-start" dir="">
+                {t("tableHeaders.assets")}
+              </p>
+            </TableHead>
             {isInstantVisible && (
-              <TableHead>{t("tableHeaders.INSTANT")}</TableHead>
+              <TableHead className="text-start">
+                {t("tableHeaders.INSTANT")}
+              </TableHead>
             )}
             {isOneStepVisible && (
-              <TableHead>{t("tableHeaders.oneStep")}</TableHead>
+              <TableHead className="text-start">
+                {t("tableHeaders.oneStep")}
+              </TableHead>
             )}
             {isTwoStepVisible && (
-              <TableHead>{t("tableHeaders.twoSteps")}</TableHead>
+              <TableHead className="text-start">
+                {t("tableHeaders.twoSteps")}
+              </TableHead>
             )}
             {isThreeStepVisible && (
-              <TableHead>{t("tableHeaders.threeSteps")}</TableHead>
+              <TableHead className="text-start">
+                {t("tableHeaders.threeSteps")}
+              </TableHead>
             )}
             {isFourStepVisible && (
-              <TableHead>{t("tableHeaders.fourSteps")}</TableHead>
+              <TableHead className="text-start">
+                {t("tableHeaders.fourSteps")}
+              </TableHead>
             )}
           </TableRow>
         </TableHeader>

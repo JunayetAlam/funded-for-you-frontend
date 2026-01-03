@@ -48,6 +48,7 @@ export const defaultValues = {
   restrictedCountries: [],
   typeOfInstruments: [],
   drawDowns: [],
+  drawDownTexts: [],
   otherFeatures: [],
   programTypes: [StepsEnum.STEP1],
 
@@ -113,6 +114,7 @@ export const AddFirmDialog = () => {
         .map((item) => item.country),
       typeOfInstruments: data.typeOfInstruments,
       drawDowns: data.drawDowns,
+      drawDownTexts: data.drawDownTexts,
       otherFeatures: data.otherFeatures,
       programTypes: data.programTypes,
       affiliateLink: data.affiliateLink,
@@ -140,22 +142,9 @@ export const AddFirmDialog = () => {
         offerPercentage: Number(data.offerPercentage) || 0,
         offerCode: data.offerCode || "",
       }),
-      accountSizes: (data.accountSizes as AccountSize[]).map((item) => ({
-        ...item,
-        min: Number(item.min),
-        max: Number(item.max),
-      })),
-      dailyMaxLoss: (data.dailyMaxLoss as DailyMaxLoss[]).map((item) => ({
-        ...item,
-        dailyLoss: Number(item.dailyLoss),
-        maxLoss: Number(item.maxLoss),
-      })),
-      minimumTradingDays: (
-        (data.minimumTradingDays || []) as MinimumTradingDaysType[]
-      ).map((item) => ({
-        ...item,
-        days: Number(item.days),
-      })),
+      accountSizes: data.accountSizes,
+      dailyMaxLoss: data.dailyMaxLoss,
+      minimumTradingDays: data.minimumTradingDays,
       scaleupPlans: data.scaleupPlans || [],
       allocationRules: data.allocationRules,
       newsTradingAllowedRules: data.newsTradingAllowedRules,

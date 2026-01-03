@@ -79,7 +79,7 @@ export default function FO_Sidebar() {
           key={index}
           href={`#${item.value}`}
           className={cn(
-            "w-full block text-[13px] text-left px-4 py-2 lg:rounded-sm transition-all duration-200 hover:bg-accent text-muted-foreground min-w-max",
+            "w-full block text-[13px] text-left px-4 py-2 lg:rounded-sm transition-all duration-200 hover:bg-accent text-muted-foreground min-w-max text-start",
             activeId === item.value &&
               "border-b-2 lg:border-b-0 lg:bg-primary/20 lg:border-l-4 border-primary hover:bg-primary/20 text-foreground"
           )}

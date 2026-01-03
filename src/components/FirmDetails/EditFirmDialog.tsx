@@ -23,7 +23,6 @@ import {
   useGetSingleFirmQuery,
   useUpdateFirmMutation,
 } from "@/redux/api/firms.api";
-import { htmlToLexical } from "@/lib/htmlToLexical";
 import FirmForm from "./FirmForm";
 import { toast } from "sonner";
 import {
@@ -54,12 +53,11 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   useEffect(() => {
     if (firmData?.data) {
       const firm = firmData.data;
-
+      console.log(firm.minimumTradingDays);
       // Check if offer exists
       if (firm.offerPercentage || firm.offerCode) {
         setShowOffer(true);
       }
-
       // Set default values
       setDefaultValues({
         logoUrl: firm.logoUrl || "",
@@ -84,6 +82,16 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
         countries: firm.countries || [],
         typeOfInstruments: firm.typeOfInstruments || [],
         drawDowns: firm.drawDowns || [],
+        drawDownTexts:
+          (firm.drawDownTexts || []).length > 0
+            ? firm.drawDownTexts.filter((drawDownText: any) =>
+                firm.drawDowns.includes(drawDownText.drawdown)
+              )
+            : firm.drawDowns.map((drawDown: any) => ({
+                drawdown: drawDown,
+                englishText: "",
+                arabicText: "",
+              })),
         otherFeatures: firm.otherFeatures || [],
         programTypes: firm.programTypes || [StepsEnum.STEP1],
         leverages: firm.leverages || [],
@@ -95,57 +103,45 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
           (firm.scaleupPlans as ScaleupPlansType[]).map((item: any) => {
             return {
               ...item,
-              rules: htmlToLexical(item.rules) || "",
-              rulesArabic: htmlToLexical(item.rulesArabic) || "",
+              rules: item.rules || "",
+              rulesArabic: item.rulesArabic || "",
             };
           }) || [],
 
-        allocationRules: htmlToLexical(firm.allocationRules) || "",
-        newsTradingAllowedRules:
-          htmlToLexical(firm.newsTradingAllowedRules) || "",
-        newsTradingNotAllowedRules:
-          htmlToLexical(firm.newsTradingNotAllowedRules) || "",
-        overnightAndWeekendsHolding:
-          htmlToLexical(firm.overnightAndWeekendsHolding) || "",
-        copyTradingAllowedRules:
-          htmlToLexical(firm.copyTradingAllowedRules) || "",
-        copyTradingNotAllowedRules:
-          htmlToLexical(firm.copyTradingNotAllowedRules) || "",
-        expertsAllowedRules: htmlToLexical(firm.expertsAllowedRules) || "",
-        expertsNotAllowedRules:
-          htmlToLexical(firm.expertsNotAllowedRules) || "",
-        payoutPolicy: htmlToLexical(firm.payoutPolicy) || "",
-        consistencyRules: htmlToLexical(firm.consistencyRules) || "",
-        riskManagement: htmlToLexical(firm.riskManagement) || "",
-        vpnVps: htmlToLexical(firm.vpnVps) || "",
-        profitShare: htmlToLexical(firm.profitShare) || "",
-        inactivityRules: htmlToLexical(firm.inactivityRules) || "",
-        prohibitedStrategies: htmlToLexical(firm.prohibitedStrategies) || "",
+        allocationRules: firm.allocationRules || "",
+        newsTradingAllowedRules: firm.newsTradingAllowedRules || "",
+        newsTradingNotAllowedRules: firm.newsTradingNotAllowedRules || "",
+        overnightAndWeekendsHolding: firm.overnightAndWeekendsHolding || "",
+        copyTradingAllowedRules: firm.copyTradingAllowedRules || "",
+        copyTradingNotAllowedRules: firm.copyTradingNotAllowedRules || "",
+        expertsAllowedRules: firm.expertsAllowedRules || "",
+        expertsNotAllowedRules: firm.expertsNotAllowedRules || "",
+        payoutPolicy: firm.payoutPolicy || "",
+        consistencyRules: firm.consistencyRules || "",
+        riskManagement: firm.riskManagement || "",
+        vpnVps: firm.vpnVps || "",
+        profitShare: firm.profitShare || "",
+        inactivityRules: firm.inactivityRules || "",
+        prohibitedStrategies: firm.prohibitedStrategies || "",
 
-        payoutPolicyArabic: htmlToLexical(firm.payoutPolicyArabic) || "",
-        consistencyRulesArabic:
-          htmlToLexical(firm.consistencyRulesArabic) || "",
-        allocationRulesArabic: htmlToLexical(firm.allocationRulesArabic) || "",
-        newsTradingAllowedRulesArabic:
-          htmlToLexical(firm.newsTradingAllowedRulesArabic) || "",
+        payoutPolicyArabic: firm.payoutPolicyArabic || "",
+        consistencyRulesArabic: firm.consistencyRulesArabic || "",
+        allocationRulesArabic: firm.allocationRulesArabic || "",
+        newsTradingAllowedRulesArabic: firm.newsTradingAllowedRulesArabic || "",
         newsTradingNotAllowedRulesArabic:
-          htmlToLexical(firm.newsTradingNotAllowedRulesArabic) || "",
+          firm.newsTradingNotAllowedRulesArabic || "",
         overnightAndWeekendsHoldingArabic:
-          htmlToLexical(firm.overnightAndWeekendsHoldingArabic) || "",
-        copyTradingAllowedRulesArabic:
-          htmlToLexical(firm.copyTradingAllowedRulesArabic) || "",
+          firm.overnightAndWeekendsHoldingArabic || "",
+        copyTradingAllowedRulesArabic: firm.copyTradingAllowedRulesArabic || "",
         copyTradingNotAllowedRulesArabic:
-          htmlToLexical(firm.copyTradingNotAllowedRulesArabic) || "",
-        expertsAllowedRulesArabic:
-          htmlToLexical(firm.expertsAllowedRulesArabic) || "",
-        expertsNotAllowedRulesArabic:
-          htmlToLexical(firm.expertsNotAllowedRulesArabic) || "",
-        riskManagementArabic: htmlToLexical(firm.riskManagementArabic) || "",
-        vpnVpsArabic: htmlToLexical(firm.vpnVpsArabic) || "",
-        profitShareArabic: htmlToLexical(firm.profitShareArabic) || "",
-        inactivityRulesArabic: htmlToLexical(firm.inactivityRulesArabic) || "",
-        prohibitedStrategiesArabic:
-          htmlToLexical(firm.prohibitedStrategiesArabic) || "",
+          firm.copyTradingNotAllowedRulesArabic || "",
+        expertsAllowedRulesArabic: firm.expertsAllowedRulesArabic || "",
+        expertsNotAllowedRulesArabic: firm.expertsNotAllowedRulesArabic || "",
+        riskManagementArabic: firm.riskManagementArabic || "",
+        vpnVpsArabic: firm.vpnVpsArabic || "",
+        profitShareArabic: firm.profitShareArabic || "",
+        inactivityRulesArabic: firm.inactivityRulesArabic || "",
+        prohibitedStrategiesArabic: firm.prohibitedStrategiesArabic || "",
       });
     }
   }, [firmData]);
@@ -167,6 +163,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
         .map((item) => item.country),
       typeOfInstruments: data.typeOfInstruments,
       drawDowns: data.drawDowns,
+      drawDownTexts: data.drawDownTexts,
       otherFeatures: data.otherFeatures,
       programTypes: data.programTypes,
       affiliateLink: data.affiliateLink,
@@ -195,28 +192,9 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
         offerPercentage: Number(data.offerPercentage) || 0,
         offerCode: data.offerCode || "",
       }),
-      accountSizes: (data.accountSizes as AccountSize[]).map((item) => {
-        return {
-          ...item,
-          min: Number(item.min),
-          max: Number(item.max),
-        };
-      }),
-      dailyMaxLoss: (data.dailyMaxLoss as DailyMaxLoss[]).map((item) => {
-        return {
-          ...item,
-          dailyLoss: Number(item.dailyLoss),
-          maxLoss: Number(item.maxLoss),
-        };
-      }),
-      minimumTradingDays: (
-        data.minimumTradingDays as MinimumTradingDaysType[]
-      ).map((item) => {
-        return {
-          ...item,
-          days: Number(item.days),
-        };
-      }),
+      accountSizes: data.accountSizes,
+      dailyMaxLoss: data.dailyMaxLoss,
+      minimumTradingDays: data.minimumTradingDays,
       scaleupPlans: data.scaleupPlans,
       allocationRules: data.allocationRules,
       newsTradingAllowedRules: data.newsTradingAllowedRules,

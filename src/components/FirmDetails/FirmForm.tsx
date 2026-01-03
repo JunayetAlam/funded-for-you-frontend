@@ -9,12 +9,12 @@ import {
 import CustomComboBoxMultiple from "../Forms/CustomComboBoxMultiple";
 import { Toggle } from "../ui/toggle";
 import CustomSelect from "../Forms/CustomSelect";
-import RichTextEditor from "../Forms/RichTextEditor";
 import Leverages from "./Leverages";
 import BMImageUpload from "../Overview/BrokerManagement/BMImageUpload";
 import {
   AccountSizes,
   DailyMaxLosses,
+  DrawDownTexts,
   MinimumTradingDays,
   MonthAndYear,
   ScaleupPlans,
@@ -27,6 +27,8 @@ import { useGetBrokersQuery } from "@/redux/api/brokerApi";
 import { Broker } from "@/types/broker.type";
 import { Platform } from "@/types";
 import { PaymentMethod } from "@/types/payment-method";
+import { Minus, Plus } from "lucide-react";
+import RichTextEditor2 from "../Forms/RichTextEditor2";
 export default function FirmForm({
   showOffer,
   setShowOffer,
@@ -39,6 +41,7 @@ export default function FirmForm({
   open: boolean;
 }) {
   const t = useTranslations("FirmManagement");
+  const tSidebar = useTranslations("FOSidebar");
   const isFutures = useIsFutures();
   const { data: paymentMethods, isLoading: isLoadingPaymentMethods } =
     useGetAllPaymentMethodQuery([{ name: "limit", value: 1000 }], {
@@ -54,6 +57,27 @@ export default function FirmForm({
   const allBrokers: Broker[] = brokers?.data.brokers || [];
   const allPlatforms: Platform[] = platforms?.data.platforms || [];
   const allPaymentMethods: PaymentMethod[] = paymentMethods?.data || [];
+  const extraFunction = (
+    value: string,
+    values: any[],
+    setValue: any,
+    getValues: any
+  ) => {
+    if (values.find((item) => item.drawdown === value)) {
+      setValue(
+        "drawDownTexts",
+        getValues("drawDownTexts").filter(
+          (drawDown: any) => drawDown.drawdown !== value
+        )
+      );
+    } else {
+      setValue("drawDownTexts", [
+        ...getValues("drawDownTexts"),
+        { drawdown: value, englishText: "", arabicText: "" },
+      ]);
+    }
+  };
+
   return (
     <>
       {/* Basic Information Section */}
@@ -109,8 +133,145 @@ export default function FirmForm({
             }))}
             required
           />
+
+          <CustomComboBoxMultiple
+            name="programTypes"
+            label={t("programTypes")}
+            placeholder={t("programTypesPlaceholder")}
+            options={programTypes}
+            required
+          />
+
+          <CustomComboBoxMultiple
+            name="otherFeatures"
+            label={t("otherFeatures")}
+            placeholder={t("otherFeaturesPlaceholder")}
+            options={otherFeatures.map((otherFeature) => ({
+              value: otherFeature.value,
+              name: otherFeature.name,
+            }))}
+            required
+          />
+          <div className="md:col-span-2">
+            <CustomComboBoxMultiple
+              name="restrictedCountries"
+              label={t("restrictedCountries")}
+              placeholder={t("restrictedCountriesPlaceholder")}
+              options={countries.map((country) => ({
+                value: country.country,
+                name: country.country,
+                image: country?.flag,
+              }))}
+              required
+            />
+          </div>
+        </div>
+        {/* Offer Section */}
+        <div className="space-y-3">
+          <Toggle
+            pressed={showOffer}
+            onPressedChange={setShowOffer}
+            variant="outline"
+            size="lg"
+            className="w-full justify-center"
+          >
+            {showOffer ? t("hideOffer") : t("addOffer")}
+            {showOffer ? <Minus /> : <Plus />}
+          </Toggle>
+          {showOffer && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/5 rounded-lg border">
+              <CustomInput
+                type="number"
+                label={t("offerPercentage")}
+                name="offerPercentage"
+                fieldClassName="h-11"
+                placeholder={t("offerPercentagePlaceholder")}
+                required
+              />
+              <CustomInput
+                type="text"
+                label={t("offerCode")}
+                name="offerCode"
+                fieldClassName="h-11"
+                placeholder={t("offerCodePlaceholder")}
+                required
+              />
+            </div>
+          )}
         </div>
       </div>
+
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.firmOverview")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <CustomComboBoxMultiple
+            name="brokers"
+            isLoading={isLoadingBrokers}
+            label={t("brokers")}
+            placeholder={t("brokersPlaceholder")}
+            options={allBrokers.map((broker) => ({
+              value: broker.id,
+              image: broker.logoUrl,
+              name: broker.title,
+            }))}
+            required
+          />
+          <CustomComboBoxMultiple
+            name="platforms"
+            isLoading={isLoadingPlatforms}
+            label={t("platforms")}
+            placeholder={t("platformsPlaceholder")}
+            options={allPlatforms.map((platform) => ({
+              value: platform.id,
+              image: platform.logoUrl,
+              name: platform.title,
+            }))}
+            required
+          />
+          <CustomComboBoxMultiple
+            name="paymentMethods"
+            isLoading={isLoadingPaymentMethods}
+            label={t("paymentMethods")}
+            placeholder={t("paymentMethodsPlaceholder")}
+            options={allPaymentMethods.map((paymentMethod) => ({
+              value: paymentMethod.id,
+              name: paymentMethod.title,
+              image: paymentMethod.logoUrl,
+            }))}
+            required
+          />
+          <CustomComboBoxMultiple
+            name="payoutMethods"
+            isLoading={isLoadingPaymentMethods}
+            label={t("payoutMethods")}
+            placeholder={t("payoutMethodsPlaceholder")}
+            options={allPaymentMethods.map((payoutMethod) => ({
+              value: payoutMethod.id,
+              name: payoutMethod.title,
+              image: payoutMethod.logoUrl,
+            }))}
+            required
+          />
+          <CustomComboBoxMultiple
+            name="typeOfInstruments"
+            label={t("instruments")}
+            placeholder={t("instrumentsPlaceholder")}
+            options={propFirmInstrumentTypes}
+            required
+          />
+        </div>
+      </div>
+
+      {/* Leverages Section */}
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.leverage")}
+        </h3>
+        <Leverages />
+      </div>
+      <AccountSizes />
 
       {/* Financial Information Section */}
       <div className="space-y-4">
@@ -136,203 +297,114 @@ export default function FirmForm({
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="allocationRules"
             label={t("allocationRules")}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="allocationRulesArabic"
             label={t("allocationRulesArabic")}
             required
           />
         </div>
-
-        {/* Offer Section */}
-        <div className="space-y-3">
-          <Toggle
-            pressed={showOffer}
-            onPressedChange={setShowOffer}
-            variant="outline"
-            className="w-full justify-center"
-          >
-            {showOffer ? t("hideOffer") : t("addOffer")}
-          </Toggle>
-          {showOffer && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-foreground/5 rounded-lg border">
-              <CustomInput
-                type="number"
-                label={t("offerPercentage")}
-                name="offerPercentage"
-                fieldClassName="h-11"
-                placeholder={t("offerPercentagePlaceholder")}
-                required
-              />
-              <CustomInput
-                type="text"
-                label={t("offerCode")}
-                name="offerCode"
-                fieldClassName="h-11"
-                placeholder={t("offerCodePlaceholder")}
-                required
-              />
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Trading Configuration Section */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold border-b pb-2">
-          {t("tradingConfig")}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <CustomComboBoxMultiple
-            name="programTypes"
-            label={t("programTypes")}
-            placeholder={t("programTypesPlaceholder")}
-            options={programTypes}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="typeOfInstruments"
-            label={t("instruments")}
-            placeholder={t("instrumentsPlaceholder")}
-            options={propFirmInstrumentTypes}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="platforms"
-            isLoading={isLoadingPlatforms}
-            label={t("platforms")}
-            placeholder={t("platformsPlaceholder")}
-            options={allPlatforms.map((platform) => ({
-              value: platform.id,
-              image: platform.logoUrl,
-              name: platform.title,
-            }))}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="brokers"
-            isLoading={isLoadingBrokers}
-            label={t("brokers")}
-            placeholder={t("brokersPlaceholder")}
-            options={allBrokers.map((broker) => ({
-              value: broker.id,
-              image: broker.logoUrl,
-              name: broker.title,
-            }))}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="drawDowns"
-            label={t("drawdowns")}
-            placeholder={t("drawdownsPlaceholder")}
-            options={drawDowns.map((drawDown) => ({
-              value: drawDown.value,
-              name: drawDown.name,
-            }))}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="otherFeatures"
-            label={t("otherFeatures")}
-            placeholder={t("otherFeaturesPlaceholder")}
-            options={otherFeatures.map((otherFeature) => ({
-              value: otherFeature.value,
-              name: otherFeature.name,
-            }))}
-            required
-          />
-        </div>
-      </div>
-
-      {/* Payment & Geographic Section */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold border-b pb-2">
-          {t("paymentGeo")}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <CustomComboBoxMultiple
-            name="paymentMethods"
-            isLoading={isLoadingPaymentMethods}
-            label={t("paymentMethods")}
-            placeholder={t("paymentMethodsPlaceholder")}
-            options={allPaymentMethods.map((paymentMethod) => ({
-              value: paymentMethod.id,
-              name: paymentMethod.title,
-              image: paymentMethod.logoUrl,
-            }))}
-            required
-          />
-          <CustomComboBoxMultiple
-            name="payoutMethods"
-            isLoading={isLoadingPaymentMethods}
-            label={t("payoutMethods")}
-            placeholder={t("payoutMethodsPlaceholder")}
-            options={allPaymentMethods.map((payoutMethod) => ({
-              value: payoutMethod.id,
-              name: payoutMethod.title,
-              image: payoutMethod.logoUrl,
-            }))}
-            required
-          />
-
-          <CustomComboBoxMultiple
-            name="restrictedCountries"
-            label={t("restrictedCountries")}
-            placeholder={t("restrictedCountriesPlaceholder")}
-            options={countries.map((country) => ({
-              value: country.country,
-              name: country.country,
-              image: country?.flag,
-            }))}
-            required
-          />
-        </div>
-      </div>
-
-      {/* Account Configuration */}
-      <AccountSizes />
       <DailyMaxLosses />
-      {!isFutures && <MinimumTradingDays />}
-      {!isFutures && <ScaleupPlans />}
-
-      {/* Leverages Section */}
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
-          {t("leverageConfig")}
+          {tSidebar("items.drawdown")}
         </h3>
-        <Leverages />
+        <CustomComboBoxMultiple
+          name="drawDowns"
+          label={t("drawdowns")}
+          placeholder={t("drawdownsPlaceholder")}
+          options={drawDowns.map((drawDown) => ({
+            value: drawDown.value,
+            name: drawDown.name,
+          }))}
+          required
+          extraFunction={extraFunction}
+        />
+        <DrawDownTexts />
       </div>
+
+      {!isFutures && (
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold border-b pb-2">
+            {tSidebar("items.riskManagement")}
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <RichTextEditor2 name="riskManagement" label={"English"} required />
+            <RichTextEditor2
+              name="riskManagementArabic"
+              label={"Arabic"}
+              required
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.consistencyRules")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="consistencyRules" label={"English"} required />
+          <RichTextEditor2
+            name="consistencyRulesArabic"
+            label={"Arabic"}
+            required
+          />
+        </div>
+      </div>
+
+      {!isFutures && <MinimumTradingDays />}
 
       {/* News Trading Rules */}
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
-          {t("newsTradingRules")}
+          {tSidebar("items.newsTrading")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="newsTradingAllowedRules"
-            label={t("newsTradingAllowedRules")}
+            label={"Allowed Rules"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="newsTradingAllowedRulesArabic"
-            label={t("newsTradingAllowedRulesArabic")}
+            label={"Allowed Rules Arabic"}
             required
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="newsTradingNotAllowedRules"
-            label={t("newsTradingNotAllowedRules")}
+            label={"Not Allowed Rules"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="newsTradingNotAllowedRulesArabic"
-            label={t("newsTradingNotAllowedRulesArabic")}
+            label={"Not Allowed Rules Arabic"}
+            required
+          />
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.overnightWeekendsHolding")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2
+            name="overnightAndWeekendsHolding"
+            label={"English"}
+            required
+          />
+          <RichTextEditor2
+            name="overnightAndWeekendsHoldingArabic"
+            label={"Arabic"}
             required
           />
         </div>
@@ -341,29 +413,29 @@ export default function FirmForm({
       {/* Copy Trading Rules */}
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
-          {t("copyTradingRules")}
+          {tSidebar("items.copyTrading")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="copyTradingAllowedRules"
-            label={t("copyTradingAllowedRules")}
+            label={"Allowed Rules English"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="copyTradingAllowedRulesArabic"
-            label={t("copyTradingAllowedRulesArabic")}
+            label={"Allowed Rules Arabic"}
             required
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="copyTradingNotAllowedRules"
-            label={t("copyTradingNotAllowedRules")}
+            label={"Not Allowed Rules English"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="copyTradingNotAllowedRulesArabic"
-            label={t("copyTradingNotAllowedRulesArabic")}
+            label={"Not Allowed Rules Arabic"}
             required
           />
         </div>
@@ -372,133 +444,104 @@ export default function FirmForm({
       {/* Experts Rules */}
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
-          {t("expertsRules")}
+          {tSidebar("items.experts")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
+          <RichTextEditor2
             name="expertsAllowedRules"
-            label={t("expertsAllowedRules")}
+            label={"Allowed Rules English"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="expertsAllowedRulesArabic"
-            label={t("expertsAllowedRulesArabic")}
+            label={"Allowed Rules Arabic"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="expertsNotAllowedRules"
-            label={t("expertsNotAllowedRules")}
+            label={"Not Allowed Rules English"}
             required
           />
-          <RichTextEditor
+          <RichTextEditor2
             name="expertsNotAllowedRulesArabic"
-            label={t("expertsNotAllowedRulesArabic")}
+            label={"Not Allowed Rules Arabic"}
             required
           />
         </div>
       </div>
 
-      {/* Additional Policies & Rules */}
-      <div className="space-y-4 grid grid-cols-1 gap-4">
+      <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
-          {t("policiesRules")}
+          {tSidebar("items.vpnVps")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
-            name="overnightAndWeekendsHolding"
-            label={t("overnightAndWeekendsHolding")}
-            required
-          />
-          <RichTextEditor
-            name="overnightAndWeekendsHoldingArabic"
-            label={t("overnightAndWeekendsHoldingArabic")}
-            required
-          />
+          <RichTextEditor2 name="vpnVps" label={"English"} required />
+          <RichTextEditor2 name="vpnVpsArabic" label={"Arabic"} required />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
-            name="payoutPolicy"
-            label={t("payoutPolicy")}
-            required
-          />
-          <RichTextEditor
-            name="payoutPolicyArabic"
-            label={t("payoutPolicyArabic")}
-            required
-          />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
-            name="consistencyRules"
-            label={t("consistencyRules")}
-            required
-          />
-          <RichTextEditor
-            name="consistencyRulesArabic"
-            label={t("consistencyRulesArabic")}
-            required
-          />
-        </div>
-        {!isFutures && (
+      </div>
+
+      {!isFutures && (
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold border-b pb-2">
+            {tSidebar("items.profitShare")}
+          </h3>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <RichTextEditor
-              name="riskManagement"
-              label={t("riskManagement")}
-              required
-            />
-            <RichTextEditor
-              name="riskManagementArabic"
-              label={t("riskManagementArabic")}
-              required
-            />
-          </div>
-        )}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor name="vpnVps" label={t("vpnVps")} required />
-          <RichTextEditor
-            name="vpnVpsArabic"
-            label={t("vpnVpsArabic")}
-            required
-          />
-        </div>
-        {!isFutures && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <RichTextEditor
-              name="profitShare"
-              label={t("profitShare")}
-              required
-            />
-            <RichTextEditor
+            <RichTextEditor2 name="profitShare" label={"English"} required />
+            <RichTextEditor2
               name="profitShareArabic"
-              label={t("profitShareArabic")}
+              label={"Arabic"}
               required
             />
           </div>
-        )}
+        </div>
+      )}
+
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.payoutPolicy")}
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <RichTextEditor
-            name="inactivityRules"
-            label={t("inactivityRules")}
-            required
-          />
-          <RichTextEditor
-            name="inactivityRulesArabic"
-            label={t("inactivityRulesArabic")}
+          <RichTextEditor2 name="payoutPolicy" label={"English"} required />
+          <RichTextEditor2
+            name="payoutPolicyArabic"
+            label={"Arabic"}
             required
           />
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <RichTextEditor
-          name="prohibitedStrategies"
-          label={t("prohibitedStrategies")}
-          required
-        />
-        <RichTextEditor
-          name="prohibitedStrategiesArabic"
-          label={t("prohibitedStrategiesArabic")}
-          required
-        />
+
+      {!isFutures && <ScaleupPlans />}
+
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.inactivityRules")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="inactivityRules" label={"English"} required />
+          <RichTextEditor2
+            name="inactivityRulesArabic"
+            label={"Arabic"}
+            required
+          />
+        </div>
+      </div>
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.prohibitedStrategies")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2
+            name="prohibitedStrategies"
+            label={"English"}
+            required
+          />
+          <RichTextEditor2
+            name="prohibitedStrategiesArabic"
+            label={"Arabic"}
+            required
+          />
+        </div>
       </div>
     </>
   );

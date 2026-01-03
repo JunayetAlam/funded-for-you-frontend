@@ -1,15 +1,17 @@
 "use client";
 import CustomForm from "./CustomForm";
-import { handleSetSearchParams } from "@/lib/utils";
+import { cn, handleSetSearchParams } from "@/lib/utils";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FieldValues } from "react-hook-form";
 import CustomInput from "./CustomInput";
 import { Button } from "../ui/button";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function SearchForm() {
   const t = useTranslations("Search");
+  const isArabic = useIsArabic();
   const searchParams = useSearchParams();
   const router = useRouter();
   const search = searchParams.get("search") || "";
@@ -31,6 +33,7 @@ export default function SearchForm() {
           name="search"
           fieldClassName="h-11"
           placeholder={t("searchPlaceholder")}
+          className={cn(isArabic ? "text-base font-semibold" : "")}
           RightIconWidth={45}
           RightIcon={
             <Button type="submit" size={"sm"}>

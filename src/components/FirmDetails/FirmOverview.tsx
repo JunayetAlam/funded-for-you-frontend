@@ -28,6 +28,7 @@ export default async function FirmOverview({
   type: string;
 }) {
   const t = await getTranslations("FirmOverview");
+  const tSidebar = await getTranslations("FOSidebar");
   const { data } = await serverApi.get<{ data: SinglePropFirm }>(
     `/firms/${slug}?formData=true`
   );
@@ -61,7 +62,7 @@ export default async function FirmOverview({
         <div className="flex-1 space-y-6">
           {/* Firm Overview */}
           <section id="firm-overview" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.firmOverview")}</SecTitle>
+            <SecTitle>{tSidebar("items.firmOverview")}</SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <h3 className="text-sm font-medium mb-3">
@@ -119,7 +120,7 @@ export default async function FirmOverview({
 
           {/* Commissions */}
           <section id="commissions" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.commissions")}</SecTitle>
+            <SecTitle>{tSidebar("items.commissions")}</SecTitle>
             <div className="grid grid-cols-2 gap-5">
               {company?.leverages.map((item, idx) => {
                 const visibleCommision = visibleText(
@@ -147,14 +148,13 @@ export default async function FirmOverview({
             id="account-sizes"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.accountSizes")}</SecTitle>
+            <SecTitle>{tSidebar("items.accountSizes")}</SecTitle>
             <ul className="space-y-2 pl-5">
               {company?.accountSizes.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
                     {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
-                    {formatCurrencyShort(item.min)} -{" "}
-                    {formatCurrencyShort(item.max)}
+                    {isArabic ? item.arabicText : item.englishText}
                   </li>
                 );
               })}
@@ -167,7 +167,7 @@ export default async function FirmOverview({
             id="max-allocation"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.maxAllocation")}</SecTitle>
+            <SecTitle>{tSidebar("items.maxAllocation")}</SecTitle>
             <div>
               <ul className="space-y-2 pl-5">
                 <li>
@@ -198,14 +198,13 @@ export default async function FirmOverview({
             id="daily-maximum-loss"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.dailyMaxLoss")}</SecTitle>
+            <SecTitle>{tSidebar("items.dailyMaximumLoss")}</SecTitle>
             <ul className="space-y-2 pl-5">
               {company?.dailyMaxLoss.map((item, idx) => {
                 return (
                   <li className="list-disc" key={idx}>
                     {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
-                    {formatCurrencyShort(item.dailyLoss)} -{" "}
-                    {formatCurrencyShort(item.maxLoss)}
+                    {isArabic ? item.arabicText : item.englishText}
                   </li>
                 );
               })}
@@ -217,10 +216,15 @@ export default async function FirmOverview({
             id="drawdown"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.drawdown")}</SecTitle>
+            <SecTitle>{tSidebar("items.drawdown")}</SecTitle>
             <BadgeList
               items={company?.drawDowns?.map((d) => ({
-                title: drawDowns.find((dd) => dd.value === d)?.name || "",
+                title:
+                  company.drawDownTexts.find((dd) => dd.drawdown === d)?.[
+                    isArabic ? "arabicText" : "englishText"
+                  ] ||
+                  drawDowns.find((dd) => dd.value === d)?.name ||
+                  "",
               }))}
             />
           </section>
@@ -238,7 +242,7 @@ export default async function FirmOverview({
             id="consistency-rules"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.consistencyRules")}</SecTitle>
+            <SecTitle>{tSidebar("items.consistencyRules")}</SecTitle>
             {company?.consistencyRules && (
               <div className="text-sm md:text-base">
                 <div
@@ -266,7 +270,7 @@ export default async function FirmOverview({
 
           {/* news Trading */}
           <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.newsTrading")}</SecTitle>
+            <SecTitle>{tSidebar("items.newsTrading")}</SecTitle>
             <div>
               <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
@@ -308,7 +312,7 @@ export default async function FirmOverview({
             id="overnight-weekends-holding"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.overnightWeekendsHolding")}</SecTitle>
+            <SecTitle>{tSidebar("items.overnightWeekendsHolding")}</SecTitle>
             <div
               className="danger-html"
               dangerouslySetInnerHTML={{
@@ -325,7 +329,7 @@ export default async function FirmOverview({
 
           {/* Copy Trading */}
           <section id="copy-trading" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.copyTrading")}</SecTitle>
+            <SecTitle>{tSidebar("items.copyTrading")}</SecTitle>
             <div>
               <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
@@ -364,7 +368,7 @@ export default async function FirmOverview({
 
           {/* Experts */}
           <section id="experts" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.experts")}</SecTitle>
+            <SecTitle>{tSidebar("items.experts")}</SecTitle>
             <div>
               <h2 className="text-lg font-semibold">{t("sections.allowed")}</h2>
               <div className="text-sm md:text-base">
@@ -403,7 +407,7 @@ export default async function FirmOverview({
 
           {/* vpn-vps */}
           <section id="vpn-vps" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.vpnVps")}</SecTitle>
+            <SecTitle>{tSidebar("items.vpnVps")}</SecTitle>
             <div
               className="danger-html"
               dangerouslySetInnerHTML={{
@@ -426,7 +430,7 @@ export default async function FirmOverview({
 
           {/* Payout Policy */}
           <section id="payout-policy" className="space-y-6 scroll-mt-[270px]">
-            <SecTitle>{t("sections.payoutPolicy")}</SecTitle>
+            <SecTitle>{tSidebar("items.payoutPolicy")}</SecTitle>
             {company?.payoutPolicy && (
               <div className="text-sm md:text-base">
                 <div
@@ -457,7 +461,7 @@ export default async function FirmOverview({
             id="inactivity-rules"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.inactivityRules")}</SecTitle>
+            <SecTitle>{tSidebar("items.inactivityRules")}</SecTitle>
             {company?.inactivityRules && (
               <div className="text-sm md:text-base">
                 <div
@@ -480,7 +484,7 @@ export default async function FirmOverview({
             id="prohibited-strategies"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.prohibitedStrategies")}</SecTitle>
+            <SecTitle>{tSidebar("items.prohibitedStrategies")}</SecTitle>
             {company?.prohibitedStrategies && (
               <div className="text-sm md:text-base">
                 <div
@@ -503,7 +507,7 @@ export default async function FirmOverview({
             id="restricted-countries"
             className="space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle>{t("sections.restrictedCountries")}</SecTitle>
+            <SecTitle>{tSidebar("items.restrictedCountries")}</SecTitle>
             <div className="flex flex-wrap gap-1 z-10">
               {(company?.restrictedCountries || [])
                 .map((item) =>

@@ -2,13 +2,13 @@
 
 import { useVerifyEmailMutation } from "@/redux/api/userApi";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
 import AuthContainer from "./AuthContainer";
+import { Link } from "@/i18n/navigation";
 
 export default function VerifyMail() {
   const t = useTranslations("Auth.VerifyMail");

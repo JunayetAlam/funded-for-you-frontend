@@ -52,16 +52,14 @@ export default function SpreadRow({
       <TableRow>
         <TableCell>
           <div className="flex items-center gap-2">
-            <div className="bg-primary3 max-w-max p-2 rounded-full">
-              <div className="w-5 xl:w-6 aspect-square relative">
-                {firm.logoUrl ? (
-                  <Image
-                    src={firm.logoUrl}
-                    alt={firm.title || "firm"}
-                    fill
-                    className="object-cover"
-                  />
-                ) : null}
+            <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border flex-shrink-0">
+              <div className="w-8 xl:w-12 aspect-square relative">
+                <Image
+                  src={firm.logoUrl}
+                  alt="image"
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
             <h2 className="text-base md:text-lg xl:text-xl font-semibold">

@@ -98,7 +98,6 @@ const defaultCountries = countriesByCode(["US", "UK", "AE", "KW", "BD", "CA"]);
 export default function Onboarding() {
   const [completeSurveyMutation, { isLoading }] = useCompleteSurveyMutation();
   const { data, isLoading: surveyLoading } = useGetSurveyUserQuery(undefined);
-  console.log(data);
   const router = useRouter();
   const t = useTranslations("Onboarding");
 
@@ -174,17 +173,14 @@ export default function Onboarding() {
 
   const handleComplete = async () => {
     if (formData.tookChallenge && formData.tradingExperience) {
-      console.log(formData);
       const toastId = toast.loading(t("loading"));
       try {
         const response = await completeSurveyMutation({
           data: formData,
         }).unwrap();
-        console.log(response);
         toast.success(t("success"), { id: toastId });
         router.push("/#top");
       } catch (error) {
-        console.log(error);
         toast.error(t("error"), { id: toastId });
       }
     }

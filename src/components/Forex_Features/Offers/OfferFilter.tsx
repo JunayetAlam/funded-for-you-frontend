@@ -2,6 +2,7 @@
 
 import SearchForm from "@/components/Forms/SearchForm";
 import { Button } from "@/components/ui/button";
+import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl"; // assuming you use next-intl
 import { useRouter, useSearchParams } from "next/navigation";
@@ -13,6 +14,7 @@ export default function OfferFilter() {
   const t = useTranslations("Offers");
   const searchParams = useSearchParams();
   const router = useRouter();
+  const isArabic = useIsArabic();
   const isExclusive = searchParams.get("isExclusive") === "true";
   const isCurrentMonth = searchParams.get("isCurrentMonth") === "true";
 
@@ -77,7 +79,8 @@ export default function OfferFilter() {
               variant={"outline"}
               className={cn(
                 "text-foreground/70",
-                isActive && "text-foreground font-medium"
+                isActive && "text-foreground font-medium",
+                isArabic && "font-semibold"
               )}
             >
               {item?.icon && (

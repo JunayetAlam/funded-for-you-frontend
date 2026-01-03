@@ -43,6 +43,7 @@ type TOptionComboboxProps = {
   buttonClassName?: string;
   onSearchChange?: (value: string) => void;
   debounceMs?: number;
+  extraFunction?: any;
 };
 
 export default function CustomComboBoxMultiple({
@@ -61,10 +62,13 @@ export default function CustomComboBoxMultiple({
   labelClassName,
   buttonClassName,
   onSearchChange,
+  extraFunction,
   debounceMs = 300,
 }: TOptionComboboxProps) {
   const {
     control,
+    setValue,
+    getValues,
     formState: { errors },
   } = useFormContext();
 
@@ -110,6 +114,14 @@ export default function CustomComboBoxMultiple({
               field.onChange(selectedValues.filter((v) => v !== value));
             } else {
               field.onChange([...selectedValues, value]);
+            }
+            if (extraFunction) {
+              extraFunction(
+                value,
+                getValues("drawDownTexts"),
+                setValue,
+                getValues
+              );
             }
           } else {
             field.onChange(value);

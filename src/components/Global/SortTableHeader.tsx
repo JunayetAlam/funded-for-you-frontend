@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { ReactNode } from "react";
 import { TableHead, TableHeader, TableRow } from "../ui/table";
 import { cn } from "@/lib/utils";
+import useIsArabic from "@/hooks/useIsArabic";
 
 export default function SortTableHeader({
   headers,
@@ -21,7 +22,7 @@ export default function SortTableHeader({
   skipSortOptionFor?: string[];
 }) {
   const { setParam, getParam } = useQueryBuilder();
-
+  const isArabic = useIsArabic();
   const sortBy = getParam("sort") || "";
 
   const handleSort = (field: string, hideSort?: boolean) => {
@@ -48,7 +49,8 @@ export default function SortTableHeader({
               key={header.field}
               className={cn(
                 "cursor-pointer select-none border relative",
-                header.className
+                header.className,
+                isArabic ? "text-base font-semibold" : ""
               )}
               onClick={() => handleSort(header.field, header.hideSort)}
             >

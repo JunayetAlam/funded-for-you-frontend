@@ -78,6 +78,7 @@ export type SinglePropFirm = {
   paymentMethods: PaymentMethod[];
   drawDowns: string[];
   offers: Offer[];
+  drawDownTexts: DrawDownText[];
   accountSizes: AccountSize[];
   dailyMaxLoss: DailyMaxLoss[];
   minimumTradingDays: MinimumTradingDaysType[];
@@ -154,23 +155,24 @@ export type AccountSize = {
   id: string;
   type: string;
   typeArabic: string;
-  min: number;
-  max: number;
+  englishText: string;
+  arabicText: string;
 };
 
 export type DailyMaxLoss = {
   id: string;
   type: string;
   typeArabic: string;
-  dailyLoss: number;
-  maxLoss: number;
+  englishText: string;
+  arabicText: string;
 };
 
 export type MinimumTradingDaysType = {
   id: string;
   type: string;
   typeArabic: string;
-  days: number;
+  englishText: string;
+  arabicText: string;
 };
 
 export type ScaleupPlans = {
@@ -179,4 +181,10 @@ export type ScaleupPlans = {
   typeArabic: string;
   rules: string;
   rulesArabic: string;
+};
+
+export type DrawDownText = {
+  drawdown: string;
+  englishText: string;
+  arabicText: string;
 };
