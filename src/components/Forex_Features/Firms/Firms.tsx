@@ -16,7 +16,6 @@ export default function Firms() {
   const pathname = usePathname();
   const isFuturesPage = pathname.includes("futures");
 
-  const searchTerm = getParamsWithKey("searchTerm", undefined);
   const page = getParamsWithKey("page", 1);
 
   const limit = getParamsWithKey("limit", 10);

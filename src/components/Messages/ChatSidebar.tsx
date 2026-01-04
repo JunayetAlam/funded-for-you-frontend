@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import ChatSidebarSingleUser from "./ChatSidebarSingleUser";
 import { Input } from "../ui/input";
 import { useGetAllConversationUsersQuery } from "@/redux/api/messageApi";

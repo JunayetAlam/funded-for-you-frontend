@@ -16,7 +16,6 @@ import CustomForm from "../Forms/CustomForm";
 import CustomInput from "../Forms/CustomInput";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import CustomTextarea from "../Forms/CustomTextarea";
 import { FAQ } from "@/types";
 import {
   AlertDialog,

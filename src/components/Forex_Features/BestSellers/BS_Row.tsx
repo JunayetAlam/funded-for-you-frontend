@@ -8,7 +8,7 @@ import BS_ArrowBtn from "./BS_ArrowBtn";
 import { useTranslations } from "next-intl";
 import { BestSeller } from "@/types/best-seller.type";
 import { Link } from "@/i18n/navigation";
-import { Pencil, Trash2, ArrowUp, ArrowDown, Loader2 } from "lucide-react";
+import { Trash2, ArrowUp, ArrowDown, Loader2 } from "lucide-react";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import Edit_BS from "./Edit_BS";
@@ -131,13 +131,13 @@ export default function BS_Row({
           href={`/firms/${company.firm?.slug}`}
           className="flex items-center gap-2"
         >
-          <div className="bg-primary3 max-w-max p-1 rounded-full">
-            <div className="w-6 md:w-9 xl:w-11 aspect-square relative">
+          <div className="bg-primary3 max-w-max rounded-lg overflow-hidden border border-border flex-shrink-0">
+            <div className="w-8 xl:w-12 aspect-square relative">
               <Image
                 src={company.firm?.logoUrl || ""}
                 alt="image"
                 fill
-                className="object-cover rounded-full"
+                className="object-cover"
               />
             </div>
           </div>

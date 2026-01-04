@@ -1,13 +1,11 @@
 "use client";
 
 import {
-  User,
   LogOut,
   ArrowLeft,
   Users,
   Home,
   CreditCard,
-  Settings,
   Layers,
   Handshake,
 } from "lucide-react";

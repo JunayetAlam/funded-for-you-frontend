@@ -3,7 +3,6 @@ import { TQueryParam } from "@/types";
 import { PaymentMethod } from "@/types/payment-method";
 import { baseApi } from "./baseApi";
 
-type GetAllPaymentMethodsResponse = PaymentMethod[];
 type GetSinglePaymentMethodResponse = PaymentMethod;
 
 const paymentMethodApi = baseApi.injectEndpoints({
@@ -29,7 +28,7 @@ const paymentMethodApi = baseApi.injectEndpoints({
         url: `/payment-methods/${paymentMethodId}`,
         method: "GET",
       }),
-      providesTags: (result, error, paymentMethodId) => [
+      providesTags: (_result, _error, paymentMethodId) => [
         { type: "PaymentMethod", id: paymentMethodId },
       ],
     }),
@@ -53,7 +52,7 @@ const paymentMethodApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: formData, // Use FormData for potential file update
       }),
-      invalidatesTags: (result, error, { paymentMethodId }) => [
+      invalidatesTags: (_result, _error, { paymentMethodId }) => [
         "PaymentMethod",
         { type: "PaymentMethod", id: paymentMethodId },
       ],
@@ -64,7 +63,7 @@ const paymentMethodApi = baseApi.injectEndpoints({
         url: `/payment-methods/${paymentMethodId}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, paymentMethodId) => [
+      invalidatesTags: (_result, _error, paymentMethodId) => [
         "PaymentMethod",
         { type: "PaymentMethod", id: paymentMethodId },
       ],

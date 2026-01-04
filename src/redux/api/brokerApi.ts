@@ -20,7 +20,7 @@ const brokerApi = baseApi.injectEndpoints({
         url: `/brokers/${brokerId}`,
         method: "GET",
       }),
-      providesTags: (result, error, id) => [{ type: "Broker", id }],
+      providesTags: (_result, _error, id) => [{ type: "Broker", id }],
     }),
 
     // CREATE broker (with file upload)
@@ -40,7 +40,7 @@ const brokerApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: data,
       }),
-      invalidatesTags: (result, error, { brokerId }) => [
+      invalidatesTags: (_result, _error, { brokerId }) => [
         { type: "Broker", id: brokerId },
       ],
     }),

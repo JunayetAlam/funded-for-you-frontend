@@ -7,9 +7,7 @@ import { X } from "lucide-react";
 import { Upload } from "lucide-react";
 import Image from "next/image";
 export default function BMImageUpload({ logoUrl }: { logoUrl?: string }) {
-  const { watch, setValue } = useFormContext();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const logoFile = watch("logoUrl");
+  const { setValue } = useFormContext();
   const [imagePreview, setImagePreview] = useState<string>(logoUrl || "");
   const fileInputRef = useRef<HTMLInputElement>(null);
 

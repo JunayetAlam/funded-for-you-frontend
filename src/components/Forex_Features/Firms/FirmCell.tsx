@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
 import { TableCell } from "@/components/ui/table";
 import useIsArabic from "@/hooks/useIsArabic";
 import useIsFutures from "@/hooks/useIsFutures";

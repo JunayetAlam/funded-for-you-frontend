@@ -14,26 +14,9 @@ import { X, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext } from "react-hook-form";
 
-type LeverageKeys =
-  | "step1Limit"
-  | "step2Limit"
-  | "step3Limit"
-  | "step4Limit"
-  | "instantLimit"
-  | "step1Min"
-  | "step2Min"
-  | "step3Min"
-  | "step4Min"
-  | "instantMin";
-
-const steps = ["INSTANT", "STEP1", "STEP2", "STEP3", "STEP4"];
-
 export default function Leverages() {
   const t = useTranslations("LevaragesManage");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
 
   const assetOptions = [
     "FX",

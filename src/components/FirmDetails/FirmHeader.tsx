@@ -1,4 +1,3 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { countryData, countryDataByCountry } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";

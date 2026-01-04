@@ -27,7 +27,7 @@ export default function PlatformManagement() {
   const search = searchParams.get("search") || "";
   const query = [];
   search && query.push({ name: "search", value: search });
-  const { data, isLoading, error } = useGetAllPlatformQuery(query);
+  const { data, isLoading } = useGetAllPlatformQuery(query);
 
   const platforms: Platform[] = data?.data?.platforms || [];
   return (

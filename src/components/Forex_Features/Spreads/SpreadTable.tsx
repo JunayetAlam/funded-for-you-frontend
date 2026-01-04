@@ -9,7 +9,6 @@ import AddSpreadModal from "./AddSpreadModal";
 import AddSymbolModal from "./AddSymbolModal";
 import { useTranslations } from "next-intl";
 import {
-  useDeleteSymbolMutation,
   useGetAllSpreadQuery,
   useGetAllSymbolQuery,
 } from "@/redux/api/spreadApi";

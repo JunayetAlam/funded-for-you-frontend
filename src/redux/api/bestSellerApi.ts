@@ -1,6 +1,5 @@
 import { generateParams } from "@/hooks/usePagination";
 import { TQueryParam, TResponseRedux } from "@/types";
-import { PropFirm_T } from "@/types/firm.types";
 import { baseApi } from "./baseApi";
 import { BestSeller } from "@/types/best-seller.type";
 
@@ -31,7 +30,7 @@ const bestSellersApi = baseApi.injectEndpoints({
       ) => ({
         data: response.data,
       }),
-      providesTags: (result, error, id) => [{ type: "BestSeller", id }],
+      providesTags: (_result, _error, id) => [{ type: "BestSeller", id }],
     }),
 
     createBestSeller: builder.mutation({
@@ -49,7 +48,7 @@ const bestSellersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         "BestSeller",
         { type: "BestSeller", id },
       ],
@@ -60,7 +59,7 @@ const bestSellersApi = baseApi.injectEndpoints({
         url: `/best-sellers/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         "BestSeller",
         { type: "BestSeller", id },
       ],
@@ -71,7 +70,7 @@ const bestSellersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { index },
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         "BestSeller",
         { type: "BestSeller", id },
       ],
@@ -82,7 +81,7 @@ const bestSellersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { index },
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         "BestSeller",
         { type: "BestSeller", id },
       ],
@@ -93,7 +92,7 @@ const bestSellersApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: { index },
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         "BestSeller",
         { type: "BestSeller", id },
       ],

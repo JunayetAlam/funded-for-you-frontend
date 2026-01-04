@@ -12,7 +12,6 @@ import { useCurrentUser } from "@/redux/authSlice";
 export default function FirmTable({
   firms = [],
   meta,
-  isFuturesPage,
   isLoading,
   shortVersion,
 }: {

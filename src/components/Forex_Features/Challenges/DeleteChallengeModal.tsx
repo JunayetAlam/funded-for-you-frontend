@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +8,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { useSearchParams } from "next/navigation";
 import { useDeleteChallengeMutation } from "@/redux/api/challenge";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";

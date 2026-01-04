@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "../ui/button";
 import SwitchIcon from "./Icons/SwitchIcon";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import useIsArabic from "@/hooks/useIsArabic";
 

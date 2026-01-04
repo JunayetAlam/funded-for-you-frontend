@@ -14,11 +14,7 @@ import { useTranslations } from "next-intl";
 import { useGetFirmsQuery } from "@/redux/api/spreadApi";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import {
-  useGetSingleChallengeQuery,
-  useUpdateChallengeMutation,
-} from "@/redux/api/challenge";
-import { useSearchParams } from "next/navigation";
+import { useUpdateChallengeMutation } from "@/redux/api/challenge";
 
 type TCreateChallengeModalProps = {
   open: boolean;
@@ -31,8 +27,6 @@ export default function EditChallengeModal({
   setOpen,
   challenge,
 }: TCreateChallengeModalProps) {
-  const params = useSearchParams();
-
   const t = useTranslations("CHALLENGEMANAGEMENT");
   const { data: getAllFirms } = useGetFirmsQuery();
 

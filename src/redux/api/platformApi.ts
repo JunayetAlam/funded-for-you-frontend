@@ -2,7 +2,6 @@ import { generateParams } from "@/hooks/usePagination";
 import { Platform, TQueryParam } from "@/types";
 import { baseApi } from "./baseApi";
 
-type GetAllPlatformsResponse = Platform[];
 type GetSinglePlatformResponse = Platform;
 
 const platformApi = baseApi.injectEndpoints({
@@ -25,7 +24,7 @@ const platformApi = baseApi.injectEndpoints({
         url: `/platforms/${platformId}`,
         method: "GET",
       }),
-      providesTags: (result, error, platformId) => [
+      providesTags: (_result, _error, platformId) => [
         { type: "Platform", id: platformId },
       ],
     }),
@@ -49,7 +48,7 @@ const platformApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: formData, // Use FormData for potential file update
       }),
-      invalidatesTags: (result, error, { platformId }) => [
+      invalidatesTags: (_result, _error, { platformId }) => [
         "Platform",
         { type: "Platform", id: platformId },
       ],
@@ -60,7 +59,7 @@ const platformApi = baseApi.injectEndpoints({
         url: `/platforms/${platformId}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, platformId) => [
+      invalidatesTags: (_result, _error, platformId) => [
         "Platform",
         { type: "Platform", id: platformId },
       ],

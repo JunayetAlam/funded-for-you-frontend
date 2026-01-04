@@ -1,4 +1,3 @@
-import { FirmType_T } from "@/schema/firms.schema";
 import { PropFirm_T } from "./firm.types";
 
 export enum BestSellerTypeEnum {

@@ -3,7 +3,6 @@
 import Image from "next/image";
 
 import { useGetMeQuery } from "@/redux/api/userApi";
-import { AppConfig } from "@/config";
 import Container from "../Global/Container";
 import { Skeleton } from "@/components/ui/skeleton"; // make sure ShadCN skeleton is imported
 

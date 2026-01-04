@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Table,
   TableBody,
@@ -7,10 +6,9 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-import { LeverageItem, SinglePropFirm } from "@/types/firm.types";
+import { LeverageItem } from "@/types/firm.types";
 import { getTranslations } from "next-intl/server";
-import { Info } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import FO_SecTitle from "./FO_SecTitle";
 
 export default async function FO_Leverages({
   leverages,
@@ -19,18 +17,6 @@ export default async function FO_Leverages({
 }) {
   const tSidebar = await getTranslations("FOSidebar");
   const t = await getTranslations("FirmOverview");
-  const SecTitle = ({ children }: { children: React.ReactNode }) => {
-    return (
-      <div className="flex gap-2">
-        <h2 className="font-bold text-xl md:text-2xl text-primary">
-          {children}
-        </h2>
-        <Link href="/faq">
-          <Info size={20} className="mt-0.5" />
-        </Link>
-      </div>
-    );
-  };
   const isInstantVisible = leverages.some((item) => {
     if (item.instantMin || item.instantLimit) {
       return true;
@@ -67,7 +53,9 @@ export default async function FO_Leverages({
       id="leverage"
       className="overflow-x-auto space-y-6 scroll-mt-[270px]"
     >
-      <SecTitle>{tSidebar("items.leverage")}</SecTitle>
+      <FO_SecTitle id="what-is-leverage">
+        {tSidebar("items.leverage")}
+      </FO_SecTitle>
       <Table>
         <TableHeader>
           <TableRow>

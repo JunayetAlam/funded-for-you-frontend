@@ -2,22 +2,12 @@
 import { EmptyState, ErrorState } from "@/components/Global/Error";
 import { Pagination } from "@/components/Global/Pagination";
 import { PaginationSkeleton } from "@/components/Global/Skeleton";
-import { FirmWithOffers, useGetAllOffersQuery } from "@/redux/api/offerApi";
-import { TMeta } from "@/types";
+import { useGetAllOffersQuery } from "@/redux/api/offerApi";
 import { Package } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import SingleOffer from "./SingleOffer";
 import { OfferListSkeleton } from "./Skeleton";
 import useIsFutures from "@/hooks/useIsFutures";
-
-interface OfferListProps {
-  data?: { firms: FirmWithOffers[]; meta: TMeta };
-  isLoading: boolean;
-  isFetching: boolean;
-  isError: boolean;
-  error?: any;
-  refetch: () => void;
-}
 
 export default function OfferList({ companySlug }: { companySlug?: string }) {
   const isFutures = useIsFutures();
@@ -66,27 +56,6 @@ export default function OfferList({ companySlug }: { companySlug?: string }) {
 
   const { data, isLoading, isFetching, isError, error, refetch } =
     useGetAllOffersQuery(getFilterParams());
-
-  // Convert API data to match SingleOffer expected format
-  const convertToOfferCardData = (firm: FirmWithOffers) => ({
-    firmId: firm.id,
-    firmTitle: firm.title,
-    firmLogoUrl: firm.logoUrl,
-    offer: firm.offers.map((offer) => ({
-      id: offer.id,
-      discountPercentage: offer.offerPercentage,
-      companyName: firm.title,
-      companyImage: firm.logoUrl,
-      code: offer.code,
-      // Preserve original offer data for editing
-      offerPercentage: offer.offerPercentage,
-      isExclusive: offer.isExclusive,
-      firmId: firm.id,
-      text: offer.text,
-      textArabic: offer.textArabic,
-    })),
-  });
-
   // Loading state
   if (isLoading) {
     return (

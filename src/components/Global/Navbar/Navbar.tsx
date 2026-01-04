@@ -9,7 +9,6 @@ import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { BsGrid3X3Gap } from "react-icons/bs";
-import { Input } from "../../ui/input";
 import Container from "../Container";
 import ForexFeatureToggle from "../ForexFeatureToggle";
 import NavProfile from "../NavProfile";

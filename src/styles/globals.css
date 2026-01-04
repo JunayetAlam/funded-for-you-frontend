@@ -277,6 +277,7 @@ css:root {
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 @layer base {
   * {

@@ -1,7 +1,6 @@
 "use client";
 import useIsFutures from "@/hooks/useIsFutures";
 import { cn } from "@/lib/utils";
-import { Share } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 

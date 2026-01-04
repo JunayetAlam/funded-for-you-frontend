@@ -22,9 +22,7 @@ import {
   useCreateBrokerMutation,
   useGetBrokersQuery,
 } from "@/redux/api/brokerApi";
-import { useGetPlatformsQuery } from "@/redux/api/spreadApi";
 import { Broker } from "@/types/firm.types";
-import { Platform_T } from "@/types/spread.types";
 import { handleRTKMutation } from "@/utils/handleRTKMutation";
 import Image from "next/image";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -94,8 +92,6 @@ export const AddEditBrokerDialog = ({
     setDialogOpen(false);
   };
 
-  const selectedBroker = form.watch("broker");
-
   return (
     <div className="flex items-center gap-3">
       <BrokerSearch
@@ -147,7 +143,8 @@ export const AddEditBrokerDialog = ({
                   }}
                   variant={"destructive-outline"}
                   size={"icon"}
-                  className="absolute top-1 right-1">
+                  className="absolute top-1 right-1"
+                >
                   <RiDeleteBin6Line />
                 </Button>
               </div>
@@ -197,39 +194,6 @@ const BrokerSearch = ({
       onClick={(data) => setBroker(data)}
       isLoading={isLoading || isFetching}
       data={brokers}
-      render={(data) => (
-        <div className="flex gap-3">
-          <Image
-            src={data.logoUrl}
-            alt={data.title}
-            width={50}
-            height={50}
-            className="h-10 object-contain rounded-md border"
-          />
-          {data.title}
-        </div>
-      )}
-    />
-  );
-};
-
-const PlatformSearch = ({
-  setPlatform,
-}: {
-  setPlatform: (platform: {}) => void;
-}) => {
-  const { getParamsWithKey } = useQueryBuilder();
-  const search = getParamsWithKey("searchTerm");
-  const { data, isLoading, isFetching } = useGetPlatformsQuery([search]);
-
-  // Dropdown open state
-
-  const platforms = (data?.data?.platforms || []) as Platform_T[];
-  return (
-    <CustomSearch
-      onClick={(data) => setPlatform(data)}
-      isLoading={isLoading || isFetching}
-      data={platforms}
       render={(data) => (
         <div className="flex gap-3">
           <Image

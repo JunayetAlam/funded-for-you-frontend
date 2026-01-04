@@ -1,7 +1,6 @@
 import { Controller, useFormContext } from "react-hook-form";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import useIsArabic from "@/hooks/useIsArabic";
 import {
   AccountSize,
   DailyMaxLoss,
@@ -34,11 +33,7 @@ import { updateDate } from "@/utils/updateDate";
 export function AccountSizes() {
   const t = useTranslations("FirmManagement");
   const tSidebar = useTranslations("FOSidebar");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
-  const isArabic = useIsArabic();
+  const { control } = useFormContext();
   return (
     <Controller
       name="accountSizes"
@@ -165,10 +160,7 @@ export function AccountSizes() {
 export function DailyMaxLosses() {
   const t = useTranslations("FirmManagement");
   const tSidebar = useTranslations("FOSidebar");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
   return (
     <Controller
       name="dailyMaxLoss"
@@ -297,10 +289,7 @@ export function DailyMaxLosses() {
 export function MinimumTradingDays() {
   const t = useTranslations("FirmManagement");
   const tSidebar = useTranslations("FOSidebar");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
   return (
     <Controller
       name="minimumTradingDays"
@@ -428,10 +417,7 @@ export function MinimumTradingDays() {
 export function ScaleupPlans() {
   const t = useTranslations("FirmManagement");
   const tSidebar = useTranslations("FOSidebar");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
   return (
     <Controller
       name="scaleupPlans"
@@ -545,10 +531,7 @@ export function ScaleupPlans() {
 
 export function MonthAndYear() {
   const t = useTranslations("FirmManagement");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
 
   const currentYear = new Date().getFullYear();
   const years = Array.from(
@@ -616,7 +599,6 @@ export function MonthAndYear() {
         rules={{ required: "This field is required" }}
         render={({ field }) => {
           const dateEstablished = field.value as string | null;
-          const year = dateEstablished?.split("-")[0] || "";
           return (
             <div className="space-y-4">
               <Label>{t("month")}</Label>
@@ -651,12 +633,8 @@ export function MonthAndYear() {
 }
 
 export function DrawDownTexts() {
-  const t = useTranslations("FirmManagement");
   const tSidebar = useTranslations("FOSidebar");
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext();
+  const { control } = useFormContext();
 
   return (
     <Controller

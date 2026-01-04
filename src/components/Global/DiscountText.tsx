@@ -2,7 +2,6 @@
 import useIsArabic from "@/hooks/useIsArabic";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-import React from "react";
 
 export default function DiscountText({
   percentage,

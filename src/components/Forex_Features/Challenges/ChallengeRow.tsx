@@ -3,7 +3,6 @@ import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { Button } from "@/components/ui/button";
 import BatteryIndicator from "@/components/Global/BatteryIndecator";
 import FirmCell from "../Firms/FirmCell";
-import NumberByLanguage from "@/components/Global/NumberByLanguage";
 import { TChallenge } from "@/types/Challenge ";
 import { Edit, Trash } from "lucide-react";
 import EditChallengeModal from "./EditChallengeModal";

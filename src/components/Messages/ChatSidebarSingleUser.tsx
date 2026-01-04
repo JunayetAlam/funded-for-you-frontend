@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import React from "react";
 import Image from "next/image";
 import { ConversationUser } from "@/types";
 import { AppConfig } from "@/config";

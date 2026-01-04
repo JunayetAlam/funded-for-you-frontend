@@ -96,7 +96,7 @@ const OnboardingSkeleton = () => {
 const defaultCountries = countriesByCode(["US", "UK", "AE", "KW", "BD", "CA"]);
 
 export default function Onboarding() {
-  const [completeSurveyMutation, { isLoading }] = useCompleteSurveyMutation();
+  const [completeSurveyMutation] = useCompleteSurveyMutation();
   const { data, isLoading: surveyLoading } = useGetSurveyUserQuery(undefined);
   const router = useRouter();
   const t = useTranslations("Onboarding");
@@ -175,7 +175,7 @@ export default function Onboarding() {
     if (formData.tookChallenge && formData.tradingExperience) {
       const toastId = toast.loading(t("loading"));
       try {
-        const response = await completeSurveyMutation({
+        await completeSurveyMutation({
           data: formData,
         }).unwrap();
         toast.success(t("success"), { id: toastId });

@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
+import { FirmWithOffers } from "@/redux/api/offerApi";
 import { useEffect, useState } from "react";
 import SingleOffer from "../Forex_Features/Offers/SingleOffer";
 

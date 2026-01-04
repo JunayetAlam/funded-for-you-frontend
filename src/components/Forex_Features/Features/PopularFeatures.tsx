@@ -6,10 +6,7 @@ import { useTranslations } from "next-intl";
 import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 import LinearBorder from "@/components/Global/LinearBorder";
-import {
-  useGetAllFirmsQuery,
-  useGetAllOfferFirmsQuery,
-} from "@/redux/api/firms.api";
+import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import DiscountText from "@/components/Global/DiscountText";
 
 type Company = {

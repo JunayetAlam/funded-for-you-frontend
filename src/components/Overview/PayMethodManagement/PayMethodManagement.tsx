@@ -1,8 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import SearchForm from "@/components/Forms/SearchForm";
 import Title from "@/components/Global/Title";
-import axios from "axios";
 
 import {
   Table,
@@ -13,16 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import { PaymentMethod } from "@/types/firm.types";
 import { useGetAllPaymentMethodQuery } from "@/redux/api/paymentMethodApi";
 import { useSearchParams } from "next/navigation";
@@ -38,25 +27,7 @@ export default function PayMethodManagement() {
   const search = searchParams.get("search") || "";
   const query = [];
   search && query.push({ name: "search", value: search });
-  const { data, isLoading, error } = useGetAllPaymentMethodQuery(query);
-  const [openDialog, setOpenDialog] = useState(false);
-  const [editMethod, setEditMethod] = useState<PaymentMethod | null>(null);
-  const [title, setTitle] = useState("");
-  const [logoUrl, setLogoUrl] = useState("");
-
-  const openAddDialog = () => {
-    setEditMethod(null);
-    setTitle("");
-    setLogoUrl("");
-    setOpenDialog(true);
-  };
-
-  const openEditDialog = (method: PaymentMethod) => {
-    setEditMethod(method);
-    setTitle(method.title);
-    setLogoUrl(method.logoUrl);
-    setOpenDialog(true);
-  };
+  const { data, isLoading } = useGetAllPaymentMethodQuery(query);
 
   const paymentMethods: PaymentMethod[] = data?.data || [];
 

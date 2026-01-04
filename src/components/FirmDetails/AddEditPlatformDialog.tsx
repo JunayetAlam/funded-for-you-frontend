@@ -92,8 +92,6 @@ export const AddEditPlatformDialog = ({
     setDialogOpen(false);
   };
 
-  const selectedPlatform = form.watch("platform");
-
   return (
     <div className="flex items-center gap-3 w-full">
       <PlatformSearch
@@ -150,7 +148,8 @@ export const AddEditPlatformDialog = ({
                   }}
                   variant={"destructive-outline"}
                   size={"icon"}
-                  className="absolute top-1 right-1">
+                  className="absolute top-1 right-1"
+                >
                   <RiDeleteBin6Line />
                 </Button>
               </div>
@@ -172,7 +171,8 @@ export const AddEditPlatformDialog = ({
             <Button
               isLoading={isLoading}
               type="button"
-              onClick={() => form.handleSubmit(onSubmit)()}>
+              onClick={() => form.handleSubmit(onSubmit)()}
+            >
               {platform ? "Update Platform" : "Add Platform"}
             </Button>
           </DialogFooter>

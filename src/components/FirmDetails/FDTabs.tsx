@@ -1,10 +1,8 @@
 "use client";
-import React from "react";
 import { Button } from "../ui/button";
 import useIsActive from "@/hooks/useIsActive";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import NumberByLanguage from "../Global/NumberByLanguage";
 import useIsFutures from "@/hooks/useIsFutures";
 
 export default function FDTabs({

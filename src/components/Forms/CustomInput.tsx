@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { JSX, useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { cn } from "@/lib/utils";
-import { usePathname } from "next/navigation";
 import useIsArabic from "@/hooks/useIsArabic";
 
 type TInputProps = {

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/globals.css";
-import Navbar from "@/components/Global/Navbar/Navbar";
 import Container from "@/components/Global/Container";
-import Footer from "@/components/Global/Footer";
-
 
 export const metadata: Metadata = {
   title: "Funded For You",
@@ -18,11 +15,8 @@ export default function RootLayout({
   return (
     <div>
       <div className="pb-20 pt-67">
-        <Container>
-          {children}
-        </Container>
+        <Container>{children}</Container>
       </div>
-
     </div>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 import { TableCell } from "@/components/ui/table";
 import { Platform } from "@/types";
-import Image, { StaticImageData } from "next/image";
-import React, { useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function PlatformCell({ platforms }: { platforms: Platform[] }) {
   const [showAll, setShowAll] = useState(false);

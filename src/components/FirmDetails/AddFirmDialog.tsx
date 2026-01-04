@@ -14,12 +14,7 @@ import { FieldValues } from "react-hook-form";
 import CustomForm from "../Forms/CustomForm";
 import { countries } from "@/data";
 import { useState } from "react";
-import {
-  AccountSize,
-  DailyMaxLoss,
-  Leverage,
-  MinimumTradingDaysType,
-} from "@/types/firm.types";
+import { Leverage } from "@/types/firm.types";
 import useIsFutures from "@/hooks/useIsFutures";
 import { useCreateFirmMutation } from "@/redux/api/firms.api";
 import { toast } from "sonner";

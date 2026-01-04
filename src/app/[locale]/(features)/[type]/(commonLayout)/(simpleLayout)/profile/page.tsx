@@ -1,10 +1,9 @@
-import Profile from '@/components/Profile/Profile';
-import React from 'react';
+import Profile from "@/components/Profile/Profile";
 
 export default function page() {
-    return (
-        <div className=''>
-            <Profile />
-        </div>
-    );
+  return (
+    <div className="">
+      <Profile />
+    </div>
+  );
 }

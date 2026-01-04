@@ -3,7 +3,6 @@ import SpreadFilter from "./SpreadFilter";
 import FirmAllFilters from "../Firms/FirmAllFilters";
 import SpreadTable from "./SpreadTable";
 import { getTranslations } from "next-intl/server";
-import { Button } from "@/components/ui/button";
 
 export default async function Spreads() {
   const t = await getTranslations("Spread");

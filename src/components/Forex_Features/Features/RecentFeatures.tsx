@@ -17,12 +17,7 @@ import defaultCompanyImg from "@/assets/companyIcon.png";
 import LinearBorder from "@/components/Global/LinearBorder";
 import GiftBox from "@/components/Global/Icons/GiftBox";
 import { Button } from "@/components/ui/button";
-import { useSearchParams } from "next/navigation";
-import {
-  Offer,
-  useGetAllOfferdataQuery,
-  useGetAllOffersQuery,
-} from "@/redux/api/offerApi";
+import { Offer, useGetAllOfferdataQuery } from "@/redux/api/offerApi";
 import DiscountText from "@/components/Global/DiscountText";
 import AddNewOffer from "../Offers/AddNewOffer";
 import { visibleText } from "@/utils/visibleText";
@@ -219,8 +214,6 @@ export default function RecentFeatures() {
 }
 
 const CompanyCard = ({ offer }: { offer: Offer }) => {
-  const t = useTranslations("Features");
-
   return (
     <div className="border-primary border rounded-lg p-5 flex justify-between items-center">
       <div className="flex items-center gap-2">

@@ -92,8 +92,6 @@ export const AddEditPayoutMethodDialog = ({
     setDialogOpen(false);
   };
 
-  const selectedPaymentMethod = form.watch("paymentMethod");
-
   return (
     <div className="flex items-center gap-3 w-full">
       <PaymentMethodSearch
@@ -149,7 +147,8 @@ export const AddEditPayoutMethodDialog = ({
                   }}
                   variant={"destructive-outline"}
                   size={"icon"}
-                  className="absolute top-1 right-1">
+                  className="absolute top-1 right-1"
+                >
                   <RiDeleteBin6Line />
                 </Button>
               </div>
@@ -170,7 +169,8 @@ export const AddEditPayoutMethodDialog = ({
             <Button
               isLoading={isLoading}
               type="button"
-              onClick={() => form.handleSubmit(onSubmit)()}>
+              onClick={() => form.handleSubmit(onSubmit)()}
+            >
               {paymentMethod ? "Update Payment Method" : "Add Payment Method"}
             </Button>
           </DialogFooter>

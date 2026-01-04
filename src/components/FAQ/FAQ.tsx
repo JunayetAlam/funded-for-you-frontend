@@ -1,20 +1,11 @@
-import { Pencil, Trash2 } from "lucide-react";
 import SectionTitle from "../Global/SectionTitle";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
-import { Button } from "@/components/ui/button";
 import LinearBorder from "../Global/LinearBorder";
 import { FAQ } from "@/types";
-import { AddFaq, DeleteFaq, EditFaq } from "./FAQForms";
+import { AddFaq } from "./FAQForms";
 import { getTranslations } from "next-intl/server";
 import { serverApi } from "@/lib/serverAxios";
-import { visibleText } from "@/utils/visibleText";
-import FAQAction from "./FAQAction";
+import FAQAccordion from "./FAQAccordion";
 
 export default async function FAQComponent({ locale }: { locale?: string }) {
   const isArabic = locale === "ar";
@@ -52,36 +43,10 @@ export default async function FAQComponent({ locale }: { locale?: string }) {
               No FAQs available
             </div>
           ) : (
-            <Accordion type="single" collapsible className="w-full space-y-3">
-              {allFaqData.map((item) => (
-                <SingleQuestion isArabic={isArabic} key={item.id} faq={item} />
-              ))}
-            </Accordion>
+            <FAQAccordion faqData={allFaqData} isArabic={isArabic} />
           )}
         </div>
       </LinearBorder>
     </div>
   );
 }
-
-const SingleQuestion = ({ faq, isArabic }: { faq: FAQ; isArabic: boolean }) => {
-  return (
-    <AccordionItem value={faq.question} className="border rounded-lg px-4">
-      <div className="flex items-center gap-2">
-        <AccordionTrigger className="text-left flex-1 hover:no-underline">
-          {visibleText(isArabic, faq.question, faq.questionArabic)}
-        </AccordionTrigger>
-        <FAQAction faq={faq} />
-      </div>
-      <AccordionContent>
-        <div
-          className="danger-html"
-          dangerouslySetInnerHTML={{
-            __html: visibleText(isArabic, faq.answer, faq.answerArabic),
-          }}
-        />
-        {/* {visibleText(isArabic, faq.answer, faq.answerArabic)} */}
-      </AccordionContent>
-    </AccordionItem>
-  );
-};

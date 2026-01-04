@@ -1,10 +1,5 @@
-import React from "react";
-import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { Button } from "../ui/button";
 import { Info } from "lucide-react";
-import NumberByLanguage from "./NumberByLanguage";
-import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
 interface BatteryIndicatorProps {

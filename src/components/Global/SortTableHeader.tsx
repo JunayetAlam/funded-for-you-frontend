@@ -1,7 +1,6 @@
 "use client";
 import { useQueryBuilder } from "@/hooks/usePagination";
 import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
-import { useSearchParams } from "next/navigation";
 import { ReactNode } from "react";
 import { TableHead, TableHeader, TableRow } from "../ui/table";
 import { cn } from "@/lib/utils";

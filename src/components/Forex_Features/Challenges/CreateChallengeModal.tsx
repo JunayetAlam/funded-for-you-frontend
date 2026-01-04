@@ -26,7 +26,6 @@ type TCreateChallengeModalProps = {
 export default function CreateChallengeModal({
   open,
   setOpen,
-  firmOptions,
   firmsLoading,
 }: TCreateChallengeModalProps) {
   const t = useTranslations("CHALLENGEMANAGEMENT");

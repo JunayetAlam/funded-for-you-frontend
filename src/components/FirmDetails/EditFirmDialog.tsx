@@ -9,15 +9,7 @@ import { countries } from "@/data";
 
 import { useEffect, useState } from "react";
 
-import {
-  AccountSize,
-  DailyMaxLoss,
-  Leverage,
-  MinimumTradingDaysType,
-  ScaleupPlans as ScaleupPlansType,
-} from "@/types/firm.types";
-import useIsFutures from "@/hooks/useIsFutures";
-import { handleRTKMutation } from "@/utils/handleRTKMutation";
+import { Leverage, ScaleupPlans as ScaleupPlansType } from "@/types/firm.types";
 import { Pencil, X } from "lucide-react";
 import {
   useGetSingleFirmQuery,

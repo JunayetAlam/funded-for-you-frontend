@@ -1,6 +1,5 @@
 "use client";
 import { Pagination } from "@/components/Global/Pagination";
-import { PropFirm_T } from "@/types/firm.types";
 import BS_Row from "./BS_Row";
 import { useGetAllBestSellersQuery } from "@/redux/api/bestSellerApi";
 import { OfferCardSkeleton } from "../Offers/Skeleton";

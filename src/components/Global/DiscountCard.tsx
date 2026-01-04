@@ -1,5 +1,4 @@
 import { Copy, Check } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { useState } from "react";
 import DiscountText from "./DiscountText";
 
@@ -12,7 +11,6 @@ export default function DiscountCard({
     offerPercentage: number;
   };
 }) {
-  const t = useTranslations("Features");
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {

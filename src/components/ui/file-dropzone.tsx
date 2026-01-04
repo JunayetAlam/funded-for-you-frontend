@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useCallback } from "react";
-import { DropEvent, FileRejection, useDropzone } from "react-dropzone";
+import { FileRejection, useDropzone } from "react-dropzone";
 
 interface DropzoneUploaderProps {
   maxFiles?: number;
@@ -16,11 +16,7 @@ export function useDropzoneUploader(options: DropzoneUploaderProps) {
   const { maxFiles, maxSize, accept, onFiles, onError } = options;
 
   const onDrop = useCallback(
-    (
-      acceptedFiles: File[],
-      fileRejections: FileRejection[],
-      event: DropEvent
-    ) => {
+    (acceptedFiles: File[], fileRejections: FileRejection[]) => {
       if (fileRejections.length > 0) {
         onError?.(fileRejections);
         return;
@@ -47,7 +43,8 @@ const DropzoneUploader: React.FC<DropzoneUploaderProps> = (props) => {
   return (
     <div
       {...getRootProps()}
-      className="border-2 border-dashed border-gray-300 p-4 rounded-md text-center cursor-pointer">
+      className="border-2 border-dashed border-gray-300 p-4 rounded-md text-center cursor-pointer"
+    >
       <input {...getInputProps()} />
       {isDragActive ? (
         <p>Drop files here...</p>

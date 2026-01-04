@@ -44,7 +44,6 @@ const RichTextEditor2 = ({
   className,
   labelClassName,
   editorClassName,
-  placeholder,
 }: TEditorFieldProps) => {
   const {
     control,

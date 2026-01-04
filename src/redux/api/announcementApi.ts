@@ -38,7 +38,7 @@ const announcementsApi = baseApi.injectEndpoints({
       ) => ({
         data: response.data,
       }),
-      providesTags: (result, error, id) => [{ type: "Announcement", id }],
+      providesTags: (_result, _error, id) => [{ type: "Announcement", id }],
     }),
 
     createAnnouncement: builder.mutation({
@@ -56,7 +56,7 @@ const announcementsApi = baseApi.injectEndpoints({
         method: "PATCH",
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         "Announcement",
         { type: "Announcement", id },
       ],
@@ -67,7 +67,7 @@ const announcementsApi = baseApi.injectEndpoints({
         url: `/announcements/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         "Announcement",
         { type: "Announcement", id },
       ],

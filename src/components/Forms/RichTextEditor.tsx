@@ -1,7 +1,6 @@
 "use client";
 
 import { useFormContext, Controller } from "react-hook-form";
-import { SerializedEditorState } from "lexical";
 import { Editor } from "../blocks/editor-x/editor";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +42,6 @@ const RichTextEditor = ({
   className,
   labelClassName,
   editorClassName,
-  placeholder,
 }: TEditorFieldProps) => {
   const {
     control,

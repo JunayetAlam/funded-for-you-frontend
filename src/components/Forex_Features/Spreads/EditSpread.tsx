@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   Dialog,
-  DialogTrigger,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -17,7 +16,6 @@ import {
   useGetPlatformsQuery,
   useUpdateSpreadMutation,
 } from "@/redux/api/spreadApi";
-import { Plus } from "lucide-react";
 import CustomCombobox from "@/components/Forms/CustomCombobox";
 import { useGetAllFirmsQuery } from "@/redux/api/firms.api";
 import useIsFutures from "@/hooks/useIsFutures";

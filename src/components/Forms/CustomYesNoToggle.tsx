@@ -16,7 +16,6 @@ type TYesNoToggleProps = {
 export default function CustomYesNoToggle({
   name,
   label,
-  required,
   disabled,
   className,
   labelClassName,

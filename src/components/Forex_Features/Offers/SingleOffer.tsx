@@ -1,8 +1,6 @@
 "use client";
 
-import defaultCompanyImg from "@/assets/companyIcon.png";
 import GiftBox from "@/components/Global/Icons/GiftBox";
-import NumberByLanguage from "@/components/Global/NumberByLanguage";
 import {
   Accordion,
   AccordionContent,
@@ -22,7 +20,6 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 import { FaFire } from "react-icons/fa";
-import { IoMdInformationCircleOutline } from "react-icons/io";
 import { TbTagFilled } from "react-icons/tb";
 import DeleteOfferModal from "./DeleteOfferModal";
 import EditOfferModal from "./EditOfferModal";

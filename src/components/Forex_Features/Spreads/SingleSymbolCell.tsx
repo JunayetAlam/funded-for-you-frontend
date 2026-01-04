@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/dialog";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import LoadingSpin from "./LoadingSpin";
-import { Trash2, MoreVertical, Pencil, AlertTriangle } from "lucide-react";
+import { Trash2, Pencil, AlertTriangle } from "lucide-react";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import { toast } from "sonner";
@@ -52,12 +52,6 @@ export default function SingleSymbolCell({
     } catch (error: any) {
       toast.error(error?.data?.message || t("failedToDeleteSymbol"));
     }
-  };
-
-  // Transform countries to match EditSymbolModal format
-  const symbolForEdit = {
-    id: item.id,
-    countries: item.countries.map((c) => c.country || c.currency),
   };
 
   return (

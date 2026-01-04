@@ -1,4 +1,3 @@
-import { AppConfig } from "@/config";
 import { useGetUserByIdQuery } from "@/redux/api/userApi";
 import { ArrowLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";

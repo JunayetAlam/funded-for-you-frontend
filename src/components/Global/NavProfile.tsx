@@ -8,7 +8,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AppConfig } from "@/config";
 import { useGetMeQuery } from "@/redux/api/userApi";
 import { logout, useCurrentToken } from "@/redux/authSlice";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
