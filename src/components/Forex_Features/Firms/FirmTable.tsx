@@ -83,8 +83,14 @@ export default function FirmTable({
       <Table>
         <SortTableHeader headers={headers} />
         <TableBody colSpan={shortVersion ? 5 : 7}>
-          {firms.map((item) => (
-            <FirmRow shortVersion={shortVersion} key={item.id} company={item} />
+          {firms.map((item, index) => (
+            <FirmRow
+              shortVersion={shortVersion}
+              key={item.id}
+              company={item}
+              prevCompany={firms[index - 1]}
+              nextCompany={firms[index + 1]}
+            />
           ))}
         </TableBody>
       </Table>

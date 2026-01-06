@@ -105,7 +105,6 @@ export default function BS_Row({
         : changeIndex === "weekly"
         ? nextCompany?.weeklyRank || company.weeklyRank
         : nextCompany?.rank || company.rank;
-    if (newIndex > 10) return;
     const toastId = toast.loading("Moving...");
     try {
       if (changeIndex === "monthly") {

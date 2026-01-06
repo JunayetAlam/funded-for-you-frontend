@@ -39,7 +39,7 @@ export default async function FirmHeader({
               className="object-cover"
             />
           </div>
-          {t("companyName")}
+          {company?.title}
         </Button>
       </div>
 

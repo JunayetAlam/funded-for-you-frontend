@@ -37,7 +37,9 @@ export default async function FirmOverview({
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">{t("title")}</h1>
+      <h1 className="text-3xl font-bold mb-8">
+        {company?.title} Prop Firm Details
+      </h1>
 
       <div className="flex gap-8 relative flex-col lg:flex-row">
         {/* Sidebar Navigation */}

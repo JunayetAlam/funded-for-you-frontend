@@ -12,12 +12,17 @@ import { EditFirmDialog } from "@/components/FirmDetails/EditFirmDialog";
 import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import DeleteFirmDialog from "@/components/FirmDetails/DeleteFirmDialog";
+import FirmIndexChange from "./FirmIndexChange";
 
 export default function FirmRow({
   company,
+  prevCompany,
+  nextCompany,
   shortVersion,
 }: {
   company: PropFirm_T;
+  prevCompany: PropFirm_T;
+  nextCompany: PropFirm_T;
   shortVersion?: boolean;
 }) {
   const user = useAppSelector(useCurrentUser);
@@ -86,6 +91,12 @@ export default function FirmRow({
           <div className="flex gap-2">
             <EditFirmDialog firmId={company.id} />
             <DeleteFirmDialog id={company.id} />
+            {/* Move Top */}
+            <FirmIndexChange
+              firm={company}
+              prevCompany={prevCompany}
+              nextCompany={nextCompany}
+            />
           </div>
         </TableCell>
       )}

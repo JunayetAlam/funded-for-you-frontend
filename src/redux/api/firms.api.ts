@@ -60,6 +60,16 @@ const firmApiApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Firms"],
     }),
+    changeIndex: builder.mutation({
+      query: ({ id, index }: { id: string; index: number }) => ({
+        url: `/firms/change-index/${id}`,
+        method: "PATCH",
+        body: {
+          index,
+        },
+      }),
+      invalidatesTags: ["Firms"],
+    }),
   }),
 });
 
@@ -70,4 +80,5 @@ export const {
   useCreateFirmMutation,
   useUpdateFirmMutation,
   useDeleteFirmMutation,
+  useChangeIndexMutation,
 } = firmApiApi;

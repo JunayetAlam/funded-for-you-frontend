@@ -23,6 +23,7 @@ export interface PropFirm_T {
   maxAllocation: number;
   assets: any[];
   country: string;
+  index: number;
 }
 
 export interface Broker {
@@ -117,6 +118,7 @@ export type SinglePropFirm = {
   profitShareArabic?: string;
   inactivityRulesArabic?: string;
   prohibitedStrategiesArabic?: string;
+  index: number;
 };
 
 export type Leverage = {
