@@ -475,34 +475,6 @@ export function ScaleupPlans() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center gap-2">
-                        <Label>{t("type")}</Label>
-                      </div>
-                      <Input
-                        type="text"
-                        placeholder={t("type")}
-                        value={scaleupPlan.type}
-                        onChange={(e) =>
-                          handleChangeValue(index, "type", e.target.value)
-                        }
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center gap-2">
-                        <Label>{t("typeArabic")}</Label>
-                      </div>
-                      <Input
-                        type="text"
-                        placeholder={t("typeArabic")}
-                        value={scaleupPlan.typeArabic}
-                        onChange={(e) =>
-                          handleChangeValue(index, "typeArabic", e.target.value)
-                        }
-                      />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <RichTextEditorWithoutFormControl
                       label={t("rules")}
                       value={scaleupPlan.rules}

@@ -143,7 +143,6 @@ export function ScaleUpPlan({
           {company?.scaleupPlans.map((item, idx) => {
             return (
               <div key={idx} className="space-y-2">
-                <h4>{visibleText(isArabic, item.type, item.typeArabic)}</h4>
                 <div
                   className="danger-html"
                   dangerouslySetInnerHTML={{

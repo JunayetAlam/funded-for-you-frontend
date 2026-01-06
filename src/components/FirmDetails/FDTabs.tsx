@@ -29,6 +29,7 @@ export default function FDTabs({
       ),
       value: "challenges",
     },
+
     {
       name: (
         <div>
@@ -37,15 +38,16 @@ export default function FDTabs({
       ),
       value: "exclusive-offers",
     },
-    {
-      name: (
-        <div>
-          {t("tabs.announcements")}{" "}
-          {count.announcements > 0 && <>({count.announcements})</>}
-        </div>
-      ),
-      value: "announcements",
-    },
+
+    // {
+    //   name: (
+    //     <div>
+    //       {t("tabs.announcements")}{" "}
+    //       {count.announcements > 0 && <>({count.announcements})</>}
+    //     </div>
+    //   ),
+    //   value: "announcements",
+    // },
   ].map((item) => {
     const newLink =
       (isFutures ? "/futures/" : "/") +
@@ -59,10 +61,11 @@ export default function FDTabs({
   });
 
   return (
-    <div className="flex justify-between items-center gap-5 w-full overflow-auto">
+    <div className="flex justify-center items-center gap-5 w-full overflow-auto">
       {tabs.map((item, index) => (
         <Link key={index} href={item.value}>
           <Button
+            size="2xl"
             variant={
               isActive(item.value, [tabs[0].value]) ? "defaultBH" : "outline2"
             }

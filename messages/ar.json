@@ -260,7 +260,7 @@
     "selectFirm": "اختر شركة",
     "chooseFirm": "اختر شركة",
     "loadingFirms": "جاري تحميل الشركات...",
-    "offerCode": "رمز العرض",
+    "offerCode": "رمز العرض (اختياري)",
     "offerCodePlaceholder": "مثال: SAVE20، MATCH",
     "discountPercentage": "نسبة الخصم",
     "discountPlaceholder": "أدخل النسبة المئوية (مثال: 15)",
@@ -954,6 +954,7 @@
     "profitSplit": "نسبة الربح (%)",
     "profitSplitPlaceholder": "70",
     "payoutFrequency": "تكرار الدفع",
+    "payoutFrequencyArabic": "تكرار الدفع",
     "affiliateLink": "رابط الملاك",
     "affiliateLinkPlaceholder": "أدخل رابط الملاك",
 

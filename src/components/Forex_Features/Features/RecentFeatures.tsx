@@ -179,7 +179,19 @@ export default function RecentFeatures() {
         {/* Bottom Section */}
         <div className="inline-flex flex-col md:flex-row items-center justify-between gap-3 px-3 py-3 md:px-5 md:py-5 rounded-full bg-primary/10 border-2 border-primary border-dashed shadow-lg w-full">
           <div className="flex flex-col md:flex-row items-center gap-2 text-center md:text-base text-card-foreground">
-            <Plus className="inline w-4 h-4 md:w-5 md:h-5" />
+            {currentOffer?.showGift && (
+              <div className="flex gap-2">
+                <GiftBox className="inline w-4 h-4 md:w-5 md:h-5 text-yellow-500" />
+                <Plus className="inline w-4 h-4 md:w-5 md:h-5" />
+                {visibleText(
+                  isArabic,
+                  currentOffer?.giftText,
+                  currentOffer?.giftTextArabic
+                )}{" "}
+                &
+              </div>
+            )}
+
             <span className="text-xs md:text-sm xl:text-base font-bold">
               {currentOffer?.text || currentOffer?.textArabic ? (
                 <p className="font-medium text-sm">
@@ -191,9 +203,6 @@ export default function RecentFeatures() {
                 </p>
               ) : null}
             </span>
-            {currentOffer?.showGift && (
-              <GiftBox className="inline w-4 h-4 md:w-5 md:h-5 text-yellow-500" />
-            )}
           </div>
 
           <Button

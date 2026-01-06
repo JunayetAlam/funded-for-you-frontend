@@ -194,7 +194,6 @@ export default function FirmForm({
                 name="offerCode"
                 fieldClassName="h-11"
                 placeholder={t("offerCodePlaceholder")}
-                required
               />
             </div>
           )}

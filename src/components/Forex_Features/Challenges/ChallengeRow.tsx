@@ -31,27 +31,27 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
             slug: challenge?.firm?.slug,
           }}
         />
-        <TableCell>
+        <TableCell center>
           {formatCurrencyShort(challenge.accountSize, false)}
         </TableCell>
-        <TableCell>{t(challenge?.steps)}</TableCell>
-        <TableCell>
+        <TableCell center>{t(challenge?.steps)}</TableCell>
+        <TableCell center>
           <div>
             {challenge?.profitTarget.length > 0
-              ? challenge.profitTarget.map((item) => item + "%").join(", ")
+              ? challenge.profitTarget.map((item) => item + "%").join(" | ")
               : "-"}
           </div>
         </TableCell>
-        <TableCell>{challenge?.dailyLoss}%</TableCell>
-        <TableCell>{challenge?.maxLoss}%</TableCell>
-        <TableCell>
+        <TableCell center>{challenge?.dailyLoss}%</TableCell>
+        <TableCell center>{challenge?.maxLoss}%</TableCell>
+        <TableCell center>
           <BatteryIndicator
             tooltip={challenge.title}
             percentage={challenge?.profitSplit}
           />
         </TableCell>
-        <TableCell>{t(challenge?.payoutFrequency)}</TableCell>
-        <TableCell>
+        <TableCell center>{t(challenge?.payoutFrequency)}</TableCell>
+        <TableCell center>
           <div className="flex gap-0.5 items-center">
             <p className="w-17">{formatCurrencyShort(challenge?.price)}</p>
             <Link href={challenge.affiliateLink || ""} target="_blank">

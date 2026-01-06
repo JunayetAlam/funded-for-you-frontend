@@ -11,7 +11,8 @@ export type TChallenge = {
   minTradingDays: number;
   newsTrading: boolean;
   overnightHolding: boolean;
-  payoutFrequency: "DAYS_7" | "DAYS_14" | "DAYS_30";
+  payoutFrequency: string;
+  payoutFrequencyArabic: string;
   profitSplit: number;
   price: number;
   resetType: "Weekly" | "Monthly";

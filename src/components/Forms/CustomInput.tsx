@@ -22,6 +22,7 @@ type TInputProps = {
   RightIcon?: JSX.Element;
   onRightIconClick?: () => void;
   RightIconWidth?: number;
+  inputDir?: "ltr" | "rtl" | "auto";
 };
 
 const CustomInput = ({
@@ -40,6 +41,7 @@ const CustomInput = ({
   Icon,
   RightIcon,
   onRightIconClick,
+  inputDir = "auto",
 }: TInputProps) => {
   const {
     control,
@@ -106,6 +108,7 @@ const CustomInput = ({
                 {...(ref && { ref })}
                 {...(accept && { accept })}
                 type={type}
+                dir={inputDir}
                 id={name}
                 placeholder={placeholder}
                 disabled={disabled}

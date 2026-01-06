@@ -179,8 +179,6 @@ export type MinimumTradingDaysType = {
 
 export type ScaleupPlans = {
   id: string;
-  type: string;
-  typeArabic: string;
   rules: string;
   rulesArabic: string;
 };

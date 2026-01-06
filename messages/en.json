@@ -260,7 +260,7 @@
     "selectFirm": "Select Firm",
     "chooseFirm": "Choose a firm",
     "loadingFirms": "Loading firms...",
-    "offerCode": "Offer Code",
+    "offerCode": "Offer Code (Optional)",
     "offerCodePlaceholder": "e.g., SAVE20, MATCH",
     "discountPercentage": "Discount Percentage",
     "discountPlaceholder": "Enter percentage (e.g., 15)",
@@ -954,6 +954,7 @@
     "profitSplit": "Profit Split (%)",
     "profitSplitPlaceholder": "70",
     "payoutFrequency": "Payout Frequency",
+    "payoutFrequencyArabic": "Payout Frequency Arabic",
     "affiliateLink": "Affiliate Link",
     "affiliateLinkPlaceholder": "Enter affiliate link",
 

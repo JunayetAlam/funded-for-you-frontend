@@ -36,5 +36,7 @@ export const propFirmInstrumentTypes = [
   { name: "Stocks", value: "stocks" },
   { name: "Futures", value: "futures" },
   { name: "Options", value: "options" },
-  { name: "Cryptocurrencies", value: "cryptocurrencies" },
+  { name: "Crypto", value: "crypto" },
+  { name: "Metals", value: "metals" },
+  { name: "Energy", value: "energy" },
 ];

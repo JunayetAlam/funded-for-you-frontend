@@ -140,26 +140,18 @@ const OfferCard = ({
       <Button className="rounded-bl-none! rounded-tr-none! rounded-tl-xl! rounded-br-2xl! absolute top-0 left-0 h-5 w-5 sm:w-7 sm:h-7">
         <FaFire className="text-sm sm:text-base" />
       </Button>
-      <h1 className="text-base sm:text-lg lg:text-lg font-bold uppercase py-0 leading-1">
+      <h1 className="text-lg md:text-2xl font-bold uppercase py-0 leading-1">
         <DiscountText
           className="text-primary"
           percentage={offer.offerPercentage}
         />
       </h1>
-      <div className="px-3 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full flex justify-center items-center gap-1 md:gap-1.5 ">
-        {offer.showGift && (
-          <>
-            <GiftBox size={14} className="text-yellow-500" />+{" "}
-          </>
-        )}
-        <h1 className="text-sm lg:text-base font-medium uppercase">
-          <DiscountText
-            className="text-primary"
-            percentage={offer.offerPercentage}
-            mainClassName="px-0! py-0!"
-          />
-        </h1>
-      </div>
+      {offer.showGift && (
+        <div className="px-3 md:py-0.5 lg:py-1 bg-foreground/10 max-w-max rounded-full  gap-1 md:gap-1.5 text-xs text-center">
+          <GiftBox size={14} className="text-yellow-500 inline-block" /> +{" "}
+          {visibleText(isArabic, offer.giftText, offer.giftTextArabic)}
+        </div>
+      )}
     </Card>
   );
 
@@ -224,35 +216,40 @@ const OfferCard = ({
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
                 <AccordionTrigger hideArrow className="p-0">
-                  <Button variant={"outline"}>
-                    <TbTagFilled className="text-success rotate-y-180 text-sm" />
-                    {showingNumber}
+                  <Button variant={"outline"} className="font-semibold">
+                    More {showingNumber}
                     <ChevronDown className="text-sm" />
                   </Button>
                 </AccordionTrigger>
               )}
 
               <div className="flex flex-col gap-3 lg:gap-4 ml-0 lg:ml-4">
-                <button
-                  onClick={() => copyToClipboard(offer?.code)}
-                  className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm"
-                >
-                  <span className="text-primary font-normal">{t("code")}</span>
-                  {/* <span className="text-primary font-normal">{t("code")}</span> */}
-                  <p className="h-6 border-r border-foreground/20"></p>
-                  <span className="font-semibold uppercase">{offer?.code}</span>
-                  {isCopied ? (
-                    <Check
-                      size={14}
-                      className="text-green-500 transition-colors"
-                    />
-                  ) : (
-                    <Copy
-                      size={14}
-                      className="cursor-pointer hover:text-primary transition-colors"
-                    />
-                  )}
-                </button>
+                {offer.code && (
+                  <button
+                    onClick={() => copyToClipboard(offer?.code)}
+                    className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm"
+                  >
+                    <span className="text-primary font-normal">
+                      {t("code")}
+                    </span>
+                    {/* <span className="text-primary font-normal">{t("code")}</span> */}
+                    <p className="h-6 border-r border-foreground/20"></p>
+                    <span className="font-semibold uppercase">
+                      {offer?.code}
+                    </span>
+                    {isCopied ? (
+                      <Check
+                        size={14}
+                        className="text-green-500 transition-colors"
+                      />
+                    ) : (
+                      <Copy
+                        size={14}
+                        className="cursor-pointer hover:text-primary transition-colors"
+                      />
+                    )}
+                  </button>
+                )}
 
                 <div className="">
                   {isAdmin && (

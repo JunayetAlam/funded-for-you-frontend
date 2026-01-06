@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { countryData, countryDataByCountry } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-
+import { Skeleton } from "@/components/ui/skeleton";
+import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
+import NextLink from "next/link";
+import { Link } from "@/i18n/navigation";
 export default async function FirmHeader({
   company,
 }: {
@@ -64,9 +68,11 @@ export default async function FirmHeader({
 
           {/* Company Info */}
           <div className="flex flex-col gap-3">
-            <h1 className="text-2xl sm:text-3xl font-bold hidden sm:block">
-              {company?.title}
-            </h1>
+            <NextLink href={company?.affiliateLink || "#"} target="_blank">
+              <h1 className="text-2xl sm:text-3xl font-bold hidden sm:flex  items-center gap-2 hover:underline">
+                {company?.title} <ArrowUpRight size={24} />
+              </h1>
+            </NextLink>
 
             {/* Details */}
             <div className="flex flex-wrap items-center gap-6 text-sm">
@@ -124,20 +130,15 @@ export default async function FirmHeader({
         </div>
 
         {/* Right Button */}
-        <Link href={company?.affiliateLink || "#"} target="_blank">
-          <Button size="lg" className="px-8">
+        <NextLink href={company?.affiliateLink || "#"} target="_blank">
+          <Button size="xl" className="px-8">
             {t("buyButton")}
           </Button>
-        </Link>
+        </NextLink>
       </div>
     </div>
   );
 }
-
-import { Skeleton } from "@/components/ui/skeleton";
-import { getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
-import { Link } from "@/i18n/navigation";
 
 export function FirmHeaderSkeleton() {
   return (

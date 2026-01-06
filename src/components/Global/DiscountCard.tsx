@@ -47,10 +47,12 @@ export default function DiscountCard({
         <DiscountText percentage={discount.offerPercentage} />
       </h1>
 
-      <div className="w-full rounded-lg md:rounded-xl bg-background/70 py-1.5 flex justify-center items-center gap-2 text-xs sm:text-sm md:text-base font-medium px-4 md:px-8 ">
-        {discount?.code}
-        {copied ? <Check size={16} /> : <Copy size={16} />}
-      </div>
+      {discount.code && (
+        <div className="w-full rounded-lg md:rounded-xl bg-background/70 py-1.5 flex justify-center items-center gap-2 text-xs sm:text-sm md:text-base font-medium px-4 md:px-8 ">
+          {discount?.code}
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+        </div>
+      )}
     </div>
   );
 }

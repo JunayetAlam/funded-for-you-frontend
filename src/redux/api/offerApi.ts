@@ -14,6 +14,8 @@ export type Offer = {
   textArabic?: string;
   firmId?: string;
   showGift?: boolean;
+  giftText?: string;
+  giftTextArabic?: string;
   firm?: PropFirm_T;
 };
 
