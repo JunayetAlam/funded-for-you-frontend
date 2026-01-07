@@ -16,6 +16,7 @@ export type Offer = {
   showGift?: boolean;
   giftText?: string;
   giftTextArabic?: string;
+  endDate?: string;
   firm?: PropFirm_T;
 };
 

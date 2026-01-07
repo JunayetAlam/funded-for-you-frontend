@@ -1,83 +1,104 @@
-export function lexicalToHtml(contentString: string): string {
-  try {
-    const serializedState = JSON.parse(contentString);
-    const root = serializedState.root;
+type LexicalNode = {
+  type: string;
+  text?: string;
+  format?: number;
+  style?: string;
+  mode?: string;
+  detail?: number;
+  children?: LexicalNode[];
+  tag?: string;
+  url?: string;
+  target?: string;
+  rel?: string | null;
+  title?: string | null;
+  listType?: "bullet" | "number";
+  value?: number;
+  checked?: boolean;
+  language?: string;
+};
 
-    const processNode = (node: any): string => {
+export function lexicalToHtml(lexicalJson: string): string {
+  try {
+    const lexical = JSON.parse(lexicalJson);
+
+    const processNode = (node: LexicalNode): string => {
       if (!node) return "";
 
-      if (node.type === "root") {
-        return node.children.map(processNode).join("");
+      // Helper to add inline style if exists
+      const styleAttr = node.style ? ` style="${node.style}"` : "";
+
+      switch (node.type) {
+        case "root":
+        case "paragraph":
+          return `<p${styleAttr}>${(node.children || [])
+            .map(processNode)
+            .join("")}</p>`;
+
+        case "heading":
+          const tag = node.tag || "h1";
+          return `<${tag}${styleAttr}>${(node.children || [])
+            .map(processNode)
+            .join("")}</${tag}>`;
+
+        case "text":
+          let text = node.text || "";
+
+          // Apply formatting based on flags
+          if (node.format) {
+            if (node.format & 1) text = `<strong>${text}</strong>`;
+            if (node.format & 2) text = `<em>${text}</em>`;
+            if (node.format & 4) text = `<s>${text}</s>`;
+            if (node.format & 8) text = `<u>${text}</u>`;
+            if (node.format & 16) text = `<code>${text}</code>`;
+            if (node.format & 32) text = `<mark>${text}</mark>`;
+          }
+
+          // Wrap in span if style exists
+          if (node.style) {
+            text = `<span style="${node.style}">${text}</span>`;
+          }
+
+          return text;
+
+        case "link":
+          return `<a href="${node.url || "#"}"${
+            node.target ? ` target="${node.target}"` : ""
+          }${node.rel ? ` rel="${node.rel}"` : ""}${
+            node.title ? ` title="${node.title}"` : ""
+          }${styleAttr}>${(node.children || []).map(processNode).join("")}</a>`;
+
+        case "list":
+          const listTag = node.listType === "number" ? "ol" : "ul";
+          return `<${listTag}${styleAttr}>${(node.children || [])
+            .map(processNode)
+            .join("")}</${listTag}>`;
+
+        case "listitem":
+          const checkedAttr = node.checked ? " checked" : "";
+          return `<li${checkedAttr}${styleAttr}>${(node.children || [])
+            .map(processNode)
+            .join("")}</li>`;
+
+        case "code":
+          const langAttr = node.language
+            ? ` data-language="${node.language}"`
+            : "";
+          return `<pre${langAttr}${styleAttr}><code>${(node.children || [])
+            .map(processNode)
+            .join("")}</code></pre>`;
+
+        case "linebreak":
+          return "<br />";
+
+        default:
+          // Fallback: render children if present
+          return (node.children || []).map(processNode).join("");
       }
-
-      if (node.type === "paragraph") {
-        const content = node.children?.map(processNode).join("") || "";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<p${style}>${content}</p>`;
-      }
-
-      if (node.type === "heading") {
-        const content = node.children?.map(processNode).join("") || "";
-        const tag = node.tag || "h1";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<${tag}${style}>${content}</${tag}>`;
-      }
-
-      if (node.type === "text") {
-        let text = node.text || "";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-
-        if (node.format & 1) text = `<strong${style}>${text}</strong>`;
-        if (node.format & 2) text = `<em${style}>${text}</em>`;
-        if (node.format & 4) text = `<s${style}>${text}</s>`;
-        if (node.format & 8) text = `<u${style}>${text}</u>`;
-        if (node.format & 16) text = `<code${style}>${text}</code>`;
-
-        // If no formatting, wrap in span to apply style
-        if (!(node.format & 31) && style) {
-          text = `<span${style}>${text}</span>`;
-        }
-
-        return text;
-      }
-
-      if (node.type === "linebreak") {
-        return "<br>";
-      }
-
-      if (node.type === "list") {
-        const content = node.children?.map(processNode).join("") || "";
-        const tag = node.listType === "bullet" ? "ul" : "ol";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<${tag}${style}>${content}</${tag}>`;
-      }
-
-      if (node.type === "listitem") {
-        const content = node.children?.map(processNode).join("") || "";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<li${style}>${content}</li>`;
-      }
-
-      if (node.type === "link") {
-        const content = node.children?.map(processNode).join("") || "";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<a href="${node.url}" target="${
-          node.target || "_self"
-        }"${style}>${content}</a>`;
-      }
-
-      if (node.type === "code") {
-        const content = node.children?.map(processNode).join("") || "";
-        const style = node.textStyle ? ` style="${node.textStyle}"` : "";
-        return `<pre${style}><code>${content}</code></pre>`;
-      }
-
-      return "";
     };
 
-    return processNode(root);
+    return (lexical.root && processNode(lexical.root)) || "";
   } catch (error) {
-    console.error("Failed to parse content:", error);
-    return "<p>Error displaying content</p>";
+    console.error("Failed to convert Lexical JSON to HTML:", error);
+    return "<p>Error rendering content</p>";
   }
 }

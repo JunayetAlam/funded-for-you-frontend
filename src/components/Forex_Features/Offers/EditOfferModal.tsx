@@ -42,6 +42,7 @@ export default function EditOfferModal({
         giftTextArabic: data.showGift ? data.giftTextArabic : "",
         text: data.text,
         textArabic: data.textArabic,
+        endDate: data?.endDate ? new Date(data?.endDate).toISOString() : null,
       };
 
       const response = await updateOffer({
@@ -68,10 +69,11 @@ export default function EditOfferModal({
     showGift: offer.showGift,
     giftText: offer.giftText,
     giftTextArabic: offer.giftTextArabic,
+    endDate: offer.endDate ? offer.endDate.split("T")[0] : "",
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:!max-w-[600px] max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("editOffer")}</DialogTitle>
           <DialogDescription>{t("editOfferDescription")}</DialogDescription>

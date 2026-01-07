@@ -105,6 +105,10 @@ const CustomInput = ({
               )}
               <Input
                 {...field}
+                onChange={(e) => {
+                  console.log(e.target.value);
+                  field.onChange(e);
+                }}
                 {...(ref && { ref })}
                 {...(accept && { accept })}
                 type={type}

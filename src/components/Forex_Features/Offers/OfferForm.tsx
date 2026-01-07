@@ -74,6 +74,12 @@ export default function OfferForm() {
         required
         fieldClassName="h-11"
       />
+      <CustomInput
+        type="date"
+        name="endDate"
+        label={t("endDate")}
+        fieldClassName="h-11"
+      />
       <CustomYesNoToggle
         name="showGift"
         label={t("showGift")}

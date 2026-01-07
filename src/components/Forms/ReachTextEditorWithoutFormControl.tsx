@@ -1,9 +1,8 @@
 "use client";
 
-import { lexicalToHtml } from "@/lib/lexicalToHtml";
-import { Editor } from "../blocks/editor-x/editor";
 import { cn } from "@/lib/utils";
 import { htmlToLexical } from "@/lib/htmlToLexical";
+import TTTextEditor from "./TTTextEditor";
 
 type TEditorFieldProps = {
   label?: string;
@@ -67,12 +66,7 @@ const RichTextEditorWithoutFormControl = ({
       )}
 
       <div className={cn("border rounded p-2 min-h-[100px]", editorClassName)}>
-        <Editor
-          editorSerializedState={parsedValue}
-          onSerializedChange={(val) =>
-            onChange(lexicalToHtml(JSON.stringify(val)))
-          }
-        />
+        <TTTextEditor value={value} onChange={onChange} />
       </div>
     </div>
   );

@@ -41,6 +41,7 @@ export default function AddNewOffer() {
         giftText: data.showGift ? data.giftText : "",
         giftTextArabic: data.showGift ? data.giftTextArabic : "",
         text: data.text,
+        endDate: data?.endDate ? new Date(data?.endDate).toISOString() : null,
         textArabic: data.textArabic,
       };
 
@@ -65,6 +66,7 @@ export default function AddNewOffer() {
     showGift: false,
     text: "",
     textArabic: "",
+    endDate: "",
   };
 
   if (role !== "SUPER_ADMIN") {
@@ -79,7 +81,7 @@ export default function AddNewOffer() {
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-[500px]">
+        <DialogContent className="sm:!max-w-[600px] max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{t("addNewOffer")}</DialogTitle>
             <DialogDescription>{t("createNewOffer")}</DialogDescription>

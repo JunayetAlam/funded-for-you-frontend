@@ -1,40 +1,18 @@
 "use client";
 
 import { useFormContext, Controller } from "react-hook-form";
-import { Editor } from "../blocks/editor-x/editor";
+import { Label } from "../ui/label";
 import { cn } from "@/lib/utils";
-import { htmlToLexical } from "@/lib/htmlToLexical";
-import { lexicalToHtml } from "@/lib/lexicalToHtml";
+import TTTextEditor from "./TTTextEditor";
 
 type TEditorFieldProps = {
   name: string;
   label?: string;
   required?: boolean;
-  className?: string; // container class
+  className?: string;
   labelClassName?: string;
-  editorClassName?: string; // editor wrapper class
+  editorClassName?: string;
   placeholder?: string;
-};
-
-// Default empty Lexical editor state
-const EMPTY_EDITOR_STATE = {
-  root: {
-    children: [
-      {
-        children: [],
-        direction: null,
-        format: "",
-        indent: 0,
-        type: "paragraph",
-        version: 1,
-      },
-    ],
-    direction: null,
-    format: "",
-    indent: 0,
-    type: "root",
-    version: 1,
-  },
 };
 
 const RichTextEditor2 = ({
@@ -43,7 +21,6 @@ const RichTextEditor2 = ({
   required,
   className,
   labelClassName,
-  editorClassName,
 }: TEditorFieldProps) => {
   const {
     control,
@@ -56,51 +33,19 @@ const RichTextEditor2 = ({
       control={control}
       rules={{ required: required ? "This field is required" : false }}
       render={({ field }) => {
-        // Parse the value or use empty editor state
-        let value;
-        try {
-          value = field.value
-            ? JSON.parse(htmlToLexical(field.value || ""))
-            : EMPTY_EDITOR_STATE;
-          // Validate that the parsed value has the required structure
-          if (!value?.root || !value.root.type) {
-            value = EMPTY_EDITOR_STATE;
-          }
-        } catch (error) {
-          console.error("Error parsing editor value:", error);
-          value = EMPTY_EDITOR_STATE;
-        }
-
         return (
-          <div className={cn("flex flex-col", className)}>
+          <div className={cn("flex flex-col gap-2", className)}>
             {label && (
-              <label
-                htmlFor={name}
-                className={cn("text-sm font-semibold pb-2", labelClassName)}
-              >
+              <Label htmlFor={name} className={labelClassName}>
                 {label}
-              </label>
+                {required && <span className="text-destructive ml-1">*</span>}
+              </Label>
             )}
-
-            <div
-              className={cn(
-                "border rounded p-2 min-h-[100px]",
-                editorClassName
-              )}
-            >
-              <Editor
-                editorSerializedState={value}
-                onSerializedChange={(val) => {
-                  field.onChange(lexicalToHtml(JSON.stringify(val)));
-                }}
-              />
-            </div>
-
-            {errors?.[name] && (
-              <small className="text-red-500 text-sm mt-1">
-                {errors?.[name]?.message as string}
-              </small>
-            )}
+            <TTTextEditor
+              onChange={field.onChange}
+              value={field.value}
+              errors={errors}
+            />
           </div>
         );
       }}

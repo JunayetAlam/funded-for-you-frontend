@@ -20,7 +20,6 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 import { FaFire } from "react-icons/fa";
-import { TbTagFilled } from "react-icons/tb";
 import DeleteOfferModal from "./DeleteOfferModal";
 import EditOfferModal from "./EditOfferModal";
 import { FirmWithOffers, Offer } from "@/redux/api/offerApi";
@@ -29,6 +28,7 @@ import useIsFutures from "@/hooks/useIsFutures";
 import DiscountText from "@/components/Global/DiscountText";
 import { visibleText } from "@/utils/visibleText";
 import { Separator } from "@/components/ui/separator";
+import EndDateBadge from "./EndDateBadge";
 
 export default function SingleOffer({
   onlyShowMatch,
@@ -250,6 +250,7 @@ const OfferCard = ({
                     )}
                   </button>
                 )}
+                {offer.endDate && <EndDateBadge endDate={offer.endDate} />}
 
                 <div className="">
                   {isAdmin && (

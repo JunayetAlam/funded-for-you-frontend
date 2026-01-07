@@ -20,7 +20,7 @@ export default function OfferFilter() {
 
   const categories = [
     {
-      name: t("octoberForexOffers"),
+      name: t("thisMonthForexOffers"),
       queryKey: "isCurrentMonth",
       icon: FaFire,
     },
