@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { countries, drawDowns } from "@/data";
+import { countries } from "@/data";
 import { SinglePropFirm } from "@/types/firm.types";
 import Image from "next/image";
 import { Separator } from "../ui/separator";
