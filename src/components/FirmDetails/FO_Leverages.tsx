@@ -9,11 +9,17 @@ import {
 import { LeverageItem } from "@/types/firm.types";
 import { getTranslations } from "next-intl/server";
 import FO_SecTitle from "./FO_SecTitle";
+import { cn } from "@/lib/utils";
+import { visibleText } from "@/utils/visibleText";
 
 export default async function FO_Leverages({
   leverages,
+  isArabic,
+  isFutures,
 }: {
   leverages: LeverageItem[];
+  isArabic: boolean;
+  isFutures: boolean;
 }) {
   const tSidebar = await getTranslations("FOSidebar");
   const t = await getTranslations("FirmOverview");
@@ -56,74 +62,115 @@ export default async function FO_Leverages({
       <FO_SecTitle id="what-is-leverage">
         {tSidebar("items.leverage")}
       </FO_SecTitle>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>
-              <p className="text-start" dir="">
+      {isFutures ? (
+        <div
+          className="danger-html"
+          dangerouslySetInnerHTML={{
+            __html: visibleText(
+              isArabic,
+              leverages[0]?.futureText,
+              leverages[0]?.futureTextArabic
+            ),
+          }}
+        ></div>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead
+                className={cn(
+                  "text-start font-semibold",
+                  isArabic ? "text-base" : ""
+                )}
+              >
                 {t("tableHeaders.assets")}
-              </p>
-            </TableHead>
-            {isInstantVisible && (
-              <TableHead className="text-start">
-                {t("tableHeaders.INSTANT")}
               </TableHead>
-            )}
-            {isOneStepVisible && (
-              <TableHead className="text-start">
-                {t("tableHeaders.oneStep")}
-              </TableHead>
-            )}
-            {isTwoStepVisible && (
-              <TableHead className="text-start">
-                {t("tableHeaders.twoSteps")}
-              </TableHead>
-            )}
-            {isThreeStepVisible && (
-              <TableHead className="text-start">
-                {t("tableHeaders.threeSteps")}
-              </TableHead>
-            )}
-            {isFourStepVisible && (
-              <TableHead className="text-start">
-                {t("tableHeaders.fourSteps")}
-              </TableHead>
-            )}
-          </TableRow>
-        </TableHeader>
-        <TableBody colSpan={5}>
-          {leverages.map((item, index) => (
-            <TableRow key={index}>
-              <TableCell>{item.assets}</TableCell>
               {isInstantVisible && (
-                <TableCell>
-                  {item.instantMin}-{item.instantLimit}
-                </TableCell>
+                <TableHead
+                  className={cn(
+                    "text-start font-semibold",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
+                  {t("tableHeaders.INSTANT")}
+                </TableHead>
               )}
               {isOneStepVisible && (
-                <TableCell>
-                  {item.step1Min}-{item.step1Limit}
-                </TableCell>
+                <TableHead
+                  className={cn(
+                    "text-start font-semibold",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
+                  {t("tableHeaders.oneStep")}
+                </TableHead>
               )}
               {isTwoStepVisible && (
-                <TableCell>
-                  {item.step2Min}-{item.step2Limit}
-                </TableCell>
+                <TableHead
+                  className={cn(
+                    "text-start font-semibold",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
+                  {t("tableHeaders.twoSteps")}
+                </TableHead>
               )}
               {isThreeStepVisible && (
-                <TableCell>
-                  {item.step3Min}-{item.step3Limit}
-                </TableCell>
+                <TableHead
+                  className={cn(
+                    "text-start font-semibold",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
+                  {t("tableHeaders.threeSteps")}
+                </TableHead>
               )}
               {isFourStepVisible && (
-                <TableCell>
-                  {item.step4Min}-{item.step4Limit}
-                </TableCell>
+                <TableHead
+                  className={cn(
+                    "text-start font-semibold",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
+                  {t("tableHeaders.fourSteps")}
+                </TableHead>
               )}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody colSpan={5}>
+            {leverages.map((item, index) => (
+              <TableRow key={index}>
+                <TableCell>{item.assets}</TableCell>
+                {isInstantVisible && (
+                  <TableCell>
+                    {item.instantMin}-{item.instantLimit}
+                  </TableCell>
+                )}
+                {isOneStepVisible && (
+                  <TableCell>
+                    {item.step1Min}-{item.step1Limit}
+                  </TableCell>
+                )}
+                {isTwoStepVisible && (
+                  <TableCell>
+                    {item.step2Min}-{item.step2Limit}
+                  </TableCell>
+                )}
+                {isThreeStepVisible && (
+                  <TableCell>
+                    {item.step3Min}-{item.step3Limit}
+                  </TableCell>
+                )}
+                {isFourStepVisible && (
+                  <TableCell>
+                    {item.step4Min}-{item.step4Limit}
+                  </TableCell>
+                )}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
     </section>
   );
 }

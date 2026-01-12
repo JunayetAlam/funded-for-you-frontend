@@ -1,31 +1,6 @@
 import { Offer } from "@/redux/api/offerApi";
 import { Platform } from "./platform.type";
 
-export interface PropFirm_T {
-  id: string;
-  affiliateLink: string;
-  title: string;
-  logoUrl: string;
-  slug: string;
-  ceo: string;
-  dateEstablished: string;
-  yearsInOperation: number;
-  offers: Offer[];
-  brokers: Broker[];
-  platforms: Platform[];
-  offerPercentage: any;
-  offerCode: any;
-  paymentMethods: PaymentMethod[];
-  payoutMethods: PayoutMethod[];
-  typeOfInstruments: string[];
-  countries: string[];
-  leverages: any[];
-  maxAllocation: number;
-  assets: any[];
-  country: string;
-  index: number;
-}
-
 export interface Broker {
   id: string;
   title: string;
@@ -136,6 +111,8 @@ export type Leverage = {
   instantLimit: string;
   commission: string;
   commissionArabic: string;
+  futureText: string;
+  futureTextArabic: string;
 };
 export type LeverageItem = {
   assets: string;
@@ -151,6 +128,8 @@ export type LeverageItem = {
   instantLimit: number;
   commission: string;
   commissionArabic: string;
+  futureText: string;
+  futureTextArabic: string;
 };
 
 export type AccountSize = {

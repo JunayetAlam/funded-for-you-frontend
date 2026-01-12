@@ -40,6 +40,7 @@ const CustomForm = ({
   const methods = useForm(formConfig);
 
   const submit: SubmitHandler<FieldValues> = async (data) => {
+    console.log(data);
     try {
       await onSubmit(data, methods);
     } catch {
@@ -47,9 +48,21 @@ const CustomForm = ({
     }
   };
 
+  const onError = (errors: any) => {
+    console.log("SUBMIT BLOCKED ❌", errors);
+
+    const firstErrorKey = Object.keys(errors)[0];
+    if (firstErrorKey) {
+      toast.error(errors[firstErrorKey]?.message || "Invalid field");
+    }
+  };
+
   return (
     <FormProvider {...methods}>
-      <form className={className} onSubmit={methods.handleSubmit(submit)}>
+      <form
+        className={className}
+        onSubmit={methods.handleSubmit(submit, onError)}
+      >
         {children}
       </form>
     </FormProvider>

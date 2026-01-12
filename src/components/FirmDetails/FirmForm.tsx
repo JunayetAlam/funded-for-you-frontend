@@ -449,22 +449,18 @@ export default function FirmForm({
           <RichTextEditor2
             name="expertsAllowedRules"
             label={"Allowed Rules English"}
-            required
           />
           <RichTextEditor2
             name="expertsAllowedRulesArabic"
             label={"Allowed Rules Arabic"}
-            required
           />
           <RichTextEditor2
             name="expertsNotAllowedRules"
             label={"Not Allowed Rules English"}
-            required
           />
           <RichTextEditor2
             name="expertsNotAllowedRulesArabic"
             label={"Not Allowed Rules Arabic"}
-            required
           />
         </div>
       </div>

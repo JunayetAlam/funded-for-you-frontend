@@ -78,7 +78,9 @@ export default async function FirmHeader({
             <div className="flex flex-wrap items-center gap-6 text-sm">
               {/* CEO */}
               <div className="flex flex-col">
-                <span className="text-muted-foreground">{t("labels.ceo")}</span>
+                <span className="text-muted-foreground font-semibold">
+                  {t("labels.ceo")}
+                </span>
                 <span className="font-medium">{company?.ceo}</span>
               </div>
 
@@ -86,7 +88,7 @@ export default async function FirmHeader({
 
               {/* Country */}
               <div className="flex flex-col">
-                <span className="text-muted-foreground">
+                <span className="text-muted-foreground font-semibold">
                   {t("labels.country")}
                 </span>
                 <div className="flex items-center gap-1">
@@ -108,7 +110,7 @@ export default async function FirmHeader({
 
               {/* Date Created */}
               <div className="flex flex-col">
-                <span className="text-muted-foreground">
+                <span className="text-muted-foreground font-semibold">
                   {t("labels.dateCreated")}
                 </span>
                 <span className="font-medium">
@@ -120,7 +122,7 @@ export default async function FirmHeader({
 
               {/* Years in Operation */}
               <div className="flex flex-col">
-                <span className="text-muted-foreground">
+                <span className="text-muted-foreground font-semibold">
                   {t("labels.yearsInOperation")}
                 </span>
                 <span className="font-medium">{company?.yearsInOperation}</span>

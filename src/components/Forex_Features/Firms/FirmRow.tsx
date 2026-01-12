@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { countryData, countryDataByCountry } from "@/data";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
-import { PropFirm_T } from "@/types/firm.types";
+import { SinglePropFirm } from "@/types/firm.types";
 import Image from "next/image";
 import FirmCell from "./FirmCell";
 import PlatformCell from "./PlatformCell";
@@ -20,9 +20,9 @@ export default function FirmRow({
   nextCompany,
   shortVersion,
 }: {
-  company: PropFirm_T;
-  prevCompany: PropFirm_T;
-  nextCompany: PropFirm_T;
+  company: SinglePropFirm;
+  prevCompany: SinglePropFirm;
+  nextCompany: SinglePropFirm;
   shortVersion?: boolean;
 }) {
   const user = useAppSelector(useCurrentUser);

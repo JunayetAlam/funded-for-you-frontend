@@ -16,6 +16,7 @@ import {
 import FO_Leverages from "./FO_Leverages";
 import { visibleText } from "@/utils/visibleText";
 import SecTitle from "./FO_SecTitle";
+import { cn } from "@/lib/utils";
 
 export default async function FirmOverview({
   slug,
@@ -43,7 +44,7 @@ export default async function FirmOverview({
 
       <div className="flex gap-8 relative flex-col lg:flex-row">
         {/* Sidebar Navigation */}
-        <div className="sticky top-37 lg:top-65 h-max bg-background z-20">
+        <div className="sticky top-45 lg:top-52 h-max bg-background z-20">
           <FO_Sidebar />
         </div>
 
@@ -56,31 +57,56 @@ export default async function FirmOverview({
             </SecTitle>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h3
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.broker")}
                 </h3>
                 <BadgeList items={company?.brokers} />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h3
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.platform")}
                 </h3>
                 <BadgeList items={company?.platforms} />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h3
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.paymentMethods")}
                 </h3>
                 <BadgeList items={company?.paymentMethods} />
               </div>
               <div>
-                <h3 className="text-sm font-medium mb-3">
+                <h3
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.payoutMethods")}
                 </h3>
                 <BadgeList items={company?.payoutMethods} />
               </div>
               <div>
-                <h2 className="text-sm font-medium mb-3">
+                <h2
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.instruments")}
                 </h2>
                 <BadgeList
@@ -90,7 +116,12 @@ export default async function FirmOverview({
                 />
               </div>
               <div>
-                <h2 className="text-sm font-medium mb-3">
+                <h2
+                  className={cn(
+                    "text-sm font-semibold  mb-3 ",
+                    isArabic ? "text-base" : ""
+                  )}
+                >
                   {t("labels.assets")}
                 </h2>
                 <BadgeList
@@ -105,7 +136,11 @@ export default async function FirmOverview({
           <Separator />
 
           {/* Leverage */}
-          <FO_Leverages leverages={company.leverages} />
+          <FO_Leverages
+            leverages={company.leverages}
+            isArabic={isArabic}
+            isFutures={isFutures}
+          />
 
           <Separator />
 
@@ -124,10 +159,13 @@ export default async function FirmOverview({
                 return (
                   <div
                     key={idx}
-                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border"
+                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border overflow-hidden"
                   >
                     <h4 className="text-foreground/80">{item.assets}</h4>
-                    <p>{visibleCommision}</p>
+                    <div
+                      className="danger-html break-words"
+                      dangerouslySetInnerHTML={{ __html: visibleCommision }}
+                    ></div>
                   </div>
                 );
               })}
@@ -218,16 +256,16 @@ export default async function FirmOverview({
             <SecTitle id="what-is-drawdown">
               {tSidebar("items.drawdown")}
             </SecTitle>
-            <BadgeList
-              items={company?.drawDowns?.map((d) => ({
-                title:
-                  company.drawDownTexts.find((dd) => dd.drawdown === d)?.[
-                    isArabic ? "arabicText" : "englishText"
-                  ] ||
-                  drawDowns.find((dd) => dd.value === d)?.name ||
-                  "",
-              }))}
-            />
+
+            <ul className="space-y-2 pl-5">
+              {company?.drawDownTexts.map((item, idx) => {
+                return (
+                  <li className="list-disc" key={idx}>
+                    {visibleText(isArabic, item.englishText, item.arabicText)}
+                  </li>
+                );
+              })}
+            </ul>
           </section>
           <Separator />
 

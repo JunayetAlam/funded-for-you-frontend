@@ -1,4 +1,4 @@
-import { PropFirm_T } from "./firm.types";
+import { SinglePropFirm } from "./firm.types";
 
 export enum BestSellerTypeEnum {
   CRYPTO = "CRYPTO",
@@ -15,7 +15,7 @@ export type BestSeller = {
   rank: number;
 
   firmId: string;
-  firm?: PropFirm_T;
+  firm?: SinglePropFirm;
 
   createdAt: Date;
   updatedAt: Date;

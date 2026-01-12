@@ -1,6 +1,6 @@
 import { TMeta, TQueryParam, TResponse } from "@/types";
 import { baseApi } from "./baseApi";
-import { PropFirm_T } from "@/types/firm.types";
+import { SinglePropFirm } from "@/types/firm.types";
 import { generateParams } from "@/hooks/usePagination";
 
 // Single offer type
@@ -17,7 +17,7 @@ export type Offer = {
   giftText?: string;
   giftTextArabic?: string;
   endDate?: string;
-  firm?: PropFirm_T;
+  firm?: SinglePropFirm;
 };
 
 // Firm with offers type (as received from API)

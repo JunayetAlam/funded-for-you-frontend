@@ -75,7 +75,7 @@ export default function OfferForm() {
         fieldClassName="h-11"
       />
       <CustomInput
-        type="date"
+        type="datetime-local"
         name="endDate"
         label={t("endDate")}
         fieldClassName="h-11"

@@ -1,5 +1,6 @@
 import FDTabs from "@/components/FirmDetails/FDTabs";
 import FirmDetails from "@/components/FirmDetails/FirmDetails";
+import FirmNavigate from "@/components/Forex_Features/Firms/FirmNavigate";
 import SingleOffer from "@/components/Forex_Features/Offers/SingleOffer";
 import { serverApi } from "@/lib/serverAxios";
 import "@/styles/globals.css";
@@ -24,10 +25,11 @@ export default async function RootLayout({
   );
   return (
     <div>
+      <FirmNavigate firmType={data.data.firmType} />
       <div className="space-y-12 relative">
         <FirmDetails data={data.data} />
 
-        <div className="lg:sticky lg:top-22.5 bg-background z-30">
+        <div className=" bg-background z-30">
           <SingleOffer hideBlackHoles data={data.data} />
         </div>
         <FDTabs slug={slug} count={data?.data?.count} />

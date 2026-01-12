@@ -45,12 +45,12 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   useEffect(() => {
     if (firmData?.data) {
       const firm = firmData.data;
-      console.log(firm.minimumTradingDays);
       // Check if offer exists
       if (firm.offerPercentage || firm.offerCode) {
         setShowOffer(true);
       }
       // Set default values
+      console.log(firm.leverages);
       setDefaultValues({
         logoUrl: firm.logoUrl || "",
         title: firm.title || "",
@@ -166,9 +166,12 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
       isPopular: data.isPopular === "true" ? true : false,
       leverages: data.leverages.map((item: Leverage) => ({
         id: item.id || undefined,
-        assets: item.assets,
+        assets:
+          firmData?.data?.firmType === "FUTURES" ? "Futures" : item.assets,
         commission: item.commission,
         commissionArabic: item.commissionArabic,
+        futureText: item.futureText || "",
+        futureTextArabic: item.futureTextArabic || "",
         step1Min: Number(item.step1Min),
         step1Limit: Number(item.step1Limit),
         step2Min: Number(item.step2Min),

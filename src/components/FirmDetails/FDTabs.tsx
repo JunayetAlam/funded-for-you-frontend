@@ -69,7 +69,7 @@ export default function FDTabs({
             variant={
               isActive(item.value, [tabs[0].value]) ? "defaultBH" : "outline2"
             }
-            className="rounded"
+            className="rounded font-semibold"
           >
             {item.name}
           </Button>

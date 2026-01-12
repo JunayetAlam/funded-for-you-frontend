@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useChangeIndexMutation } from "@/redux/api/firms.api";
-import { PropFirm_T } from "@/types/firm.types";
+import { SinglePropFirm } from "@/types/firm.types";
 import { ArrowDown, ArrowUp, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -9,9 +9,9 @@ export default function FirmIndexChange({
   nextCompany,
   prevCompany,
 }: {
-  firm: PropFirm_T;
-  nextCompany: PropFirm_T;
-  prevCompany: PropFirm_T;
+  firm: SinglePropFirm;
+  nextCompany: SinglePropFirm;
+  prevCompany: SinglePropFirm;
 }) {
   const [changeIndex, { isLoading }] = useChangeIndexMutation();
 

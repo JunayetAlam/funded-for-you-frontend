@@ -3,7 +3,7 @@ import SortTableHeader from "@/components/Global/SortTableHeader";
 import TableSkeleton from "@/components/Global/TableSkeleton";
 import { Table, TableBody } from "@/components/ui/table";
 import { TMeta } from "@/types";
-import { PropFirm_T } from "@/types/firm.types";
+import { SinglePropFirm } from "@/types/firm.types";
 import { useTranslations } from "next-intl";
 import FirmRow from "./FirmRow";
 import { useAppSelector } from "@/redux/store";
@@ -15,7 +15,7 @@ export default function FirmTable({
   isLoading,
   shortVersion,
 }: {
-  firms: PropFirm_T[];
+  firms: SinglePropFirm[];
   meta: TMeta;
   isFuturesPage: boolean;
   isLoading: boolean;

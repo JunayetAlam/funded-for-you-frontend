@@ -13,9 +13,13 @@ import { Card, CardContent, CardHeader } from "../ui/card";
 import { X, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext } from "react-hook-form";
+import useIsFutures from "@/hooks/useIsFutures";
+import RichTextEditorWithoutFormControl from "../Forms/ReachTextEditorWithoutFormControl";
 
 export default function Leverages() {
   const t = useTranslations("LevaragesManage");
+  const tSidebar = useTranslations("FOSidebar");
+  const isFutures = useIsFutures();
   const { control } = useFormContext();
 
   const assetOptions = [
@@ -65,6 +69,8 @@ export default function Leverages() {
               instantLimit: "",
               commission: "",
               commissionArabic: "",
+              futureText: "",
+              futureTextArabic: "",
             },
           ]);
         };
@@ -83,10 +89,12 @@ export default function Leverages() {
                   {t("defineLeverageRules")}
                 </p>
               </div>
-              <Button type="button" size="sm" onClick={addLeverage}>
-                <Plus className="h-4 w-4 mr-1" />
-                {t("addLeverage")}
-              </Button>
+              {!isFutures && (
+                <Button type="button" size="sm" onClick={addLeverage}>
+                  <Plus className="h-4 w-4 mr-1" />
+                  {t("addLeverage")}
+                </Button>
+              )}
             </div>
 
             {/* Cards */}
@@ -112,89 +120,115 @@ export default function Leverages() {
                 <CardContent className="space-y-6">
                   {/* Asset + Commission */}
                   <div className="grid md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>{t("assetType")}</Label>
-                      <Select
-                        value={leverage.assets}
-                        onValueChange={(v) =>
-                          updateLeverage(index, "assets", v)
-                        }
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder={t("selectAssetType")} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {assetOptions.map((opt) => (
-                            <SelectItem key={opt} value={opt}>
-                              {opt}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    {!isFutures && (
+                      <div className="space-y-2">
+                        <Label>{t("assetType")}</Label>
+                        <Select
+                          value={leverage.assets}
+                          onValueChange={(v) =>
+                            updateLeverage(index, "assets", v)
+                          }
+                        >
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder={t("selectAssetType")} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {assetOptions.map((opt) => (
+                              <SelectItem key={opt} value={opt}>
+                                {opt}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
 
-                    <div className="space-y-2">
-                      <Label>{t("commission")}</Label>
-                      <Input
-                        value={leverage.commission}
-                        onChange={(e) =>
-                          updateLeverage(index, "commission", e.target.value)
-                        }
-                      />
-                    </div>
+                    {isFutures && (
+                      <div className="md:col-span-2 space-y-4">
+                        <Label>{t("futureText")}</Label>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <RichTextEditorWithoutFormControl
+                            value={leverage.futureText}
+                            label="English"
+                            onChange={(value) =>
+                              updateLeverage(index, "futureText", value)
+                            }
+                          />
+                          <RichTextEditorWithoutFormControl
+                            value={leverage.futureTextArabic}
+                            label="Arabic"
+                            onChange={(value) =>
+                              updateLeverage(index, "futureTextArabic", value)
+                            }
+                          />
+                        </div>
+                      </div>
+                    )}
 
-                    <div className="space-y-2">
-                      <Label>{t("commissionArabic")}</Label>
-                      <Input
-                        value={leverage.commissionArabic}
-                        onChange={(e) =>
-                          updateLeverage(
-                            index,
-                            "commissionArabic",
-                            e.target.value
-                          )
-                        }
-                      />
+                    <div className="md:col-span-2 space-y-4">
+                      <Label>{tSidebar("items.commissions")}</Label>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <RichTextEditorWithoutFormControl
+                          value={leverage.commission}
+                          label="English"
+                          onChange={(value) =>
+                            updateLeverage(index, "commission", value)
+                          }
+                        />
+                        <RichTextEditorWithoutFormControl
+                          value={leverage.commissionArabic}
+                          label="Arabic"
+                          onChange={(value) =>
+                            updateLeverage(index, "commissionArabic", value)
+                          }
+                        />
+                      </div>
                     </div>
                   </div>
 
                   {/* Steps */}
-                  <div className="space-y-4 border-t pt-4">
-                    {steps.map((step) => {
-                      const key = step.toLowerCase();
-                      const minKey = `${key}Min` as keyof Leverage;
-                      const limitKey = `${key}Limit` as keyof Leverage;
+                  {!isFutures && (
+                    <div className="space-y-4 border-t pt-4">
+                      {steps.map((step) => {
+                        const key = step.toLowerCase();
+                        const minKey = `${key}Min` as keyof Leverage;
+                        const limitKey = `${key}Limit` as keyof Leverage;
 
-                      return (
-                        <div
-                          key={step}
-                          className="bg-muted/40 rounded-lg p-4 space-y-2"
-                        >
-                          <Label className="text-sm font-medium">
-                            {t(step)}
-                          </Label>
-                          <div className="grid md:grid-cols-2 gap-3">
-                            <Input
-                              type="number"
-                              placeholder={t("minAmount")}
-                              value={leverage[minKey]}
-                              onChange={(e) =>
-                                updateLeverage(index, minKey, e.target.value)
-                              }
-                            />
-                            <Input
-                              type="number"
-                              placeholder={t("limit")}
-                              value={leverage[limitKey]}
-                              onChange={(e) =>
-                                updateLeverage(index, limitKey, e.target.value)
-                              }
-                            />
+                        return (
+                          <div
+                            key={step}
+                            className="bg-muted/40 rounded-lg p-4 space-y-2"
+                          >
+                            <Label className="text-sm font-medium">
+                              {t(step)}
+                            </Label>
+                            <div className="grid md:grid-cols-2 gap-3">
+                              <Input
+                                type="number"
+                                placeholder={t("minAmount")}
+                                value={leverage[minKey]}
+                                onChange={(e) =>
+                                  updateLeverage(index, minKey, e.target.value)
+                                }
+                              />
+                              <Input
+                                type="number"
+                                placeholder={t("limit")}
+                                value={leverage[limitKey]}
+                                onChange={(e) =>
+                                  updateLeverage(
+                                    index,
+                                    limitKey,
+                                    e.target.value
+                                  )
+                                }
+                              />
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}

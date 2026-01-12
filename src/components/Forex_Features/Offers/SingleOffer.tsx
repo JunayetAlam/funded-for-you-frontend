@@ -33,10 +33,12 @@ import EndDateBadge from "./EndDateBadge";
 export default function SingleOffer({
   onlyShowMatch,
   hideBlackHoles,
+  isTopOffer,
   data,
 }: {
   onlyShowMatch?: boolean;
   hideBlackHoles?: boolean;
+  isTopOffer?: boolean;
   data: FirmWithOffers;
 }) {
   const offer = data?.offers ?? [];
@@ -59,7 +61,7 @@ export default function SingleOffer({
     <Card
       className={cn(
         "border-foreground/30 p-3 lg:p-6 bg-foreground/10 flex flex-col gap-8 relative",
-        onlyShowMatch && "border-none rounded-none bg-background"
+        onlyShowMatch && "border-none rounded-none bg-background px-0!"
       )}
     >
       {!hideBlackHoles && (
@@ -83,6 +85,7 @@ export default function SingleOffer({
             t={t}
             onlyShowMatch={onlyShowMatch}
             isAdmin={isAdmin}
+            isTopOffer={isTopOffer}
           />
           <AccordionContent>
             <div className="flex flex-col gap-8 mt-8 ">
@@ -93,6 +96,7 @@ export default function SingleOffer({
                   companyData={companyData}
                   t={t}
                   isAdmin={isAdmin}
+                  isTopOffer={isTopOffer}
                 />
               ))}
             </div>
@@ -106,12 +110,14 @@ export default function SingleOffer({
 const OfferCard = ({
   offer,
   companyData,
+  isTopOffer,
   showTag = false,
   showingNumber = 1,
   t,
   onlyShowMatch,
   isAdmin,
 }: {
+  isTopOffer?: boolean;
   offer: Offer;
   companyData: {
     id: string;
@@ -173,8 +179,19 @@ const OfferCard = ({
             />
           </div>
         </div>
-        <h2 className="text-base md:text-lg xl:text-xl font-semibold">
-          {companyData.title}
+        <h2 className="text-base md:text-lg xl:text-xl font-semibold flex gap-1">
+          {companyData.title}{" "}
+          {isTopOffer && (
+            <span className="flex items-center gap-1">
+              (
+              <DiscountText
+                className="text-primary"
+                mainClassName="px-0! py-0"
+                percentage={offer.offerPercentage}
+              />
+              )
+            </span>
+          )}
         </h2>
       </Link>
       {offer.text || offer.textArabic ? (
@@ -187,7 +204,6 @@ const OfferCard = ({
       ) : null}
     </div>
   );
-
   return (
     <CardContent
       className={cn(
@@ -195,29 +211,56 @@ const OfferCard = ({
         !showTag && "border-t border-foreground/20 pt-8"
       )}
     >
-      <div className="flex justify-between items-center gap-x-3">
-        <div className="block lg:hidden w-full">{companyDataUi}</div>
+      <div
+        className={cn(
+          "flex justify-between items-center gap-x-3",
+          isTopOffer && "w-full"
+        )}
+      >
+        <div
+          className={cn("block lg:hidden w-full", isTopOffer && "lg:block!")}
+        >
+          {companyDataUi}
+        </div>
         {onlyShowMatch ? (
-          <button className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm">
-            <span className="text-primary font-normal">{t("code")}</span>
-            <p className="h-6 border-r border-foreground/20"></p>
-            <span className="font-semibold uppercase">{offer?.code}</span>
-            <Copy size={14} />
-          </button>
+          offer.code ? (
+            <button
+              onClick={() => copyToClipboard(offer?.code)}
+              className="flex justify-center items-center gap-2 border-2 border-primary px-2 md:px-2.5 py-1 md:py-1.5 rounded-full border-dashed text-[11px] sm:text-sm"
+            >
+              <span className="text-primary font-normal">{t("code")}</span>
+              {/* <span className="text-primary font-normal">{t("code")}</span> */}
+              <p className="h-6 border-r border-foreground/20"></p>
+              <span className="font-semibold uppercase">{offer?.code}</span>
+              {isCopied ? (
+                <Check size={14} className="text-green-500 transition-colors" />
+              ) : (
+                <Copy
+                  size={14}
+                  className="cursor-pointer hover:text-primary transition-colors"
+                />
+              )}
+            </button>
+          ) : null
         ) : (
           percantCard
         )}
       </div>
       {!onlyShowMatch && (
         <>
-          <div className="w-full border-b border-foreground/20 block lg:hidden"></div>
+          <div
+            className={cn(
+              "w-full border-b border-foreground/20 block lg:hidden",
+              isTopOffer && "lg:block!"
+            )}
+          ></div>
           <div className="flex justify-between items-center w-full h-max  gap-x-3">
             <div className="hidden lg:block w-full">{companyDataUi}</div>
             <div className="flex items-center gap-2.5 justify-end ml-auto lg:ml-0">
               {showTag && showingNumber > 0 && (
                 <AccordionTrigger hideArrow className="p-0">
                   <Button variant={"outline"} className="font-semibold">
-                    More {showingNumber}
+                    {showingNumber} {t("more")}
                     <ChevronDown className="text-sm" />
                   </Button>
                 </AccordionTrigger>

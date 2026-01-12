@@ -1,6 +1,6 @@
 import { generateParams } from "@/hooks/usePagination";
 import { TMeta, TQueryParam, TResponse } from "@/types";
-import { PropFirm_T } from "@/types/firm.types";
+import { SinglePropFirm } from "@/types/firm.types";
 import { baseApi } from "./baseApi";
 
 const firmApiApi = baseApi.injectEndpoints({
@@ -10,8 +10,8 @@ const firmApiApi = baseApi.injectEndpoints({
         url: "/firms",
         params: generateParams(params),
       }),
-      transformResponse: (response: TResponse<PropFirm_T[]>) => ({
-        firms: response.data as PropFirm_T[],
+      transformResponse: (response: TResponse<SinglePropFirm[]>) => ({
+        firms: response.data as SinglePropFirm[],
         meta: response.meta as TMeta,
       }),
       providesTags: ["Firms"],

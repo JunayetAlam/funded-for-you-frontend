@@ -5,7 +5,6 @@ import { Provider } from "react-redux";
 import { persistor, store } from "../../redux/store";
 import { Toaster } from "sonner";
 import { PersistGate } from "redux-persist/integration/react";
-import NotificationToast from "@/components/Global/Toast/NotificationToast";
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -16,7 +15,7 @@ export function Providers({ children }: ProvidersProps) {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <Toaster richColors position="top-center" />
-        <NotificationToast />
+        {/* <NotificationToast /> */}
         {children}
       </PersistGate>
     </Provider>
