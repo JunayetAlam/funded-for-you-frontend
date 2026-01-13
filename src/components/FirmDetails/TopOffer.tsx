@@ -25,7 +25,7 @@ export default function TopOffer({ company }: { company: FirmWithOffers }) {
     <div
       className={cn(
         "fixed z-30  top-22 w-full right-0 bg-background transition-all duration-300",
-        !showOffer && "-top-20"
+        !showOffer && "-top-30"
       )}
     >
       <Container>
