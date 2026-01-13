@@ -26,6 +26,7 @@ export type FirmWithOffers = {
   title: string;
   slug: string;
   logoUrl: string;
+  affiliateLink: string;
   offers: Offer[];
 };
 

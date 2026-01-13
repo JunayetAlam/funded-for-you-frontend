@@ -41,12 +41,14 @@ export default function SingleOffer({
   isTopOffer?: boolean;
   data: FirmWithOffers;
 }) {
+  console.log(data?.affiliateLink);
   const offer = data?.offers ?? [];
   const companyData = {
     id: data.id,
     title: data.title,
     logoUrl: data.logoUrl,
     slug: data.slug,
+    affiliateLink: data.affiliateLink,
   };
   const t = useTranslations("Offers");
   const isArabic = useIsArabic();
@@ -124,6 +126,7 @@ const OfferCard = ({
     title: string;
     logoUrl: string;
     slug: string;
+    affiliateLink: string;
   };
   showTag?: boolean;
   showingNumber?: number;
@@ -194,7 +197,7 @@ const OfferCard = ({
           <h2 className="text-base md:text-lg xl:text-xl font-semibold flex gap-1">
             {companyData.title}{" "}
             {isTopOffer && (
-              <span className="flex items-center gap-1">
+              <span className=" items-center gap-1 md:flex hidden">
                 (
                 <DiscountText
                   className="text-primary"
@@ -208,7 +211,7 @@ const OfferCard = ({
         </Link>
         <div className="lg:hidden"> {moreBtn}</div>
       </div>
-      <div className="lg:hidden">
+      <div className={cn("lg:hidden", onlyShowMatch && "hidden")}>
         {onlyShowMatch ? (
           offer.code ? (
             <button
@@ -235,7 +238,9 @@ const OfferCard = ({
       </div>
       {offer.text || offer.textArabic ? (
         <>
-          <Separator className="my-2 w-full lg:block hidden" />
+          <Separator
+            className={cn("my-2 w-full ", !onlyShowMatch && "lg:block hidden")}
+          />
           <p className="font-medium text-sm">
             {visibleText(isArabic, offer.text, offer.textArabic)}
           </p>
@@ -261,7 +266,7 @@ const OfferCard = ({
         >
           {companyDataUi}
         </div>
-        <div className="hidden lg:block">
+        <div>
           {onlyShowMatch ? (
             offer.code ? (
               <button
@@ -286,7 +291,7 @@ const OfferCard = ({
               </button>
             ) : null
           ) : (
-            <div>{percantCard}</div>
+            <div className="hidden lg:block">{percantCard}</div>
           )}
         </div>
       </div>
@@ -336,7 +341,9 @@ const OfferCard = ({
                   </div>
                   <div className="border-border border-r-3 h-6 hidden lg:block" />
                   <div className="space-y-2">
-                    <Button className="w-full lg:w-25">Buy</Button>
+                    <Link href={companyData.affiliateLink} target="_blank">
+                      <Button className="w-full lg:w-25">Buy</Button>
+                    </Link>
                     <div className="hidden lg:block"> {moreBtn}</div>
                   </div>
                 </div>
