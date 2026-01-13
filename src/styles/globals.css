@@ -168,6 +168,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  color-scheme: dark !important;
 }
 @layer base {
   * {

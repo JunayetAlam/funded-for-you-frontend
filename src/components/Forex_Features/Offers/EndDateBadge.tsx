@@ -1,54 +1,49 @@
 import { Badge } from "@/components/ui/badge";
+import { CalendarDays } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Props = {
-  endDate: string; // e.g. "2026-01-23" or ISO string
+  endDate: string; // "2026-02-01" or ISO string
 };
 
+const FIVE_HOURS = 1000 * 60 * 60 * 5;
+
 export default function EndDateBadge({ endDate }: Props) {
-  const calculateTimeLeft = () => {
-    const diff = new Date(endDate).getTime() - new Date().getTime();
-
-    if (diff <= 0) return null;
-
-    return {
-      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((diff / (1000 * 60)) % 60),
-      seconds: Math.floor((diff / 1000) % 60),
-    };
+  const checkExpired = () => {
+    return new Date(endDate).getTime() <= Date.now();
   };
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+  const [isExpired, setIsExpired] = useState(checkExpired());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
+    const interval = setInterval(() => {
+      setIsExpired(checkExpired());
+    }, FIVE_HOURS);
 
-    return () => clearInterval(timer);
+    return () => clearInterval(interval);
   }, [endDate]);
 
-  // Format expired date
-  const expiredAt = new Date(endDate).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  // Format like: "Feb, 1."
+  const formattedDate =
+    new Date(endDate)
+      .toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+      })
+      .replace(" ", " ") + "";
 
-  if (!timeLeft) {
+  if (isExpired) {
     return (
       <Badge
         className="
-    bg-red-500/20
-    text-white-600
-    backdrop-blur-md
-    border border-red-500/30
-    shadow-md
-    text-xs
-  "
+          bg-red-500/20
+          text-red-400
+          border border-red-500/30
+          text-xs
+        "
       >
-        Expired at {expiredAt}
+        <CalendarDays />
+        Expired {formattedDate}
       </Badge>
     );
   }
@@ -56,17 +51,14 @@ export default function EndDateBadge({ endDate }: Props) {
   return (
     <Badge
       className="
-    bg-primary/10
-    backdrop-blur-md
-    border border-primary/20
-    text-white
-    shadow-lg
-    px-3 py-1
-    rounded-full
-  "
+        bg-primary/10
+        border border-primary/20
+        text-white
+        text-xs
+      "
     >
-      ⏳ {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m{" "}
-      {timeLeft.seconds}s
+      <CalendarDays />
+      Ends {formattedDate}
     </Badge>
   );
 }
