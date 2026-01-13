@@ -41,7 +41,6 @@ export default function SingleOffer({
   isTopOffer?: boolean;
   data: FirmWithOffers;
 }) {
-  console.log(data?.affiliateLink);
   const offer = data?.offers ?? [];
   const companyData = {
     id: data.id,
@@ -341,8 +340,12 @@ const OfferCard = ({
                   </div>
                   <div className="border-border border-r-3 h-6 hidden lg:block" />
                   <div className="space-y-2">
-                    <Link href={companyData.affiliateLink} target="_blank">
-                      <Button className="w-full lg:w-25">Buy</Button>
+                    <Link
+                      href={companyData.affiliateLink}
+                      target="_blank"
+                      className="block"
+                    >
+                      <Button className="w-full lg:w-25">{t("buy")}</Button>
                     </Link>
                     <div className="hidden lg:block"> {moreBtn}</div>
                   </div>
