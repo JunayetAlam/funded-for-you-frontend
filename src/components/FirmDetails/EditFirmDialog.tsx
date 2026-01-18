@@ -9,7 +9,6 @@ import { countries } from "@/data";
 
 import { useEffect, useState } from "react";
 
-import { Leverage, ScaleupPlans as ScaleupPlansType } from "@/types/firm.types";
 import { Pencil, X } from "lucide-react";
 import {
   useGetSingleFirmQuery,
@@ -36,7 +35,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   const [updateFirm, { isLoading: isUpdating }] = useUpdateFirmMutation();
   const { data: firmData, isLoading: isFetchingFirm } = useGetSingleFirmQuery(
     { id: firmId, queryParams: [{ name: "formData", value: "true" }] },
-    { skip: !open }
+    { skip: !open },
   );
 
   const [showOffer, setShowOffer] = useState(false);
@@ -77,7 +76,7 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
         drawDownTexts:
           (firm.drawDownTexts || []).length > 0
             ? firm.drawDownTexts.filter((drawDownText: any) =>
-                firm.drawDowns.includes(drawDownText.drawdown)
+                firm.drawDowns.includes(drawDownText.drawdown),
               )
             : firm.drawDowns.map((drawDown: any) => ({
                 drawdown: drawDown,
@@ -85,20 +84,19 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
                 arabicText: "",
               })),
         otherFeatures: firm.otherFeatures || [],
+        leverage: firm.leverage,
+        leverageArabic: firm.leverageArabic,
+        commission: firm.commission,
+        commissionArabic: firm.commissionArabic,
+        accountSizes: firm.accountSizes,
+        accountSizesArabic: firm.accountSizesArabic,
+        dailyMaxLoss: firm.dailyMaxLoss,
+        dailyMaxLossArabic: firm.dailyMaxLossArabic,
+        scaleupPlans: firm.scaleupPlans,
+        scaleupPlansArabic: firm.scaleupPlansArabic,
+        minimumTradingDays: firm.minimumTradingDays,
+        minimumTradingDaysArabic: firm.minimumTradingDaysArabic,
         programTypes: firm.programTypes || [StepsEnum.STEP1],
-        leverages: firm.leverages || [],
-
-        accountSizes: firm.accountSizes || [],
-        dailyMaxLoss: firm.dailyMaxLoss || [],
-        minimumTradingDays: firm.minimumTradingDays || [],
-        scaleupPlans:
-          (firm.scaleupPlans as ScaleupPlansType[]).map((item: any) => {
-            return {
-              ...item,
-              rules: item.rules || "",
-              rulesArabic: item.rulesArabic || "",
-            };
-          }) || [],
 
         allocationRules: firm.allocationRules || "",
         newsTradingAllowedRules: firm.newsTradingAllowedRules || "",
@@ -163,34 +161,24 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
       payoutPolicy: data.payoutPolicy,
       consistencyRules: data.consistencyRules,
       country: data.country,
+      leverage: data.leverage,
+      leverageArabic: data.leverageArabic,
+      commission: data.commission,
+      commissionArabic: data.commissionArabic,
+      accountSizes: data.accountSizes,
+      accountSizesArabic: data.accountSizesArabic,
+      dailyMaxLoss: data.dailyMaxLoss,
+      dailyMaxLossArabic: data.dailyMaxLossArabic,
+      scaleupPlans: data.scaleupPlans,
+      scaleupPlansArabic: data.scaleupPlansArabic,
+      minimumTradingDays: data.minimumTradingDays,
+      minimumTradingDaysArabic: data.minimumTradingDaysArabic,
       isPopular: data.isPopular === "true" ? true : false,
-      leverages: data.leverages.map((item: Leverage) => ({
-        id: item.id || undefined,
-        assets:
-          firmData?.data?.firmType === "FUTURES" ? "Futures" : item.assets,
-        commission: item.commission,
-        commissionArabic: item.commissionArabic,
-        futureText: item.futureText || "",
-        futureTextArabic: item.futureTextArabic || "",
-        step1Min: Number(item.step1Min),
-        step1Limit: Number(item.step1Limit),
-        step2Min: Number(item.step2Min),
-        step2Limit: Number(item.step2Limit),
-        step3Min: Number(item.step3Min),
-        step3Limit: Number(item.step3Limit),
-        step4Min: Number(item.step4Min),
-        step4Limit: Number(item.step4Limit),
-        instantMin: Number(item.instantMin),
-        instantLimit: Number(item.instantLimit),
-      })),
+
       ...(showOffer && {
         offerPercentage: Number(data.offerPercentage) || 0,
         offerCode: data.offerCode || "",
       }),
-      accountSizes: data.accountSizes,
-      dailyMaxLoss: data.dailyMaxLoss,
-      minimumTradingDays: data.minimumTradingDays,
-      scaleupPlans: data.scaleupPlans,
       allocationRules: data.allocationRules,
       newsTradingAllowedRules: data.newsTradingAllowedRules,
       newsTradingNotAllowedRules: data.newsTradingNotAllowedRules,

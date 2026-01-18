@@ -39,7 +39,18 @@ export type SinglePropFirm = {
   offerCode: any;
   typeOfInstruments: string[];
   countries: string[];
-  leverages: LeverageItem[];
+  leverage: string;
+  leverageArabic: string;
+  commission: string;
+  commissionArabic: string;
+  accountSizes: string;
+  accountSizesArabic: string;
+  dailyMaxLoss: string;
+  dailyMaxLossArabic: string;
+  minimumTradingDays: string;
+  minimumTradingDaysArabic: string;
+  scaleupPlans: string;
+  scaleupPlansArabic: string;
   maxAllocation: number;
   country: string;
   commissions: any[];
@@ -55,10 +66,6 @@ export type SinglePropFirm = {
   drawDowns: string[];
   offers: Offer[];
   drawDownTexts: DrawDownText[];
-  accountSizes: AccountSize[];
-  dailyMaxLoss: DailyMaxLoss[];
-  minimumTradingDays: MinimumTradingDaysType[];
-  scaleupPlans: ScaleupPlans[];
   count: {
     offers: number;
     challenges: number;
@@ -94,42 +101,6 @@ export type SinglePropFirm = {
   inactivityRulesArabic?: string;
   prohibitedStrategiesArabic?: string;
   index: number;
-};
-
-export type Leverage = {
-  id?: string;
-  assets: string;
-  step1Min: string;
-  step1Limit: string;
-  step2Min: string;
-  step2Limit: string;
-  step3Min: string;
-  step3Limit: string;
-  step4Min: string;
-  step4Limit: string;
-  instantMin: string;
-  instantLimit: string;
-  commission: string;
-  commissionArabic: string;
-  futureText: string;
-  futureTextArabic: string;
-};
-export type LeverageItem = {
-  assets: string;
-  step1Min: number;
-  step1Limit: number;
-  step2Min: number;
-  step2Limit: number;
-  step3Min: number;
-  step3Limit: number;
-  step4Min: number;
-  step4Limit: number;
-  instantMin: number;
-  instantLimit: number;
-  commission: string;
-  commissionArabic: string;
-  futureText: string;
-  futureTextArabic: string;
 };
 
 export type AccountSize = {

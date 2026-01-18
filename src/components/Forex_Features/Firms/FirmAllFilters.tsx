@@ -22,7 +22,7 @@ import { useEffect, useState } from "react";
 const handleSetSearchParams = (
   params: Record<string, string>,
   searchParams: URLSearchParams,
-  router: ReturnType<typeof useRouter>
+  router: ReturnType<typeof useRouter>,
 ) => {
   const newParams = new URLSearchParams(searchParams.toString());
 
@@ -141,7 +141,7 @@ export default function FirmAllFilters() {
 
   const filters = {
     range_yearsInOperation: getYearsInOperation(),
-    assets: getArrayParam("assets"),
+    // assets: getArrayParam("assets"),
     paymentMethods: getArrayParam("paymentMethods"),
     payoutMethods: getArrayParam("payoutMethods"),
     platforms: getArrayParam("platforms"),
@@ -367,7 +367,7 @@ export default function FirmAllFilters() {
         </AccordionItem>
 
         {/* Assets */}
-        <AccordionItem value="assets" className="border-gray-800">
+        {/* <AccordionItem value="assets" className="border-gray-800">
           <AccordionTrigger className="text-sm font-semibold hover:no-underline">
             {t("assets")}
           </AccordionTrigger>
@@ -397,7 +397,7 @@ export default function FirmAllFilters() {
               ))}
             </div>
           </AccordionContent>
-        </AccordionItem>
+        </AccordionItem> */}
 
         {/* Platforms */}
         <AccordionItem value="platforms" className="border-gray-800">
@@ -489,7 +489,7 @@ export default function FirmAllFilters() {
       <div
         className={cn(
           "w-sm hidden lg:block pr-8 transition-all duration-300 space-y-4 rounded-lg bg-background text-foreground overflow-hidden",
-          !filterOpen && "w-0 pr-0"
+          !filterOpen && "w-0 pr-0",
         )}
       >
         {items}

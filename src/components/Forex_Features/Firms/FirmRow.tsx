@@ -2,7 +2,11 @@ import DiscountCard from "@/components/Global/DiscountCard";
 import GaugeMeter from "@/components/Global/Icons/GaugeMeter";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { countryData, countryDataByCountry } from "@/data";
+import {
+  countryData,
+  countryDataByCountry,
+  propFirmInstrumentTypes,
+} from "@/data";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { SinglePropFirm } from "@/types/firm.types";
 import Image from "next/image";
@@ -26,8 +30,15 @@ export default function FirmRow({
   shortVersion?: boolean;
 }) {
   const user = useAppSelector(useCurrentUser);
+  const instrumentSet = new Set(company.typeOfInstruments);
   const country =
     countryDataByCountry(company.country) || countryData(company.country);
+  const instruments = propFirmInstrumentTypes.reduce<string[]>((a, b) => {
+    if (instrumentSet.has(b.value)) {
+      a.push(b.name);
+    }
+    return a;
+  }, []);
   return (
     <TableRow className="relative">
       <FirmCell
@@ -58,9 +69,9 @@ export default function FirmRow({
         <>
           <TableCell>
             <div className="flex flex-wrap gap-2 w-[200px]">
-              {company?.leverages?.map((item) => (
-                <Badge variant={"secondary"} key={item.assets}>
-                  {item.assets}
+              {instruments?.map((item) => (
+                <Badge variant={"secondary"} key={item}>
+                  {item}
                 </Badge>
               ))}
             </div>

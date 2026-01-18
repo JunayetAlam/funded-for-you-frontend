@@ -7,13 +7,7 @@ import FO_Sidebar from "./FO_Sidebar";
 import { formatCurrencyShort } from "@/lib/formatCurrencyShort ";
 import { serverApi } from "@/lib/serverAxios";
 import { getTranslations } from "next-intl/server";
-import {
-  MinimumTradingDays,
-  ProfitShare,
-  RiskManagement,
-  ScaleUpPlan,
-} from "./FuturesHiddenParts";
-import FO_Leverages from "./FO_Leverages";
+import { ProfitShare, RiskManagement } from "./FuturesHiddenParts";
 import { visibleText } from "@/utils/visibleText";
 import SecTitle from "./FO_SecTitle";
 import { cn } from "@/lib/utils";
@@ -30,7 +24,7 @@ export default async function FirmOverview({
   const t = await getTranslations("FirmOverview");
   const tSidebar = await getTranslations("FOSidebar");
   const { data } = await serverApi.get<{ data: SinglePropFirm }>(
-    `/firms/${slug}?formData=true`
+    `/firms/${slug}?formData=true`,
   );
   const company = data?.data as SinglePropFirm;
   const isArabic = locale === "ar";
@@ -60,7 +54,7 @@ export default async function FirmOverview({
                 <h3
                   className={cn(
                     "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
+                    isArabic ? "text-base" : "",
                   )}
                 >
                   {t("labels.broker")}
@@ -71,7 +65,7 @@ export default async function FirmOverview({
                 <h3
                   className={cn(
                     "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
+                    isArabic ? "text-base" : "",
                   )}
                 >
                   {t("labels.platform")}
@@ -82,7 +76,7 @@ export default async function FirmOverview({
                 <h3
                   className={cn(
                     "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
+                    isArabic ? "text-base" : "",
                   )}
                 >
                   {t("labels.paymentMethods")}
@@ -93,7 +87,7 @@ export default async function FirmOverview({
                 <h3
                   className={cn(
                     "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
+                    isArabic ? "text-base" : "",
                   )}
                 >
                   {t("labels.payoutMethods")}
@@ -104,7 +98,7 @@ export default async function FirmOverview({
                 <h2
                   className={cn(
                     "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
+                    isArabic ? "text-base" : "",
                   )}
                 >
                   {t("labels.instruments")}
@@ -115,60 +109,54 @@ export default async function FirmOverview({
                   }))}
                 />
               </div>
-              <div>
-                <h2
-                  className={cn(
-                    "text-sm font-semibold  mb-3 ",
-                    isArabic ? "text-base" : ""
-                  )}
-                >
-                  {t("labels.assets")}
-                </h2>
-                <BadgeList
-                  items={(company?.leverages || []).map((leverage) => ({
-                    title: leverage.assets,
-                  }))}
-                />
-              </div>
             </div>
           </section>
 
           <Separator />
 
           {/* Leverage */}
-          <FO_Leverages
-            leverages={company.leverages}
-            isArabic={isArabic}
-            isFutures={isFutures}
-          />
+          <section
+            id="leverages"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle id="what-is-leverage">
+              {tSidebar("items.leverage")}
+            </SecTitle>
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.leverage,
+                    company?.leverageArabic,
+                  ),
+                }}
+              ></div>
+            </div>
+          </section>
 
           <Separator />
 
           {/* Commissions */}
-          <section id="commissions" className="space-y-6 scroll-mt-[270px]">
+          <section
+            id="commissions"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
             <SecTitle id="what-is-commission">
               {tSidebar("items.commissions")}
             </SecTitle>
-            <div className="grid grid-cols-2 gap-5">
-              {company?.leverages.map((item, idx) => {
-                const visibleCommision = visibleText(
-                  isArabic,
-                  item.commission,
-                  item.commissionArabic
-                );
-                return (
-                  <div
-                    key={idx}
-                    className="bg-foreground/10 py-2 px-3 rounded-lg border border-border overflow-hidden"
-                  >
-                    <h4 className="text-foreground/80">{item.assets}</h4>
-                    <div
-                      className="danger-html break-words"
-                      dangerouslySetInnerHTML={{ __html: visibleCommision }}
-                    ></div>
-                  </div>
-                );
-              })}
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.commission,
+                    company?.commissionArabic,
+                  ),
+                }}
+              ></div>
             </div>
           </section>
 
@@ -179,20 +167,23 @@ export default async function FirmOverview({
             id="account-sizes"
             className="overflow-x-auto space-y-6 scroll-mt-[270px]"
           >
-            <SecTitle id="what-is-account-size">
+            <SecTitle id="what-is-account-sizes">
               {tSidebar("items.accountSizes")}
             </SecTitle>
-            <ul className="space-y-2 pl-5">
-              {company?.accountSizes.map((item, idx) => {
-                return (
-                  <li className="list-disc" key={idx}>
-                    {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
-                    {isArabic ? item.arabicText : item.englishText}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.accountSizes,
+                    company?.accountSizesArabic,
+                  ),
+                }}
+              ></div>
+            </div>
           </section>
+
           <Separator />
 
           {/* Max Allocation */}
@@ -217,7 +208,7 @@ export default async function FirmOverview({
                         __html: visibleText(
                           isArabic,
                           company?.allocationRules,
-                          company?.allocationRulesArabic
+                          company?.allocationRulesArabic,
                         ),
                       }}
                     ></div>
@@ -236,17 +227,21 @@ export default async function FirmOverview({
             <SecTitle id="what-is-daily-maximum-loss">
               {tSidebar("items.dailyMaximumLoss")}
             </SecTitle>
-            <ul className="space-y-2 pl-5">
-              {company?.dailyMaxLoss.map((item, idx) => {
-                return (
-                  <li className="list-disc" key={idx}>
-                    {visibleText(isArabic, item.type, item.typeArabic)}:{" "}
-                    {isArabic ? item.arabicText : item.englishText}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.dailyMaxLoss,
+                    company?.dailyMaxLossArabic,
+                  ),
+                }}
+              ></div>
+            </div>
           </section>
+
+          <Separator />
 
           {/* Draw down */}
           <section
@@ -292,7 +287,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.consistencyRules,
-                      company?.consistencyRulesArabic
+                      company?.consistencyRulesArabic,
                     ),
                   }}
                 ></div>
@@ -303,11 +298,28 @@ export default async function FirmOverview({
           <Separator />
 
           {/* Minimum Trading days */}
-          <MinimumTradingDays
-            isFutures={isFutures}
-            company={company}
-            isArabic={isArabic}
-          />
+          <section
+            id="minimum-trading-days"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle id="what-is-minimum-trading-days">
+              {tSidebar("items.minimumTradingDays")}
+            </SecTitle>
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.minimumTradingDays,
+                    company?.minimumTradingDaysArabic,
+                  ),
+                }}
+              ></div>
+            </div>
+          </section>
+
+          <Separator />
 
           {/* news Trading */}
           <section id="news-trading" className="space-y-6 scroll-mt-[270px]">
@@ -323,7 +335,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.newsTradingAllowedRules,
-                      company?.newsTradingAllowedRulesArabic
+                      company?.newsTradingAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -340,7 +352,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.newsTradingNotAllowedRules,
-                      company?.newsTradingNotAllowedRulesArabic
+                      company?.newsTradingNotAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -364,7 +376,7 @@ export default async function FirmOverview({
                 __html: visibleText(
                   isArabic,
                   company?.overnightAndWeekendsHolding,
-                  company?.overnightAndWeekendsHoldingArabic
+                  company?.overnightAndWeekendsHoldingArabic,
                 ),
               }}
             ></div>
@@ -386,7 +398,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.copyTradingAllowedRules,
-                      company?.copyTradingAllowedRulesArabic
+                      company?.copyTradingAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -403,7 +415,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.copyTradingNotAllowedRules,
-                      company?.copyTradingNotAllowedRulesArabic
+                      company?.copyTradingNotAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -427,7 +439,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.expertsAllowedRules,
-                      company?.expertsAllowedRulesArabic
+                      company?.expertsAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -444,7 +456,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.expertsNotAllowedRules,
-                      company?.expertsNotAllowedRulesArabic
+                      company?.expertsNotAllowedRulesArabic,
                     ),
                   }}
                 ></div>
@@ -463,7 +475,7 @@ export default async function FirmOverview({
                 __html: visibleText(
                   isArabic,
                   company?.vpnVps,
-                  company?.vpnVpsArabic
+                  company?.vpnVpsArabic,
                 ),
               }}
             ></div>
@@ -490,7 +502,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.payoutPolicy,
-                      company?.payoutPolicyArabic
+                      company?.payoutPolicyArabic,
                     ),
                   }}
                 ></div>
@@ -501,11 +513,28 @@ export default async function FirmOverview({
           <Separator />
 
           {/* Scale up plan */}
-          <ScaleUpPlan
-            isFutures={isFutures}
-            company={company}
-            isArabic={isArabic}
-          />
+          <section
+            id="scale-up-plan"
+            className="overflow-x-auto space-y-6 scroll-mt-[270px]"
+          >
+            <SecTitle id="what-is-scale-up-plan">
+              {tSidebar("items.scaleUpPlan")}
+            </SecTitle>
+            <div className="text-sm md:text-base">
+              <div
+                className="danger-html"
+                dangerouslySetInnerHTML={{
+                  __html: visibleText(
+                    isArabic,
+                    company?.scaleupPlans,
+                    company?.scaleupPlansArabic,
+                  ),
+                }}
+              ></div>
+            </div>
+          </section>
+
+          <Separator />
 
           {/* inatctivity rules*/}
           <section
@@ -523,7 +552,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.inactivityRules,
-                      company?.inactivityRulesArabic
+                      company?.inactivityRulesArabic,
                     ),
                   }}
                 ></div>
@@ -548,7 +577,7 @@ export default async function FirmOverview({
                     __html: visibleText(
                       isArabic,
                       company?.prohibitedStrategies,
-                      company?.prohibitedStrategiesArabic
+                      company?.prohibitedStrategiesArabic,
                     ),
                   }}
                 ></div>
@@ -568,7 +597,7 @@ export default async function FirmOverview({
             <div className="flex flex-wrap gap-1 z-10">
               {(company?.restrictedCountries || [])
                 .map((item) =>
-                  countries.find((country) => country.country === item)
+                  countries.find((country) => country.country === item),
                 )
                 .filter((item) => item !== undefined)
                 .map((item) => (

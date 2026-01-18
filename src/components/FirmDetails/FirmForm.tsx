@@ -9,16 +9,8 @@ import {
 import CustomComboBoxMultiple from "../Forms/CustomComboBoxMultiple";
 import { Toggle } from "../ui/toggle";
 import CustomSelect from "../Forms/CustomSelect";
-import Leverages from "./Leverages";
 import BMImageUpload from "../Overview/BrokerManagement/BMImageUpload";
-import {
-  AccountSizes,
-  DailyMaxLosses,
-  DrawDownTexts,
-  MinimumTradingDays,
-  MonthAndYear,
-  ScaleupPlans,
-} from "./ExtraField";
+import { DrawDownTexts, MonthAndYear } from "./ExtraField";
 import { useTranslations } from "next-intl";
 import useIsFutures from "@/hooks/useIsFutures";
 import { useGetAllPaymentMethodQuery } from "@/redux/api/paymentMethodApi";
@@ -51,7 +43,7 @@ export default function FirmForm({
     useGetAllPlatformQuery([{ name: "limit", value: 1000 }], { skip: !open });
   const { data: brokers, isLoading: isLoadingBrokers } = useGetBrokersQuery(
     [{ name: "limit", value: 1000 }],
-    { skip: !open }
+    { skip: !open },
   );
 
   const allBrokers: Broker[] = brokers?.data.brokers || [];
@@ -61,14 +53,14 @@ export default function FirmForm({
     value: string,
     values: any[],
     setValue: any,
-    getValues: any
+    getValues: any,
   ) => {
     if (values.find((item) => item.drawdown === value)) {
       setValue(
         "drawDownTexts",
         getValues("drawDownTexts").filter(
-          (drawDown: any) => drawDown.drawdown !== value
-        )
+          (drawDown: any) => drawDown.drawdown !== value,
+        ),
       );
     } else {
       setValue("drawDownTexts", [
@@ -268,9 +260,33 @@ export default function FirmForm({
         <h3 className="text-sm font-semibold border-b pb-2">
           {tSidebar("items.leverage")}
         </h3>
-        <Leverages />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="leverage" label={"English"} required />
+          <RichTextEditor2 name="leverageArabic" label={"Arabic"} required />
+        </div>
       </div>
-      <AccountSizes />
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.commissions")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="commission" label={"English"} required />
+          <RichTextEditor2 name="commissionArabic" label={"Arabic"} required />
+        </div>
+      </div>
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.accountSizes")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="accountSizes" label={"English"} required />
+          <RichTextEditor2
+            name="accountSizesArabic"
+            label={"Arabic"}
+            required
+          />
+        </div>
+      </div>
 
       {/* Financial Information Section */}
       <div className="space-y-4">
@@ -309,7 +325,19 @@ export default function FirmForm({
         </div>
       </div>
 
-      <DailyMaxLosses />
+      <div className="space-y-4">
+        <h3 className="text-sm font-semibold border-b pb-2">
+          {tSidebar("items.dailyMaximumLoss")}
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <RichTextEditor2 name="dailyMaxLoss" label={"English"} required />
+          <RichTextEditor2
+            name="dailyMaxLossArabic"
+            label={"Arabic"}
+            required
+          />
+        </div>
+      </div>
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">
           {tSidebar("items.drawdown")}
@@ -358,7 +386,25 @@ export default function FirmForm({
         </div>
       </div>
 
-      {!isFutures && <MinimumTradingDays />}
+      {!isFutures && (
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold border-b pb-2">
+            {tSidebar("items.minimumTradingDays")}
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <RichTextEditor2
+              name="minimumTradingDays"
+              label={"English"}
+              required
+            />
+            <RichTextEditor2
+              name="minimumTradingDaysArabic"
+              label={"Arabic"}
+              required
+            />
+          </div>
+        </div>
+      )}
 
       {/* News Trading Rules */}
       <div className="space-y-4">
@@ -506,7 +552,17 @@ export default function FirmForm({
         </div>
       </div>
 
-      {!isFutures && <ScaleupPlans />}
+      {!isFutures && (
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold border-b pb-2">
+            {tSidebar("items.scaleUpPlan")}
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <RichTextEditor2 name="scaleupPlans" label={"English"} />
+            <RichTextEditor2 name="scaleupPlansArabic" label={"Arabic"} />
+          </div>
+        </div>
+      )}
 
       <div className="space-y-4">
         <h3 className="text-sm font-semibold border-b pb-2">

@@ -159,6 +159,7 @@
     "name": "Name",
     "country": "Country",
     "yearsInOperation": "Years In Operation",
+    "instruments": "Instruments",
     "assets": "Assets",
     "platforms": "Platforms",
     "maxAllocation": "Max Allocation",
