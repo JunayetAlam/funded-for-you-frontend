@@ -25,7 +25,6 @@ export const defaultValues = {
   logoUrl: "",
   firmType: FirmTypeEnum.FOREX,
   title: "",
-  yearsInOperation: 0,
   dateEstablished: undefined,
   ceo: "",
   offerPercentage: undefined,
@@ -100,7 +99,6 @@ export const AddFirmDialog = () => {
     const formData = {
       firmType: isFutures ? "FUTURES" : "FOREX",
       title: data.title,
-      yearsInOperation: Number(data.yearsInOperation),
       dateEstablished: new Date(data.dateEstablished),
       ceo: data.ceo,
       hidden: false,

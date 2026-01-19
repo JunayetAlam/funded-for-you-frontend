@@ -31,7 +31,6 @@ export type SinglePropFirm = {
   slug: string;
   ceo: string;
   dateEstablished: string;
-  yearsInOperation: number;
   brokers: Broker[];
   platforms: Platform[];
   payoutMethods: PayoutMethod[];

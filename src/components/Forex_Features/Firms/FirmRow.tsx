@@ -17,6 +17,7 @@ import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import DeleteFirmDialog from "@/components/FirmDetails/DeleteFirmDialog";
 import FirmIndexChange from "./FirmIndexChange";
+import { calculateYearsInOperation } from "@/utils/calculateYearsInOperation";
 
 export default function FirmRow({
   company,
@@ -63,7 +64,9 @@ export default function FirmRow({
         </div>
       </TableCell>
       <TableCell>
-        <GaugeMeter value={company.yearsInOperation} />
+        <GaugeMeter
+          value={calculateYearsInOperation(company.dateEstablished)}
+        />
       </TableCell>
       {!shortVersion && (
         <>

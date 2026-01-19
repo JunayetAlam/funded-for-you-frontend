@@ -13,7 +13,6 @@ export default function FAQAccordion({
 }) {
   const searchParams = useSearchParams();
   const slug = searchParams.get("slug") || "";
-  console.log(slug);
   return (
     <Accordion
       type="single"

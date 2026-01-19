@@ -175,7 +175,7 @@ export default function ChallengeTable({
   ];
 
   const headers = _headers.filter(
-    (h): h is { label: string; field: string } => h !== null
+    (h): h is { label: string; field: string } => h !== null,
   );
 
   if (isLoading || isFetching)

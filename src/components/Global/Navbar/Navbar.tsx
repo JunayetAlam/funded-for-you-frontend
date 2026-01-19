@@ -8,7 +8,6 @@ import { useAppSelector } from "@/redux/store";
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { BsGrid3X3Gap } from "react-icons/bs";
 import Container from "../Container";
 import ForexFeatureToggle from "../ForexFeatureToggle";
 import NavProfile from "../NavProfile";
@@ -16,6 +15,7 @@ import NavbarLogo from "./NavbarLogo";
 import NavItems from "./NavItems";
 import NavLanguageChange from "./NavLanguageChange";
 import NavSearch from "./NavSearch";
+import WebToggler from "./WebToggler";
 
 const Navbar = () => {
   const t = useTranslations("Navbar");
@@ -52,7 +52,7 @@ const Navbar = () => {
 
               {/* Search */}
               <div className="flex items-center gap-2 sm:gap-4 transition-all duration-500">
-                <BsGrid3X3Gap className="text-xl sm:text-2xl" />
+                <WebToggler />
                 <div className="bg-border h-9 w-0.5 hidden sm:block"></div>
                 <NavSearch />
               </div>

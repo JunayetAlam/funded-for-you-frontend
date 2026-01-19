@@ -53,7 +53,6 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
       setDefaultValues({
         logoUrl: firm.logoUrl || "",
         title: firm.title || "",
-        yearsInOperation: firm.yearsInOperation || 0,
         dateEstablished: firm.dateEstablished
           ? new Date(firm.dateEstablished).toISOString().split("T")[0]
           : undefined,
@@ -139,7 +138,6 @@ export const EditFirmDialog = ({ firmId }: EditFirmDialogProps) => {
   const handleSubmit = async (data: FieldValues) => {
     const formData = {
       title: data.title,
-      yearsInOperation: Number(data.yearsInOperation),
       dateEstablished: new Date(data.dateEstablished),
       ceo: data.ceo,
       hidden: false,

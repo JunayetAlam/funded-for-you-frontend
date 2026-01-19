@@ -8,6 +8,7 @@ import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import NextLink from "next/link";
 import { Link } from "@/i18n/navigation";
+import { calculateYearsInOperation } from "@/utils/calculateYearsInOperation";
 export default async function FirmHeader({
   company,
 }: {
@@ -125,7 +126,9 @@ export default async function FirmHeader({
                 <span className="text-muted-foreground font-semibold">
                   {t("labels.yearsInOperation")}
                 </span>
-                <span className="font-medium">{company?.yearsInOperation}</span>
+                <span className="font-medium">
+                  {calculateYearsInOperation(company?.dateEstablished)}
+                </span>
               </div>
             </div>
           </div>

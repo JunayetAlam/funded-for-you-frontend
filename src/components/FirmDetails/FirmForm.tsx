@@ -104,14 +104,7 @@ export default function FirmForm({
             placeholder={t("ceoPlaceholder")}
             required
           />
-          <CustomInput
-            type="number"
-            label={t("yearsInOperation")}
-            name="yearsInOperation"
-            fieldClassName="h-11"
-            placeholder={t("yearsPlaceholder")}
-            required
-          />
+
           <MonthAndYear />
           <CustomComboBoxMultiple
             name="country"
