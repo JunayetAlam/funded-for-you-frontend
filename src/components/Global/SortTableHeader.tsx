@@ -16,6 +16,7 @@ export default function SortTableHeader({
     field: string;
     hideSort?: boolean;
     className?: string;
+    center?: boolean;
   }[];
   skipSort?: boolean;
   skipSortOptionFor?: string[];
@@ -45,11 +46,12 @@ export default function SortTableHeader({
 
           return (
             <TableHead
+              center={header.center || false}
               key={header.field}
               className={cn(
                 "cursor-pointer select-none border relative",
                 header.className,
-                isArabic ? "text-base font-semibold" : ""
+                isArabic ? "text-base font-semibold" : "",
               )}
               onClick={() => handleSort(header.field, header.hideSort)}
             >

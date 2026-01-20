@@ -40,11 +40,11 @@ export default function HINTable() {
             <Table>
               <SortTableHeader
                 headers={[
-                  { label: t("gmtz"), field: "gmtz" },
-                  { label: t("currency"), field: "currency" },
-                  { label: t("eventTitle"), field: "eventTitle" },
+                  { label: t("gmtz"), field: "gmtz", center: true },
+                  { label: t("currency"), field: "currency", center: true },
+                  { label: t("eventTitle"), field: "eventTitle", center: true },
                   ...(userRole === "SUPER_ADMIN"
-                    ? [{ label: t("actions"), field: "actions" }]
+                    ? [{ label: t("actions"), field: "actions", center: true }]
                     : []),
                 ]}
                 skipSort

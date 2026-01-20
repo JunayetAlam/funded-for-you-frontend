@@ -144,10 +144,10 @@ export default function SpreadTable() {
   const sortedData = sort
     ? [...spreadData].sort((a, b) => {
         const aData = a.spreadSymbolValues.find(
-          (item) => item.symbolId === sortSymbolId
+          (item) => item.symbolId === sortSymbolId,
         );
         const bData = b.spreadSymbolValues.find(
-          (item) => item.symbolId === sortSymbolId
+          (item) => item.symbolId === sortSymbolId,
         );
         const aValueDifferent = (aData?.maxValue || 0) - (aData?.minValue || 0);
         const bValueDifferent = (bData?.maxValue || 0) - (bData?.minValue || 0);
@@ -168,7 +168,12 @@ export default function SpreadTable() {
           <SortTableHeader
             headers={[
               { label: t("firm"), field: "firm", hideSort: true },
-              { label: t("platform"), field: "platform", hideSort: true },
+              {
+                label: t("platform"),
+                field: "platform",
+                hideSort: true,
+                center: true,
+              },
               ...currencyWithLabel,
               ...(userRole === "SUPER_ADMIN"
                 ? [{ label: "action", field: "action", hideSort: true }]

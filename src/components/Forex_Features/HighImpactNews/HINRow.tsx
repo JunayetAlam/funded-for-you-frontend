@@ -29,11 +29,11 @@ export default function HINRow({ news }: { news: News }) {
 
   return (
     <TableRow>
-      <TableCell>
-        <span>{localTimeString}</span>
+      <TableCell center>
+        <div className="w-[100px]  text-center">{localTimeString}</div>
       </TableCell>
-      <TableCell>
-        <div className="flex items-center gap-1 justify-center">
+      <TableCell center>
+        <div className="flex items-center gap-1 justify-center w-[100px]  text-center">
           <div className="w-5 h-5 relative rounded-full overflow-hidden">
             <Image
               src={country?.flag || ""}
@@ -45,11 +45,13 @@ export default function HINRow({ news }: { news: News }) {
           <p className="text-base font-semibold">{country?.currency}</p>
         </div>
       </TableCell>
-      <TableCell>
-        {visibleText(isArabic, news.title, news.titleArabic)}
+      <TableCell center>
+        <div className="w-[200px]  text-center whitespace-normal">
+          {visibleText(isArabic, news.title, news.titleArabic)}
+        </div>
       </TableCell>
       {role === "SUPER_ADMIN" && (
-        <TableCell>
+        <TableCell center>
           <div className="flex gap-2">
             <EditNews news={news}>
               <Button variant="ghost" size="icon" className="h-8 w-8">

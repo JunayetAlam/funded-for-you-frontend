@@ -32,7 +32,7 @@ export default function SpreadRow({
   const visibleSpreads = currencyIds.map((symbolId) => {
     const s =
       (spreadItem.spreadSymbolValues || []).find(
-        (v: any) => v.symbolId === symbolId
+        (v: any) => v.symbolId === symbolId,
       ) || null;
     return { spread: s, symbolId };
   });
@@ -67,7 +67,7 @@ export default function SpreadRow({
             </h2>
           </div>
         </TableCell>
-        <TableCell>
+        <TableCell center>
           <div className="flex justify-center items-center gap-1 bg-primary/20 max-w-max px-1.5 py-1 rounded-full">
             <div className="w-5 h-5 rounded-full overflow-hidden relative">
               {platform.logoUrl ? (
@@ -86,6 +86,7 @@ export default function SpreadRow({
         </TableCell>
         {visibleSpreads.map((item, idx: number) => (
           <TableCell
+            center
             key={idx}
             onClick={() => handleCellClick(item.symbolId, item)}
           >
@@ -166,7 +167,7 @@ function SpreadCell({
         "",
         status === "high" && "bg-red-500/20 text-red-300",
         status === "low" && "bg-green-500/20 text-green-300",
-        status === "medium" && "bg-yellow-500/20 text-yellow-300"
+        status === "medium" && "bg-yellow-500/20 text-yellow-300",
       )}
     >
       {valueStr}

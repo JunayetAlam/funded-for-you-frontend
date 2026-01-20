@@ -14,7 +14,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
         data-slot="table"
         className={cn(
           "w-full caption-bottom text-sm  border-collapse",
-          className
+          className,
         )}
         {...props}
       />
@@ -70,7 +70,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
       data-slot="table-footer"
       className={cn(
         "bg-muted/50 border-t font-medium [&>tr]:last:border-b-0",
-        className
+        className,
       )}
       {...props}
     />
@@ -83,23 +83,34 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
       data-slot="table-row"
       className={cn(
         "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors",
-        className
+        className,
       )}
       {...props}
     />
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHead({
+  className,
+  children,
+  center = false,
+  ...props
+}: React.ComponentProps<"th"> & { center?: boolean }) {
   return (
     <th
       data-slot="table-head"
       className={cn(
         "text-foreground text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
-        className
+        className,
       )}
       {...props}
-    />
+    >
+      {center ? (
+        <div className="flex justify-center items-center">{children}</div>
+      ) : (
+        children
+      )}
+    </th>
   );
 }
 
@@ -115,7 +126,7 @@ function TableCell({
       className={cn(
         " align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
 
-        className
+        className,
       )}
       {...props}
     >
