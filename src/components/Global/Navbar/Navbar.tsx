@@ -31,7 +31,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed z-50 w-full top-0 shadow-sm transition-all duration-300 ${
+      className={`sticky z-50 w-full top-0 shadow-sm transition-all duration-300 ${
         isScrolled ? "py-2 bg-background/80 backdrop-blur-sm" : "py-6"
       }`}
     >

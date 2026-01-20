@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { useState } from "react";
 import LoadingSpin from "./LoadingSpin";
 import { Trash2, Pencil, AlertTriangle } from "lucide-react";
@@ -26,7 +26,7 @@ export default function SingleSymbolCell({
   item: {
     id: string;
     countries: {
-      flag: string;
+      flag: string | StaticImageData;
       currency: string;
       country?: string;
       code?: string;

@@ -4,14 +4,14 @@ import ChallengeTable from "@/components/Forex_Features/Challenges/ChallengeTabl
 export default async function page({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   return (
     <div className="space-y-8 pb-20 md:pb-30">
       <ChallengeFilter hideAllFilter />
       <div className="flex">
-        <ChallengeTable companySlug={slug} />
+        <ChallengeTable companySlug={slug} locale={locale} />
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import FirmAllFilters from "./FirmAllFilters";
 import FirmsFilter from "./FirmsFilter";
 import FirmTable from "./FirmTable";
+import { countryNames } from "@/data";
 
 export default function Firms() {
   const { getParamsWithKey } = useQueryBuilder();
@@ -71,7 +72,7 @@ export default function Firms() {
 
   const firms = dataRaw?.firms || [];
   const firmsMeta = dataRaw?.meta || {};
-
+  console.log(countryNames());
   return (
     <div className="space-y-8 pb-20 md:pb-30">
       <div className="flex flex-wrap items-center justify-between w-full gap-5">

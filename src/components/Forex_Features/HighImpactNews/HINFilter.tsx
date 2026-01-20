@@ -8,12 +8,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Calendar } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { handleSetSearchParams } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { changeGmt, useCurrentGmt } from "@/redux/gmtSlice";
+import { AddNews } from "./NewsActions";
 
 export default function HINFilter() {
   const t = useTranslations("HighImpactNews");
@@ -41,7 +41,7 @@ export default function HINFilter() {
         label: `GMT${offset >= 0 ? "+" + offset : offset}`,
         value: `${offset}`,
       };
-    }
+    },
   );
 
   const handleGmtChange = (value: string) => {
@@ -66,12 +66,7 @@ export default function HINFilter() {
         })}
       </div>
 
-      <div className="flex justify-between items-center">
-        <Button variant={"outline"} linearClassName="max-w-max">
-          <Calendar className="text-primary" />{" "}
-          {t("calendarLabel", { date: "Monday, 20 October" })}
-        </Button>
-
+      <div className="flex justify-end gap-2 items-center">
         <div>
           <Select defaultValue={gmt} onValueChange={handleGmtChange}>
             <SelectTrigger className="px-7 w-full">
@@ -86,6 +81,9 @@ export default function HINFilter() {
             </SelectContent>
           </Select>
         </div>
+        <AddNews>
+          <Button>{t("addNews")}</Button>
+        </AddNews>
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Pencil, X, Check, ChevronsUpDown } from "lucide-react";
 import { countries } from "@/data";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 import { useUpdateSymbolMutation } from "@/redux/api/spreadApi";
 import { useTranslations } from "next-intl";
@@ -34,7 +34,7 @@ import { useTranslations } from "next-intl";
 export type TCountry = {
   country: string;
   code: string;
-  flag?: string;
+  flag?: string | StaticImageData;
   currency: string;
 };
 
@@ -65,7 +65,7 @@ export default function EditSymbolModal({
   useEffect(() => {
     if (open && symbol?.countries) {
       const initialSelected = countries.filter((country) =>
-        symbol.countries.includes(country.country)
+        symbol.countries.includes(country.country),
       );
       setSelectedSymbol(initialSelected);
     }
@@ -105,12 +105,12 @@ export default function EditSymbolModal({
 
   const handleCountrySelect = (country: TCountry) => {
     const isSelected = selectedSymbol.some(
-      (item) => item.code === country.code
+      (item) => item.code === country.code,
     );
 
     if (isSelected) {
       setSelectedSymbol(
-        selectedSymbol.filter((item) => item.code !== country.code)
+        selectedSymbol.filter((item) => item.code !== country.code),
       );
     } else {
       setSelectedSymbol([...selectedSymbol, country]);
@@ -119,7 +119,7 @@ export default function EditSymbolModal({
 
   const removeCountry = (countryCode: string) => {
     setSelectedSymbol(
-      selectedSymbol.filter((item) => item.code !== countryCode)
+      selectedSymbol.filter((item) => item.code !== countryCode),
     );
   };
 
@@ -129,7 +129,7 @@ export default function EditSymbolModal({
 
   const resetToOriginal = () => {
     const originalSelected = countries.filter((country) =>
-      symbol.countries.includes(country.country)
+      symbol.countries.includes(country.country),
     );
     setSelectedSymbol(originalSelected);
     toast.info(t("reset_to_original_selection"));
@@ -139,7 +139,7 @@ export default function EditSymbolModal({
     setOpen(false);
     setSearchValue("");
     const originalSelected = countries.filter((country) =>
-      symbol.countries.includes(country.country)
+      symbol.countries.includes(country.country),
     );
     setSelectedSymbol(originalSelected);
   };
@@ -249,7 +249,7 @@ export default function EditSymbolModal({
                     <CommandGroup className="max-h-64 overflow-auto">
                       {countries.map((country) => {
                         const isSelected = selectedSymbol.some(
-                          (item) => item.code === country.code
+                          (item) => item.code === country.code,
                         );
                         return (
                           <CommandItem
@@ -263,7 +263,7 @@ export default function EditSymbolModal({
                                 "flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
                                 isSelected
                                   ? "bg-primary text-primary-foreground"
-                                  : "opacity-50"
+                                  : "opacity-50",
                               )}
                             >
                               {isSelected && <Check className="h-3 w-3" />}

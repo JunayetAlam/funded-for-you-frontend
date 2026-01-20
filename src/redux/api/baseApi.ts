@@ -27,7 +27,7 @@ const baseQuery = fetchBaseQuery({
 export const baseQueryWithReauth: BaseQueryFn = async (
   args,
   api,
-  extraOptions
+  extraOptions,
 ) => {
   let result = await baseQuery(args, api, extraOptions);
 
@@ -51,7 +51,7 @@ export const baseQueryWithReauth: BaseQueryFn = async (
         body: { refreshToken },
       },
       api,
-      extraOptions
+      extraOptions,
     )) as {
       data?: { data: { accessToken: string; refreshToken: string; user: {} } };
     };
@@ -65,7 +65,7 @@ export const baseQueryWithReauth: BaseQueryFn = async (
         setUser({
           user: { ...refreshResult.data.data.user },
           token: refreshResult.data.data.accessToken,
-        })
+        }),
       );
 
       // retry original request
@@ -105,6 +105,7 @@ export const baseApi = createApi({
     "Offers",
     "BestSeller",
     "Announcement",
+    "News",
   ],
   endpoints: () => ({}),
 });

@@ -4,6 +4,7 @@ export * from "./companies.data";
 export * from "./country.data";
 export * from "./news.data";
 export * from "./offer.data";
+export * from "./news.data";
 
 export const programTypes = [
   { name: "1 Step", value: "STEP1" },

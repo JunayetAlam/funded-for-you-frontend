@@ -1,31 +1,26 @@
 "use client";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { countryDataByCurrency } from "@/data";
+import useIsArabic from "@/hooks/useIsArabic";
 import { useCurrentGmt } from "@/redux/gmtSlice";
 import { useAppSelector } from "@/redux/store";
+import { News } from "@/types/newsType";
+import { visibleText } from "@/utils/visibleText";
 import Image from "next/image";
+import { useCurrentUser } from "@/redux/authSlice";
+import { Button } from "@/components/ui/button";
+import { Pencil, Trash2 } from "lucide-react";
+import { DeleteNews, EditNews } from "./NewsActions";
 
-export default function HINRow({
-  news,
-}: {
-  news: {
-    time: string; // ISO string
-    currency: string;
-    indicator: string;
-  };
-}) {
-  const gmt = useAppSelector(useCurrentGmt); // string like "-5" or "3"
+export default function HINRow({ news }: { news: News }) {
+  const isArabic = useIsArabic();
+  const gmt = useAppSelector(useCurrentGmt);
   const country = countryDataByCurrency(news.currency);
+  const role = useAppSelector(useCurrentUser)?.role;
 
-  // Convert news.time to Date (this is in UTC)
-  const newsDate = new Date(news.time);
-
-  // Get GMT offset in hours
+  const newsDate = new Date(news.dateAndTime);
   const gmtOffset = Number(gmt);
 
-  // Correct approach: Create local time by applying offset to UTC
-
-  // Alternative more reliable approach:
   const localTimeString = newsDate.toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit",
@@ -35,7 +30,6 @@ export default function HINRow({
   return (
     <TableRow>
       <TableCell>
-        {/* Use the more reliable approach */}
         <span>{localTimeString}</span>
       </TableCell>
       <TableCell>
@@ -48,10 +42,32 @@ export default function HINRow({
               className="object-cover"
             />
           </div>
-          <p className="text-base font-semibold">{country?.code}</p>
+          <p className="text-base font-semibold">{country?.currency}</p>
         </div>
       </TableCell>
-      <TableCell>{news.indicator}</TableCell>
+      <TableCell>
+        {visibleText(isArabic, news.title, news.titleArabic)}
+      </TableCell>
+      {role === "SUPER_ADMIN" && (
+        <TableCell>
+          <div className="flex gap-2">
+            <EditNews news={news}>
+              <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Pencil className="h-4 w-4" />
+              </Button>
+            </EditNews>
+            <DeleteNews news={news}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-destructive hover:text-destructive"
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </DeleteNews>
+          </div>
+        </TableCell>
+      )}
     </TableRow>
   );
 }

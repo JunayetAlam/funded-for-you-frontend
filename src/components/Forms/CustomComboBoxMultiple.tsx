@@ -16,14 +16,14 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Check, ChevronsUpDown, X } from "lucide-react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 type TOption = {
   name: string;
   value: string;
-  image?: string;
+  image?: string | StaticImageData;
 };
 
 type TOptionComboboxProps = {
@@ -101,12 +101,16 @@ export default function CustomComboBoxMultiple({
         const selectedValues: string[] = Array.isArray(field.value)
           ? field.value
           : field.value
-          ? [field.value]
-          : [];
+            ? [field.value]
+            : [];
 
-        const selectedOptions = options.filter((o) =>
-          selectedValues.includes(o.value)
+        let selectedOptions = options.filter((o) =>
+          selectedValues.includes(o.value),
         );
+
+        if (mode === "single") {
+          selectedOptions = selectedOptions.slice(0, 1);
+        }
 
         const toggleSelect = (value: string) => {
           if (mode === "multiple") {
@@ -120,7 +124,7 @@ export default function CustomComboBoxMultiple({
                 value,
                 getValues("drawDownTexts"),
                 setValue,
-                getValues
+                getValues,
               );
             }
           } else {
@@ -147,7 +151,7 @@ export default function CustomComboBoxMultiple({
                   className={cn(
                     "w-full justify-between min-h-[42px] h-max rounded-[24px]!",
                     selectedValues.length === 0 && "text-muted-foreground",
-                    buttonClassName
+                    buttonClassName,
                   )}
                   linearClassName="rounded-[24px]"
                   linearClassName2="rounded-[24px]"
@@ -210,7 +214,7 @@ export default function CustomComboBoxMultiple({
                         <CommandGroup className="max-h-64 overflow-auto">
                           {newOptions.map((option) => {
                             const isSelected = selectedValues.includes(
-                              option.value
+                              option.value,
                             );
 
                             return (
@@ -225,7 +229,7 @@ export default function CustomComboBoxMultiple({
                                     "flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
                                     isSelected
                                       ? "bg-primary text-primary-foreground"
-                                      : "opacity-50"
+                                      : "opacity-50",
                                   )}
                                 >
                                   {isSelected && <Check className="h-3 w-3" />}

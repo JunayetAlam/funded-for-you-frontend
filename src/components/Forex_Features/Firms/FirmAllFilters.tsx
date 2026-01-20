@@ -149,7 +149,6 @@ export default function FirmAllFilters() {
     otherFeatures: getArrayParam("otherFeatures"),
     programType: getArrayParam("programType"),
     range_maxAllocation: getMaxAllocation(),
-    typeOfFirm: getArrayParam("typeOfFirm"),
     countries: getArrayParam("countries"),
   };
 
@@ -182,35 +181,6 @@ export default function FirmAllFilters() {
         onValueChange={handleAccordionChange}
         className="w-full"
       >
-        {/* type of firm  */}
-        <AccordionItem value="typeOfFirm" className="border-gray-800">
-          <AccordionTrigger className="text-base hover:no-underline text-success font-bold">
-            {t("typeOfFirm")}
-          </AccordionTrigger>
-          <AccordionContent className="space-y-3 pt-4">
-            <div className="flex flex-wrap gap-2">
-              {[
-                { name: t("cfd"), value: "cfd" },
-                { name: t("cryptoOnly"), value: "cryptoOnly" },
-                { name: t("stocksOnly"), value: "stocksOnly" },
-              ].map((type) => (
-                <Badge
-                  key={type.value}
-                  className="cursor-pointer"
-                  variant={
-                    filters.typeOfFirm.includes(type.value)
-                      ? "defaultBH"
-                      : "outline"
-                  }
-                  onClick={() => toggleMultiSelect("typeOfFirm", type.value)}
-                >
-                  {type.name}
-                </Badge>
-              ))}
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-
         <AccordionItem value="countries" className="border-gray-800">
           <AccordionTrigger className="text-sm font-semibold hover:no-underline">
             {t("countries")}

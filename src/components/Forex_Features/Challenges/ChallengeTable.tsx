@@ -16,12 +16,14 @@ import useIsFutures from "@/hooks/useIsFutures";
 
 export default function ChallengeTable({
   companySlug,
+  locale,
 }: {
   companySlug?: string;
+  locale: string;
 }) {
   const t = useTranslations("Challenges");
   const params = useSearchParams();
-
+  const isArabic = locale === "ar";
   const user = useAppSelector(useCurrentUser);
   const role = user?.role;
   const {
@@ -194,7 +196,7 @@ export default function ChallengeTable({
         <SortTableHeader headers={headers} />
         <TableBody colSpan={7}>
           {totallBookings?.data?.map((item: TChallenge, key: number) => (
-            <ChallengeRow key={key} challenge={item} />
+            <ChallengeRow isArabic={isArabic} key={key} challenge={item} />
           ))}
         </TableBody>
       </Table>

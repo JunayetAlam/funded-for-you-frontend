@@ -13,9 +13,17 @@ import { useAppSelector } from "@/redux/store";
 import { useCurrentUser } from "@/redux/authSlice";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { visibleText } from "@/utils/visibleText";
 
-export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
+export default function ChallengeRow({
+  challenge,
+  isArabic,
+}: {
+  challenge: TChallenge;
+  isArabic: boolean;
+}) {
   const router = useRouter();
+
   const t = useTranslations("Challenges");
   const user = useAppSelector(useCurrentUser);
   const role = user?.role;
@@ -50,7 +58,13 @@ export default function ChallengeRow({ challenge }: { challenge: TChallenge }) {
             percentage={challenge?.profitSplit}
           />
         </TableCell>
-        <TableCell center>{t(challenge?.payoutFrequency)}</TableCell>
+        <TableCell center>
+          {visibleText(
+            isArabic,
+            challenge.payoutFrequency,
+            challenge.payoutFrequencyArabic,
+          )}
+        </TableCell>
         <TableCell center>
           <div className="flex gap-0.5 items-center">
             <p className="w-17">{formatCurrencyShort(challenge?.price)}</p>

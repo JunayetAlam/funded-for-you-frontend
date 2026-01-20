@@ -27,14 +27,14 @@ import { toast } from "sonner";
 import { useCreateSymbolMutation } from "@/redux/api/spreadApi";
 import { Plus, X, Check, ChevronsUpDown } from "lucide-react";
 import { countries } from "@/data";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 export type TCountry = {
   country: string;
   code: string;
-  flag?: string;
+  flag?: string | StaticImageData;
   currency: string;
 };
 
@@ -68,12 +68,12 @@ export default function AddSymbolModal() {
 
   const handleCountrySelect = (country: TCountry) => {
     const isSelected = selectedSymbol.some(
-      (item) => item.code === country.code
+      (item) => item.code === country.code,
     );
 
     if (isSelected) {
       setSelectedSymbol(
-        selectedSymbol.filter((item) => item.code !== country.code)
+        selectedSymbol.filter((item) => item.code !== country.code),
       );
     } else {
       setSelectedSymbol([...selectedSymbol, country]);
@@ -82,7 +82,7 @@ export default function AddSymbolModal() {
 
   const removeCountry = (countryCode: string) => {
     setSelectedSymbol(
-      selectedSymbol.filter((item) => item.code !== countryCode)
+      selectedSymbol.filter((item) => item.code !== countryCode),
     );
   };
 
@@ -183,7 +183,7 @@ export default function AddSymbolModal() {
                     <CommandGroup className="max-h-64 overflow-auto">
                       {countries.map((country) => {
                         const isSelected = selectedSymbol.some(
-                          (item) => item.code === country.code
+                          (item) => item.code === country.code,
                         );
                         return (
                           <CommandItem
@@ -197,7 +197,7 @@ export default function AddSymbolModal() {
                                 "flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
                                 isSelected
                                   ? "bg-primary text-primary-foreground"
-                                  : "opacity-50"
+                                  : "opacity-50",
                               )}
                             >
                               {isSelected && <Check className="h-3 w-3" />}

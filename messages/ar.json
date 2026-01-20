@@ -245,7 +245,22 @@
     "gmt": "توقيت غرينتش",
     "gmtz": "توقيت غرينتش",
     "currency": "العملة",
-    "eventTitle": "عنوان الحدث"
+    "eventTitle": "عنوان الحدث",
+    "editNews": "تعديل الخبر",
+    "fillNewsDetails": "يرجى إدخال تفاصيل الخبر",
+    "dateAndTime": "التاريخ والوقت",
+    "titleArabic": "العنوان بالعربية",
+    "update": "تحديث",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "deleteConfirmTitle": "تأكيد الحذف",
+    "deleteConfirm": "هل أنت متأكد أنك تريد حذف هذا الخبر؟ لا يمكن التراجع عن هذا الإجراء.",
+    "actions": "الإجراءات",
+    "addNews": "إضافة خبر",
+    "currencyPlaceholder": "العملة",
+    "titlePlaceholder": "العنوان",
+    "titleArabicPlaceholder": "العنوان بالعربية",
+    "create": "إنشاء"
   },
   "Offers": {
     "thisMonthForexOffers": "عروض الفوركس لشهر يناير",

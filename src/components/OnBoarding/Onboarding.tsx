@@ -350,7 +350,7 @@ const OptionButtons = ({
       <div
         className={cn(
           "grid grid-cols-6 gap-3",
-          pointsLength < 5 && "grid-cols-4"
+          pointsLength < 5 && "grid-cols-4",
         )}
       >
         {points.map((item, index) => {
@@ -366,7 +366,7 @@ const OptionButtons = ({
                   pointsLength % 3 &&
                   (index === Number(Math.ceil(pointsLength / 3)) * 3 - 3 ||
                     index === Number(Math.ceil(pointsLength / 3)) * 3 - 2) &&
-                  "col-span-3"
+                  "col-span-3",
               )}
             >
               <Button
