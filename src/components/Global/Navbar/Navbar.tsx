@@ -20,11 +20,7 @@ import WebToggler from "./WebToggler";
 const Navbar = () => {
   const t = useTranslations("Navbar");
   const userData = useAppSelector(useCurrentUser);
-<<<<<<< HEAD
-  const isLogIn = true
-=======
   const isLogIn = userData?.id;
->>>>>>> c2810ab9f19fd0ae2d4e52b7f424ffae6632e1a8
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -35,9 +31,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`sticky z-50 w-full top-0 shadow-sm transition-all duration-300 ${
-        isScrolled ? "py-2 bg-background/80 backdrop-blur-sm" : "py-6"
-      }`}
+      className={`sticky z-50 w-full top-0 shadow-sm transition-all duration-300 ${isScrolled ? "py-2 bg-background/80 backdrop-blur-sm" : "py-6"
+        }`}
     >
       <Container>
         <div className="">
@@ -45,11 +40,10 @@ const Navbar = () => {
             {/* Left Section */}
             <div className="flex items-center gap-2 sm:gap-4">
               <div
-                className={`transition-all duration-500 ease-in-out ${
-                  isScrolled
+                className={`transition-all duration-500 ease-in-out ${isScrolled
                     ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-8 absolute pointer-events-none"
-                }`}
+                  }`}
               >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
@@ -66,22 +60,20 @@ const Navbar = () => {
             <div className="relative flex items-center justify-center">
               {/* Logo (Main State) */}
               <div
-                className={`transition-all duration-500 ease-in-out ${
-                  !isScrolled
+                className={`transition-all duration-500 ease-in-out ${!isScrolled
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 -translate-y-8 absolute pointer-events-none"
-                }`}
+                  }`}
               >
                 <NavbarLogo isScrolled={isScrolled} />
               </div>
 
               {/* Feature Toggle (Scrolled State) */}
               <div
-                className={`transition-all duration-500 ease-in-out ${
-                  isScrolled
+                className={`transition-all duration-500 ease-in-out ${isScrolled
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-8 absolute pointer-events-none"
-                }`}
+                  }`}
               >
                 <ForexFeatureToggle />
               </div>
@@ -142,11 +134,10 @@ const Navbar = () => {
 
           {/* Feature Toggle Below (Normal State) */}
           <div
-            className={`flex justify-center items-center  transition-all duration-500 ease-in-out overflow-hidden mb-3  ${
-              !isScrolled
+            className={`flex justify-center items-center  transition-all duration-500 ease-in-out overflow-hidden mb-3  ${!isScrolled
                 ? "opacity-100 max-h-20 mt-4 mb-4"
                 : "opacity-0 max-h-0"
-            }`}
+              }`}
           >
             <ForexFeatureToggle />
           </div>

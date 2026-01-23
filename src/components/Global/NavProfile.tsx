@@ -78,13 +78,6 @@ export default function NavProfile() {
           </div>
         </div>
 
-<<<<<<< HEAD
-        {/* <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
-          <Link href="overview" className="flex items-center gap-2">
-            <LayoutDashboard size={16} /> {t("overview")}
-          </Link>
-        </DropdownMenuItem> */}
-=======
         {data?.data?.user?.role === "SUPER_ADMIN" && (
           <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
             <Link href="/overview" className="flex items-center gap-2">
@@ -92,7 +85,6 @@ export default function NavProfile() {
             </Link>
           </DropdownMenuItem>
         )}
->>>>>>> c2810ab9f19fd0ae2d4e52b7f424ffae6632e1a8
 
         <DropdownMenuItem dir={isArabic ? "rtl" : "ltr"} asChild>
           <Link href="profile" className="flex items-center gap-2">
