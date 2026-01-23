@@ -48,42 +48,9 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
-  --radius: 0.65rem;
-  --background: #ffffff;
-  --foreground: #030310;
-  --card: #ffffff;
-  --card-foreground: #030310;
-  --popover: #ffffff;
-  --popover-foreground: #030310;
-  --primary: #10b981;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #10b981;
-  --chart-1: #34d399;
-  --chart-2: #10b981;
-  --chart-3: #059669;
-  --chart-4: #047857;
-  --chart-5: #065f46;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #030310;
-  --sidebar-primary: #10b981;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #10b981;
-}
-
+:root,
 .dark {
+  --radius: 0.65rem;
   --background: #030310;
   --foreground: #ffffff;
   --card: #18181b;
@@ -91,9 +58,9 @@
   --popover: #18181b;
   --popover-foreground: #ffffff;
   --primary: #059666;
-  --primary1: #51A687;
-  --primary2: #06402B;
-  --success: #6EE7BF;
+  --primary1: #51a687;
+  --primary2: #06402b;
+  --success: #6ee7bf;
   --primary-dark: #087951;
   --primary-foreground: #ffffff;
   --secondary: #27272a;
@@ -121,43 +88,7 @@
   --sidebar-ring: #059666;
 }
 
-
-css:root {
-  --radius: 0.65rem;
-  --background: #ffffff;
-  --foreground: #030310;
-  --card: #ffffff;
-  --card-foreground: #030310;
-  --popover: #ffffff;
-  --popover-foreground: #030310;
-  --primary: #10b981;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #10b981;
-  --chart-1: #34d399;
-  --chart-2: #10b981;
-  --chart-3: #059669;
-  --chart-4: #047857;
-  --chart-5: #065f46;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #030310;
-  --sidebar-primary: #10b981;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #10b981;
-}
-
-.dark {
+/* {
   --background: #030310;
   --foreground: #ffffff;
   --card: #18181b;
@@ -165,10 +96,9 @@ css:root {
   --popover: #18181b;
   --popover-foreground: #ffffff;
   --primary: #059666;
-  --primary1: #51A687;
-  --primary2: #06402B;
-  --primary3: #15B085;
-  --success: #6EE7BF;
+  --primary1: #51a687;
+  --primary2: #06402b;
+  --success: #6ee7bf;
   --primary-dark: #087951;
   --primary-foreground: #ffffff;
   --secondary: #27272a;
@@ -194,46 +124,9 @@ css:root {
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #27272a;
   --sidebar-ring: #059666;
-}
+} */
 
-.yellow-theme {
-  --background: #ffffff;
-  --foreground: #030310;
-  --card: #ffffff;
-  --card-foreground: #030310;
-  --popover: #ffffff;
-  --popover-foreground: #030310;
-  --primary: #E6B100;
-  --primary1: #F3C725;
-  --primary2: #695300;
-  --success: #10b981;
-  --primary-dark: #B38E00;
-  --primary-foreground: #030310;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #E6B100;
-  --chart-1: #F3C725;
-  --chart-2: #E6B100;
-  --chart-3: #B38E00;
-  --chart-4: #695300;
-  --chart-5: #403200;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #030310;
-  --sidebar-primary: #E6B100;
-  --sidebar-primary-foreground: #030310;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #E6B100;
-}
-
+.yellow-theme,
 .yellow-theme.dark {
   --background: #030310;
   --foreground: #ffffff;
@@ -241,11 +134,11 @@ css:root {
   --card-foreground: #ffffff;
   --popover: #18181b;
   --popover-foreground: #ffffff;
-  --primary: #E6B100;
-  --primary1: #F3C725;
+  --primary: #e6b100;
+  --primary1: #f3c725;
   --primary2: #695300;
-  --success: #EDC900;
-  --primary-dark: #B38E00;
+  --success: #edc900;
+  --primary-dark: #b38e00;
   --primary-foreground: #ffffff;
   --secondary: #27272a;
   --secondary-foreground: #ffffff;
@@ -256,25 +149,25 @@ css:root {
   --destructive: #dc2626;
   --border: #27272a;
   --input: #27272a;
-  --ring: #E6B100;
-  --chart-1: #F3C725;
-  --chart-2: #E6B100;
-  --chart-3: #B38E00;
+  --ring: #e6b100;
+  --chart-1: #f3c725;
+  --chart-2: #e6b100;
+  --chart-3: #b38e00;
   --chart-4: #695300;
   --chart-5: #403200;
   --sidebar: #18181b;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #E6B100;
+  --sidebar-primary: #e6b100;
   --sidebar-primary-foreground: #030310;
   --sidebar-accent: #27272a;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #27272a;
-  --sidebar-ring: #E6B100;
+  --sidebar-ring: #e6b100;
 }
-
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark !important;
 }
 @layer base {
   * {
@@ -316,4 +209,166 @@ button {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+}
+
+/* Scoped reset and default styles under .danger-html */
+.danger-html * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.danger-html {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Headings */
+.danger-html h1 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 2.25rem; /* h1 - text-4xl */
+}
+
+.danger-html h2 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 1.875rem; /* h2 - text-3xl */
+}
+
+.danger-html h3 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 1.5rem; /* h3 - text-2xl */
+}
+
+.danger-html h4 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 1.25rem; /* h4 - text-xl */
+}
+
+.danger-html h5 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 1.125rem; /* h5 - text-lg */
+}
+
+.danger-html h6 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 1em 0 0.5em;
+  font-size: 1rem; /* h6 - text-base */
+}
+
+/* Paragraphs */
+.danger-html p {
+  margin: 0 0 1em;
+}
+
+/* Links */
+.danger-html a {
+  text-decoration: underline;
+  color: var(--color-primary);
+}
+
+.danger-html a:hover {
+  text-decoration: underline;
+}
+
+/* Lists */
+.danger-html ul,
+.danger-html ol {
+  margin: 0 0 1em 1.5em;
+  padding: 0;
+}
+
+.danger-html li {
+  margin-bottom: 0.5em;
+  list-style-type: disc;
+}
+
+/* Images */
+.danger-html img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tables */
+.danger-html table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.danger-html th,
+.danger-html td {
+  padding: 0.5em;
+  text-align: left;
+}
+
+/* Forms */
+.danger-html input,
+.danger-html textarea,
+.danger-html select,
+.danger-html button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  padding: 0.5em;
+  border-radius: 4px;
+}
+
+.danger-html button {
+  cursor: pointer;
+}
+
+/* Blockquotes */
+.danger-html blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  font-style: italic;
+}
+
+/* Code */
+.danger-html code,
+.danger-html pre {
+  font-family: monospace;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+}
+
+.danger-html pre {
+  padding: 1em;
+  overflow-x: auto;
+}
+
+/* Horizontal Rule */
+.danger-html hr {
+  border: none;
+  height: 1px;
+  margin: 1em 0;
+}
+
+/* Small text */
+.danger-html small {
+  font-size: 0.875em;
+}
+
+/* Centering and utility classes */
+.danger-html .center {
+  text-align: center;
+}
+
+.danger-html .clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
 }

@@ -1,31 +1,41 @@
-'use client'
-import React, { useEffect, useState } from 'react';
-import SingleOffer from '../Forex_Features/Offers/SingleOffer';
-import { dummyOffers } from '@/data';
-import { cn } from '@/lib/utils';
+"use client";
+import { cn } from "@/lib/utils";
+import { FirmWithOffers } from "@/redux/api/offerApi";
+import { useEffect, useState } from "react";
+import SingleOffer from "../Forex_Features/Offers/SingleOffer";
+import Container from "../Global/Container";
 
-export default function TopOffer() {
-    const [showOffer, setShowOffer] = useState(false);
+export default function TopOffer({ company }: { company: FirmWithOffers }) {
+  const [showOffer, setShowOffer] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const scrollPosition = window.scrollY;
-            setShowOffer(scrollPosition > 550);
-        };
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      setShowOffer(scrollPosition > 550);
+    };
 
-        window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
-        // Cleanup correctly
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-    return (
-        <div
-            className={cn(
-                "fixed z-30 lg:hidden top-22 w-full right-0 bg-background transition-all duration-300",
-                !showOffer && "-top-20"
-            )}
-        >
-            <SingleOffer hideBlackHoles offer={dummyOffers[0]} onlyShowMatch />
-        </div>
-    );
+    // Cleanup correctly
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  if (company.offers.length === 0) return null;
+
+  return (
+    <div
+      className={cn(
+        "fixed z-30  top-22 w-full right-0 bg-background transition-all duration-300",
+        !showOffer && "-top-30"
+      )}
+    >
+      <Container>
+        <SingleOffer
+          isTopOffer={true}
+          hideBlackHoles
+          data={company}
+          onlyShowMatch
+        />
+      </Container>
+    </div>
+  );
 }

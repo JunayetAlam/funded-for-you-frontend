@@ -1,8 +1,5 @@
-import CheckMail from '@/components/Auth/CheckMail';
-import React from 'react';
+import CheckMail from "@/components/Auth/CheckMail";
 
 export default function page() {
-  return (
-    <CheckMail />
-  );
+  return <CheckMail />;
 }

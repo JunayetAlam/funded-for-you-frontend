@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import LinearBorder from "../LinearBorder";
 import { Globe } from "lucide-react";
@@ -60,14 +60,16 @@ export default function NavLanguageChange() {
           <LinearBorder>
             <div className="px-1 sm:px-2 py-1 flex items-center gap-1 cursor-pointer text-sm sm:text-base">
               <Globe className="w-5 sm:w-6" />
-              <span>{language === "en" ? "E" : "أب"}</span>
+              <span className="hidden md:block">
+                {language === "en" ? "E" : "أب"}
+              </span>
               <TiArrowSortedDown />
             </div>
           </LinearBorder>
         </div>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-36 p-2">
+      <DropdownMenuContent align="end" className="w-36 p-2">
         <RadioGroup
           value={language}
           onValueChange={handleChange}

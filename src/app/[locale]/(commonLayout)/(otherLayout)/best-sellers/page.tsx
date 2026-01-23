@@ -1,10 +1,9 @@
-import BestSellers from '@/components/Forex_Features/BestSellers/BestSellers';
-import React from 'react';
+import BestSellers from "@/components/Forex_Features/BestSellers/BestSellers";
 
 export default function page() {
-    return (
-        <>
-            <BestSellers />
-        </>
-    );
+  return (
+    <>
+      <BestSellers />
+    </>
+  );
 }

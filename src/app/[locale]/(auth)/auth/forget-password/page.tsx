@@ -1,8 +1,5 @@
-import ForgetPassword from '@/components/Auth/ForgetPassword';
-import React from 'react';
+import ForgetPassword from "@/components/Auth/ForgetPassword";
 
 export default function page() {
-    return (
-        <ForgetPassword />
-    );
+  return <ForgetPassword />;
 }

@@ -1,11 +1,12 @@
-import React from "react";
-
 interface IconProps {
   className?: string;
   color?: string; // allow custom color, default to primary
 }
 
-const BatIcon: React.FC<IconProps> = ({ className, color = "var(--primary)" }) => {
+const BatIcon: React.FC<IconProps> = ({
+  className,
+  color = "var(--primary)",
+}) => {
   return (
     <svg
       width="24"

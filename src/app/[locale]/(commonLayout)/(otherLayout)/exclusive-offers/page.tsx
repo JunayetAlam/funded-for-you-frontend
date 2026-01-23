@@ -1,5 +1,4 @@
-import Offers from '@/components/Forex_Features/Offers/Offers';
-import React from 'react';
+import Offers from "@/components/Forex_Features/Offers/Offers";
 
 export default function page() {
   return (

@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import ChatSidebarSingleUser from "./ChatSidebarSingleUser";
 import { Input } from "../ui/input";
 import { useGetAllConversationUsersQuery } from "@/redux/api/messageApi";
@@ -22,7 +22,7 @@ export default function ChatSidebar() {
   });
 
   return (
-    <div className="w-full bg-white border-r border-gray-200 flex flex-col h-full ">
+    <div className="w-full bg-foreground border-r border-gray-200 flex flex-col h-full ">
       {/* Header + Search */}
       <div className="p-4 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">Messages</h2>

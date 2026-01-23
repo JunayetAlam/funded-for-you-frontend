@@ -1,9 +1,8 @@
-import HighImpactNews from '@/components/Forex_Features/HighImpactNews/HighImpactNews';
-import React from 'react';
+import HighImpactNews from "@/components/Forex_Features/HighImpactNews/HighImpactNews";
 
 export default function page() {
   return (
-    <div className=''>
+    <div className="">
       <HighImpactNews />
     </div>
   );

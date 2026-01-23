@@ -1,11 +1,14 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import React from "react";
 import Image from "next/image";
 import { ConversationUser } from "@/types";
 import { AppConfig } from "@/config";
-export default function ChatSidebarSingleUser({ conversationUser }: { conversationUser: ConversationUser }) {
+export default function ChatSidebarSingleUser({
+  conversationUser,
+}: {
+  conversationUser: ConversationUser;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const selectedFriend = searchParams.get("friend");
@@ -23,10 +26,10 @@ export default function ChatSidebarSingleUser({ conversationUser }: { conversati
     <div
       key={conversationUser.id}
       onClick={onUserSelect}
-      className={`flex pr-10 items-center relative p-4 hover:bg-secondary/5 cursor-pointer transition-colors ${isSelected ? "bg-secondary/10 border-r-3 border-secondary " : ""
-        }`}
+      className={`flex pr-10 items-center relative p-4 hover:bg-secondary/5 cursor-pointer transition-colors ${
+        isSelected ? "bg-secondary/10 border-r-3 border-secondary " : ""
+      }`}
     >
-     
       <div className="relative">
         <div className="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden relative">
           {conversationUser?.profile ? (
@@ -46,8 +49,9 @@ export default function ChatSidebarSingleUser({ conversationUser }: { conversati
             />
           ) : null}
           <div
-            className={`w-full h-full bg-gray-800 rounded-full flex items-center justify-center text-white font-medium absolute inset-0 ${conversationUser?.profile ? "hidden" : "flex"
-              }`}
+            className={`w-full h-full bg-gray-800 rounded-full flex items-center justify-center text-foreground font-medium absolute inset-0 ${
+              conversationUser?.profile ? "hidden" : "flex"
+            }`}
           >
             {conversationUser?.firstName[0]?.toUpperCase()}
           </div>
@@ -59,7 +63,9 @@ export default function ChatSidebarSingleUser({ conversationUser }: { conversati
           <p className="text-sm font-medium text-gray-900 truncate">
             {conversationUser?.firstName} {conversationUser?.lastName}
           </p>
-          <p className="text-xs">{new Date(conversationUser?.lastMessageAt).toLocaleDateString()}</p>
+          <p className="text-xs">
+            {new Date(conversationUser?.lastMessageAt).toLocaleDateString()}
+          </p>
         </div>
         <p className="text-xs text-gray-500 mt-1 line-clamp-1">
           {conversationUser?.lastMessage}

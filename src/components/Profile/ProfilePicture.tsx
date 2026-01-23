@@ -1,42 +1,45 @@
-"use client"
+"use client";
 
-import { Edit } from "lucide-react"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import defaultUser from '@/assets/user.png'
-import { useUpdateProfileImgMutation } from "@/redux/api/userApi"
-import { AppConfig } from "@/config"
-import Spinner from "../Global/Spinner"
-import { Button } from "../ui/button"
-import { useRef } from "react"
+import defaultUser from "@/assets/user.png";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useUpdateProfileMutation } from "@/redux/api/userApi";
+import { Edit } from "lucide-react";
+import { useRef } from "react";
+import Spinner from "../Global/Spinner";
+import { Button } from "../ui/button";
 
-export default function ProfilePicture({ profileImg, fullName }: { profileImg: string | null | undefined, fullName: string }) {
-
-  const [updateProfile, { isLoading }] = useUpdateProfileImgMutation()
-  const fileInputRef = useRef<HTMLInputElement>(null)
+export default function ProfilePicture({
+  profileImg,
+  fullName,
+}: {
+  profileImg: string | null | undefined;
+  fullName: string;
+}) {
+  const [updateProfile, { isLoading }] = useUpdateProfileMutation();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+    const file = e.target.files?.[0];
     if (file) {
       try {
-        const formData = new FormData()
-        formData.append('file', file)
-        await updateProfile(formData).unwrap()
+        const formData = new FormData();
+        formData.append("profile", file);
+        await updateProfile(formData).unwrap();
       } catch (error) {
-        console.error(error)
+        console.error(error);
       }
     }
-  }
+  };
 
   // Trigger input file click
   const triggerUpload = () => {
     if (!isLoading) {
-      fileInputRef.current?.click()
+      fileInputRef.current?.click();
     }
-  }
+  };
 
   return (
     <div className="flex flex-col items-center border-2 max-w-max lg:max-w-full max-h-max py-5 lg:py-10 px-16 rounded-sm">
-
       {/* Hidden File Input */}
       <input
         ref={fileInputRef}
@@ -50,16 +53,20 @@ export default function ProfilePicture({ profileImg, fullName }: { profileImg: s
       {/* Clickable Avatar */}
       <div
         onClick={triggerUpload}
-        className={`relative cursor-pointer ${isLoading ? "opacity-70 pointer-events-none" : ""}`}
-      >
+        className={`relative cursor-pointer ${
+          isLoading ? "opacity-70 pointer-events-none" : ""
+        }`}>
         <Avatar className="w-32 h-32 relative">
           <AvatarImage
             className="object-cover"
-            src={profileImg ? `${AppConfig.backendUrl}${profileImg}` : defaultUser.src}
+            src={profileImg ? profileImg : defaultUser.src}
             alt="Profile"
           />
           <AvatarFallback>
-            {fullName.split(" ").map(n => n[0]).join("")}
+            {fullName
+              .split(" ")
+              .map((n) => n[0])
+              .join("")}
           </AvatarFallback>
 
           {isLoading && (
@@ -82,5 +89,5 @@ export default function ProfilePicture({ profileImg, fullName }: { profileImg: s
         <h2 className="text-xl font-semibold">{fullName}</h2>
       </div>
     </div>
-  )
+  );
 }

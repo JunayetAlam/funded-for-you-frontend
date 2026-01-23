@@ -1,8 +1,5 @@
-import Onboarding from '@/components/OnBoarding/Onboarding';
-import React from 'react';
+import Onboarding from "@/components/OnBoarding/Onboarding";
 
 export default function page() {
-    return (
-        <Onboarding />
-    );
+  return <Onboarding />;
 }

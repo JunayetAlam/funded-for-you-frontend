@@ -1,8 +1,5 @@
-import VerifyMail from '@/components/Auth/VerifyMail';
-import React from 'react';
+import VerifyMail from "@/components/Auth/VerifyMail";
 
 export default function page() {
-    return (
-        <VerifyMail />
-    );
+  return <VerifyMail />;
 }

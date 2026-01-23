@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
@@ -12,11 +12,14 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm  border-collapse", className)}
+        className={cn(
+          "w-full caption-bottom text-sm  border-collapse",
+          className,
+        )}
         {...props}
       />
     </div>
-  )
+  );
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
@@ -26,11 +29,17 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
       className={cn("[&_tr]:border-b bg-card", className)}
       {...props}
     />
-  )
+  );
 }
 
-function TableBody({ className, children, emptyMessage = "No data found.", colSpan, ...props }: React.ComponentProps<"tbody"> & { emptyMessage?: string, colSpan: number }) {
-  const newProps = { children, ...props }
+function TableBody({
+  className,
+  children,
+  emptyMessage = "No data found.",
+  colSpan,
+  ...props
+}: React.ComponentProps<"tbody"> & { emptyMessage?: string; colSpan: number }) {
+  const newProps = { children, ...props };
   const hasChildren = React.Children.count(children) > 0;
   return (
     <tbody
@@ -52,7 +61,7 @@ function TableBody({ className, children, emptyMessage = "No data found.", colSp
         </tr>
       )}
     </tbody>
-  )
+  );
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
@@ -61,11 +70,11 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
       data-slot="table-footer"
       className={cn(
         "bg-muted/50 border-t font-medium [&>tr]:last:border-b-0",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
@@ -74,37 +83,60 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
       data-slot="table-row"
       className={cn(
         "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHead({
+  className,
+  children,
+  center = false,
+  ...props
+}: React.ComponentProps<"th"> & { center?: boolean }) {
   return (
     <th
       data-slot="table-head"
       className={cn(
         "text-foreground text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
-        className
+        className,
       )}
       {...props}
-    />
-  )
+    >
+      {center ? (
+        <div className="flex justify-center items-center">{children}</div>
+      ) : (
+        children
+      )}
+    </th>
+  );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+function TableCell({
+  className,
+  children,
+  center = false,
+  ...props
+}: React.ComponentProps<"td"> & { center?: boolean }) {
   return (
     <td
       data-slot="table-cell"
       className={cn(
         " align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-0.5 p-4 border-r border-foreground/10",
-        className
+
+        className,
       )}
       {...props}
-    />
-  )
+    >
+      {center ? (
+        <div className="flex justify-center items-center">{children}</div>
+      ) : (
+        children
+      )}
+    </td>
+  );
 }
 
 function TableCaption({
@@ -117,7 +149,7 @@ function TableCaption({
       className={cn("text-muted-foreground mt-4 text-sm", className)}
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -129,4 +161,4 @@ export {
   TableRow,
   TableCell,
   TableCaption,
-}
+};
