@@ -19,6 +19,7 @@ import { useSearchParams } from "next/navigation";
 import TableSkeleton from "@/components/Global/TableSkeleton";
 import SingleSymbolCell from "./SingleSymbolCell";
 import useGetParams from "@/hooks/useGetParams";
+import SpreadAllFilters from "./SpreadAllFilter";
 
 export default function SpreadTable() {
   const t = useTranslations("Spread");
@@ -27,17 +28,12 @@ export default function SpreadTable() {
   const searchParams = useSearchParams();
   const page = searchParams.get("page") || "1";
   const category = searchParams.get("category") || "";
+  const selectedSymbols = searchParams.get("symbols") || "";
+  const search = searchParams.get("search") || "";
   const {
-    countries,
-    paymentMethods,
-    payoutMethods,
-    yearsInOperation,
-    assets,
     platforms,
-    programType,
-    range_maxAllocation,
-    drawdowns,
-    otherFeatures,
+    firms: selectedFirms,
+
   } = useGetParams();
   const queries: TQueryParam[] = [
     { name: "page", value: page },
@@ -45,63 +41,8 @@ export default function SpreadTable() {
     { name: "type", value: category },
   ];
 
-  if (countries) {
-    queries.push({ name: "firm.oneItemArray_countries", value: countries });
-  }
 
-  if (paymentMethods) {
-    queries.push({
-      name: "firm.paymentMethods.oneItemArray_id",
-      value: paymentMethods,
-    });
-  }
 
-  if (payoutMethods) {
-    queries.push({
-      name: "firm.payoutMethods.oneItemArray_id",
-      value: payoutMethods,
-    });
-  }
-
-  if (yearsInOperation) {
-    queries.push({
-      name: "firm.range_yearsInOperation",
-      value: yearsInOperation,
-    });
-  }
-
-  if (assets) {
-    queries.push({ name: "firm.leverages.oneItemArray_assets", value: assets });
-  }
-
-  if (drawdowns) {
-    queries.push({ name: "firm.oneItemArray_drawDowns", value: drawdowns });
-  }
-
-  if (otherFeatures) {
-    queries.push({
-      name: "firm.oneItemArray_otherFeatures",
-      value: otherFeatures,
-    });
-  }
-
-  if (platforms) {
-    queries.push({ name: "firm.platforms.oneItemArray_id", value: platforms });
-  }
-
-  if (programType) {
-    queries.push({
-      name: "firm.oneItemArray_programTypes",
-      value: programType,
-    });
-  }
-
-  if (range_maxAllocation) {
-    queries.push({
-      name: "firm.range_maxAllocation",
-      value: range_maxAllocation,
-    });
-  }
 
   const { data, isLoading } = useGetAllSpreadQuery(queries);
   const { data: symbolData, isLoading: isSymbolLoading } =
@@ -112,7 +53,7 @@ export default function SpreadTable() {
   const symbols = symbolData?.data || [];
   const currencies = countriesAndCurrency(symbols);
 
-  const currencyWithLabel = currencies.map((item) => {
+  const currencyWithLabel = (selectedSymbols ? currencies.filter((item) => selectedSymbols.split(',').includes(item.id)) : currencies).map((item) => {
     const components = (
       <SingleSymbolCell item={item} key={item.id} symbol={item.symbol} />
     );
@@ -143,69 +84,94 @@ export default function SpreadTable() {
   const sortBy = sort[0] === "-" ? "desc" : "asc";
   const sortedData = sort
     ? [...spreadData].sort((a, b) => {
-        const aData = a.spreadSymbolValues.find(
-          (item) => item.symbolId === sortSymbolId,
-        );
-        const bData = b.spreadSymbolValues.find(
-          (item) => item.symbolId === sortSymbolId,
-        );
-        const aValueDifferent = (aData?.maxValue || 0) - (aData?.minValue || 0);
-        const bValueDifferent = (bData?.maxValue || 0) - (bData?.minValue || 0);
-        if (aValueDifferent < bValueDifferent) {
-          return sortBy === "asc" ? -1 : 1;
-        }
-        if (aValueDifferent > bValueDifferent) {
-          return sortBy === "asc" ? 1 : -1;
-        }
-        return 0;
-      })
+      const aData = a.spreadSymbolValues.find(
+        (item) => item.symbolId === sortSymbolId,
+      );
+      const bData = b.spreadSymbolValues.find(
+        (item) => item.symbolId === sortSymbolId,
+      );
+      const aValueDifferent = (aData?.maxValue || 0) - (aData?.minValue || 0);
+      const bValueDifferent = (bData?.maxValue || 0) - (bData?.minValue || 0);
+      if (aValueDifferent < bValueDifferent) {
+        return sortBy === "asc" ? -1 : 1;
+      }
+      if (aValueDifferent > bValueDifferent) {
+        return sortBy === "asc" ? 1 : -1;
+      }
+      return 0;
+    })
     : spreadData;
 
+  const seen = new Set();
+
+  const firms = (spreadData || [])
+    .filter(item => {
+      const id = item?.firm?.id;
+      return id && !seen.has(id) && seen.add(id);
+    })
+    .map(item => ({
+      id: item.firm.id,
+      name: item.firm.title,
+      image: item.firm.logoUrl
+    }));
+  const selectedFirmsIds = selectedFirms.split(",");
+  const selectedPlatformsIds = platforms.split(",");
+  const filteredSortedFirms = selectedFirms ? sortedData.filter(item => selectedFirmsIds.includes(item.firm.id)) : sortedData;
+  const filteredByPlatform = platforms ? filteredSortedFirms.filter(item => selectedPlatformsIds.includes(item.platform.id)) : filteredSortedFirms;
+  const filterBySearch = search ? filteredByPlatform.filter(item => item.firm.title.toLowerCase().includes(search.toLowerCase())) : filteredByPlatform;
+
   return (
-    <div className="max-w-full w-full space-y-8 overflow-hidden">
-      <div className="flex items-start gap-2">
-        <Table>
-          <SortTableHeader
-            headers={[
-              { label: t("firm"), field: "firm", hideSort: true },
-              {
-                label: t("platform"),
-                field: "platform",
-                hideSort: true,
-                center: true,
-              },
-              ...currencyWithLabel,
-              ...(userRole === "SUPER_ADMIN"
-                ? [{ label: "action", field: "action", hideSort: true }]
-                : []),
-            ]}
-          />
-          {isLoading || isSymbolLoading ? (
-            <TableSkeleton
+
+    <div className="flex">
+      <div className="max-w-sm flex">
+        <SpreadAllFilters firms={firms} currencies={currencies} />
+      </div>
+      <div className="max-w-full w-full space-y-8 overflow-hidden">
+        <div className="flex items-start gap-2">
+          <Table>
+            <SortTableHeader
               headers={[
-                t("firm"),
-                t("platform"),
-                ...currencyWithLabel.map((item) => item.field),
-                ...(userRole === "SUPER_ADMIN" ? ["action"] : []),
+                { label: t("firm"), field: "firm", hideSort: true },
+                {
+                  label: t("platform"),
+                  field: "platform",
+                  hideSort: true,
+                  center: true,
+                },
+                ...currencyWithLabel,
+                ...(userRole === "SUPER_ADMIN"
+                  ? [{ label: "action", field: "action", hideSort: true }]
+                  : []),
               ]}
             />
-          ) : (
-            <TableBody colSpan={7}>
-              {(sortedData || []).map((item: any) => (
-                <SpreadRow
-                  currencyIds={currencyIds}
-                  key={item.id}
-                  spreadItem={item}
-                  userRole={userRole}
-                />
-              ))}
-            </TableBody>
-          )}
-        </Table>
-        {userRole === "SUPER_ADMIN" && <AddSymbolModal />}
+            {isLoading || isSymbolLoading ? (
+              <TableSkeleton
+                headers={[
+                  t("firm"),
+                  t("platform"),
+                  ...currencyWithLabel.map((item) => item.field),
+                  ...(userRole === "SUPER_ADMIN" ? ["action"] : []),
+                ]}
+              />
+            ) : (
+              <TableBody colSpan={7}>
+                {(filterBySearch || []).map((item: any) => (
+                  <SpreadRow
+                    currencyIds={currencyIds}
+                    key={item.id}
+                    spreadItem={item}
+                    userRole={userRole}
+                  />
+                ))}
+              </TableBody>
+            )}
+          </Table>
+          {userRole === "SUPER_ADMIN" && <AddSymbolModal />}
+        </div>
+        {userRole === "SUPER_ADMIN" && <AddSpreadModal />}
+        <Pagination totalPages={meta?.totalPage} />
       </div>
-      {userRole === "SUPER_ADMIN" && <AddSpreadModal />}
-      <Pagination totalPages={meta?.totalPage} />
     </div>
+
   );
 }

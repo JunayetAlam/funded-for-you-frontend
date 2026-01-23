@@ -43,6 +43,8 @@
     "filter": "تصفية",
     "typeOfFirm": "نوع الشركة",
     "cfd": "عقود الفروقات",
+    "firms": "الشركات",
+    "symbols": "الرموز",
     "cryptoOnly": "العملات المشفرة فقط",
     "stocksOnly": "الأسهم فقط",
     "countries": "الدول",
@@ -307,7 +309,6 @@
     "edit": "تعديل",
     "codeCopied": "تم نسخ الرمز إلى الحافظة!",
     "copyFailed": "فشل نسخ الرمز",
-
     "text": "نص",
     "textArabic": "نص عربي",
     "showGift": "عرض الهدايا",
@@ -642,7 +643,6 @@
       "restrictedCountries": "الدول المقيدة",
       "accountSizes": "حجوم الحسابات",
       "drawdown": "الخسارة المسموح بها",
-
       "allocationText": "يمكنك دمج حساباتك حتى",
       "allowed": "مسموح",
       "notAllowed": "غير مسموح",
@@ -849,7 +849,6 @@
     "restrictedCountriesPlaceholder": "اختر الدول المقيدة",
     "payoutPolicy": "سياسة السحب",
     "consistencyRules": "قواعد الثبات",
-
     "allocationRules": "قواعد التخصيص",
     "newsTradingRules": "قواعد التداول أثناء الأخبار",
     "newsTradingAllowedRules": "قواعد السماح بالتداول أثناء الأخبار",
@@ -890,11 +889,9 @@
     "no_id_found": "لم يتم العثور على ID",
     "failed_to_delete": "فشل في الحذف",
     "deleted_successfully": "تم الحذف بنجاح",
-
     "allocationRulesArabic": "قواعد التخصيص",
     "typeArabic": "النوع",
     "rulesArabic": "القواعد",
-
     "newsTradingAllowedRulesArabic": "قواعد السماح بالتداول وقت الأخبار",
     "newsTradingNotAllowedRulesArabic": "قواعد منع التداول وقت الأخبار",
     "copyTradingAllowedRulesArabic": "قواعد السماح بنسخ التداول",
@@ -945,7 +942,6 @@
     "deleting": "جارٍ الحذف...",
     "delete": "حذف",
     "cancel": "إلغاء",
-
     "createChallenge": "إنشاء تحدي جديد",
     "challengeCreated": "تم إنشاء التحدي بنجاح!",
     "challengeCreateFailed": "فشل في إنشاء التحدي",
@@ -975,7 +971,6 @@
     "payoutFrequencyArabic": "تكرار الدفع",
     "affiliateLink": "رابط الملاك",
     "affiliateLinkPlaceholder": "أدخل رابط الملاك",
-
     "IMMEDIATE": "فوري",
     "DAYS_7": "7 أيام",
     "DAYS_14": "14 يومًا",
@@ -984,7 +979,6 @@
     "BI_WEEKLY": "مرة كل أسبوعين",
     "ON_DEMAND": "عند الطلب",
     "ON_DEMAND_THEN_EVERY_7_DAYS": "السحب عند الطلب، بعدها كل 7 أيام",
-
     "price": "السعر",
     "pricePlaceholder": "199.99",
     "minTradingDays": "أدنى عدد أيام التداول",
@@ -1012,7 +1006,6 @@
     "cancel": "إلغاء",
     "creating": "جارٍ الإنشاء...",
     "create_symbol": "إنشاء رمز ({count})",
-
     "add_spread_value": "إضافة قيمة السبريد",
     "edit_spread": "تعديل السبريد",
     "spread_updated": "تم تحديث السبريد",
@@ -1026,13 +1019,11 @@
     "create": "إنشاء",
     "update": "تحديث",
     "saving": "جارٍ الحفظ...",
-
     "delete_spread": "حذف السبريد",
     "delete_warning": "هل أنت متأكد من حذف هذا السبريد؟ هذه الخطوة لا يمكن التراجع عنها.",
     "no_id_found": "لم يتم العثور على ID!",
     "deleted_successfully": "تم حذف السبريد بنجاح!",
     "failed_to_delete": "فشل في حذف السبريد",
-
     "add_spread": "إضافة سبريد",
     "spread_created": "تم إنشاء السبريد",
     "failed_to_create_spread": "فشل في إنشاء السبريد",

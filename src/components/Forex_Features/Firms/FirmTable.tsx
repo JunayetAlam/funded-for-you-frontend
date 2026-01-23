@@ -51,23 +51,23 @@ export default function FirmTable({
     ...(shortVersion
       ? []
       : [
-          {
-            label: t("instruments"),
-            field: "typeOfInstruments",
-            hideSort: !!shortVersion,
-          },
-          {
-            label: t("platforms"),
-            field: "platforms",
-            hideSort: !!shortVersion,
-          },
-          {
-            label: t("maxAllocation"),
-            field: "maxAllocation",
-            hideSort: !!shortVersion,
-          },
-          { label: t("discount"), field: "discount", hideSort: !!shortVersion },
-        ]),
+        {
+          label: t("instruments"),
+          field: "typeOfInstruments",
+          hideSort: !!shortVersion,
+        },
+        {
+          label: t("platforms"),
+          field: "platforms",
+          hideSort: !!shortVersion,
+        },
+        {
+          label: t("maxAllocation"),
+          field: "maxAllocation",
+          hideSort: !!shortVersion,
+        },
+        { label: t("discount"), field: "discount", hideSort: !!shortVersion },
+      ]),
     ...(user?.role === "SUPER_ADMIN"
       ? [{ label: t("action"), field: "action", hideSort: true }]
       : []),

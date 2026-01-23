@@ -12,6 +12,7 @@ export default function useGetParams() {
   const range_maxAllocation = searchParams.get("range_maxAllocation") || "";
   const drawdowns = searchParams.get("drawdown") || "";
   const otherFeatures = searchParams.get("otherFeatures") || "";
+  const firms = searchParams.get("firms") || "";
   return {
     countries,
     paymentMethods,
@@ -23,5 +24,6 @@ export default function useGetParams() {
     range_maxAllocation,
     drawdowns,
     otherFeatures,
+    firms,
   };
 }
