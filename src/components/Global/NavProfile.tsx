@@ -79,11 +79,11 @@ export default function NavProfile() {
           </div>
         </div>
 
-        <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
+        {/* <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
           <Link href="overview" className="flex items-center gap-2">
             <LayoutDashboard size={16} /> {t("overview")}
           </Link>
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
 
         <DropdownMenuItem dir={isArabic ? 'rtl' : 'ltr'} asChild>
           <Link href="profile" className="flex items-center gap-2">
