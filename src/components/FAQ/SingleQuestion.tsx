@@ -11,9 +11,13 @@ import FAQAction from "./FAQAction";
 export default function SingleQuestion({
   faq,
   isArabic,
+  nextFaq,
+  prevFaq,
 }: {
   faq: FAQ;
   isArabic: boolean;
+  nextFaq: FAQ;
+  prevFaq: FAQ;
 }) {
   return (
     <AccordionItem
@@ -24,7 +28,7 @@ export default function SingleQuestion({
         <AccordionTrigger className="text-left flex-1 hover:no-underline">
           {visibleText(isArabic, faq.question, faq.questionArabic)}
         </AccordionTrigger>
-        <FAQAction faq={faq} />
+        <FAQAction faq={faq} nextFaq={nextFaq} prevFaq={prevFaq} />
       </div>
       <AccordionContent>
         <div

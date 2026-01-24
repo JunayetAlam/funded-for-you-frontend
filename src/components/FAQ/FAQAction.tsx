@@ -5,8 +5,9 @@ import { DeleteFaq, EditFaq } from "./FAQForms";
 import { Button } from "../ui/button";
 import { Pencil, Trash2 } from "lucide-react";
 import { FAQ } from "@/types";
+import FAQIndexChange from "./FAQIndexChange";
 
-export default function FAQAction({ faq }: { faq: FAQ }) {
+export default function FAQAction({ faq, nextFaq, prevFaq }: { faq: FAQ; nextFaq: FAQ; prevFaq: FAQ }) {
   const role = useAppSelector(useCurrentUser)?.role;
   if (role !== "SUPER_ADMIN") {
     return null;
@@ -27,6 +28,7 @@ export default function FAQAction({ faq }: { faq: FAQ }) {
           <Trash2 className="h-4 w-4" />
         </Button>
       </DeleteFaq>
+      <FAQIndexChange faq={faq} nextFaq={nextFaq} prevFaq={prevFaq} />
     </div>
   );
 }

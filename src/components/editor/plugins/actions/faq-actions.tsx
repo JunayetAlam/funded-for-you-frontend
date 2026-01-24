@@ -94,3 +94,30 @@ export async function deleteFaqAction(id: string) {
     };
   }
 }
+
+export async function updateFaqIndexAction(id: string, index: number) {
+  try {
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("accessToken")?.value;
+    const response = await serverApi.patch(`/faqs/change-index/${id}`, { index }, {
+      headers: {
+        Authorization: `${accessToken}`,
+        "x-client-type": "MOBILE",
+      },
+    });
+
+    revalidatePath("/faqs");
+    revalidatePath("/");
+
+    return {
+      success: true,
+      message: response.data?.message || "FAQ index updated successfully",
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      message: error?.response?.data?.message || "Failed to update FAQ index",
+    };
+  }
+}
+

@@ -1,3 +1,4 @@
+export const revalidate = 5;
 import SectionTitle from "../Global/SectionTitle";
 
 import LinearBorder from "../Global/LinearBorder";

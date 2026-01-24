@@ -49,6 +49,16 @@ export const faqApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Faq"],
     }),
+    changeFAQIndex: builder.mutation({
+      query: ({ id, index }: { id: string; index: number }) => ({
+        url: `/faqs/change-index/${id}`,
+        method: "PATCH",
+        body: {
+          index,
+        },
+      }),
+      invalidatesTags: ["Faq"],
+    }),
   }),
 });
 
@@ -58,4 +68,5 @@ export const {
   useCreateFaqMutation,
   useUpdateFaqMutation,
   useDeleteFaqMutation,
+  useChangeFAQIndexMutation
 } = faqApi;

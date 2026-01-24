@@ -20,8 +20,14 @@ export default function FAQAccordion({
       defaultValue={slug}
       className="w-full space-y-3"
     >
-      {faqData.map((item) => (
-        <SingleQuestion isArabic={isArabic} key={item.id} faq={item} />
+      {faqData.map((item, index) => (
+        <SingleQuestion
+          isArabic={isArabic}
+          key={item.id}
+          faq={item}
+          nextFaq={faqData[index + 1]}
+          prevFaq={faqData[index - 1]}
+        />
       ))}
     </Accordion>
   );

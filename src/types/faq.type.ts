@@ -1,5 +1,6 @@
 export type FAQ = {
   id: string;
+  index: number;
 
   question: string;
   questionArabic: string;
